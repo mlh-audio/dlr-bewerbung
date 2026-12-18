@@ -87,6 +87,7 @@ Alle Daten des Projekts sind simuliert.
 """
 import json
 import os
+import time
 import sys
 import warnings
 from pathlib import Path
@@ -481,6 +482,21 @@ STANDARD_SZENARIO = {
     "kampagne_bewaeltigung": 0.0,  # Kampagne im Vorfeld: Bewältigung + x SD
     "kampagne_vorrat_tage": 0.0,   # Kampagne im Vorfeld: Vorrat + x Tage
     "vertrauen_verschiebung": 0.0,  # Vertrauen in Behörden + x Skalenpunkte (Bereich −2 … +2)
+    # --- Schalter Version 2 (Paket V2, seit 18.12.2026) ---
+    # Grundsatz: Jeder V2-Mechanismus hat einen Schalter, dessen Standard das Verhalten von
+    # Version 1 (Git-Tag v1.0) ist. Mit allen Standards rechnet abm.py bitgleich wie v1.0;
+    # das prüft tests/test_v1_gleichheit.py. Ein ausgeschalteter Mechanismus darf auch keine
+    # Zufallszahlen ziehen, sonst verschiebt sich der Zufallsstrom und alles danach ändert sich.
+    # Übersicht mit Begründung: V2_SCHALTER unten und daten/szenario.json → "schalter".
+    "mast_redundanz": False,       # Mast = Zelle mit k Standorten; an, wenn ≥ 1 Standort läuft
+}
+
+# Beschreibung aller V2-Schalter: Name → (V1-Standard, Bedeutung). Für Doku und Lauf-Manifest.
+# Schalter der Bevölkerung (Laden der Agenten) stehen in BEVOELKERUNG["lader"].
+V2_SCHALTER = {
+    "mast_redundanz": (False, "Mit raum['mast_gewicht'] = Zahl der Standorte k je Mast: Die Netzkurve gilt je "
+                              "Standort, ein Mast läuft mit p = 1 − (1 − p_netz)^k (Redundanz dichter Zellen). "
+                              "Aus = V1: ein Zug je Mast mit p_netz."),
 }
 
 # Gemeinsame Szenariowerte (Temperaturen) aus daten/szenario.json übernehmen
@@ -701,7 +717,8 @@ def stundenwahrscheinlichkeit(eta, link):
     return sigmoid(eta)
 
 
-def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=None, agenten=None):
+def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=None, agenten=None,
+              gruppen_ausgabe=False):
     """Ein Simulationslauf. Gibt eine Tabelle mit einer Zeile pro Stunde zurück.
 
     Spalten (pro Stunde h):
@@ -756,9 +773,21 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
       Szenario-Schlüssel einwohner_faktor (Standard 1,0) skaliert alle Werte, die "je 2.500 Ew."
       gelten (Kapazitäten, Lager, Nachlieferung, Rettungsdienst, Wärmeplätze), z. B. 2,246 für
       5.615 Agenten.
+
+    Seit Paket V2 (2a):
+      gruppen_ausgabe – True: zusätzlich eine Tabelle je Gruppe (Stadt, G1–G4, Mitte; jeweils alle
+                 und nur nicht nach BBK Vorsorgende) mit den Maßen Y1–Y5 und der Verteilung der
+                 Personenbelastung; Rückgabe dann (df, gruppen_df). Siehe gruppen_kennzahlen().
+                 Rechnet nur mit, zieht keine Zufallszahlen: Der Lauf bleibt bitgleich.
     """
+    if gruppen_ausgabe and zustaende:
+        raise ValueError("gruppen_ausgabe und zustaende bitte nicht gleichzeitig")
+    replikat = None
     if BEVOELKERUNG["aktiv"] and raum is None and agenten is None and not zustaende:
-        geladen = bevoelkerung_laden(int(seed or 0) % BEVOELKERUNG["replikate"] + 1)
+        replikat = int(seed or 0) % BEVOELKERUNG["replikate"] + 1
+        geladen = bevoelkerung_laden(replikat)
+        if gruppen_ausgabe:
+            gruppen_laden(replikat)
         if geladen is not None:
             agenten, raum = geladen
             if "einwohner_faktor" not in (szenario or {}):
@@ -959,7 +988,21 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         mast_u = rng.random(bloecke * bloecke)
     else:
         mast = np.asarray(raum["mast"], int)       # Funkzelle je Agent (Karte)
-        mast_u = rng.random(mast.max() + 1)
+        # Paket V2: Die Zahl der Masten kommt aus raum (mast_xy), damit auch Masten ohne
+        # zugeordnete Agenten mitzählen. Ohne mast_xy wie V1 (größter Index + 1).
+        mast_anzahl = len(raum["mast_xy"]) if "mast_xy" in raum else mast.max() + 1
+        mast_u = rng.random(mast_anzahl)
+    # Redundanz (Schalter mast_redundanz): k Standorte je Mast. Ein Zug je Mast bleibt, nur die
+    # Schwelle steigt auf 1 − (1 − p)^k. So bleibt „ein toter Mast bleibt tot“ erhalten, und es
+    # werden keine zusätzlichen Zufallszahlen gezogen.
+    mast_gewicht = (np.asarray(raum["mast_gewicht"], float)
+                    if sz["mast_redundanz"] and raum is not None and "mast_gewicht" in raum else None)
+
+    def masten_an(p_netz):
+        """Je Mast: läuft er in dieser Stunde? (Länge = Zahl der Masten)"""
+        if mast_gewicht is None:
+            return mast_u < p_netz
+        return mast_u < 1 - (1 - p_netz) ** mast_gewicht
     akku = rng.uniform(sz["akku_start_min"], sz["akku_start_max"], n)
     # Sirene: wer im Hörbereich einer funktionierenden Sirene wohnt (Annahme)
     hoert_sirene = rng.random(n) < sz["sirene_reichweite"]
@@ -1062,12 +1105,20 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         warn_wirkung[wer] = np.maximum(warn_wirkung[wer], w)
         return erst
 
+    # --- Paket V2: Ausgabe je Gruppe (nur Buchführung, keine Zufallszahlen) ---
+    if gruppen_ausgabe:
+        g_namen, g_matrix = gruppen_matrix(agenten, n, bbk, replikat)
+        g_offen, g_unges, g_da = [], [], []        # je Stunde: Summe je Gruppe
+        mangel_summe = np.zeros(n, np.int32)       # Y2: Summe der gleichzeitigen Mängel über Stunden
+        mangel_serie = np.zeros(n, np.int32)       # Stunden am Stück mit ≥ 2 Mängeln
+        y1 = np.zeros(n, bool)                     # Y1: schon einmal ≥ 12 h am Stück mit ≥ 2 Mängeln
+        akut_stunden = np.zeros(n, np.int32)       # Y5b: Stunden mit offenem Akutfall
     for h in range(1, sz["stunden"] + 1):
         kaelte = sz["kaelte_ab"] is not None and h >= sz["kaelte_ab"]
         # Netz je Agent: Mast am Wohnort läuft UND Handy-Akku nicht leer
         p_netz = 0.0 if (sz["netzausfall_ab"] is not None and h >= sz["netzausfall_ab"]) \
             else stufe(sz["netz_kurve"], h)
-        mast_an = mast_u[mast] < p_netz
+        mast_an = masten_an(p_netz)[mast]
         # Kettenprüfung B6: Das Auto lädt das Handy nur bei Fahrten (siehe Bedienung), nicht dauerhaft
         akku = np.maximum(akku - np.where(mast_an, sz["akku_verbrauch"], sz["akku_verbrauch_ohne_netz"]), 0)
         nachladen = (akku <= 0) & (powerbank > 0)          # Powerbank anstecken
@@ -1699,6 +1750,22 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         verlauf["wartende_ueberlastet"].append(
             sum(verlauf[f"schlange_{a}"][-1] for a in services if verlauf[f"kritikalitaet_{a}"][-1] > 1) / anw)
         verlauf["schutzgrad"].append(1 - ungeschuetzt.sum() / anw)
+        if gruppen_ausgabe:
+            # Mehrfach-Deprivation nach dem Zählansatz (Alkire & Foster 2011, szenario_design_v2.md 3.2):
+            # vier Mängel je Person und Stunde, nur für Anwesende (Abgereiste haben keine Mängel mehr)
+            #   1 unversorgt (wartet, ohne Essen oder ohne Wasser) – wie im Versorgungsgrad
+            #   2 ausgekühlt (Kältegrad ≥ 1) – wie im Schutzgrad
+            #   3 Gesundheit: Medikation leer oder Akutfall offen – wie im Schutzgrad
+            #   4 ohne Information: noch keine Warnung empfangen (ANNAHME für 2a; die endgültige
+            #     Definition legt die Präregistrierung fest)
+            mangel = (offen.astype(np.int32) + kalt_jetzt + ((akut | med_leer) & da) + (~empfangen & da))
+            mangel_summe += mangel
+            mangel_serie = np.where(mangel >= 2, mangel_serie + 1, 0)
+            y1 |= mangel_serie >= sz["versorgung_luecke_stunden"]
+            akut_stunden += akut & da
+            g_offen.append(offen.astype(np.int32) @ g_matrix)
+            g_unges.append(ungeschuetzt.astype(np.int32) @ g_matrix)
+            g_da.append(da.astype(np.int32) @ g_matrix)
 
         if zustaende:
             z = np.full(n, ZUHAUSE)
@@ -1712,9 +1779,12 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
             else:
                 gitter.append(z)
                 ziele.append(np.where(wartet | bedient_jetzt, ziel, -1))
-                masten.append(mast_u < p_netz)        # je Funkzelle: Netz an? (Länge M)
+                masten.append(masten_an(p_netz))      # je Funkzelle: Netz an? (Länge M)
 
     df = pd.DataFrame(verlauf)
+    if gruppen_ausgabe:
+        return df, gruppen_kennzahlen(g_namen, g_matrix, np.array(g_offen), np.array(g_unges), np.array(g_da),
+                                      mangel_summe, y1, akut & da, akut_stunden)
     if zustaende and raum is not None:
         return df, {"zustand": gitter, "ziel": ziele, "mast_an": masten}
     return (df, gitter) if zustaende else df
@@ -1727,6 +1797,98 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
 # auf die Stelle, die die Stadt plant und steuert: die Anlaufstelle (KAT-Leuchtturm).
 KIPP_SERVICES = ["anlaufstelle"]
 KIPP_MIN_STUNDEN = 3
+
+
+# ---------------------------------------------------------------------------------------------
+# Paket V2 (2a): Gruppen und Maße je Gruppe
+# ---------------------------------------------------------------------------------------------
+# Gruppen vorab aus der Literatur (report/szenario_design_v2.md 1.4; Präregistrierung):
+#   G1 alleinlebend ab 75 in Privathaushalten (Hauptgruppe; Entscheidung Marvin 18.12.2026:
+#      ohne Gemeinschaftsunterkunft, hh_typ 0)
+#   G2 Pflegebedarf (neue Spalte pflegebedarf der Bevölkerung; fehlt sie, bleibt G2 leer)
+#   G3 ohne Auto
+#   G4 Haushalt mit Kind unter 6
+#   Mitte = in keiner der vier Gruppen. Gruppen überschneiden sich (z. B. G1 ∩ G3).
+# Übergangslösung, bis die Bevölkerung eine Funktion gruppen() liefert; dann wird diese genutzt.
+GRUPPEN = ["stadt", "G1", "G2", "G3", "G4", "mitte"]
+
+
+def gruppen_bilden(agenten, replikat=None):
+    """{Gruppe: bool-Array je Agent} für G1–G4 und Mitte.
+
+    Reihenfolge der Quellen:
+      1. Spalten g1 … g4 in den Agenten (Bevölkerung mit merkmale="v2" lädt sie mit)
+      2. bevoelkerung.lade_gruppen(replikat): Gruppen aus der V2-Datei, passend zu einem V1-Lauf
+         (Zeile i ist in V1 und V2 dieselbe Person) – so bekommen V1-Läufe ihre Gruppen
+      3. Ersatz aus den Agentenspalten (G2 bleibt leer, weil es pflegebedarf in V1 nicht gibt)"""
+    if all(c in agenten for c in ["g1", "g2", "g3", "g4"]):
+        g = {k.upper(): agenten[k].to_numpy() == 1 for k in ["g1", "g2", "g3", "g4"]}
+    elif replikat is not None and (replikat, "gruppen") in BEVOELKERUNG["cache"]:
+        tab = BEVOELKERUNG["cache"][(replikat, "gruppen")]
+        g = {k.upper(): tab[k].to_numpy() == 1 for k in ["g1", "g2", "g3", "g4"]}
+    else:
+        hh = agenten["haushalt_id"].to_numpy()
+        groesse = pd.Series(hh).map(pd.Series(hh).value_counts()).to_numpy()
+        alter = agenten["alter"].to_numpy()
+        privat = agenten["hh_typ"].to_numpy() != 0 if "hh_typ" in agenten else np.ones(len(hh), bool)
+        kind_u6 = pd.Series(alter < 6).groupby(hh).transform("any").to_numpy()
+        g = {"G1": (groesse == 1) & (alter >= 75) & privat,
+             "G2": (agenten["pflegebedarf"].to_numpy() == 1) if "pflegebedarf" in agenten
+             else np.zeros(len(hh), bool),
+             "G3": agenten["auto"].to_numpy() == 0,
+             "G4": kind_u6}
+    g["mitte"] = ~(g["G1"] | g["G2"] | g["G3"] | g["G4"])
+    return g
+
+
+def gruppen_matrix(agenten, n, bbk, replikat=None):
+    """Namen und 0/1-Matrix n × Spalten: je Gruppe einmal alle, einmal nur ohne BBK-Vorsorge
+    (Design 5b: indirekter Schutz für die, die selbst NICHT vorsorgen). Im Gittermodus
+    (keine Haushalte) nur die Stadt."""
+    gruppen = {"stadt": np.ones(n, bool)}
+    if agenten is not None and "haushalt_id" in agenten:
+        gruppen.update(gruppen_bilden(agenten, replikat))
+    namen, spalten = [], []
+    for k, m in gruppen.items():
+        namen += [(k, "alle"), (k, "ohne_bbk")]
+        spalten += [m, m & ~bbk]
+    return namen, np.column_stack(spalten).astype(np.int32)
+
+
+def gruppen_kennzahlen(namen, g_matrix, g_offen, g_unges, g_da, mangel_summe, y1, akut_ende, akut_stunden):
+    """Eine Zeile je (Gruppe, Teil) mit den Maßen Y1–Y5 und der Verteilung der Belastung.
+
+    Y1  Anteil der Gruppe mit ≥ 12 h am Stück mit mindestens 2 Mängeln gleichzeitig (primär)
+    Y2  Deprivations-Personenstunden je Person: Summe über Stunden der Zahl gleichzeitiger Mängel
+    Y3  Versorgungsverlust in Stunden: Σ_h Anteil Unversorgter unter den anwesenden Gruppenmitgliedern
+        (gleiche Formel wie der V1-Versorgungsverlust, nur je Gruppe)
+    Y4  Schutzverlust in Stunden (dito mit „ungeschützt“)
+    Y5  offene Akutfälle am Ende je 1.000 (Y5a) und Stunden mit offenem Akutfall je 1.000 (Y5b);
+        vorläufig, bis die Gesundheitsversorgung in V2 gebaut ist
+    Verteilung von Y2 je Person: p50, p90, p99, CVaR10 (Mittel der schwersten 10 %) und
+    Atkinson-Index mit ε = 1 (1 − geometrisches Mittel / Mittel; auf Y2 + 1, weil der
+    Index Nullen nicht verträgt)."""
+    zeilen = []
+    anw = np.maximum(g_da, 1)
+    for j, (gruppe, teil) in enumerate(namen):
+        m = g_matrix[:, j].astype(bool)
+        k = int(m.sum())
+        z = {"gruppe": gruppe, "teil": teil, "n": k}
+        if k == 0:
+            zeilen.append(z)
+            continue
+        last = mangel_summe[m].astype(float)
+        sortiert = np.sort(last)
+        x1 = last + 1
+        z.update({"Y1": float(y1[m].mean()), "Y2": float(last.mean()),
+                  "Y3": float((g_offen[:, j] / anw[:, j]).sum()), "Y4": float((g_unges[:, j] / anw[:, j]).sum()),
+                  "Y5a": float(akut_ende[m].sum() / k * 1000), "Y5b": float(akut_stunden[m].sum() / k * 1000),
+                  "Y2_p50": float(np.quantile(last, 0.5)), "Y2_p90": float(np.quantile(last, 0.9)),
+                  "Y2_p99": float(np.quantile(last, 0.99)),
+                  "Y2_cvar10": float(sortiert[-max(1, int(np.ceil(0.1 * k))):].mean()),
+                  "Y2_atkinson1": float(1 - np.exp(np.log(x1).mean()) / x1.mean())})
+        zeilen.append(z)
+    return pd.DataFrame(zeilen)
 
 
 def laengste_serie(maske):
@@ -1773,35 +1935,77 @@ def gekippt(df, services=None, min_stunden=None):
 #   * Läufe mit zustaende=True (Gitter-Bilder) bleiben auf dem Gitter.
 BEVOELKERUNG = {"aktiv": os.environ.get("ABM_BEVOELKERUNG", "0") == "1",
                 "replikate": int(os.environ.get("ABM_REPLIKATE", "20")),
-                "k": 8, "cache": {}, "quelle": None, "prozesse": int(os.environ.get("ABM_PROZESSE", "8"))}
+                "k": 8, "cache": {}, "quelle": None, "prozesse": int(os.environ.get("ABM_PROZESSE", "8")),
+                # Paket V2: Schalter der Bevölkerung (bevoelkerung.lade_fuer_abm), Standard = v1.0.
+                #   merkmale     "v1" | "v2"   (v2: pflegebedarf, pflege-Fix, abhängige Merkmale, Gruppen)
+                #   koordinaten  "v1" | "zelle" (zelle: korrigiert die %.4g-Rundung → echte Nachbarn)
+                #   mast_quelle  "schematisch" (38) | "emf_1km" (22, öffentlich) | "emf_punkte" (intern)
+                # Für V2-Hauptläufe: merkmale="v2", koordinaten="zelle", mast_quelle="emf_1km".
+                "lader": {"merkmale": "v1", "koordinaten": "v1", "mast_quelle": "schematisch"}}
+LADER_V1 = dict(BEVOELKERUNG["lader"])
 
 
-def bevoelkerung_aktivieren(aktiv=True, replikate=None):
+def bevoelkerung_aktivieren(aktiv=True, replikate=None, **lader):
+    """Bevölkerungsmodus an/aus. lader: Schalter der Bevölkerung (siehe BEVOELKERUNG["lader"]),
+    z. B. bevoelkerung_aktivieren(mast_quelle="emf_1km"). Andere Schalter → anderer Cache-Eintrag."""
     BEVOELKERUNG["aktiv"] = aktiv
     if replikate:
         BEVOELKERUNG["replikate"] = replikate
+    for k, v in lader.items():
+        if k not in BEVOELKERUNG["lader"]:
+            raise KeyError(f"unbekannter Bevölkerungs-Schalter {k}")
+        BEVOELKERUNG["lader"][k] = v
+
+
+def _lader_schluessel():
+    """Nur die vom V1-Standard abweichenden Schalter (leer = V1). Teil des Cache-Schlüssels."""
+    return tuple(sorted((k, v) for k, v in BEVOELKERUNG["lader"].items() if LADER_V1[k] != v))
 
 
 def bevoelkerung_laden(replikat):
     """(agenten, raum) eines Replikats, zwischengespeichert. None, wenn nichts da ist."""
     c = BEVOELKERUNG["cache"]
-    if replikat in c:
-        return c[replikat]
+    schluessel = (replikat, _lader_schluessel()) if _lader_schluessel() else replikat
+    if schluessel in c:
+        return c[schluessel]
     if str(ORDNER / "bevoelkerung") not in sys.path:
         sys.path.insert(0, str(ORDNER / "bevoelkerung"))
     from bevoelkerung import lade_fuer_abm
     for quelle in ("standard", "ersatz"):
         try:
-            c[replikat] = lade_fuer_abm(replikat=replikat, k=BEVOELKERUNG["k"], seed=quelle)
+            # Abweichende Schalter nur übergeben, wenn gesetzt (V1-Aufruf bleibt wörtlich gleich)
+            c[schluessel] = lade_fuer_abm(replikat=replikat, k=BEVOELKERUNG["k"], seed=quelle,
+                                          **dict(_lader_schluessel()))
             if BEVOELKERUNG["quelle"] not in (None, quelle):
                 warnings.warn("Replikate aus verschiedenen Seeds gemischt")
             BEVOELKERUNG["quelle"] = quelle
-            return c[replikat]
+            return c[schluessel]
         except FileNotFoundError:
             continue
     warnings.warn("Keine synthetische Bevölkerung gefunden – rechne auf dem Gitter.")
-    c[replikat] = None
+    c[schluessel] = None
     return None
+
+
+def _bev_pfad():
+    """bevoelkerung/ vorn in den Suchpfad, damit `import bevoelkerung` das Modul bevoelkerung.py findet
+    (sonst würde der gleichnamige Ordner als leeres Namensraum-Paket importiert)."""
+    if str(ORDNER / "bevoelkerung") not in sys.path:
+        sys.path.insert(0, str(ORDNER / "bevoelkerung"))
+
+
+def gruppen_laden(replikat):
+    """Gruppen G1–G4 eines Replikats aus der V2-Datei der Bevölkerung (für V1-Läufe, deren Agenten
+    keine Gruppenspalten haben), zwischengespeichert. Fehlt die Funktion oder Datei: nichts tun."""
+    c = BEVOELKERUNG["cache"]
+    if (replikat, "gruppen") in c:
+        return
+    try:
+        _bev_pfad()
+        from bevoelkerung import lade_gruppen
+        c[(replikat, "gruppen")] = lade_gruppen(replikat, BEVOELKERUNG["quelle"] or "standard")
+    except (ImportError, FileNotFoundError, KeyError):
+        pass
 
 
 def bevoelkerung_beschreibung():
@@ -1814,21 +2018,189 @@ def bevoelkerung_beschreibung():
     return f"synthetische Bevölkerung Sankt Augustin (56.060 Agenten, {BEVOELKERUNG['replikate']} Replikate, {q})"
 
 
+def kennzahlen_eines_laufs(x):
+    """Hauptmaße eines einzelnen Laufs (Stundentabelle x) als dict."""
+    kh = kipp_stunde(x)
+    return {"versorgungsverlust_h": float((1 - x.versorgungsgrad).sum()),
+            "servicegradverlust_h": float((1 - x.servicegrad).sum()),
+            "schutzverlust_h": float((1 - x.schutzgrad).sum()),
+            "anteil_luecke_lang": float(x.je_luecke_lang.iloc[-1]),
+            "wartestunden_ueberlastet_je_ew": float(x.wartende_ueberlastet.sum()),
+            "abgereist_72h": float(x.anteil_abgereist.iloc[-1]),
+            "gewarnt_24h": float(x.loc[x.stunde == 24, "anteil_gewarnt"].mean()),
+            "kmax_anlaufstelle": float(x.kritikalitaet_anlaufstelle.max()),
+            "kipp_stunde": np.nan if kh is None else kh}
+
+
 def lauf_kennzahlen(mc, **merkmale):
     """Eine Zeile je Lauf mit den Hauptmaßen (für gepaarte Auswertungen; Seed = seed_basis + lauf)."""
     zeilen = []
     for lauf, x in mc.groupby("lauf"):
-        kh = kipp_stunde(x)
-        zeilen.append({**merkmale, "lauf": lauf,
-                       "versorgungsverlust_h": float((1 - x.versorgungsgrad).sum()),
-                       "servicegradverlust_h": float((1 - x.servicegrad).sum()),
-                       "schutzverlust_h": float((1 - x.schutzgrad).sum()),
-                       "anteil_luecke_lang": float(x.je_luecke_lang.iloc[-1]),
-                       "wartestunden_ueberlastet_je_ew": float(x.wartende_ueberlastet.sum()),
-                       "abgereist_72h": float(x.anteil_abgereist.iloc[-1]),
-                       "gewarnt_24h": float(x.loc[x.stunde == 24, "anteil_gewarnt"].mean()),
-                       "kipp_stunde": np.nan if kh is None else kh})
+        z = kennzahlen_eines_laufs(x)
+        z.pop("kmax_anlaufstelle")           # Spalten wie in Nachtrag 11b (CSV-Format unverändert)
+        zeilen.append({**merkmale, "lauf": lauf, **z})
     return pd.DataFrame(zeilen)
+
+
+# ---------------------------------------------------------------------------------------------
+# Paket V2 (2a): Rechenplan mit Ergebnis-Cache (P2), einem Pool (P3) und nur Kennzahlen (P4)
+# ---------------------------------------------------------------------------------------------
+# plan_rechnen(param, personen, aufgaben) rechnet eine ganze Liste von Läufen
+# (z. B. alle 5.760 Läufe von Design A) in EINEM Pool. Jeder Arbeiter gibt nur zurück:
+#   - eine Zeile Kennzahlen (kennzahlen_eines_laufs) und
+#   - die Gruppentabelle (Y1–Y5 je Gruppe, gruppen_kennzahlen),
+#   - die volle Stundentabelle nur, wenn die Aufgabe verlauf=True hat (für Grafiken).
+# Jedes Ergebnis landet zusätzlich im Cache ergebnisse/cache/<Schlüssel>.pkl. Der Schlüssel ist ein
+# SHA-256 über ALLES, was das Ergebnis bestimmt: Quelltext von abm.py, bevoelkerung.py und masten.py,
+# param, personen, das vollständig zusammengebaute Szenario, Seed, Bevölkerungs-Schalter, Zahl der
+# Replikate und die Bytes der Bevölkerungsdatei des Replikats. Ändert sich eins davon, wird neu
+# gerechnet; ein veralteter Eintrag wird nie gelesen. CACHE["aus"] = True (oder ABM_OHNE_CACHE=1)
+# erzwingt Neurechnen.
+CACHE = {"ordner": ORDNER / "ergebnisse" / "cache", "aus": os.environ.get("ABM_OHNE_CACHE", "0") == "1",
+         "treffer": 0, "gerechnet": 0}
+_POOL = {"pool": None, "zustand": None}
+
+
+def _hash_bytes(*teile):
+    import hashlib
+    h = hashlib.sha256()
+    for t in teile:
+        h.update(t if isinstance(t, bytes) else str(t).encode())
+        h.update(b"|")
+    return h.hexdigest()
+
+
+_DATEI_HASH = {}
+
+
+def _datei_hash(pfad):
+    pfad = Path(pfad)
+    if not pfad.exists():
+        return "fehlt"
+    k = (str(pfad), pfad.stat().st_mtime_ns, pfad.stat().st_size)
+    if k not in _DATEI_HASH:
+        _DATEI_HASH[k] = _hash_bytes(pfad.read_bytes())
+    return _DATEI_HASH[k]
+
+
+def _bevoelkerungsdatei(replikat):
+    """Pfad der Agentendatei eines Replikats (für den Cache-Schlüssel), sonst None."""
+    try:
+        _bev_pfad()
+        from bevoelkerung import _datei
+        return _datei(replikat, BEVOELKERUNG["quelle"] or "standard", BEVOELKERUNG["lader"]["merkmale"])
+    except Exception:
+        return None
+
+
+def cache_schluessel(param, personen, szenario, seed):
+    """Eindeutiger Schlüssel eines Laufs (siehe Kommentar oben)."""
+    quellen = [ORDNER / "abm.py", ORDNER / "bevoelkerung" / "bevoelkerung.py", ORDNER / "bevoelkerung" / "masten.py"]
+    sz = szenario_zusammenbauen(szenario)
+    teile = [_datei_hash(q) for q in quellen]
+    teile += [json.dumps(param, sort_keys=True, default=str),
+              pd.util.hash_pandas_object(personen, index=True).sum() if personen is not None else "-",
+              json.dumps(sz, sort_keys=True, default=str), int(seed)]
+    if BEVOELKERUNG["aktiv"]:
+        r = int(seed) % BEVOELKERUNG["replikate"] + 1
+        datei = _bevoelkerungsdatei(r)
+        teile += ["bev", BEVOELKERUNG["replikate"], _lader_schluessel(), r,
+                  _datei_hash(datei) if datei is not None else "keine"]
+    return _hash_bytes(*teile)[:32]
+
+
+def _plan_lauf(args):
+    """Arbeiter: ein Lauf → (Index, Ergebnis-dict). Läuft im Pool oder direkt."""
+    i, param, personen, aufgabe, schluessel = args
+    df, gruppen_df = simuliere(param, personen, aufgabe.get("szenario"), seed=aufgabe["seed"],
+                               gruppen_ausgabe=True)
+    erg = {"kennzahlen": kennzahlen_eines_laufs(df), "gruppen": gruppen_df,
+           "verlauf": df if aufgabe.get("verlauf") else None}
+    if schluessel is not None:
+        import pickle
+        CACHE["ordner"].mkdir(parents=True, exist_ok=True)
+        pfad = CACHE["ordner"] / f"{schluessel}.pkl"
+        tmp = pfad.with_suffix(f".{os.getpid()}.tmp")
+        tmp.write_bytes(pickle.dumps(erg))
+        tmp.replace(pfad)                    # erst fertig schreiben, dann umbenennen
+    return i, erg
+
+
+def _pool_holen(seeds):
+    """Einen Pool für den ganzen Plan (P3). Fork-Prozesse sehen den Speicher des Hauptprozesses
+    zum Zeitpunkt des Starts: Darum werden die Replikate VORHER geladen, und der Pool wird neu
+    gestartet, wenn sich die Bevölkerungs-Schalter geändert haben."""
+    import multiprocessing as mp
+    zustand = (BEVOELKERUNG["replikate"], _lader_schluessel(), BEVOELKERUNG["prozesse"])
+    for r in sorted({int(x) % BEVOELKERUNG["replikate"] + 1 for x in seeds}):
+        bevoelkerung_laden(r)
+        gruppen_laden(r)
+    geladen = {k for k in BEVOELKERUNG["cache"]}
+    if _POOL["pool"] is not None and _POOL["zustand"] == (zustand, geladen):
+        return _POOL["pool"]
+    pool_schliessen()
+    _POOL["pool"] = mp.get_context("fork").Pool(BEVOELKERUNG["prozesse"])
+    _POOL["zustand"] = (zustand, geladen)
+    return _POOL["pool"]
+
+
+def pool_schliessen():
+    if _POOL["pool"] is not None:
+        _POOL["pool"].close()
+        _POOL["pool"].join()
+        _POOL["pool"] = None
+
+
+import atexit  # noqa: E402
+atexit.register(pool_schliessen)
+
+
+def plan_rechnen(param, personen, aufgaben, fortschritt=True):
+    """Rechnet alle Aufgaben; gibt (kennzahlen_df, gruppen_df, verlaeufe) zurück.
+
+    aufgaben: Liste von dicts mit "seed" (Pflicht), "szenario" (Overrides wie bei simuliere),
+              beliebigen Merkmalen (z. B. "zelle", "lauf", "K", "W" …), die als Spalten in die
+              Ergebnisse übernommen werden, und optional "verlauf": True.
+    Ergebnisse: kennzahlen_df – eine Zeile je Aufgabe; gruppen_df – je Aufgabe × Gruppe × Teil;
+                verlaeufe – {Index: Stundentabelle} nur für Aufgaben mit verlauf=True.
+    Reihenfolge der Ausgabe = Reihenfolge der Aufgaben (unabhängig davon, wer zuerst fertig ist)."""
+    import pickle
+    t0 = time.time()
+    ergebnisse, offen = {}, []
+    for i, a in enumerate(aufgaben):
+        schluessel = None if CACHE["aus"] else cache_schluessel(param, personen, a.get("szenario"), a["seed"])
+        pfad = CACHE["ordner"] / f"{schluessel}.pkl" if schluessel else None
+        if pfad is not None and pfad.exists():
+            erg = pickle.loads(pfad.read_bytes())
+            if a.get("verlauf") and erg["verlauf"] is None:
+                offen.append((i, param, personen, a, schluessel))     # Verlauf fehlt im Cache
+                continue
+            ergebnisse[i] = erg
+            CACHE["treffer"] += 1
+        else:
+            offen.append((i, param, personen, a, schluessel))
+    if offen:
+        parallel_moeglich = BEVOELKERUNG["aktiv"] and BEVOELKERUNG["prozesse"] > 1 and len(offen) > 1
+        if parallel_moeglich:
+            pool = _pool_holen([o[3]["seed"] for o in offen])
+            for k, (i, erg) in enumerate(pool.imap_unordered(_plan_lauf, offen, chunksize=1), 1):
+                ergebnisse[i] = erg
+                if fortschritt and (k % 50 == 0 or k == len(offen)):
+                    print(f"  {k}/{len(offen)} Läufe ({time.time() - t0:.0f} s)", flush=True)
+        else:
+            for o in offen:
+                i, erg = _plan_lauf(o)
+                ergebnisse[i] = erg
+        CACHE["gerechnet"] += len(offen)
+    merkmale = [{k: v for k, v in a.items() if k not in ("szenario", "verlauf")} for a in aufgaben]
+    kz = pd.DataFrame([{**merkmale[i], **ergebnisse[i]["kennzahlen"]} for i in range(len(aufgaben))])
+    gr = pd.concat([ergebnisse[i]["gruppen"].assign(**merkmale[i]) for i in range(len(aufgaben))],
+                   ignore_index=True)
+    vl = {i: ergebnisse[i]["verlauf"] for i in range(len(aufgaben)) if ergebnisse[i]["verlauf"] is not None}
+    if fortschritt:
+        print(f"plan_rechnen: {len(aufgaben)} Läufe, davon {len(aufgaben) - len(offen)} aus dem Cache, "
+              f"{time.time() - t0:.0f} s", flush=True)
+    return kz, gr, vl
 
 
 def _lauf(args):
