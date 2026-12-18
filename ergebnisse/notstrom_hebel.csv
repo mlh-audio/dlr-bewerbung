@@ -1,0 +1,67 @@
+diesel,notstrom_anteil,leistungsmass,flaeche_h,lo,hi,autofahrten_gesamt
+"unbegrenzt, alle",0.0,servicegrad,63.181,62.865,63.583,116313.533
+"unbegrenzt, alle",0.0,versorgungsgrad,17.37,16.948,17.735,116313.533
+"unbegrenzt, alle",0.1,servicegrad,58.849,58.204,59.548,115981.533
+"unbegrenzt, alle",0.1,versorgungsgrad,14.784,14.386,15.261,115981.533
+"unbegrenzt, alle",0.2,servicegrad,51.8,50.002,53.281,105387.6
+"unbegrenzt, alle",0.2,versorgungsgrad,11.691,11.288,12.093,105387.6
+"unbegrenzt, alle",0.3,servicegrad,42.93,41.575,44.823,97750.533
+"unbegrenzt, alle",0.3,versorgungsgrad,9.087,8.511,9.64,97750.533
+"unbegrenzt, alle",0.4,servicegrad,37.827,37.059,38.595,94555.133
+"unbegrenzt, alle",0.4,versorgungsgrad,7.42,6.856,7.985,94555.133
+"unbegrenzt, alle",0.5,servicegrad,32.3,31.245,33.501,84841.867
+"unbegrenzt, alle",0.5,versorgungsgrad,5.89,5.478,6.402,84841.867
+"unbegrenzt, alle",0.6,servicegrad,26.91,25.272,29.076,85644.333
+"unbegrenzt, alle",0.6,versorgungsgrad,4.948,4.452,5.58,85644.333
+"unbegrenzt, alle",0.7,servicegrad,21.943,19.827,24.099,86148.4
+"unbegrenzt, alle",0.7,versorgungsgrad,4.163,3.732,4.742,86148.4
+"unbegrenzt, alle",0.8,servicegrad,16.832,13.583,19.963,86937.667
+"unbegrenzt, alle",0.8,versorgungsgrad,3.667,3.232,4.234,86937.667
+"unbegrenzt, alle",0.9,servicegrad,12.206,10.017,15.267,87633.533
+"unbegrenzt, alle",0.9,versorgungsgrad,3.371,3.033,3.844,87633.533
+"unbegrenzt, alle",1.0,servicegrad,10.282,9.082,11.803,88333.0
+"unbegrenzt, alle",1.0,versorgungsgrad,3.269,2.918,3.647,88333.0
+"20 h, alle",0.0,servicegrad,63.181,62.865,63.583,116313.533
+"20 h, alle",0.0,versorgungsgrad,17.37,16.948,17.735,116313.533
+"20 h, alle",0.1,servicegrad,60.447,59.906,61.064,112735.667
+"20 h, alle",0.1,versorgungsgrad,16.09,15.7,16.504,112735.667
+"20 h, alle",0.2,servicegrad,56.225,54.84,57.328,108157.4
+"20 h, alle",0.2,versorgungsgrad,14.922,14.62,15.281,108157.4
+"20 h, alle",0.3,servicegrad,50.59,49.366,52.287,105557.267
+"20 h, alle",0.3,versorgungsgrad,14.233,13.703,14.625,105557.267
+"20 h, alle",0.4,servicegrad,48.852,48.609,49.099,106096.467
+"20 h, alle",0.4,versorgungsgrad,14.253,13.956,14.558,106096.467
+"20 h, alle",0.5,servicegrad,48.623,48.494,48.777,108436.467
+"20 h, alle",0.5,versorgungsgrad,15.377,14.928,15.682,108436.467
+"20 h, alle",0.6,servicegrad,48.586,48.479,48.731,108676.933
+"20 h, alle",0.6,versorgungsgrad,15.42,15.051,15.729,108676.933
+"20 h, alle",0.7,servicegrad,48.558,48.433,48.708,107932.933
+"20 h, alle",0.7,versorgungsgrad,15.292,14.895,15.73,107932.933
+"20 h, alle",0.8,servicegrad,48.53,48.391,48.638,108015.2
+"20 h, alle",0.8,versorgungsgrad,15.338,14.767,15.746,108015.2
+"20 h, alle",0.9,servicegrad,48.549,48.453,48.65,107751.867
+"20 h, alle",0.9,versorgungsgrad,15.299,14.953,15.581,107751.867
+"20 h, alle",1.0,servicegrad,48.573,48.451,48.653,108196.867
+"20 h, alle",1.0,versorgungsgrad,15.343,14.94,15.61,108196.867
+"20 h, nur Supermärkte",0.0,servicegrad,63.039,62.87,63.271,117770.667
+"20 h, nur Supermärkte",0.0,versorgungsgrad,17.378,16.986,17.72,117770.667
+"20 h, nur Supermärkte",0.1,servicegrad,62.11,61.71,62.482,114928.533
+"20 h, nur Supermärkte",0.1,versorgungsgrad,16.458,15.968,16.772,114928.533
+"20 h, nur Supermärkte",0.2,servicegrad,61.363,60.955,61.835,111584.667
+"20 h, nur Supermärkte",0.2,versorgungsgrad,15.599,15.281,15.993,111584.667
+"20 h, nur Supermärkte",0.3,servicegrad,60.742,60.318,61.072,109896.2
+"20 h, nur Supermärkte",0.3,versorgungsgrad,15.242,14.949,15.59,109896.2
+"20 h, nur Supermärkte",0.4,servicegrad,60.588,60.144,60.844,109643.267
+"20 h, nur Supermärkte",0.4,versorgungsgrad,15.1,14.673,15.593,109643.267
+"20 h, nur Supermärkte",0.5,servicegrad,60.564,60.143,60.978,109516.867
+"20 h, nur Supermärkte",0.5,versorgungsgrad,15.047,14.7,15.377,109516.867
+"20 h, nur Supermärkte",0.6,servicegrad,60.518,60.042,60.906,109081.6
+"20 h, nur Supermärkte",0.6,versorgungsgrad,14.985,14.572,15.347,109081.6
+"20 h, nur Supermärkte",0.7,servicegrad,60.602,60.228,60.932,109280.733
+"20 h, nur Supermärkte",0.7,versorgungsgrad,15.037,14.761,15.339,109280.733
+"20 h, nur Supermärkte",0.8,servicegrad,60.571,60.193,60.893,109351.733
+"20 h, nur Supermärkte",0.8,versorgungsgrad,15.013,14.718,15.34,109351.733
+"20 h, nur Supermärkte",0.9,servicegrad,60.57,60.206,60.858,108825.467
+"20 h, nur Supermärkte",0.9,versorgungsgrad,14.979,14.659,15.308,108825.467
+"20 h, nur Supermärkte",1.0,servicegrad,60.615,60.393,60.923,109055.4
+"20 h, nur Supermärkte",1.0,versorgungsgrad,14.97,14.495,15.455,109055.4

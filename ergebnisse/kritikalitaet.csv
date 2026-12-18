@@ -1,0 +1,25 @@
+szenario,service,K_max_mittel,stunden_ueberlastet,p_ueberlastung_3h,aufgegeben_gesamt,erste_stunde_K_gt_1
+R0 Grundszenario,einkaufen,43.82,37.63,1.0,33506.2,5
+R0 Grundszenario,tanken,91.14,13.8,1.0,2353.87,2
+R0 Grundszenario,apotheke_arzt,97.7,68.0,1.0,41123.83,5
+R0 Grundszenario,anlaufstelle,1.19,1.13,0.0,0.0,4
+B1 Kältewelle,einkaufen,42.49,37.63,1.0,32670.8,5
+B1 Kältewelle,tanken,91.14,13.8,1.0,2353.87,2
+B1 Kältewelle,apotheke_arzt,106.31,68.0,1.0,42743.97,5
+B1 Kältewelle,anlaufstelle,1.19,1.13,0.0,0.0,4
+B2 Späte Warnung (12 h),einkaufen,45.67,30.17,1.0,33749.2,13
+B2 Späte Warnung (12 h),tanken,57.59,13.8,1.0,918.57,2
+B2 Späte Warnung (12 h),apotheke_arzt,100.12,63.87,1.0,41134.23,8
+B2 Späte Warnung (12 h),anlaufstelle,1.29,1.1,0.0,0.0,12
+C1 Kälte + späte Warnung,einkaufen,44.1,30.17,1.0,32830.03,13
+C1 Kälte + späte Warnung,tanken,57.59,13.8,1.0,918.57,2
+C1 Kälte + späte Warnung,apotheke_arzt,108.08,63.87,1.0,42712.4,8
+C1 Kälte + späte Warnung,anlaufstelle,1.29,1.1,0.0,0.0,12
+D1 Vorsorge nach BBK,einkaufen,15.21,27.1,1.0,6799.13,26
+D1 Vorsorge nach BBK,tanken,14.63,11.97,1.0,251.1,4
+D1 Vorsorge nach BBK,apotheke_arzt,11.18,25.33,1.0,2700.1,26
+D1 Vorsorge nach BBK,anlaufstelle,1.51,2.07,0.1,0.0,3
+D2 Robuster Mobilfunk,einkaufen,44.92,38.03,1.0,35975.67,5
+D2 Robuster Mobilfunk,tanken,106.71,13.87,1.0,3009.4,2
+D2 Robuster Mobilfunk,apotheke_arzt,92.29,68.0,1.0,38231.63,5
+D2 Robuster Mobilfunk,anlaufstelle,2.05,2.9,0.9,0.0,3

@@ -1,0 +1,10 @@
+knoten,eltern,zeilen,leer,unter_5,median_faelle,min_faelle
+Warnung,"Mobilfunk, Vorsorge",4,0,0,493.0,493
+Not_zuhause,"Vorsorge, Notstrom",4,0,0,502.5,470
+Nachfrage_einkaufen,"Notstrom, Ansteckung, Not_zuhause",18,3,4,133.0,0
+Nachfrage_tanken,"Notstrom, Ansteckung, Not_zuhause",18,3,4,133.0,0
+Nachfrage_apotheke_arzt,"Notstrom, Ansteckung, Not_zuhause",18,3,4,133.0,0
+Nachfrage_anlaufstelle,"Notstrom, Mobilfunk, Kaelte, Not_zuhause",24,4,6,118.0,0
+Versorgungsluecke,"Not_zuhause, Laeden_ueberlastet, Ansteckung",27,6,8,67.0,0
+Laeden_ueberlastet,"Notstrom, Nachfrage_tanken, Nachfrage_apotheke_arzt",18,5,8,37.5,0
+Versorgung,"Laeden_ueberlastet, Not_zuhause, Ansteckung",27,6,8,67.0,0

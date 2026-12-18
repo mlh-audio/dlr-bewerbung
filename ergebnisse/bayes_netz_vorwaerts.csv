@@ -1,0 +1,9 @@
+szenario,P_versorgungsluecke,P_versorgungsluecke_lo90,P_versorgungsluecke_hi90,P_laeden_ueberlastet_hoch,P_laeden_ueberlastet_hoch_lo90,P_laeden_ueberlastet_hoch_hi90,P_not_zuhause_hoch,P_not_zuhause_hoch_lo90,P_not_zuhause_hoch_hi90,P_versorgungsverlust_hoch,P_versorgungsverlust_hoch_lo90,P_versorgungsverlust_hoch_hi90,P_versorgungsluecke_abm,P_laeden_ueberlastet_hoch_abm,P_not_zuhause_hoch_abm,P_versorgungsverlust_hoch_abm
+R0 Grundszenario,0.988,0.984,0.991,0.979,0.973,0.984,0.954,0.939,0.967,0.984,0.978,0.987,1.000,1.000,1.000,1.000
+B1 Kältewelle,0.988,0.984,0.991,0.979,0.973,0.984,0.954,0.939,0.967,0.984,0.978,0.987,1.000,1.000,1.000,1.000
+B3 Herdeneffekt (Ansteckung hoch),0.996,0.992,0.997,0.997,0.994,0.998,0.954,0.939,0.967,0.996,0.992,0.997,1.000,1.000,1.000,1.000
+B1 + B3 Kälte und Herdeneffekt,0.996,0.992,0.997,0.997,0.994,0.998,0.954,0.939,0.967,0.996,0.992,0.997,1.000,1.000,1.000,1.000
+D1 Vorsorge nach BBK,0.003,0.003,0.003,0.296,0.272,0.326,0.001,0.001,0.001,0.294,0.269,0.324,0.000,0.367,0.000,0.317
+D2 Robuster Mobilfunk,0.988,0.984,0.991,0.979,0.973,0.984,0.954,0.939,0.967,0.984,0.978,0.987,1.000,1.000,1.000,1.000
+Notstrom voll (alle Läden),0.207,0.182,0.232,0.001,0.001,0.003,0.001,0.001,0.001,0.003,0.003,0.005,0.400,0.000,0.000,0.000
+Wasser bleibt,0.988,0.984,0.991,0.979,0.973,0.984,0.954,0.939,0.967,0.984,0.978,0.987,1.000,1.000,1.000,1.000

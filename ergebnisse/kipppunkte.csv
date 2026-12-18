@@ -1,0 +1,7 @@
+szenario,kipppunkt_sozialer_faktor,kipppunkt_interpoliert_kontrolle,kippt_ohne_sozialen_einfluss,p_kipp_bei_faktor_1,p_kipp_ki95_unten,p_kipp_ki95_oben,laeufe_je_faktor,zuege_parameter,kipppunkt_logistisch,ki95_bootstrap_unten,ki95_bootstrap_oben,ki95_parameter_unten,ki95_parameter_oben,bezugskapazitaet_anlaufstelle
+R0 Grundszenario,,,False,0.0,0.0,0.204,15,100,,,,,,6
+B1 Kältewelle,,,False,0.0,0.0,0.204,15,100,,,,,,6
+B2 Späte Warnung (12 h),,,False,0.0,0.0,0.204,15,100,,,,,,6
+C1 Kälte + späte Warnung,,,False,0.0,0.0,0.204,15,100,,,,,,6
+D1 Vorsorge nach BBK,0.11,,False,0.06666666666666667,0.012,0.298,15,100,0.11,,,,,6
+D2 Robuster Mobilfunk,,0.0,True,0.8666666666666667,0.621,0.963,15,100,,,,,,6

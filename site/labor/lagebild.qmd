@@ -1,0 +1,32 @@
+---
+title: "Lagebild (Bayes)"
+description: "Was weiß der Krisenstab nach jeder Meldung? Bayes-Update Stunde für Stunde."
+toc: false
+include-after-body:
+  - text: |
+      <script src="../js/vendor/d3.min.js"></script>
+      <script src="../js/vendor/plot.umd.min.js"></script>
+      <script src="../js/hilfen.js"></script>
+      <script src="../js/lagebild.js"></script>
+---
+
+Der Krisenstab sieht die Agenten nicht, nur Meldungen – zum Beispiel, wie viele Menschen an Läden
+und Anlaufstellen anstehen. Das Lagebild schätzt daraus die unbekannte Anspannung der Lage (θ) und
+die Wahrscheinlichkeit, dass sie in den nächsten sechs Stunden kritisch wird.
+<span class="hinweis-simuliert">Alle Daten simuliert</span>
+
+```{=html}
+<div class="b72-steuerung"><div id="lage-wahl" data-basis=".."></div><div id="lage-regler"></div></div>
+<div id="lage-kenn" aria-live="polite"></div>
+<div id="lage-theta" class="grafik"></div>
+<div id="lage-p" class="grafik"></div>
+```
+
+<p class="small text-muted">Gelb: mit Meldungen · grau gestrichelt: nur Vorwissen · rote Punkte: Lage wurde tatsächlich kritisch.
+Daten: <a href="../daten/lagebild_bayes.csv">lagebild_bayes.csv</a> · Methode: <a href="../paper.html#lagebild-methode">Paper</a></p>
+
+::: {.platzhalter}
+Bayes-Netz: Struktur als klickbare Grafik (Kanten aus `bayes_netz_kanten.csv`), nach Abschluss von Paket G.
+:::
+
+![Struktur des Bayes-Netzes (vorläufig).](../bilder/ergebnisse/bayes_netz_struktur.png){fig-alt="Gerichteter Graph des Bayes-Netzes mit Knoten wie Mobilfunk, Warnung, Nachfrage und Versorgungslücke"}

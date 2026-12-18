@@ -1,0 +1,9 @@
+beobachtung,P_Mobilfunk_gestuft,P_Mobilfunk_gestuft_lo90,P_Mobilfunk_gestuft_hi90,P_Notstrom_wenig,P_Notstrom_wenig_lo90,P_Notstrom_wenig_hi90,P_Wasser_faellt_aus,P_Wasser_faellt_aus_lo90,P_Wasser_faellt_aus_hi90,P_Vorsorge_wie_befragt,P_Vorsorge_wie_befragt_lo90,P_Vorsorge_wie_befragt_hi90,P_Kaelte_ja,P_Kaelte_ja_lo90,P_Kaelte_ja_hi90,P_Ansteckung_hoch,P_Ansteckung_hoch_lo90,P_Ansteckung_hoch_hi90
+nichts beobachtet (Prior),0.493,0.478,0.511,0.502,0.482,0.521,0.519,0.501,0.536,0.493,0.473,0.512,0.503,0.485,0.520,0.458,0.440,0.478
+Versorgungslücke,0.493,0.478,0.511,0.828,0.808,0.850,0.519,0.501,0.536,0.996,0.996,0.997,0.503,0.485,0.520,0.400,0.381,0.422
+Läden stark überlastet,0.493,0.478,0.511,0.998,0.997,0.999,0.519,0.501,0.536,0.762,0.733,0.784,0.503,0.485,0.520,0.512,0.487,0.531
+Not zuhause hoch,0.493,0.478,0.511,0.998,0.998,0.998,0.519,0.501,0.536,0.998,0.998,0.998,0.503,0.485,0.520,0.458,0.440,0.478
+Versorgungsverlust hoch,0.493,0.478,0.511,0.995,0.991,0.996,0.519,0.501,0.536,0.763,0.734,0.783,0.503,0.485,0.520,0.589,0.566,0.612
+"Versorgungslücke, Warnung schlecht verstanden",0.658,0.638,0.682,0.828,0.808,0.851,0.519,0.501,0.536,0.999,0.999,0.999,0.503,0.485,0.520,0.400,0.381,0.422
+"Versorgungslücke, Kälte bekannt",0.493,0.478,0.511,0.828,0.808,0.850,0.519,0.501,0.536,0.996,0.996,0.997,,,,0.400,0.381,0.422
+Versorgungsverlust gering,0.493,0.478,0.511,0.233,0.212,0.253,0.519,0.501,0.536,0.020,0.011,0.034,0.503,0.485,0.520,0.352,0.331,0.377

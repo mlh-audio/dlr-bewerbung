@@ -1,0 +1,6 @@
+---
+title: "Seite nicht gefunden"
+toc: false
+---
+
+Diese Seite gibt es nicht (mehr). Zurück zur [Startseite](index.qmd), zur [Tour](tour.qmd) oder zum [Paper](paper.qmd).

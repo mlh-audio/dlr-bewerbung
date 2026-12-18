@@ -1,0 +1,15 @@
+# Wird von quarto render erzeugt
+/_site/
+/.quarto/
+# Wird von zahlen_holen.py erzeugt (Kopien aus ergebnisse/, web/, st_augustin/, survey/)
+/_variables.yml
+/apps/
+/daten/
+/bilder/ergebnisse/
+/bilder/spiel/
+/bilder/pmt_padm_kette.png
+/downloads/
+/_teile/annahmen_register.md
+/_teile/fragebogen_ansicht.html
+
+**/*.quarto_ipynb

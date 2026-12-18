@@ -1,0 +1,2 @@
+f10a05db1283358eb8695144b68e30bfc1086cc88a860eabdf6be28e675df646 validierung/muster.json
+c5a362156c3b45df53d37baa6c151287b8e71cb38a790f6b991a9e575e111917 validierung/praeregistrierung_2026-12-17.md (eingefrorene Kopie von Teil 1)

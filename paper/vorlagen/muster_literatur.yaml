@@ -1,0 +1,220 @@
+# Muster-Literaturdatenbank im CSL-YAML-Format (für pandoc --citeproc).
+#
+# Warum CSL-YAML statt BibTeX? CSL-YAML kennt die Typen, die APA unterscheidet
+# (dataset, software, paper-conference, report, chapter …) direkt, ohne
+# Übersetzung. Titel werden in SATZSCHREIBUNG gespeichert (pandoc-Handbuch:
+# CSL-Titel sollen in sentence case stehen); Zeitschriftennamen in Title Case.
+#
+# Geprüft = per Crossref-API am 17.12.2026 abgeglichen (Autoren, Jahr, Band,
+# Heft, Seiten, DOI). „zu prüfen“ = Struktur korrekt, Einzelangaben vor
+# Verwendung an der Quelle kontrollieren.
+#
+# Hinweis zu Unterschieden: Datei ohne YAML-Trennlinien (---) lassen,
+# sonst findet pandoc die Einträge bei --bibliography nicht.
+
+references:
+
+# Zeitschriftenartikel, 1 Autor (geprüft)
+- id: rogers1975
+  type: article-journal
+  author:
+    - family: Rogers
+      given: Ronald W.
+  issued: {date-parts: [[1975]]}
+  title: A protection motivation theory of fear appeals and attitude change
+  container-title: The Journal of Psychology
+  volume: 91
+  issue: 1
+  page: 93-114
+  DOI: 10.1080/00223980.1975.9915803
+
+# Buchkapitel in Herausgeberwerk (Rogers 1983; laut CLAUDE.md geprüft)
+- id: rogers1983
+  type: chapter
+  author:
+    - family: Rogers
+      given: Ronald W.
+  issued: {date-parts: [[1983]]}
+  title: "Cognitive and physiological processes in fear appeals and attitude change: A revised theory of protection motivation"
+  container-title: "Social psychophysiology: A sourcebook"
+  editor:
+    - family: Cacioppo
+      given: John T.
+    - family: Petty
+      given: Richard E.
+  page: 153-176
+  publisher: Guilford Press
+
+# Zeitschriftenartikel, 2 Autoren (geprüft)
+- id: lindell2012
+  type: article-journal
+  author:
+    - family: Lindell
+      given: Michael K.
+    - family: Perry
+      given: Ronald W.
+  issued: {date-parts: [[2012]]}
+  title: "The protective action decision model: Theoretical modifications and additional evidence"
+  container-title: Risk Analysis
+  volume: 32
+  issue: 4
+  page: 616-632
+  DOI: 10.1111/j.1539-6924.2011.01647.x
+
+# Zeitschriftenartikel, 6 Autoren (geprüft)
+- id: appelbaum2018
+  type: article-journal
+  author:
+    - {family: Appelbaum, given: Mark}
+    - {family: Cooper, given: Harris}
+    - {family: Kline, given: Rex B.}
+    - {family: Mayo-Wilson, given: Evan}
+    - {family: Nezu, given: Arthur M.}
+    - {family: Rao, given: Stephen M.}
+  issued: {date-parts: [[2018]]}
+  title: "Journal article reporting standards for quantitative research in psychology: The APA Publications and Communications Board task force report"
+  container-title: American Psychologist
+  volume: 73
+  issue: 1
+  page: 3-25
+  DOI: 10.1037/amp0000191
+
+# Artikel mit Artikelnummer statt Seiten, 19 Autoren (alle nennen; geprüft)
+- id: grimm2020
+  type: article-journal
+  author:
+    - {family: Grimm, given: Volker}
+    - {family: Railsback, given: Steven F.}
+    - {family: Vincenot, given: Christian E.}
+    - {family: Berger, given: Uta}
+    - {family: Gallagher, given: Cara}
+    - {family: DeAngelis, given: Donald L.}
+    - {family: Edmonds, given: Bruce}
+    - {family: Ge, given: Jiaqi}
+    - {family: Giske, given: Jarl}
+    - {family: Groeneveld, given: Jürgen}
+    - {family: Johnston, given: Alice S. A.}
+    - {family: Milles, given: Alexander}
+    - {family: Nabe-Nielsen, given: Jacob}
+    - {family: Polhill, given: J. Gareth}
+    - {family: Radchuk, given: Viktoriia}
+    - {family: Rohwäder, given: Marie-Sophie}
+    - {family: Stillman, given: Richard A.}
+    - {family: Thiele, given: Jan C.}
+    - {family: Ayllón, given: Daniel}
+  issued: {date-parts: [[2020]]}
+  title: "The ODD protocol for describing agent-based and other simulation models: A second update to improve clarity, replication, and structural realism"
+  container-title: Journal of Artificial Societies and Social Simulation
+  volume: 23
+  issue: 2
+  number: 7          # wird von apa.csl als „Article 7“ ausgegeben
+  DOI: 10.18564/jasss.4259
+
+# 28 Autoren → Beispiel für die 21+-Regel (19 Namen, …, letzter Name; geprüft)
+- id: grimm2006
+  type: article-journal
+  author:
+    - {family: Grimm, given: Volker}
+    - {family: Berger, given: Uta}
+    - {family: Bastiansen, given: Finn}
+    - {family: Eliassen, given: Sigrunn}
+    - {family: Ginot, given: Vincent}
+    - {family: Giske, given: Jarl}
+    - {family: Goss-Custard, given: John}
+    - {family: Grand, given: Tamara}
+    - {family: Heinz, given: Simone K.}
+    - {family: Huse, given: Geir}
+    - {family: Huth, given: Andreas}
+    - {family: Jepsen, given: Jane U.}
+    - {family: Jørgensen, given: Christian}
+    - {family: Mooij, given: Wolf M.}
+    - {family: Müller, given: Birgit}
+    - {family: Pe’er, given: Guy}
+    - {family: Piou, given: Cyril}
+    - {family: Railsback, given: Steven F.}
+    - {family: Robbins, given: Andrew M.}
+    - {family: Robbins, given: Martha M.}
+    - {family: Rossmanith, given: Eva}
+    - {family: Rüger, given: Nadja}
+    - {family: Strand, given: Espen}
+    - {family: Souissi, given: Sami}
+    - {family: Stillman, given: Richard A.}
+    - {family: Vabø, given: Rune}
+    - {family: Visser, given: Ute}
+    - {family: DeAngelis, given: Donald L.}
+  issued: {date-parts: [[2006]]}
+  title: A standard protocol for describing individual-based and agent-based models
+  container-title: Ecological Modelling
+  volume: 198
+  issue: 1–2        # Bereich mit Halbgeviertstrich (–)
+  page: 115-126
+  DOI: 10.1016/j.ecolmodel.2006.04.023
+
+# Konferenzband (Proceedings) mit DOI (geprüft)
+- id: seabold2010
+  type: paper-conference
+  author:
+    - {family: Seabold, given: Skipper}
+    - {family: Perktold, given: Josef}
+  issued: {date-parts: [[2010]]}
+  title: "Statsmodels: Econometric and statistical modeling with Python"
+  container-title: Proceedings of the 9th Python in Science Conference
+  page: 92-96
+  DOI: 10.25080/Majora-92bf1922-011
+
+# Artikel zu einem Python-Paket (geprüft)
+- id: igolkina2020
+  type: article-journal
+  author:
+    - {family: Igolkina, given: Anna A.}
+    - {family: Meshcheryakov, given: Georgy}
+  issued: {date-parts: [[2020]]}
+  title: "semopy: A Python package for structural equation modeling"
+  container-title: "Structural Equation Modeling: A Multidisciplinary Journal"
+  volume: 27
+  issue: 6
+  page: 952-963
+  DOI: 10.1080/10705511.2019.1704289
+
+# Gruppenautor, Buch (geprüft)
+- id: apa2020
+  type: book
+  author:
+    - literal: American Psychological Association
+  issued: {date-parts: [[2020]]}
+  title: Publication manual of the American Psychological Association
+  edition: 7
+  DOI: 10.1037/0000165-000
+  # publisher absichtlich leer: Herausgeber = Autor → APA lässt ihn weg
+
+# Software (Paket) – Struktur nach APA 10.10; AUTOREN/JAHR ZU PRÜFEN (PyPI-Seite)
+- id: semopy_software
+  type: software
+  author:
+    - {family: Meshcheryakov, given: Georgy}
+    - {family: Igolkina, given: Anna A.}
+  issued: {date-parts: [[2025]]}
+  title: semopy
+  version: 2.3.11
+  URL: https://pypi.org/project/semopy/
+
+# Datensatz einer Behörde (Zensus 2022) – Titel/Jahr ZU PRÜFEN (destatis.de)
+- id: destatis_zensus
+  type: dataset
+  author:
+    - literal: Statistisches Bundesamt
+  issued: {date-parts: [[2024]]}
+  title: "Zensus 2022: Bevölkerungszahl in Gitterzellen (100 m)"
+  URL: https://www.destatis.de/static/DE/zensus/gitterdaten/Zensus2022_Bevoelkerungszahl.zip
+
+# Datensatz, der sich ständig ändert (OSM) → Abrufdatum angeben; ZU PRÜFEN
+- id: osm
+  type: dataset
+  author:
+    - literal: OpenStreetMap contributors
+  # kein Erscheinungsdatum → (n.d.); APA verlangt dann bei sich ständig
+  # ändernden, nicht archivierten Inhalten ein Abrufdatum („Retrieved …“)
+  title: OpenStreetMap
+  publisher: OpenStreetMap Foundation
+  accessed: {date-parts: [[2026, 12, 17]]}
+  URL: https://www.openstreetmap.org

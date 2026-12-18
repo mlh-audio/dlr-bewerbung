@@ -1,0 +1,43 @@
+{
+  "erstellt": "2026-12-18T02:47:22+01:00",
+  "modus": "schnell",
+  "laufzeit_min": 35.4,
+  "git": {
+    "commit": null,
+    "zweig": null,
+    "tag": null,
+    "geaendert": null
+  },
+  "python": "3.10.17",
+  "pakete": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "statsmodels": "0.15.0",
+    "semopy": "2.3.11",
+    "pgmpy": "1.1.2",
+    "matplotlib": "3.10.9",
+    "pyproj": "3.7.1",
+    "shapely": "2.1.2",
+    "pygame": "2.6.1",
+    "pymc": null,
+    "arviz": null
+  },
+  "rechner": {
+    "system": "Darwin",
+    "version": "23.6.0",
+    "prozessor": "arm64",
+    "kerne": 10
+  },
+  "seeds": {
+    "regel": "Lauf i: seed_basis + i; Replikat = seed mod 20 + 1",
+    "bevoelkerung_basis_seed": 20261217
+  },
+  "bevoelkerung_quelle": "campus-file",
+  "bevoelkerung_text": "synthetische Bevölkerung Sankt Augustin (56.060 Agenten, 20 Replikate, Seed Mikrozensus-Campus-File)",
+  "replikate": 20,
+  "agenten": 56060,
+  "mast_quelle": "schematisch",
+  "masten_anzahl": 38,
+  "hinweis": "Alle Verhaltensdaten sind simuliert."
+}

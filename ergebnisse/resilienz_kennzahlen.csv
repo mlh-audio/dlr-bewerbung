@@ -1,0 +1,37 @@
+szenario,leistungsmass,tiefe,dauer_h,flaeche_h,flaeche_h_5pct,flaeche_h_95pct
+R0 Grundszenario,servicegrad,0.994,70.467,62.225,61.77,62.602
+R0 Grundszenario,versorgungsgrad,0.537,60.667,16.566,16.109,16.957
+B1 Kältewelle,servicegrad,0.995,70.467,62.198,61.741,62.573
+B1 Kältewelle,versorgungsgrad,0.543,60.667,16.654,16.243,17.04
+B2 Späte Warnung (12 h),servicegrad,0.994,70.467,59.206,58.757,59.966
+B2 Späte Warnung (12 h),versorgungsgrad,0.554,53.7,16.379,16.118,16.719
+B3 Herdeneffekt,servicegrad,0.996,70.467,63.471,62.902,63.823
+B3 Herdeneffekt,versorgungsgrad,0.705,61.467,20.86,20.183,21.66
+B4 Leuchttürme nur mit 1 Kraft,servicegrad,0.994,70.467,62.834,62.425,63.364
+B4 Leuchttürme nur mit 1 Kraft,versorgungsgrad,0.539,60.6,16.599,16.193,16.965
+C1 Kälte + späte Warnung,servicegrad,0.995,70.467,59.179,58.734,59.949
+C1 Kälte + späte Warnung,versorgungsgrad,0.559,53.7,16.464,16.125,16.815
+C2 + Herdeneffekt,servicegrad,0.996,70.467,60.592,59.673,61.87
+C2 + Herdeneffekt,versorgungsgrad,0.727,55.767,20.011,19.551,20.443
+C3 Worst Case,servicegrad,0.996,70.467,60.591,59.791,62.004
+C3 Worst Case,versorgungsgrad,0.728,56.4,20.033,19.496,20.468
+D1 Vorsorge nach BBK,servicegrad,0.981,40.6,29.352,28.52,29.94
+D1 Vorsorge nach BBK,versorgungsgrad,0.115,16.1,1.712,1.43,1.938
+D2 Robuster Mobilfunk,servicegrad,0.994,70.433,62.484,62.198,62.837
+D2 Robuster Mobilfunk,versorgungsgrad,0.531,61.767,16.561,16.166,16.844
+D3 Diesel-Nachschub für den Handel,servicegrad,0.992,70.467,61.635,61.166,61.996
+D3 Diesel-Nachschub für den Handel,versorgungsgrad,0.506,60.667,15.94,15.552,16.31
+D4 Besonnene Bevölkerung,servicegrad,0.993,70.467,61.675,61.419,61.942
+D4 Besonnene Bevölkerung,versorgungsgrad,0.437,60.333,14.597,14.328,14.785
+D1_C3 Vorsorge nach BBK im Worst Case,servicegrad,0.994,37.933,30.113,29.253,30.849
+D1_C3 Vorsorge nach BBK im Worst Case,versorgungsgrad,0.364,22.633,4.711,3.899,5.412
+D2_C3 Robuster Mobilfunk im Worst Case,servicegrad,0.996,70.433,60.242,59.284,61.242
+D2_C3 Robuster Mobilfunk im Worst Case,versorgungsgrad,0.72,56.967,19.908,19.572,20.247
+D3_C3 Diesel-Nachschub für den Handel im Worst Case,servicegrad,0.995,70.467,60.136,59.25,61.613
+D3_C3 Diesel-Nachschub für den Handel im Worst Case,versorgungsgrad,0.681,56.4,19.322,18.975,19.825
+D4_C3 Besonnene Bevölkerung im Worst Case,servicegrad,0.994,70.467,58.684,58.262,59.231
+D4_C3 Besonnene Bevölkerung im Worst Case,versorgungsgrad,0.46,53.2,14.798,14.588,14.995
+X1 Keine offizielle Warnung,servicegrad,0.995,70.467,60.206,59.814,60.714
+X1 Keine offizielle Warnung,versorgungsgrad,0.44,53.033,14.127,13.796,14.447
+R0 + voller Notstrom (Vergleich),servicegrad,0.764,30.3,10.266,9.237,11.738
+R0 + voller Notstrom (Vergleich),versorgungsgrad,0.097,31.6,3.205,2.938,3.636

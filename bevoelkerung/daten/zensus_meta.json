@@ -1,0 +1,130 @@
+{
+ "quelle": "Statistische Ämter des Bundes und der Länder, Zensus 2022 (Stichtag 15.05.2022), Ergebnisse in Gitterzellen, https://www.zensus2022.de/DE/Ergebnisse-des-Zensus/gitterzellen.html",
+ "lizenz": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0), http://www.govdata.de/dl-de/by-2-0",
+ "abgerufen": "2026-12-17",
+ "zuschnitt": "bewohnte Zellen laut st_augustin/daten/geodaten.json (Zellmittelpunkt in der OSM-Grenze)",
+ "geheimhaltung": "Cell-Key-Methode; '–' = genau null oder auf null geändert -> hier leer (NaN)",
+ "tabellen": [
+  {
+   "tabelle": "ew",
+   "zip": "Zensus2022_Bevoelkerungszahl.zip",
+   "rolle": "fit",
+   "zellen": 1254,
+   "anteil_geheim": 0.0
+  },
+  {
+   "tabelle": "alter10",
+   "zip": "Alter_in_10er-Jahresgruppen.zip",
+   "rolle": "fit",
+   "zellen": 1254,
+   "anteil_geheim": 0.281
+  },
+  {
+   "tabelle": "hhgr",
+   "zip": "Zensus2022_Groesse_des_privaten_Haushalts_in_Gitterzellen.zip",
+   "rolle": "fit",
+   "zellen": 1189,
+   "anteil_geheim": 0.422
+  },
+  {
+   "tabelle": "hhtyp",
+   "zip": "Typ_des_privaten_Haushalts_Familien.zip",
+   "rolle": "fit",
+   "zellen": 1189,
+   "anteil_geheim": 0.346
+  },
+  {
+   "tabelle": "senior",
+   "zip": "Seniorenstatus_eines_privaten_Haushalts.zip",
+   "rolle": "fit",
+   "zellen": 1189,
+   "anteil_geheim": 0.19
+  },
+  {
+   "tabelle": "heizart",
+   "zip": "Zensus2022_Heizungsart.zip",
+   "rolle": "merkmal",
+   "zellen": 1190,
+   "anteil_geheim": 0.643
+  },
+  {
+   "tabelle": "energie",
+   "zip": "Zensus2022_Energietraeger.zip",
+   "rolle": "merkmal",
+   "zellen": 1190,
+   "anteil_geheim": 0.723
+  },
+  {
+   "tabelle": "baujahr",
+   "zip": "Gebaeude_nach_Baujahr_in_Mikrozensus_Klassen.zip",
+   "rolle": "merkmal",
+   "zellen": 1140,
+   "anteil_geheim": 0.678
+  },
+  {
+   "tabelle": "wfl",
+   "zip": "Durchschnittliche_Wohnflaeche_je_Bewohner_in_Gitterzellen.zip",
+   "rolle": "merkmal",
+   "zellen": 1189,
+   "anteil_geheim": 0.0
+  },
+  {
+   "tabelle": "eigentum",
+   "zip": "Eigentuemerquote_in_Gitterzellen.zip",
+   "rolle": "merkmal",
+   "zellen": 1180,
+   "anteil_geheim": 0.08
+  },
+  {
+   "tabelle": "alter5",
+   "zip": "Alter_in_5_Altersklassen.zip",
+   "rolle": "pruefung",
+   "zellen": 1254,
+   "anteil_geheim": 0.156
+  },
+  {
+   "tabelle": "dalter",
+   "zip": "Durchschnittsalter_in_Gitterzellen.zip",
+   "rolle": "pruefung",
+   "zellen": 1254,
+   "anteil_geheim": 0.0
+  },
+  {
+   "tabelle": "ab65",
+   "zip": "Anteil_ab_65-jaehrige_in_Gitterzellen.zip",
+   "rolle": "pruefung",
+   "zellen": 1254,
+   "anteil_geheim": 0.144
+  },
+  {
+   "tabelle": "unter18",
+   "zip": "Anteil_unter_18-jaehrige_in_Gitterzellen.zip",
+   "rolle": "pruefung",
+   "zellen": 1254,
+   "anteil_geheim": 0.246
+  },
+  {
+   "tabelle": "famstand",
+   "zip": "Familienstand_in_Gitterzellen.zip",
+   "rolle": "pruefung",
+   "zellen": 1254,
+   "anteil_geheim": 0.542
+  },
+  {
+   "tabelle": "dhhgr",
+   "zip": "Durchschnittliche_Haushaltsgroesse_in_Gitterzellen.zip",
+   "rolle": "pruefung",
+   "zellen": 1190,
+   "anteil_geheim": 0.0
+  },
+  {
+   "tabelle": "lebensform",
+   "zip": "Typ_des_privaren_Haushalts_Lebensform.zip",
+   "rolle": "pruefung",
+   "zellen": 1189,
+   "anteil_geheim": 0.546
+  }
+ ],
+ "zellen": 1254,
+ "einwohner": 56060
+}

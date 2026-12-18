@@ -1,0 +1,4543 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE surveyProject SYSTEM "https://www.soscisurvey.de/templates/doctype.survey.dtd">
+<surveyProject version="2.5" timestamp="2026-12-17 00:00:00" program="oFb" progversion="4.0.04 1431">
+<title>agentic-model</title>
+<description>DEMO – keine echte Erhebung. Fragebogen zum Verhalten bei einem großflächigen Stromausfall. Portfolio-Demo, erzeugt aus survey/sosci_fragen.py. Keine echte Erhebung.</description>
+<attributes.specific program="ofb">
+<attr id="language">ger</attr>
+</attributes.specific>
+<section>
+<title>Ernsthaftigkeit zu Beginn</title>
+<attributes.specific program="ofb">
+<attr id="id">ZS</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+<question>
+<description>ZS01</description>
+<class>select</class>
+<title>Wie möchten Sie an dieser Befragung teilnehmen?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+<item>
+<text>Ich möchte ernsthaft teilnehmen.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich möchte mich nur umschauen.</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Einwilligung</title>
+<attributes.specific program="ofb">
+<attr id="id">EI</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+<question>
+<description>EI01</description>
+<class>select</class>
+<title>Ich habe die Informationen gelesen, bin mindestens 18 Jahre alt und bin mit der Teilnahme einverstanden.</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+<item>
+<text>Ja, ich nehme teil</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Nein, ich möchte nicht teilnehmen</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>EI02</description>
+<class>select</class>
+<title>Einige Fragen betreffen die Gesundheit in Ihrem Haushalt (Medikamente, medizinische Geräte). Willigen Sie ausdrücklich ein, dass diese Angaben für den beschriebenen Forschungszweck verarbeitet werden?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+<item>
+<text>Ja, ich willige ausdrücklich ein.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Nein, diese Fragen möchte ich überspringen.</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Merkmale Person/Haushalt</title>
+<attributes.specific program="ofb">
+<attr id="id">MA</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+<question>
+<description>MA01</description>
+<class>text</class>
+<title>Wie alt sind Sie?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+<item>
+<text>Jahre</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="restrictions.charset">number</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>MA02</description>
+<class>text</class>
+<title>Wie viele Personen leben – Sie eingeschlossen – in Ihrem Haushalt?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+<item>
+<text>Personen</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="restrictions.charset">number</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>MA03</description>
+<class>select</class>
+<title>Leben Kinder unter 14 Jahren in Ihrem Haushalt?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+<item>
+<text>ja</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>nein</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>keine Angabe</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>MA04</description>
+<class>select</class>
+<title>Steht Ihrem Haushalt ein Auto zur Verfügung, das Sie bei Bedarf nutzen können?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+<item>
+<text>ja</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>nein</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>MA05</description>
+<class>select</class>
+<title>Welchem Geschlecht ordnen Sie sich zu?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+<item>
+<text>weiblich</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>männlich</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>divers</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>keine Angabe</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>MA06</description>
+<class>select</class>
+<title>Welchen höchsten allgemeinbildenden Schulabschluss haben Sie?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+<item>
+<text>noch Schülerin/Schüler</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>ohne allgemeinbildenden Schulabschluss</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Haupt-(Volks-)schulabschluss</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Abschluss der Polytechnischen Oberschule</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Realschul- oder gleichwertiger Abschluss</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Fachhochschulreife</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Allgemeine oder fachgebundene Hochschulreife (Abitur)</text>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+</item>
+<item>
+<text>anderer Schulabschluss</text>
+<attributes.specific program="ofb">
+<attr id="id">8</attr>
+<attr id="pos">8</attr>
+</attributes.specific>
+</item>
+<item>
+<text>keine Angabe</text>
+<attributes.specific program="ofb">
+<attr id="id">9</attr>
+<attr id="pos">9</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>MA07</description>
+<class>text</class>
+<title>Wie lauten die ersten beiden Ziffern Ihrer Postleitzahl?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+<item>
+<text>PLZ (2 Ziffern)</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="restrictions.charset">digits</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>MA08</description>
+<class>select</class>
+<title>In was für einem Gebäude wohnen Sie?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">8</attr>
+<attr id="pos">8</attr>
+</attributes.specific>
+<item>
+<text>Ein- oder Zweifamilienhaus, Reihenhaus</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Mehrfamilienhaus</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Sonstiges</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>MA09</description>
+<class>select</class>
+<title>Können Sie ohne fremde Hilfe etwa einen Kilometer zu Fuß gehen und dabei Einkäufe tragen?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">9</attr>
+<attr id="pos">9</attr>
+</attributes.specific>
+<item>
+<text>ja, ohne Schwierigkeiten</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>ja, aber mit Schwierigkeiten</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>nein</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>MA10</description>
+<class>select</class>
+<title>Nutzen Sie im Alltag regelmäßig (mindestens einmal pro Woche) Bus oder Bahn?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">10</attr>
+<attr id="pos">10</attr>
+</attributes.specific>
+<item>
+<text>ja</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>nein</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>MA11</description>
+<class>select</class>
+<title>Kümmern Sie sich regelmäßig um eine pflege- oder hilfebedürftige Person (im Haushalt oder außerhalb)?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">11</attr>
+<attr id="pos">11</attr>
+</attributes.specific>
+<item>
+<text>ja</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>nein</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>keine Angabe</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>MA12</description>
+<class>text</class>
+<title>In welchem Stockwerk liegt Ihre Wohnung? (Erdgeschoss = 0)</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">12</attr>
+<attr id="pos">12</attr>
+</attributes.specific>
+<item>
+<text>Stockwerk</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="restrictions.charset">number</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Erfahrung, Vorsorge und Abhängigkeit von Strom</title>
+<attributes.specific program="ofb">
+<attr id="id">MB</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+<question>
+<description>MB01</description>
+<class>select</class>
+<title>Haben Sie schon einmal einen Stromausfall erlebt, der länger als 24 Stunden gedauert hat?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+<item>
+<text>ja</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>nein</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>weiß nicht</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>MB02</description>
+<class>text</class>
+<title>Stellen Sie sich vor, Sie könnten ab heute nicht mehr einkaufen. Wie viele Tage käme Ihr Haushalt mit den Lebensmitteln aus, die Sie gerade zu Hause haben? (Trinkwasser fragen wir gleich gesondert.)</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+<item>
+<text>Tage</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="restrictions.charset">decimal</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>MB03</description>
+<class>text</class>
+<title>Und wie viele dieser Tage kämen Sie aus, wenn Sie keinen Strom hätten (also ohne Kühlschrank, Herd und Mikrowelle)?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+<item>
+<text>Tage</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="restrictions.charset">decimal</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>MB04</description>
+<class>select</class>
+<title>Ist jemand in Ihrem Haushalt regelmäßig auf Medikamente angewiesen (täglich oder mehrmals pro Woche)?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+<item>
+<text>ja</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>nein</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>keine Angabe</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>MB06</description>
+<class>select</class>
+<title>Haben Sie in Ihrer Wohnung einen Ofen, der ganz ohne Strom heizt (z. B. Holz-, Kamin- oder Kachelofen)? Hinweis: Gas- und Ölheizungen brauchen in aller Regel Strom und zählen hier nicht.</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+<item>
+<text>ja</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>nein</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>weiß nicht</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>MB07</description>
+<class>select</class>
+<title>Ist jemand in Ihrem Haushalt auf ein strombetriebenes medizinisches Gerät angewiesen (z. B. Beatmung, Sauerstoff, Heimdialyse)?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+<item>
+<text>ja</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>nein</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>keine Angabe</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>MB08</description>
+<class>select</class>
+<title>Ist jemand in Ihrem Haushalt auf Medikamente angewiesen, die gekühlt werden müssen (z. B. Insulin)?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">8</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+<item>
+<text>ja</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>nein</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>keine Angabe</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>MB09</description>
+<class>select</class>
+<title>Wie wird Ihre Wohnung hauptsächlich beheizt?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">9</attr>
+<attr id="pos">8</attr>
+</attributes.specific>
+<item>
+<text>Gas- oder Ölheizung</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Fernwärme</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Wärmepumpe</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Nachtspeicher- oder andere Elektroheizung</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Holz-, Kamin- oder Kachelofen</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Sonstiges</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+<item>
+<text>weiß nicht</text>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Vorsorge nach BBK-Checkliste</title>
+<attributes.specific program="ofb">
+<attr id="id">VO</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+<question>
+<description>VO01</description>
+<class>text</class>
+<title>Wie viele Liter Trinkwasser haben Sie gerade zu Hause vorrätig (Flaschen, Kanister; ohne Leitungswasser)?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+<item>
+<text>Liter</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="restrictions.charset">decimal</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>VO02</description>
+<class>select</class>
+<title>Wie viel Bargeld haben Sie in Ihrem Haushalt gerade ungefähr zur Verfügung?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+<item>
+<text>unter 50 €</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>50 bis unter 150 €</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>150 bis unter 300 €</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>300 € oder mehr</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>keine Angabe</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>VO03</description>
+<class>scale</class>
+<title>Was davon haben Sie zurzeit zu Hause? Bitte geben Sie für jeden Punkt an, ob er auf Sie zutrifft.</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<labels>
+<li i="1">ja</li>
+<li i="2">nein</li>
+</labels>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+<attr id="scale.niveau">2</attr>
+<attr id="scale.display">complete</attr>
+</attributes.specific>
+<item>
+<text>Taschenlampe mit Ersatzbatterien</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Kerzen und Feuerzeug oder Streichhölzer</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>eine aufgeladene Powerbank</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>eine Kochgelegenheit ohne Strom mit Brennstoff (z. B. Campingkocher, Gasgrill)</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>warme Decken oder Schlafsäcke für alle im Haushalt</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>eine Hausapotheke (z. B. Schmerzmittel, Verbandsmaterial, Fieberthermometer)</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Toilettenpapier und stabile Müllbeutel (als Notfall-Toilette)</text>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+</item>
+<item>
+<text>eine Liste wichtiger Telefonnummern auf Papier</text>
+<attributes.specific program="ofb">
+<attr id="id">8</attr>
+<attr id="pos">8</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Behälter, um Wasser zum Waschen oder Spülen aufzubewahren</text>
+<attributes.specific program="ofb">
+<attr id="id">9</attr>
+<attr id="pos">9</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>VO04</description>
+<class>select</class>
+<title>Für wie viele Tage reicht Ihr Vorrat an den Medikamenten, die in Ihrem Haushalt regelmäßig gebraucht werden?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+<item>
+<text>weniger als 3 Tage</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>3 bis 6 Tage</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>7 Tage oder länger</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>keine Angabe</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>PMT Schweregrad</title>
+<attributes.specific program="ofb">
+<attr id="id">SW</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+<question>
+<description>SW01</description>
+<class>scale</class>
+<title>Wie sehr stimmen Sie den folgenden Aussagen zu?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<labels>
+<li i="1">stimme überhaupt nicht zu</li>
+<li i="2">stimme eher nicht zu</li>
+<li i="3">teils/teils</li>
+<li i="4">stimme eher zu</li>
+<li i="5">stimme voll und ganz zu</li>
+</labels>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="scale.niveau">5</attr>
+<attr id="scale.display">complete</attr>
+</attributes.specific>
+<item>
+<text>Ein mehrtägiger Stromausfall hätte für meinen Haushalt schwerwiegende Folgen.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ohne Strom wäre die Versorgung meines Haushalts mit dem Nötigsten zum Essen und Trinken nach wenigen Tagen ernsthaft gefährdet.</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ein dreitägiger Stromausfall hätte ernste gesundheitliche Folgen für jemanden in meinem Haushalt.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>PMT Verwundbarkeit</title>
+<attributes.specific program="ofb">
+<attr id="id">VU</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+<question>
+<description>VU01</description>
+<class>scale</class>
+<title>Wie sehr stimmen Sie den folgenden Aussagen zu?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<labels>
+<li i="1">stimme überhaupt nicht zu</li>
+<li i="2">stimme eher nicht zu</li>
+<li i="3">teils/teils</li>
+<li i="4">stimme eher zu</li>
+<li i="5">stimme voll und ganz zu</li>
+</labels>
+<order>default</order>
+<residualOptions>
+<li i="0">weiß nicht</li>
+</residualOptions>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="scale.niveau">5</attr>
+<attr id="scale.display">complete</attr>
+</attributes.specific>
+<item>
+<text>Es ist wahrscheinlich, dass meine Region in den nächsten zehn Jahren von einem mehrtägigen Stromausfall betroffen ist.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich halte es für realistisch, dass ich selbst einmal einen mehrtägigen Stromausfall erlebe.</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Mein Wohnort wäre bei einem großflächigen Stromausfall wahrscheinlich mehrere Tage ohne Strom.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>PMT Belohnungen des Nichtstuns</title>
+<attributes.specific program="ofb">
+<attr id="id">BE</attr>
+<attr id="pos">8</attr>
+</attributes.specific>
+<question>
+<description>BE01</description>
+<class>scale</class>
+<title>Wie sehr stimmen Sie den folgenden Aussagen zu?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<labels>
+<li i="1">stimme überhaupt nicht zu</li>
+<li i="2">stimme eher nicht zu</li>
+<li i="3">teils/teils</li>
+<li i="4">stimme eher zu</li>
+<li i="5">stimme voll und ganz zu</li>
+</labels>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="scale.niveau">5</attr>
+<attr id="scale.display">complete</attr>
+</attributes.specific>
+<item>
+<text>Nicht an einen möglichen Stromausfall zu denken, gibt mir ein ruhigeres Gefühl.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Bei einem Stromausfall einfach abzuwarten, erspart mir Mühe und Aufregung.</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Abzuwarten hat den Vorteil, dass ich mir den Weg spare, falls der Strom bald wiederkommt.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>PMT Furcht</title>
+<attributes.specific program="ofb">
+<attr id="id">FU</attr>
+<attr id="pos">9</attr>
+</attributes.specific>
+<question>
+<description>FU01</description>
+<class>scale</class>
+<title>Wie sehr stimmen Sie den folgenden Aussagen zu?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<labels>
+<li i="1">stimme überhaupt nicht zu</li>
+<li i="2">stimme eher nicht zu</li>
+<li i="3">teils/teils</li>
+<li i="4">stimme eher zu</li>
+<li i="5">stimme voll und ganz zu</li>
+</labels>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="scale.niveau">5</attr>
+<attr id="scale.display">complete</attr>
+</attributes.specific>
+<item>
+<text>Der Gedanke an einen mehrtägigen Stromausfall macht mir Angst.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ein mehrtägiger Stromausfall würde mich sehr beunruhigen.</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Wenn ich mir einen mehrtägigen Stromausfall vorstelle, werde ich nervös.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Aufmerksamkeitschecks</title>
+<attributes.specific program="ofb">
+<attr id="id">AC</attr>
+<attr id="pos">10</attr>
+</attributes.specific>
+<question>
+<description>AC01</description>
+<class>scale</class>
+<title>Und noch eine Aussage:</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<labels>
+<li i="1">stimme überhaupt nicht zu</li>
+<li i="2">stimme eher nicht zu</li>
+<li i="3">teils/teils</li>
+<li i="4">stimme eher zu</li>
+<li i="5">stimme voll und ganz zu</li>
+</labels>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="scale.niveau">5</attr>
+<attr id="scale.display">complete</attr>
+</attributes.specific>
+<item>
+<text>Damit wir sehen, dass Sie aufmerksam lesen: Bitte wählen Sie bei dieser Aussage „stimme eher nicht zu“.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>AC02</description>
+<class>select</class>
+<title>Denken Sie an die letzte Situation, die Sie eben gelesen haben: Gab es dort eine offizielle Warnung?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+<item>
+<text>ja</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>nein</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>weiß ich nicht mehr</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>PMT Handlungswirksamkeit</title>
+<attributes.specific program="ofb">
+<attr id="id">RE</attr>
+<attr id="pos">11</attr>
+</attributes.specific>
+<question>
+<description>RE01</description>
+<class>scale</class>
+<title>Wie sehr stimmen Sie den folgenden Aussagen zu?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<labels>
+<li i="1">stimme überhaupt nicht zu</li>
+<li i="2">stimme eher nicht zu</li>
+<li i="3">teils/teils</li>
+<li i="4">stimme eher zu</li>
+<li i="5">stimme voll und ganz zu</li>
+</labels>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="scale.niveau">5</attr>
+<attr id="scale.display">complete</attr>
+</attributes.specific>
+<item>
+<text>Wenn ich mich während eines Stromausfalls rechtzeitig mit dem Nötigsten versorge, schützt das meinen Haushalt wirksam.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Wer sich während eines Stromausfalls selbst versorgt, kommt besser durch die Krise als jemand, der auf Hilfe wartet.</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Selbst vorzusorgen verringert die Folgen eines Stromausfalls für meinen Haushalt deutlich.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>PMT Selbstwirksamkeit</title>
+<attributes.specific program="ofb">
+<attr id="id">SE</attr>
+<attr id="pos">12</attr>
+</attributes.specific>
+<question>
+<description>SE01</description>
+<class>scale</class>
+<title>Wie sehr stimmen Sie den folgenden Aussagen zu?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<labels>
+<li i="1">stimme überhaupt nicht zu</li>
+<li i="2">stimme eher nicht zu</li>
+<li i="3">teils/teils</li>
+<li i="4">stimme eher zu</li>
+<li i="5">stimme voll und ganz zu</li>
+</labels>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="scale.niveau">5</attr>
+<attr id="scale.display">complete</attr>
+</attributes.specific>
+<item>
+<text>Ich traue mir zu, während eines mehrtägigen Stromausfalls das Nötigste zum Essen und Trinken außer Haus zu besorgen.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich wüsste, wo in meiner Umgebung ich mich während eines Stromausfalls versorgen könnte.</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich könnte nötige Besorgungen auch ohne Handy und ohne Kartenzahlung erledigen.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>PMT Handlungskosten</title>
+<attributes.specific program="ofb">
+<attr id="id">RC</attr>
+<attr id="pos">13</attr>
+</attributes.specific>
+<question>
+<description>RC01</description>
+<class>scale</class>
+<title>Wie sehr stimmen Sie den folgenden Aussagen zu?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<labels>
+<li i="1">stimme überhaupt nicht zu</li>
+<li i="2">stimme eher nicht zu</li>
+<li i="3">teils/teils</li>
+<li i="4">stimme eher zu</li>
+<li i="5">stimme voll und ganz zu</li>
+</labels>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="scale.niveau">5</attr>
+<attr id="scale.display">complete</attr>
+</attributes.specific>
+<item>
+<text>Während eines Stromausfalls loszugehen, wäre für mich mit großem Aufwand verbunden.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Unterwegs zu sein wäre während eines Stromausfalls für mich gefährlich (z. B. Dunkelheit, Verkehr ohne Ampeln).</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Lange Wartezeiten vor Geschäften oder Apotheken wären für mich eine große Belastung.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>PADM Warnkanäle</title>
+<attributes.specific program="ofb">
+<attr id="id">WK</attr>
+<attr id="pos">14</attr>
+</attributes.specific>
+<question>
+<description>WK01</description>
+<class>scale</class>
+<title>Über welche Wege könnten Sie heute eine Warnung erhalten? Bitte geben Sie für jeden Weg an, ob er auf Sie zutrifft.</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<labels>
+<li i="1">ja</li>
+<li i="2">nein</li>
+</labels>
+<order>default</order>
+<residualOptions>
+<li i="0">weiß nicht</li>
+</residualOptions>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="scale.niveau">2</attr>
+<attr id="scale.display">complete</attr>
+</attributes.specific>
+<item>
+<text>Ich habe eine Warn-App auf dem Handy (z. B. NINA, KATWARN).</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich habe schon einmal eine Warnung direkt aufs Handy bekommen, ohne App (Cell Broadcast, z. B. am Warntag).</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich höre regelmäßig Radio.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich habe ein Radio, das ohne Steckdose funktioniert (Batterie, Kurbel, Solar; Autoradio zählt hier nicht).</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>In meiner Wohnung kann ich eine Sirene hören.</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Nachbarn würden mir Bescheid sagen.</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich verfolge Nachrichten in sozialen Medien (z. B. Facebook, Instagram, WhatsApp-Gruppen).</text>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich habe Zugang zu einem Auto mit Radio, in dem ich bei einem Stromausfall Nachrichten hören könnte.</text>
+<attributes.specific program="ofb">
+<attr id="id">8</attr>
+<attr id="pos">8</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>PADM Beachten</title>
+<attributes.specific program="ofb">
+<attr id="id">BA</attr>
+<attr id="pos">15</attr>
+</attributes.specific>
+<question>
+<description>BA01</description>
+<class>scale</class>
+<title>Wie sehr stimmen Sie den folgenden Aussagen zu?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<labels>
+<li i="1">stimme überhaupt nicht zu</li>
+<li i="2">stimme eher nicht zu</li>
+<li i="3">teils/teils</li>
+<li i="4">stimme eher zu</li>
+<li i="5">stimme voll und ganz zu</li>
+</labels>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="scale.niveau">5</attr>
+<attr id="scale.display">complete</attr>
+</attributes.specific>
+<item>
+<text>Wenn ich eine offizielle Warnung erhalte, lese oder höre ich sie vollständig.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Unter vielen Meldungen und Nachrichten fallen mir offizielle Warnungen sofort auf.</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Wenn eine offizielle Warnung kommt, achte ich sofort darauf, auch wenn ich gerade beschäftigt bin.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>PADM Verstehen</title>
+<attributes.specific program="ofb">
+<attr id="id">VS</attr>
+<attr id="pos">16</attr>
+</attributes.specific>
+<question>
+<description>VS01</description>
+<class>scale</class>
+<title>Wie sehr stimmen Sie den folgenden Aussagen zu?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<labels>
+<li i="1">stimme überhaupt nicht zu</li>
+<li i="2">stimme eher nicht zu</li>
+<li i="3">teils/teils</li>
+<li i="4">stimme eher zu</li>
+<li i="5">stimme voll und ganz zu</li>
+</labels>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="scale.niveau">5</attr>
+<attr id="scale.display">complete</attr>
+</attributes.specific>
+<item>
+<text>Ich weiß, was die Sirenensignale in Deutschland bedeuten.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Wenn ich eine offizielle Warnung zu einem Stromausfall erhalte, weiß ich, was ich tun soll.</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Offizielle Warnungen sind für mich verständlich formuliert.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>PADM Wahrnehmung der Akteure</title>
+<attributes.specific program="ofb">
+<attr id="id">AK</attr>
+<attr id="pos">17</attr>
+</attributes.specific>
+<question>
+<description>AK01</description>
+<class>scale</class>
+<title>Wie sehr stimmen Sie den folgenden Aussagen über eine Krise wie einen mehrtägigen Stromausfall zu?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<labels>
+<li i="1">stimme überhaupt nicht zu</li>
+<li i="2">stimme eher nicht zu</li>
+<li i="3">teils/teils</li>
+<li i="4">stimme eher zu</li>
+<li i="5">stimme voll und ganz zu</li>
+</labels>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="scale.niveau">5</attr>
+<attr id="scale.display">complete</attr>
+</attributes.specific>
+<item>
+<text>Den Behörden (z. B. Stadt, Kreis, Katastrophenschutz) vertraue ich in einer Krise.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Die Behörden wissen in einer solchen Krise, was zu tun ist.</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Feuerwehr und THW vertraue ich in einer Krise.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Feuerwehr und THW wissen in einer solchen Krise, was zu tun ist.</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Den Medien (Radio, Fernsehen, Zeitungen) vertraue ich in einer Krise.</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Die Medien informieren in einer solchen Krise sachkundig.</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Für den Schutz der Bevölkerung in einer solchen Krise sehe ich vor allem die Behörden in der Verantwortung.</text>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>PADM Informationssuche</title>
+<attributes.specific program="ofb">
+<attr id="id">IS</attr>
+<attr id="pos">18</attr>
+</attributes.specific>
+<question>
+<description>IS01</description>
+<class>scale</class>
+<title>Wie sehr stimmen Sie den folgenden Aussagen zu?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<labels>
+<li i="1">stimme überhaupt nicht zu</li>
+<li i="2">stimme eher nicht zu</li>
+<li i="3">teils/teils</li>
+<li i="4">stimme eher zu</li>
+<li i="5">stimme voll und ganz zu</li>
+</labels>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="scale.niveau">5</attr>
+<attr id="scale.display">complete</attr>
+</attributes.specific>
+<item>
+<text>Wenn ich eine offizielle Warnung erhalte, suche ich zuerst nach weiteren Informationen, bevor ich etwas unternehme.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Bevor ich mich nach einer Warnung für etwas entscheide, frage ich andere (z. B. Familie, Nachbarn), wie sie die Lage einschätzen.</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Nach einer offiziellen Warnung prüfe ich, ob andere Quellen (z. B. Radio, Internet) dasselbe melden.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>PADM Informationsquellen</title>
+<attributes.specific program="ofb">
+<attr id="id">IQ</attr>
+<attr id="pos">19</attr>
+</attributes.specific>
+<question>
+<description>IQ01</description>
+<class>scale</class>
+<title>Wo würden Sie während eines Stromausfalls nach weiteren Informationen suchen? Bitte geben Sie für jede Quelle an, ob Sie sie nutzen würden.</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<labels>
+<li i="1">ja</li>
+<li i="2">nein</li>
+</labels>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="scale.niveau">2</attr>
+<attr id="scale.display">complete</attr>
+</attributes.specific>
+<item>
+<text>Radio</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Handy oder Internet (soweit verfügbar)</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Nachbarn, Bekannte</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Anlaufstelle oder Feuerwehr vor Ort</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Aushänge (z. B. am Rathaus oder an Geschäften)</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Zufall Vignetten</title>
+<attributes.specific program="ofb">
+<attr id="id">VT</attr>
+<attr id="pos">20</attr>
+</attributes.specific>
+<question>
+<description>VT01</description>
+<class>random</class>
+<title />
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="rows">3</attr>
+<attr id="data">
+<![CDATA[1 Typ 1
+2 Typ 2
+3 Typ 3
+4 Typ 4
+5 Typ 5
+6 Typ 6
+7 Typ 7
+8 Typ 8
+9 Typ 9
+10 Typ 10
+11 Typ 11
+12 Typ 12
+13 Typ 13
+14 Typ 14
+15 Typ 15
+16 Typ 16
+17 Typ 17
+18 Typ 18
+19 Typ 19
+20 Typ 20
+21 Typ 21
+22 Typ 22
+23 Typ 23
+24 Typ 24
+25 Typ 25
+26 Typ 26
+27 Typ 27
+28 Typ 28
+29 Typ 29
+30 Typ 30
+31 Typ 31
+32 Typ 32]]>
+</attr>
+</attributes.specific>
+</question>
+<question>
+<description>VT02</description>
+<class>random</class>
+<title />
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+<attr id="rows">2</attr>
+<attr id="data">
+<![CDATA[1 Typ 1
+2 Typ 2
+3 Typ 3
+4 Typ 4]]>
+</attr>
+</attributes.specific>
+</question>
+</section>
+<section>
+<title>Kern-Vignetten: Zeiträume</title>
+<attributes.specific program="ofb">
+<attr id="id">VH</attr>
+<attr id="pos">21</attr>
+</attributes.specific>
+<question>
+<description>VH01</description>
+<class>select</class>
+<title>In den ersten 3 Stunden (bis etwa 10 Uhr): Würden Sie in diesem Zeitraum Ihre Wohnung verlassen? Wenn ja, wohin zuerst?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+<item>
+<text>Ich bleibe zu Hause.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe/fahre einkaufen (Lebensmittel, Wasser, Batterien …).</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich fahre tanken.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zur Apotheke oder zu einer Ärztin / einem Arzt.</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zu einer Anlaufstelle (Notfall-Infopunkt, Wärmestube, Notruf absetzen).</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich verlasse das Gebiet und fahre zu Verwandten oder Freunden außerhalb.</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe aus einem anderen Grund los.</text>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>VH02</description>
+<class>select</class>
+<title>Nach 3 bis 12 Stunden (bis etwa 19 Uhr am Abend): Würden Sie in diesem Zeitraum Ihre Wohnung verlassen? Wenn ja, wohin zuerst?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+<item>
+<text>Ich bleibe zu Hause.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe/fahre einkaufen (Lebensmittel, Wasser, Batterien …).</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich fahre tanken.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zur Apotheke oder zu einer Ärztin / einem Arzt.</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zu einer Anlaufstelle (Notfall-Infopunkt, Wärmestube, Notruf absetzen).</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich verlasse das Gebiet und fahre zu Verwandten oder Freunden außerhalb.</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe aus einem anderen Grund los.</text>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>VH03</description>
+<class>select</class>
+<title>In der Nacht und am nächsten Morgen (12 bis 24 Stunden): Würden Sie in diesem Zeitraum Ihre Wohnung verlassen? Wenn ja, wohin zuerst?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+<item>
+<text>Ich bleibe zu Hause.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe/fahre einkaufen (Lebensmittel, Wasser, Batterien …).</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich fahre tanken.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zur Apotheke oder zu einer Ärztin / einem Arzt.</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zu einer Anlaufstelle (Notfall-Infopunkt, Wärmestube, Notruf absetzen).</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich verlasse das Gebiet und fahre zu Verwandten oder Freunden außerhalb.</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe aus einem anderen Grund los.</text>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>VH04</description>
+<class>select</class>
+<title>Am zweiten Tag (24 bis 48 Stunden): Würden Sie in diesem Zeitraum Ihre Wohnung verlassen? Wenn ja, wohin zuerst?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+<item>
+<text>Ich bleibe zu Hause.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe/fahre einkaufen (Lebensmittel, Wasser, Batterien …).</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich fahre tanken.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zur Apotheke oder zu einer Ärztin / einem Arzt.</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zu einer Anlaufstelle (Notfall-Infopunkt, Wärmestube, Notruf absetzen).</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich verlasse das Gebiet und fahre zu Verwandten oder Freunden außerhalb.</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe aus einem anderen Grund los.</text>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>VH05</description>
+<class>select</class>
+<title>Am dritten Tag (48 bis 72 Stunden): Würden Sie in diesem Zeitraum Ihre Wohnung verlassen? Wenn ja, wohin zuerst?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+<item>
+<text>Ich bleibe zu Hause.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe/fahre einkaufen (Lebensmittel, Wasser, Batterien …).</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich fahre tanken.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zur Apotheke oder zu einer Ärztin / einem Arzt.</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zu einer Anlaufstelle (Notfall-Infopunkt, Wärmestube, Notruf absetzen).</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich verlasse das Gebiet und fahre zu Verwandten oder Freunden außerhalb.</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe aus einem anderen Grund los.</text>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>VH06</description>
+<class>select</class>
+<title>In den ersten 3 Stunden (bis etwa 10 Uhr): Würden Sie in diesem Zeitraum Ihre Wohnung verlassen? Wenn ja, wohin zuerst?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+<item>
+<text>Ich bleibe zu Hause.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe/fahre einkaufen (Lebensmittel, Wasser, Batterien …).</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich fahre tanken.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zur Apotheke oder zu einer Ärztin / einem Arzt.</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zu einer Anlaufstelle (Notfall-Infopunkt, Wärmestube, Notruf absetzen).</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich verlasse das Gebiet und fahre zu Verwandten oder Freunden außerhalb.</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe aus einem anderen Grund los.</text>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>VH07</description>
+<class>select</class>
+<title>Nach 3 bis 12 Stunden (bis etwa 19 Uhr am Abend): Würden Sie in diesem Zeitraum Ihre Wohnung verlassen? Wenn ja, wohin zuerst?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+<item>
+<text>Ich bleibe zu Hause.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe/fahre einkaufen (Lebensmittel, Wasser, Batterien …).</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich fahre tanken.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zur Apotheke oder zu einer Ärztin / einem Arzt.</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zu einer Anlaufstelle (Notfall-Infopunkt, Wärmestube, Notruf absetzen).</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich verlasse das Gebiet und fahre zu Verwandten oder Freunden außerhalb.</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe aus einem anderen Grund los.</text>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>VH08</description>
+<class>select</class>
+<title>In der Nacht und am nächsten Morgen (12 bis 24 Stunden): Würden Sie in diesem Zeitraum Ihre Wohnung verlassen? Wenn ja, wohin zuerst?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">8</attr>
+<attr id="pos">8</attr>
+</attributes.specific>
+<item>
+<text>Ich bleibe zu Hause.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe/fahre einkaufen (Lebensmittel, Wasser, Batterien …).</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich fahre tanken.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zur Apotheke oder zu einer Ärztin / einem Arzt.</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zu einer Anlaufstelle (Notfall-Infopunkt, Wärmestube, Notruf absetzen).</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich verlasse das Gebiet und fahre zu Verwandten oder Freunden außerhalb.</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe aus einem anderen Grund los.</text>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>VH09</description>
+<class>select</class>
+<title>Am zweiten Tag (24 bis 48 Stunden): Würden Sie in diesem Zeitraum Ihre Wohnung verlassen? Wenn ja, wohin zuerst?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">9</attr>
+<attr id="pos">9</attr>
+</attributes.specific>
+<item>
+<text>Ich bleibe zu Hause.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe/fahre einkaufen (Lebensmittel, Wasser, Batterien …).</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich fahre tanken.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zur Apotheke oder zu einer Ärztin / einem Arzt.</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zu einer Anlaufstelle (Notfall-Infopunkt, Wärmestube, Notruf absetzen).</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich verlasse das Gebiet und fahre zu Verwandten oder Freunden außerhalb.</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe aus einem anderen Grund los.</text>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>VH10</description>
+<class>select</class>
+<title>Am dritten Tag (48 bis 72 Stunden): Würden Sie in diesem Zeitraum Ihre Wohnung verlassen? Wenn ja, wohin zuerst?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">10</attr>
+<attr id="pos">10</attr>
+</attributes.specific>
+<item>
+<text>Ich bleibe zu Hause.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe/fahre einkaufen (Lebensmittel, Wasser, Batterien …).</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich fahre tanken.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zur Apotheke oder zu einer Ärztin / einem Arzt.</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zu einer Anlaufstelle (Notfall-Infopunkt, Wärmestube, Notruf absetzen).</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich verlasse das Gebiet und fahre zu Verwandten oder Freunden außerhalb.</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe aus einem anderen Grund los.</text>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>VH11</description>
+<class>select</class>
+<title>In den ersten 3 Stunden (bis etwa 10 Uhr): Würden Sie in diesem Zeitraum Ihre Wohnung verlassen? Wenn ja, wohin zuerst?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">11</attr>
+<attr id="pos">11</attr>
+</attributes.specific>
+<item>
+<text>Ich bleibe zu Hause.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe/fahre einkaufen (Lebensmittel, Wasser, Batterien …).</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich fahre tanken.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zur Apotheke oder zu einer Ärztin / einem Arzt.</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zu einer Anlaufstelle (Notfall-Infopunkt, Wärmestube, Notruf absetzen).</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich verlasse das Gebiet und fahre zu Verwandten oder Freunden außerhalb.</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe aus einem anderen Grund los.</text>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>VH12</description>
+<class>select</class>
+<title>Nach 3 bis 12 Stunden (bis etwa 19 Uhr am Abend): Würden Sie in diesem Zeitraum Ihre Wohnung verlassen? Wenn ja, wohin zuerst?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">12</attr>
+<attr id="pos">12</attr>
+</attributes.specific>
+<item>
+<text>Ich bleibe zu Hause.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe/fahre einkaufen (Lebensmittel, Wasser, Batterien …).</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich fahre tanken.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zur Apotheke oder zu einer Ärztin / einem Arzt.</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zu einer Anlaufstelle (Notfall-Infopunkt, Wärmestube, Notruf absetzen).</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich verlasse das Gebiet und fahre zu Verwandten oder Freunden außerhalb.</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe aus einem anderen Grund los.</text>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>VH13</description>
+<class>select</class>
+<title>In der Nacht und am nächsten Morgen (12 bis 24 Stunden): Würden Sie in diesem Zeitraum Ihre Wohnung verlassen? Wenn ja, wohin zuerst?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">13</attr>
+<attr id="pos">13</attr>
+</attributes.specific>
+<item>
+<text>Ich bleibe zu Hause.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe/fahre einkaufen (Lebensmittel, Wasser, Batterien …).</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich fahre tanken.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zur Apotheke oder zu einer Ärztin / einem Arzt.</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zu einer Anlaufstelle (Notfall-Infopunkt, Wärmestube, Notruf absetzen).</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich verlasse das Gebiet und fahre zu Verwandten oder Freunden außerhalb.</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe aus einem anderen Grund los.</text>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>VH14</description>
+<class>select</class>
+<title>Am zweiten Tag (24 bis 48 Stunden): Würden Sie in diesem Zeitraum Ihre Wohnung verlassen? Wenn ja, wohin zuerst?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">14</attr>
+<attr id="pos">14</attr>
+</attributes.specific>
+<item>
+<text>Ich bleibe zu Hause.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe/fahre einkaufen (Lebensmittel, Wasser, Batterien …).</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich fahre tanken.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zur Apotheke oder zu einer Ärztin / einem Arzt.</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zu einer Anlaufstelle (Notfall-Infopunkt, Wärmestube, Notruf absetzen).</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich verlasse das Gebiet und fahre zu Verwandten oder Freunden außerhalb.</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe aus einem anderen Grund los.</text>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>VH15</description>
+<class>select</class>
+<title>Am dritten Tag (48 bis 72 Stunden): Würden Sie in diesem Zeitraum Ihre Wohnung verlassen? Wenn ja, wohin zuerst?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">15</attr>
+<attr id="pos">15</attr>
+</attributes.specific>
+<item>
+<text>Ich bleibe zu Hause.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe/fahre einkaufen (Lebensmittel, Wasser, Batterien …).</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich fahre tanken.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zur Apotheke oder zu einer Ärztin / einem Arzt.</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zu einer Anlaufstelle (Notfall-Infopunkt, Wärmestube, Notruf absetzen).</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich verlasse das Gebiet und fahre zu Verwandten oder Freunden außerhalb.</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe aus einem anderen Grund los.</text>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Kern-Vignetten: Gesamtreaktion</title>
+<attributes.specific program="ofb">
+<attr id="id">RK</attr>
+<attr id="pos">22</attr>
+</attributes.specific>
+<question>
+<description>RK01</description>
+<class>select</class>
+<title>Welche Aussage beschreibt am besten, wie Sie in dieser Situation insgesamt reagieren würden?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+<item>
+<text>Ich würde gezielt das Nötige tun: gut versorgt zu Hause bleiben oder gezielt besorgen, was fehlt.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich würde zuerst weitere Informationen suchen, bevor ich etwas unternehme.</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich würde erst einmal abwarten, wie sich die Lage entwickelt.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich würde so viel wie möglich besorgen, solange es noch etwas gibt.</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich würde versuchen, nicht weiter daran zu denken.</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>RK02</description>
+<class>select</class>
+<title>Welche Aussage beschreibt am besten, wie Sie in dieser Situation insgesamt reagieren würden?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+<item>
+<text>Ich würde gezielt das Nötige tun: gut versorgt zu Hause bleiben oder gezielt besorgen, was fehlt.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich würde zuerst weitere Informationen suchen, bevor ich etwas unternehme.</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich würde erst einmal abwarten, wie sich die Lage entwickelt.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich würde so viel wie möglich besorgen, solange es noch etwas gibt.</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich würde versuchen, nicht weiter daran zu denken.</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>RK03</description>
+<class>select</class>
+<title>Welche Aussage beschreibt am besten, wie Sie in dieser Situation insgesamt reagieren würden?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+<item>
+<text>Ich würde gezielt das Nötige tun: gut versorgt zu Hause bleiben oder gezielt besorgen, was fehlt.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich würde zuerst weitere Informationen suchen, bevor ich etwas unternehme.</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich würde erst einmal abwarten, wie sich die Lage entwickelt.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich würde so viel wie möglich besorgen, solange es noch etwas gibt.</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich würde versuchen, nicht weiter daran zu denken.</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Compound-Vignetten</title>
+<attributes.specific program="ofb">
+<attr id="id">KH</attr>
+<attr id="pos">23</attr>
+</attributes.specific>
+<question>
+<description>KH01</description>
+<class>select</class>
+<title>Würden Sie in den nächsten 24 Stunden Ihre Wohnung verlassen? Wenn ja, wohin zuerst?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+<item>
+<text>Ich bleibe zu Hause.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe/fahre einkaufen (Lebensmittel, Wasser, Batterien …).</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich fahre tanken.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zur Apotheke oder zu einer Ärztin / einem Arzt.</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zu einer Anlaufstelle (Notfall-Infopunkt, Wärmestube, Notruf absetzen).</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich verlasse das Gebiet und fahre zu Verwandten oder Freunden außerhalb.</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe aus einem anderen Grund los.</text>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>KH02</description>
+<class>select</class>
+<title>Würden Sie in den nächsten 24 Stunden Ihre Wohnung verlassen? Wenn ja, wohin zuerst?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+<item>
+<text>Ich bleibe zu Hause.</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe/fahre einkaufen (Lebensmittel, Wasser, Batterien …).</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich fahre tanken.</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zur Apotheke oder zu einer Ärztin / einem Arzt.</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe zu einer Anlaufstelle (Notfall-Infopunkt, Wärmestube, Notruf absetzen).</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich verlasse das Gebiet und fahre zu Verwandten oder Freunden außerhalb.</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Ich gehe aus einem anderen Grund los.</text>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Compound-Vignetten (KS)</title>
+<attributes.specific program="ofb">
+<attr id="id">KS</attr>
+<attr id="pos">24</attr>
+</attributes.specific>
+<question>
+<description>KS01</description>
+<class>scale</class>
+<title>Wie bedrohlich wäre diese Situation für Sie?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<labels>
+<li i="1">überhaupt nicht bedrohlich</li>
+<li i="2">wenig bedrohlich</li>
+<li i="3">mittel</li>
+<li i="4">ziemlich bedrohlich</li>
+<li i="5">sehr bedrohlich</li>
+</labels>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="scale.niveau">5</attr>
+<attr id="scale.display">complete</attr>
+</attributes.specific>
+<item>
+<text>Diese Situation wäre für mich …</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>KS02</description>
+<class>scale</class>
+<title>Wie bedrohlich wäre diese Situation für Sie?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<labels>
+<li i="1">überhaupt nicht bedrohlich</li>
+<li i="2">wenig bedrohlich</li>
+<li i="3">mittel</li>
+<li i="4">ziemlich bedrohlich</li>
+<li i="5">sehr bedrohlich</li>
+</labels>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+<attr id="scale.niveau">5</attr>
+<attr id="scale.display">complete</attr>
+</attributes.specific>
+<item>
+<text>Diese Situation wäre für mich …</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Compound-Vignetten (KI)</title>
+<attributes.specific program="ofb">
+<attr id="id">KI</attr>
+<attr id="pos">25</attr>
+</attributes.specific>
+<question>
+<description>KI01</description>
+<class>select</class>
+<title>Angenommen, die Behörden geben in dieser Situation eine neue Warnung heraus. Wie würden Sie am ehesten davon erfahren?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+<item>
+<text>Handy (Warn-App, Nachrichten)</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Radio</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Nachbarn / Bekannte</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Lautsprecherwagen, Aushang, Feuerwehr</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>gar nicht</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>KI02</description>
+<class>select</class>
+<title>Angenommen, die Behörden geben in dieser Situation eine neue Warnung heraus. Wie würden Sie am ehesten davon erfahren?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+<item>
+<text>Handy (Warn-App, Nachrichten)</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Radio</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Nachbarn / Bekannte</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Lautsprecherwagen, Aushang, Feuerwehr</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>gar nicht</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Compound-Vignetten (KN)</title>
+<attributes.specific program="ofb">
+<attr id="id">KN</attr>
+<attr id="pos">26</attr>
+</attributes.specific>
+<question>
+<description>KN01</description>
+<class>select</class>
+<title>Angenommen, Sie müssten in dieser Situation einen Notruf absetzen (z. B. Rettungsdienst). Wohin würden Sie gehen?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+<item>
+<text>Anlaufstelle / Notfall-Infopunkt</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Feuer- oder Polizeiwache</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Nachbarn mit Festnetz oder Funk</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>direkt ins Krankenhaus / zur Arztpraxis</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>ich wüsste es nicht</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>KN02</description>
+<class>select</class>
+<title>Angenommen, Sie müssten in dieser Situation einen Notruf absetzen (z. B. Rettungsdienst). Wohin würden Sie gehen?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+<item>
+<text>Anlaufstelle / Notfall-Infopunkt</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Feuer- oder Polizeiwache</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Nachbarn mit Festnetz oder Funk</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>direkt ins Krankenhaus / zur Arztpraxis</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>ich wüsste es nicht</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Compound-Vignetten (KA)</title>
+<attributes.specific program="ofb">
+<attr id="id">KA</attr>
+<attr id="pos">27</attr>
+</attributes.specific>
+<question>
+<description>KA01</description>
+<class>select</class>
+<title>Angenommen, Sie oder jemand in Ihrem Haushalt bräuchte in dieser Situation ein Rezept oder ärztlichen Rat. Was würden Sie tun?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+<item>
+<text>sofort persönlich zur Apotheke oder Praxis gehen</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>persönlich hingehen, aber erst wenn es dringend wird</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>abwarten</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>auf anderem Weg Hilfe suchen (z. B. Nachbarn, Anlaufstelle)</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>weiß nicht</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>KA02</description>
+<class>select</class>
+<title>Angenommen, Sie oder jemand in Ihrem Haushalt bräuchte in dieser Situation ein Rezept oder ärztlichen Rat. Was würden Sie tun?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+<item>
+<text>sofort persönlich zur Apotheke oder Praxis gehen</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>persönlich hingehen, aber erst wenn es dringend wird</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>abwarten</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>auf anderem Weg Hilfe suchen (z. B. Nachbarn, Anlaufstelle)</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>weiß nicht</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Compound-Vignetten (KT)</title>
+<attributes.specific program="ofb">
+<attr id="id">KT</attr>
+<attr id="pos">28</attr>
+</attributes.specific>
+<question>
+<description>KT01</description>
+<class>text</class>
+<title>Wie viele Tage würden Ihre Vorräte in dieser Situation noch reichen?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+<item>
+<text>Tage</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="restrictions.charset">decimal</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>KT02</description>
+<class>text</class>
+<title>Wie viele Tage würden Ihre Vorräte in dieser Situation noch reichen?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+<item>
+<text>Tage</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="restrictions.charset">decimal</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Compound-Vignetten (KW)</title>
+<attributes.specific program="ofb">
+<attr id="id">KW</attr>
+<attr id="pos">29</attr>
+</attributes.specific>
+<question>
+<description>KW01</description>
+<class>select</class>
+<title>Ihre Wohnung kühlt immer weiter aus. Was würden Sie als Erstes tun, um sich warm zu halten?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+<item>
+<text>zu Hause bleiben (Decken, warme Kleidung)</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>zu einer Wärmestube / Anlaufstelle gehen</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>zu Verwandten oder Freunden außerhalb fahren</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>zu Nachbarn mit Ofen oder Kamin gehen</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>weiß nicht</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>KW02</description>
+<class>select</class>
+<title>Ihre Wohnung kühlt immer weiter aus. Was würden Sie als Erstes tun, um sich warm zu halten?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+<item>
+<text>zu Hause bleiben (Decken, warme Kleidung)</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>zu einer Wärmestube / Anlaufstelle gehen</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>zu Verwandten oder Freunden außerhalb fahren</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>zu Nachbarn mit Ofen oder Kamin gehen</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>weiß nicht</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Verhalten unterwegs und danach</title>
+<attributes.specific program="ofb">
+<attr id="id">AV</attr>
+<attr id="pos">30</attr>
+</attributes.specific>
+<question>
+<description>AV01</description>
+<class>select</class>
+<title>Vor dem Geschäft steht eine lange Schlange. Wie lange würden Sie höchstens warten, bevor Sie aufgeben?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+<item>
+<text>unter 30 Minuten</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>30–60 Minuten</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>1–2 Stunden</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>2–4 Stunden</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>4–6 Stunden</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>mehr als 6 Stunden</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>AV02</description>
+<class>select</class>
+<title>Wenn Sie aufgeben und ohne Einkauf nach Hause gehen: Wann würden Sie es frühestens erneut versuchen?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+<item>
+<text>in 1–2 Stunden</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>in 3–6 Stunden</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>am nächsten Tag</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>gar nicht mehr</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>AV03</description>
+<class>text</class>
+<title>Wenn Sie erfolgreich einkaufen können und es keine Mengenbegrenzung gibt: Für wie viele Tage würden Sie einkaufen?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+<item>
+<text>Tage</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="restrictions.charset">number</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>AV04</description>
+<class>select</class>
+<title>Nachdem Sie sich erfolgreich versorgt haben: Wann würden Sie frühestens wieder losgehen, wenn der Strom weiter fehlt?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+<item>
+<text>am selben Tag</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>am nächsten Tag</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>nach 2 Tagen</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>erst wenn die Vorräte zur Neige gehen</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>AV05</description>
+<class>select</class>
+<title>Ihre Vorräte sind vollständig aufgebraucht und der Strom ist weiter weg. Wie schnell würden Sie losgehen?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+<item>
+<text>in der nächsten Stunde</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>innerhalb von 3 Stunden</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>innerhalb von 6 Stunden</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>innerhalb von 12 Stunden</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>später oder gar nicht</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>AV07</description>
+<class>select</class>
+<title>Angenommen, Sie würden mit dem Auto zu Verwandten oder Freunden außerhalb der Region fahren: Würden Sie vor der Abfahrt tanken?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+<item>
+<text>ja</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>nein, der Tank reicht</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>weiß nicht</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>AV08</description>
+<class>select</class>
+<title>Wenn vor dem Geschäft eine lange Schlange steht: Würden Sie es zuerst in einem anderen Geschäft versuchen?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">8</attr>
+<attr id="pos">7</attr>
+</attributes.specific>
+<item>
+<text>ja</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>nein</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>weiß nicht</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Akutfall</title>
+<attributes.specific program="ofb">
+<attr id="id">NF</attr>
+<attr id="pos">31</attr>
+</attributes.specific>
+<question>
+<description>NF01</description>
+<class>select</class>
+<title>Was würden Sie in dieser Situation als Erstes tun?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+<item>
+<text>sofort zur Notfall-Anlaufstelle gehen, um Hilfe zu holen oder einen Notruf abzusetzen</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>sofort zur Feuer- oder Polizeiwache gehen</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>sofort zu Nachbarn mit Festnetz oder Funkgerät gehen</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>sofort selbst ins Krankenhaus oder zum ärztlichen Notdienst fahren oder gehen</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>zu Hause mit Hausmitteln oder Medikamenten behandeln und bis zum Morgen abwarten</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>weiß nicht</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Kenntnis Anlaufstelle</title>
+<attributes.specific program="ofb">
+<attr id="id">AS</attr>
+<attr id="pos">32</attr>
+</attributes.specific>
+<question>
+<description>AS01</description>
+<class>select</class>
+<title>In vielen Städten gibt es bei einem längeren Stromausfall Notfall-Anlaufstellen, oft am Feuerwehrhaus (z. B. „Katastrophenschutz-Leuchttürme“). Dort kann man Hilfe holen, einen Notruf absetzen und Informationen bekommen. Wissen Sie, wo die nächste Anlaufstelle für Ihre Wohnung ist?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+<item>
+<text>ja, ich weiß, wo sie ist</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>ich habe davon gehört, weiß aber nicht, wo</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>nein, davon wusste ich nichts</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Serious Game</title>
+<attributes.specific program="ofb">
+<attr id="id">SG</attr>
+<attr id="pos">33</attr>
+</attributes.specific>
+<question>
+<description>SG02</description>
+<class>select</class>
+<title>Möchten Sie jetzt das Online-Spiel spielen (ca. 10 Minuten)?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+<item>
+<text>ja</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>nein</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Teilnahmecode</title>
+<attributes.specific program="ofb">
+<attr id="id">TC</attr>
+<attr id="pos">34</attr>
+</attributes.specific>
+<question>
+<description>TC01</description>
+<class>internal</class>
+<title>Teilnahmecode für das Spiel (intern, per PHP erzeugt)</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+<item>
+<text>teilnahmecode</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Abschluss</title>
+<attributes.specific program="ofb">
+<attr id="id">ZE</attr>
+<attr id="pos">35</attr>
+</attributes.specific>
+<question>
+<description>ZE01</description>
+<class>select</class>
+<title>Manche Menschen klicken sich nur schnell durch Befragungen. Für unsere Auswertung ist es sehr wichtig zu wissen: Haben Sie die Fragen ernsthaft beantwortet? Ihre Antwort hat keine Nachteile für Sie.</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+<item>
+<text>ja, ernsthaft</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>nein, eher nicht</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>ZE02</description>
+<class>text</class>
+<title>Möchten Sie uns noch etwas mitteilen (z. B. Unklarheiten bei Fragen)?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+<item>
+<text>Ihre Anmerkungen</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Texte</title>
+<attributes.specific program="ofb">
+<attr id="id">TX</attr>
+<attr id="pos">36</attr>
+</attributes.specific>
+<question>
+<description>Text: einleitung</description>
+<class>TextContent</class>
+<title />
+<explanation />
+<inputPosition>right</inputPosition>
+<lead>
+<![CDATA[<h2>Herzlich willkommen!</h2>
+<p>In dieser Befragung geht es darum, wie Menschen sich verhalten, wenn über mehrere Tage der Strom ausfällt.
+Wir möchten verstehen, wann Menschen ihr Zuhause verlassen, um sich zu versorgen, wohin sie dann gehen und wie sie Warnungen erhalten.
+Die Ergebnisse fließen in Computermodelle ein, mit denen sich Versorgungsengpässe in Krisen besser planen lassen.</p>
+<p>Es gibt keine richtigen oder falschen Antworten. Uns interessiert, was <b>Sie persönlich</b> tun würden.
+Die Befragung dauert etwa <b>20 Minuten</b>. Fragen, die Sie nicht beantworten möchten, können Sie überspringen.</p>
+<p>Manche Fragen beschreiben einen langen Stromausfall. Wenn Sie das belastet, können Sie die Befragung jederzeit beenden.</p>]]>
+</lead>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="alignment">default</attr>
+<attr id="character">html</attr>
+</attributes.specific>
+</question>
+<question>
+<description>Text: datenschutz</description>
+<class>TextContent</class>
+<title />
+<explanation />
+<inputPosition>right</inputPosition>
+<lead>
+<![CDATA[<h3>Information zum Datenschutz</h3><ul>
+<li>Dies ist eine Demonstration ohne Auswertung. Es werden keine Namen, E-Mail- oder IP-Adressen gespeichert.</li>
+<li>In einer echten Erhebung stünden hier: Verantwortliche Stelle, Zweck, Rechtsgrundlage (Art. 6 Abs. 1 lit. a DSGVO), Speicherdauer, Ihre Rechte.</li>
+<li>Ihre Antworten würden ohne Namen gespeichert (pseudonymisiert). Über einen Teilnahmecode lassen sie sich mit dem Online-Spiel verknüpfen; mit diesem Code könnten Sie auch nach Abschluss die Löschung verlangen.</li>
+<li>Einige Fragen betreffen Ihre Gesundheit. Diese Angaben werden nur mit Ihrer ausdrücklichen Einwilligung erhoben (Art. 9 Abs. 2 lit. a DSGVO). Sie können diese Fragen auch überspringen.</li>
+<li>Die Teilnahme ist freiwillig. Sie können jederzeit ohne Nachteile abbrechen.</li></ul>]]>
+</lead>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+<attr id="alignment">default</attr>
+<attr id="character">html</attr>
+</attributes.specific>
+</question>
+<question>
+<description>Text: pmt_intro</description>
+<class>TextContent</class>
+<title />
+<explanation />
+<inputPosition>right</inputPosition>
+<lead>
+<![CDATA[<p>Im Folgenden geht es um Ihre Einschätzungen zu einem <b>Stromausfall, der mehrere Tage dauert und Ihre ganze Region betrifft</b>. Bitte geben Sie an, wie sehr Sie den Aussagen zustimmen.</p>]]>
+</lead>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+<attr id="alignment">default</attr>
+<attr id="character">html</attr>
+</attributes.specific>
+</question>
+<question>
+<description>Text: padm_intro</description>
+<class>TextContent</class>
+<title />
+<explanation />
+<inputPosition>right</inputPosition>
+<lead>
+<![CDATA[<p>Nun geht es darum, wie Sie <b>Warnungen</b> erhalten und wie Sie Informationen in einer Krise einschätzen.</p>]]>
+</lead>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+<attr id="alignment">default</attr>
+<attr id="character">html</attr>
+</attributes.specific>
+</question>
+<question>
+<description>Text: vignetten_intro</description>
+<class>TextContent</class>
+<title />
+<explanation />
+<inputPosition>right</inputPosition>
+<lead>
+<![CDATA[<p>Wir beschreiben Ihnen nun <b>drei Situationen</b> während eines Stromausfalls. Die Situationen unterscheiden sich in einigen Details.
+Bitte lesen Sie jede Beschreibung genau und überlegen Sie, was <b>Sie</b> tun würden.</p>
+<p>Zu jeder Situation fragen wir Sie für <b>fünf Zeiträume</b>, ob Sie in diesem Zeitraum Ihre Wohnung verlassen würden und wohin zuerst.
+Bitte beantworten Sie jeden Zeitraum <b>für sich</b>: Stellen Sie sich vor, Sie waren bis zum Beginn dieses Zeitraums noch nicht unterwegs.
+Gehen Sie außerdem davon aus, dass Warnung, Lage in Ihrer Straße und Verhalten der Nachbarn so bleiben wie beschrieben. Ohne Heizung kühlt Ihre Wohnung dabei mit jedem Tag weiter aus.</p>]]>
+</lead>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+<attr id="alignment">default</attr>
+<attr id="character">html</attr>
+</attributes.specific>
+</question>
+<question>
+<description>Text: vignette</description>
+<class>TextContent</class>
+<title />
+<explanation />
+<inputPosition>right</inputPosition>
+<lead>
+<![CDATA[<p style='background:#f4f4f4;padding:10px'><b>Situation %slot% von 3.</b> An einem Werktag im Januar fällt um 7 Uhr morgens in Ihrer ganzen Region der Strom aus.
+%kaelte0% Licht, Heizung, Kühlschrank und Herd funktionieren nicht; die Wohnung kühlt langsam aus. Draußen ist es noch dunkel, auch die Straßenbeleuchtung ist aus.
+Das Handynetz ist überlastet und fällt in den nächsten Stunden nach und nach aus. Geldautomaten funktionieren nicht, Kartenzahlung ist meist nicht möglich.
+Noch kommt Wasser aus der Leitung; es kann im Lauf des Stromausfalls ausfallen.<br><br>
+<b>%umwelt%</b><br><b>%warnung%</b><br><b>%nachbarn%</b></p>]]>
+</lead>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+<attr id="alignment">default</attr>
+<attr id="character">html</attr>
+</attributes.specific>
+</question>
+<question>
+<description>Text: compound</description>
+<class>TextContent</class>
+<title />
+<explanation />
+<inputPosition>right</inputPosition>
+<lead>
+<![CDATA[<p style='background:#f4f4f4;padding:10px'><b>Eine weitere Situation.</b> Es ist 7 Uhr morgens. Der Strom ist in Ihrer Region seit <b>24 Stunden</b> weg.
+Etwa ein Viertel Ihrer Nachbarn ist schon losgegangen, um sich zu versorgen. In vielen Wohnungen kommt kein Wasser mehr aus der Leitung, bei Ihnen läuft es noch schwach.<br><br><b>%warnweg%</b><br><b>%netz%</b><br><b>%kaelte%</b></p>]]>
+</lead>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">7</attr>
+<attr id="pos">7</attr>
+<attr id="alignment">default</attr>
+<attr id="character">html</attr>
+</attributes.specific>
+</question>
+<question>
+<description>Text: annahmen_intro</description>
+<class>TextContent</class>
+<title />
+<explanation />
+<inputPosition>right</inputPosition>
+<lead>
+<![CDATA[<p>Stellen Sie sich wieder vor: Der Strom ist seit einem Tag weg, und Sie sind losgegangen, um einzukaufen.</p>]]>
+</lead>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">8</attr>
+<attr id="pos">8</attr>
+<attr id="alignment">default</attr>
+<attr id="character">html</attr>
+</attributes.specific>
+</question>
+<question>
+<description>Text: spielcode</description>
+<class>TextContent</class>
+<title />
+<explanation />
+<inputPosition>right</inputPosition>
+<lead>
+<![CDATA[<p style='border:2px solid #333;padding:10px'>Ihr persönlicher Teilnahmecode lautet: <span style='font-size:1.6em;font-family:monospace;letter-spacing:0.15em'><b>%code%</b></span><br><br>
+Starten Sie jetzt das Spiel <b>„72 Stunden ohne Strom“</b> und geben Sie diesen Code ein. So lassen sich Ihre Antworten
+und Ihre Entscheidungen im Spiel zusammen auswerten, ohne dass wir Ihren Namen kennen. Bitte notieren Sie den Code
+oder machen Sie ein Foto davon.</p>]]>
+</lead>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">9</attr>
+<attr id="pos">9</attr>
+<attr id="alignment">default</attr>
+<attr id="character">html</attr>
+</attributes.specific>
+</question>
+<question>
+<description>Text: ende</description>
+<class>TextContent</class>
+<title />
+<explanation />
+<inputPosition>right</inputPosition>
+<lead>
+<![CDATA[<h2>Vielen Dank für Ihre Teilnahme!</h2>
+<p>Die Situationen in dieser Befragung waren ausgedacht. Wir haben einzelne Details (Warnung und Warnweg, Verhalten der Nachbarn,
+Lage auf der Straße, Handynetz, Frost) zufällig verändert, um herauszufinden, wie stark diese Details Entscheidungen beeinflussen.</p>
+<p>Wenn Sie sich auf einen Stromausfall vorbereiten möchten: Das Bundesamt für Bevölkerungsschutz und Katastrophenhilfe (BBK)
+veröffentlicht dazu den Ratgeber „Vorsorgen für Krisen und Katastrophen“ mit Checklisten: www.bbk.bund.de/vorsorge</p>
+<p>Falls Sie das Thema belastet hat oder Sie Fragen zur Studie haben, erreichen Sie das Projektteam unter: [Kontakt vor dem Einsatz eintragen].</p>]]>
+</lead>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">10</attr>
+<attr id="pos">10</attr>
+<attr id="alignment">default</attr>
+<attr id="character">html</attr>
+</attributes.specific>
+</question>
+<question>
+<description>Text: akutfall</description>
+<class>TextContent</class>
+<title />
+<explanation />
+<inputPosition>right</inputPosition>
+<lead>
+<![CDATA[<p style='background:#f4f4f4;padding:10px'><b>Noch eine Situation.</b> Es ist der zweite Abend ohne Strom, 23 Uhr.
+%wer% bekommt hohes Fieber, und es geht %ihm% zusehends schlechter. Das Handynetz funktioniert nicht, Sie können also niemanden anrufen.</p>]]>
+</lead>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">11</attr>
+<attr id="pos">11</attr>
+<attr id="alignment">default</attr>
+<attr id="character">html</attr>
+</attributes.specific>
+</question>
+</section>
+<questionnaire>
+<title>Fragebogen</title>
+<attributes.specific program="ofb">
+<attr id="id">base</attr>
+<attr id="content">&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;questionnaire&gt;
+
+&lt;!-- Page 1 --&gt;
+&lt;page intID=&quot;1&quot;&gt;
+&lt;question id=&quot;TX01&quot; intID=&quot;2&quot; /&gt;
+&lt;question id=&quot;ZS01&quot; intID=&quot;3&quot; /&gt;
+&lt;/page&gt;
+
+
+&lt;!-- Page 2 --&gt;
+&lt;page intID=&quot;4&quot;&gt;
+&lt;question id=&quot;TX02&quot; intID=&quot;5&quot; /&gt;
+&lt;question id=&quot;EI01&quot; intID=&quot;6&quot; /&gt;
+&lt;question id=&quot;EI02&quot; intID=&quot;7&quot; /&gt;
+&lt;/page&gt;
+
+
+&lt;!-- Page 3 --&gt;
+&lt;page intID=&quot;8&quot;&gt;
+&lt;php intID=&quot;9&quot;&gt;&lt;![CDATA[
+if (value(&#039;EI01&#039;) == 2) { goToPage(&#039;end&#039;); }
+]]&gt;&lt;/php&gt;
+&lt;question id=&quot;MA01&quot; intID=&quot;10&quot; /&gt;
+&lt;question id=&quot;MA02&quot; intID=&quot;11&quot; /&gt;
+&lt;question id=&quot;MA03&quot; intID=&quot;12&quot; /&gt;
+&lt;question id=&quot;MA04&quot; intID=&quot;13&quot; /&gt;
+&lt;question id=&quot;MA05&quot; intID=&quot;14&quot; /&gt;
+&lt;question id=&quot;MA06&quot; intID=&quot;15&quot; /&gt;
+&lt;question id=&quot;MA07&quot; intID=&quot;16&quot; /&gt;
+&lt;question id=&quot;MA08&quot; intID=&quot;17&quot; /&gt;
+&lt;question id=&quot;MA12&quot; intID=&quot;18&quot; /&gt;
+&lt;/page&gt;
+
+
+&lt;!-- Page 4 --&gt;
+&lt;page intID=&quot;19&quot;&gt;
+&lt;question id=&quot;MA09&quot; intID=&quot;20&quot; /&gt;
+&lt;question id=&quot;MA10&quot; intID=&quot;21&quot; /&gt;
+&lt;question id=&quot;MA11&quot; intID=&quot;22&quot; /&gt;
+&lt;question id=&quot;MB01&quot; intID=&quot;23&quot; /&gt;
+&lt;question id=&quot;MB02&quot; intID=&quot;24&quot; /&gt;
+&lt;/page&gt;
+
+
+&lt;!-- Page 5 --&gt;
+&lt;page intID=&quot;25&quot;&gt;
+&lt;php intID=&quot;26&quot;&gt;&lt;![CDATA[
+if (value(&#039;MB02_01&#039;) &gt; 0) { question(&#039;MB03&#039;); }
+]]&gt;&lt;/php&gt;
+&lt;question id=&quot;MB06&quot; intID=&quot;27&quot; /&gt;
+&lt;question id=&quot;MB09&quot; intID=&quot;28&quot; /&gt;
+&lt;php intID=&quot;29&quot;&gt;&lt;![CDATA[
+if (value(&#039;EI02&#039;) == 1) { question(&#039;MB04&#039;); question(&#039;MB07&#039;); question(&#039;MB08&#039;); }
+]]&gt;&lt;/php&gt;
+&lt;/page&gt;
+
+
+&lt;!-- Page 6 --&gt;
+&lt;page intID=&quot;30&quot;&gt;
+&lt;question id=&quot;VO01&quot; intID=&quot;31&quot; /&gt;
+&lt;question id=&quot;VO02&quot; intID=&quot;32&quot; /&gt;
+&lt;question id=&quot;VO03&quot; intID=&quot;33&quot; /&gt;
+&lt;php intID=&quot;34&quot;&gt;&lt;![CDATA[
+if ((value(&#039;EI02&#039;) == 1) &amp;&amp; (value(&#039;MB04&#039;) == 1)) { question(&#039;VO04&#039;); }
+]]&gt;&lt;/php&gt;
+&lt;/page&gt;
+
+
+&lt;!-- Page 7 --&gt;
+&lt;page intID=&quot;35&quot;&gt;
+&lt;question id=&quot;TX03&quot; intID=&quot;36&quot; /&gt;
+&lt;question id=&quot;SW01&quot; intID=&quot;37&quot; /&gt;
+&lt;question id=&quot;VU01&quot; intID=&quot;38&quot; /&gt;
+&lt;question id=&quot;BE01&quot; intID=&quot;39&quot; /&gt;
+&lt;question id=&quot;FU01&quot; intID=&quot;40&quot; /&gt;
+&lt;question id=&quot;AC01&quot; intID=&quot;41&quot; /&gt;
+&lt;/page&gt;
+
+
+&lt;!-- Page 8 --&gt;
+&lt;page intID=&quot;42&quot;&gt;
+&lt;question id=&quot;TX03&quot; intID=&quot;43&quot; /&gt;
+&lt;question id=&quot;RE01&quot; intID=&quot;44&quot; /&gt;
+&lt;question id=&quot;SE01&quot; intID=&quot;45&quot; /&gt;
+&lt;question id=&quot;RC01&quot; intID=&quot;46&quot; /&gt;
+&lt;/page&gt;
+
+
+&lt;!-- Page 9 --&gt;
+&lt;page intID=&quot;47&quot;&gt;
+&lt;question id=&quot;TX04&quot; intID=&quot;48&quot; /&gt;
+&lt;question id=&quot;WK01&quot; intID=&quot;49&quot; /&gt;
+&lt;question id=&quot;BA01&quot; intID=&quot;50&quot; /&gt;
+&lt;question id=&quot;VS01&quot; intID=&quot;51&quot; /&gt;
+&lt;/page&gt;
+
+
+&lt;!-- Page 10 --&gt;
+&lt;page intID=&quot;52&quot;&gt;
+&lt;question id=&quot;AK01&quot; intID=&quot;53&quot; /&gt;
+&lt;question id=&quot;IS01&quot; intID=&quot;54&quot; /&gt;
+&lt;question id=&quot;IQ01&quot; intID=&quot;55&quot; /&gt;
+&lt;/page&gt;
+
+
+&lt;!-- Page 11 --&gt;
+&lt;page intID=&quot;56&quot;&gt;
+&lt;question id=&quot;VT01&quot; intID=&quot;57&quot; /&gt;
+&lt;question id=&quot;VT02&quot; intID=&quot;58&quot; /&gt;
+&lt;question id=&quot;TX05&quot; intID=&quot;59&quot; /&gt;
+&lt;/page&gt;
+
+
+&lt;!-- Page 12 --&gt;
+&lt;page intID=&quot;60&quot;&gt;
+&lt;php intID=&quot;61&quot;&gt;&lt;![CDATA[
+$optionen = (value(&#039;MA04&#039;) == 1) ? &#039;1,2,3,4,5,6,7&#039; : &#039;1,2,4,5,6,7&#039;;  // ohne Auto kein „tanken“ (Review 2, K6)
+$typ = max(1, (int)value(&#039;VT01x01&#039;));  // leer/fehlend (z. B. Direktsprung) -&gt; Typ 1
+$k = (int)(($typ - 1) / 8);       // Warnkanal 0-3
+$u = ((int)(($typ - 1) / 4)) % 2; // Umweltreiz 0/1
+$n = ($typ - 1) % 4;              // Nachbarn-Stufe 0-3
+$warnung = array(0 =&gt; &#039;Es gibt bisher keine offizielle Warnung oder Information.&#039;, 1 =&gt; &#039;Auf Ihrem Handy erscheint eine offizielle Warnmeldung (Warn-App bzw. Warnung direkt aufs Handy): „Der Stromausfall wird voraussichtlich mehrere Tage dauern. Bleiben Sie möglichst zu Hause und nutzen Sie Ihre Vorräte.“&#039;, 2 =&gt; &#039;Die Sirenen heulen (auf- und abschwellender Heulton). Im Radio kommt daraufhin eine offizielle Durchsage: „Der Stromausfall wird voraussichtlich mehrere Tage dauern. Bleiben Sie möglichst zu Hause und nutzen Sie Ihre Vorräte.“&#039;, 3 =&gt; &#039;Ein Nachbar erzählt Ihnen, er habe gehört, der Stromausfall werde mehrere Tage dauern. Eine offizielle Warnung haben Sie selbst nicht erhalten.&#039;);
+$umwelt = array(0 =&gt; &#039;Ein Supermarkt, eine Apotheke und eine Tankstelle in Ihrer Nähe haben mit Notstrom geöffnet.&#039;, 1 =&gt; &#039;Die Tankstelle an der Ecke und die Geschäfte in Ihrer Nähe haben geschlossen oder sind schon leer gekauft.&#039;);
+$nachbarn = array(0 =&gt; &#039;Auf Ihrer Straße ist bisher kaum jemand unterwegs.&#039;, 1 =&gt; &#039;Soweit Sie es mitbekommen, ist etwa ein Viertel Ihrer Nachbarn schon losgegangen oder losgefahren, um sich zu versorgen.&#039;, 2 =&gt; &#039;Soweit Sie es mitbekommen, ist etwa die Hälfte Ihrer Nachbarn schon losgegangen oder losgefahren, um sich zu versorgen.&#039;, 3 =&gt; &#039;Soweit Sie es mitbekommen, sind etwa drei Viertel Ihrer Nachbarn schon losgegangen oder losgefahren, um sich zu versorgen.&#039;);
+replace(&#039;%slot%&#039;, &#039;1&#039;);
+replace(&#039;%kaelte0%&#039;, &#039;Draußen ist es kalt, wie im Januar üblich: tags um 3 °C, nachts um 0 °C.&#039;);
+replace(&#039;%warnung%&#039;, $warnung[$k]);
+replace(&#039;%umwelt%&#039;, $umwelt[$u]);
+replace(&#039;%nachbarn%&#039;, $nachbarn[$n]);
+question(&#039;TX06&#039;);
+question(&#039;VH01&#039;, $optionen);
+question(&#039;VH02&#039;, $optionen);
+question(&#039;VH03&#039;, $optionen);
+question(&#039;VH04&#039;, $optionen);
+question(&#039;VH05&#039;, $optionen);
+question(&#039;RK01&#039;);
+]]&gt;&lt;/php&gt;
+&lt;/page&gt;
+
+
+&lt;!-- Page 13 --&gt;
+&lt;page intID=&quot;62&quot;&gt;
+&lt;php intID=&quot;63&quot;&gt;&lt;![CDATA[
+$optionen = (value(&#039;MA04&#039;) == 1) ? &#039;1,2,3,4,5,6,7&#039; : &#039;1,2,4,5,6,7&#039;;  // ohne Auto kein „tanken“ (Review 2, K6)
+$typ = max(1, (int)value(&#039;VT01x02&#039;));  // leer/fehlend (z. B. Direktsprung) -&gt; Typ 1
+$k = (int)(($typ - 1) / 8);       // Warnkanal 0-3
+$u = ((int)(($typ - 1) / 4)) % 2; // Umweltreiz 0/1
+$n = ($typ - 1) % 4;              // Nachbarn-Stufe 0-3
+$warnung = array(0 =&gt; &#039;Es gibt bisher keine offizielle Warnung oder Information.&#039;, 1 =&gt; &#039;Auf Ihrem Handy erscheint eine offizielle Warnmeldung (Warn-App bzw. Warnung direkt aufs Handy): „Der Stromausfall wird voraussichtlich mehrere Tage dauern. Bleiben Sie möglichst zu Hause und nutzen Sie Ihre Vorräte.“&#039;, 2 =&gt; &#039;Die Sirenen heulen (auf- und abschwellender Heulton). Im Radio kommt daraufhin eine offizielle Durchsage: „Der Stromausfall wird voraussichtlich mehrere Tage dauern. Bleiben Sie möglichst zu Hause und nutzen Sie Ihre Vorräte.“&#039;, 3 =&gt; &#039;Ein Nachbar erzählt Ihnen, er habe gehört, der Stromausfall werde mehrere Tage dauern. Eine offizielle Warnung haben Sie selbst nicht erhalten.&#039;);
+$umwelt = array(0 =&gt; &#039;Ein Supermarkt, eine Apotheke und eine Tankstelle in Ihrer Nähe haben mit Notstrom geöffnet.&#039;, 1 =&gt; &#039;Die Tankstelle an der Ecke und die Geschäfte in Ihrer Nähe haben geschlossen oder sind schon leer gekauft.&#039;);
+$nachbarn = array(0 =&gt; &#039;Auf Ihrer Straße ist bisher kaum jemand unterwegs.&#039;, 1 =&gt; &#039;Soweit Sie es mitbekommen, ist etwa ein Viertel Ihrer Nachbarn schon losgegangen oder losgefahren, um sich zu versorgen.&#039;, 2 =&gt; &#039;Soweit Sie es mitbekommen, ist etwa die Hälfte Ihrer Nachbarn schon losgegangen oder losgefahren, um sich zu versorgen.&#039;, 3 =&gt; &#039;Soweit Sie es mitbekommen, sind etwa drei Viertel Ihrer Nachbarn schon losgegangen oder losgefahren, um sich zu versorgen.&#039;);
+replace(&#039;%slot%&#039;, &#039;2&#039;);
+replace(&#039;%kaelte0%&#039;, &#039;Draußen ist es kalt, wie im Januar üblich: tags um 3 °C, nachts um 0 °C.&#039;);
+replace(&#039;%warnung%&#039;, $warnung[$k]);
+replace(&#039;%umwelt%&#039;, $umwelt[$u]);
+replace(&#039;%nachbarn%&#039;, $nachbarn[$n]);
+question(&#039;TX06&#039;);
+question(&#039;VH06&#039;, $optionen);
+question(&#039;VH07&#039;, $optionen);
+question(&#039;VH08&#039;, $optionen);
+question(&#039;VH09&#039;, $optionen);
+question(&#039;VH10&#039;, $optionen);
+question(&#039;RK02&#039;);
+]]&gt;&lt;/php&gt;
+&lt;/page&gt;
+
+
+&lt;!-- Page 14 --&gt;
+&lt;page intID=&quot;64&quot;&gt;
+&lt;php intID=&quot;65&quot;&gt;&lt;![CDATA[
+$optionen = (value(&#039;MA04&#039;) == 1) ? &#039;1,2,3,4,5,6,7&#039; : &#039;1,2,4,5,6,7&#039;;  // ohne Auto kein „tanken“ (Review 2, K6)
+$typ = max(1, (int)value(&#039;VT01x03&#039;));  // leer/fehlend (z. B. Direktsprung) -&gt; Typ 1
+$k = (int)(($typ - 1) / 8);       // Warnkanal 0-3
+$u = ((int)(($typ - 1) / 4)) % 2; // Umweltreiz 0/1
+$n = ($typ - 1) % 4;              // Nachbarn-Stufe 0-3
+$warnung = array(0 =&gt; &#039;Es gibt bisher keine offizielle Warnung oder Information.&#039;, 1 =&gt; &#039;Auf Ihrem Handy erscheint eine offizielle Warnmeldung (Warn-App bzw. Warnung direkt aufs Handy): „Der Stromausfall wird voraussichtlich mehrere Tage dauern. Bleiben Sie möglichst zu Hause und nutzen Sie Ihre Vorräte.“&#039;, 2 =&gt; &#039;Die Sirenen heulen (auf- und abschwellender Heulton). Im Radio kommt daraufhin eine offizielle Durchsage: „Der Stromausfall wird voraussichtlich mehrere Tage dauern. Bleiben Sie möglichst zu Hause und nutzen Sie Ihre Vorräte.“&#039;, 3 =&gt; &#039;Ein Nachbar erzählt Ihnen, er habe gehört, der Stromausfall werde mehrere Tage dauern. Eine offizielle Warnung haben Sie selbst nicht erhalten.&#039;);
+$umwelt = array(0 =&gt; &#039;Ein Supermarkt, eine Apotheke und eine Tankstelle in Ihrer Nähe haben mit Notstrom geöffnet.&#039;, 1 =&gt; &#039;Die Tankstelle an der Ecke und die Geschäfte in Ihrer Nähe haben geschlossen oder sind schon leer gekauft.&#039;);
+$nachbarn = array(0 =&gt; &#039;Auf Ihrer Straße ist bisher kaum jemand unterwegs.&#039;, 1 =&gt; &#039;Soweit Sie es mitbekommen, ist etwa ein Viertel Ihrer Nachbarn schon losgegangen oder losgefahren, um sich zu versorgen.&#039;, 2 =&gt; &#039;Soweit Sie es mitbekommen, ist etwa die Hälfte Ihrer Nachbarn schon losgegangen oder losgefahren, um sich zu versorgen.&#039;, 3 =&gt; &#039;Soweit Sie es mitbekommen, sind etwa drei Viertel Ihrer Nachbarn schon losgegangen oder losgefahren, um sich zu versorgen.&#039;);
+replace(&#039;%slot%&#039;, &#039;3&#039;);
+replace(&#039;%kaelte0%&#039;, &#039;Draußen ist es kalt, wie im Januar üblich: tags um 3 °C, nachts um 0 °C.&#039;);
+replace(&#039;%warnung%&#039;, $warnung[$k]);
+replace(&#039;%umwelt%&#039;, $umwelt[$u]);
+replace(&#039;%nachbarn%&#039;, $nachbarn[$n]);
+question(&#039;TX06&#039;);
+question(&#039;VH11&#039;, $optionen);
+question(&#039;VH12&#039;, $optionen);
+question(&#039;VH13&#039;, $optionen);
+question(&#039;VH14&#039;, $optionen);
+question(&#039;VH15&#039;, $optionen);
+question(&#039;RK03&#039;);
+]]&gt;&lt;/php&gt;
+&lt;/page&gt;
+
+
+&lt;!-- Page 15 --&gt;
+&lt;page intID=&quot;66&quot;&gt;
+&lt;question id=&quot;AC02&quot; intID=&quot;67&quot; /&gt;
+&lt;/page&gt;
+
+
+&lt;!-- Page 16 --&gt;
+&lt;page intID=&quot;68&quot;&gt;
+&lt;question id=&quot;TX08&quot; intID=&quot;69&quot; /&gt;
+&lt;question id=&quot;AV01&quot; intID=&quot;70&quot; /&gt;
+&lt;question id=&quot;AV08&quot; intID=&quot;71&quot; /&gt;
+&lt;question id=&quot;AV02&quot; intID=&quot;72&quot; /&gt;
+&lt;question id=&quot;AV03&quot; intID=&quot;73&quot; /&gt;
+&lt;question id=&quot;AV04&quot; intID=&quot;74&quot; /&gt;
+&lt;question id=&quot;AV05&quot; intID=&quot;75&quot; /&gt;
+&lt;php intID=&quot;76&quot;&gt;&lt;![CDATA[
+if (value(&#039;MA04&#039;) == 1) { question(&#039;AV07&#039;); }
+]]&gt;&lt;/php&gt;
+&lt;/page&gt;
+
+
+&lt;!-- Page 17 --&gt;
+&lt;page intID=&quot;77&quot;&gt;
+&lt;php intID=&quot;78&quot;&gt;&lt;![CDATA[
+$optionen = (value(&#039;MA04&#039;) == 1) ? &#039;1,2,3,4,5,6,7&#039; : &#039;1,2,4,5,6,7&#039;;  // ohne Auto kein „tanken“ (Review 2, K6)
+$typ = max(1, (int)value(&#039;VT02x01&#039;));
+$netz = ($typ &gt;= 3) ? 1 : 0;
+$kaelte = ($typ % 2 == 0) ? 1 : 0;
+replace(&#039;%warnweg%&#039;, array(0 =&gt; &#039;Die Behörden haben eine offizielle Warnung über Warn-App (soweit das Netz reicht), Radio und Lautsprecherwagen herausgegeben.&#039;, 1 =&gt; &#039;Die Behörden haben eine offizielle Warnung über Radio und Lautsprecherwagen herausgegeben.&#039;)[$netz]);
+replace(&#039;%netz%&#039;, array(0 =&gt; &#039;Das Handynetz ist nur noch stellenweise erreichbar; mit Glück kommt eine Nachricht durch.&#039;, 1 =&gt; &#039;Seit einigen Stunden gibt es gar kein Handynetz mehr: keine Anrufe, keine Nachrichten, kein Internet.&#039;)[$netz]);
+replace(&#039;%kaelte%&#039;, array(0 =&gt; &#039;Draußen ist es kalt, wie im Januar üblich: tags um 3 °C, nachts um 0 °C.&#039;, 1 =&gt; &#039;Der Wetterdienst kündigt für heute ab etwa 19 Uhr strengen Frost an, nachts bis −12 °C. Ohne Heizung wird Ihre Wohnung dann noch schneller auskühlen.&#039;)[$kaelte]);
+question(&#039;TX07&#039;);
+question(&#039;KH01&#039;, $optionen);
+question(&#039;KS01&#039;);
+question(&#039;KI01&#039;);
+if ($netz == 1) { question(&#039;KN01&#039;); question(&#039;KA01&#039;); }
+question(&#039;KT01&#039;);
+if ($kaelte == 1) { question(&#039;KW01&#039;); }
+]]&gt;&lt;/php&gt;
+&lt;/page&gt;
+
+
+&lt;!-- Page 18 --&gt;
+&lt;page intID=&quot;79&quot;&gt;
+&lt;php intID=&quot;80&quot;&gt;&lt;![CDATA[
+$optionen = (value(&#039;MA04&#039;) == 1) ? &#039;1,2,3,4,5,6,7&#039; : &#039;1,2,4,5,6,7&#039;;  // ohne Auto kein „tanken“ (Review 2, K6)
+$typ = max(1, (int)value(&#039;VT02x02&#039;));
+$netz = ($typ &gt;= 3) ? 1 : 0;
+$kaelte = ($typ % 2 == 0) ? 1 : 0;
+replace(&#039;%warnweg%&#039;, array(0 =&gt; &#039;Die Behörden haben eine offizielle Warnung über Warn-App (soweit das Netz reicht), Radio und Lautsprecherwagen herausgegeben.&#039;, 1 =&gt; &#039;Die Behörden haben eine offizielle Warnung über Radio und Lautsprecherwagen herausgegeben.&#039;)[$netz]);
+replace(&#039;%netz%&#039;, array(0 =&gt; &#039;Das Handynetz ist nur noch stellenweise erreichbar; mit Glück kommt eine Nachricht durch.&#039;, 1 =&gt; &#039;Seit einigen Stunden gibt es gar kein Handynetz mehr: keine Anrufe, keine Nachrichten, kein Internet.&#039;)[$netz]);
+replace(&#039;%kaelte%&#039;, array(0 =&gt; &#039;Draußen ist es kalt, wie im Januar üblich: tags um 3 °C, nachts um 0 °C.&#039;, 1 =&gt; &#039;Der Wetterdienst kündigt für heute ab etwa 19 Uhr strengen Frost an, nachts bis −12 °C. Ohne Heizung wird Ihre Wohnung dann noch schneller auskühlen.&#039;)[$kaelte]);
+question(&#039;TX07&#039;);
+question(&#039;KH02&#039;, $optionen);
+question(&#039;KS02&#039;);
+question(&#039;KI02&#039;);
+if ($netz == 1) { question(&#039;KN02&#039;); question(&#039;KA02&#039;); }
+question(&#039;KT02&#039;);
+if ($kaelte == 1) { question(&#039;KW02&#039;); }
+]]&gt;&lt;/php&gt;
+&lt;/page&gt;
+
+
+&lt;!-- Page 19 --&gt;
+&lt;page intID=&quot;81&quot;&gt;
+&lt;php intID=&quot;82&quot;&gt;&lt;![CDATA[
+if (value(&#039;MA03&#039;) == 1) { replace(&#039;%wer%&#039;, &#039;Ihr Kind&#039;); replace(&#039;%ihm%&#039;, &#039;ihm&#039;); }
+else { replace(&#039;%wer%&#039;, &#039;Jemand in Ihrem Haushalt&#039;); replace(&#039;%ihm%&#039;, &#039;ihm oder ihr&#039;); }
+question(&#039;TX11&#039;);
+]]&gt;&lt;/php&gt;
+&lt;question id=&quot;NF01&quot; intID=&quot;83&quot; /&gt;
+&lt;question id=&quot;AS01&quot; intID=&quot;84&quot; /&gt;
+&lt;question id=&quot;SG02&quot; intID=&quot;85&quot; /&gt;
+&lt;php intID=&quot;86&quot;&gt;&lt;![CDATA[
+$code = (string)value(&#039;TC01_01&#039;);
+if (!preg_match(&#039;/^[A-Z2-9]{6}$/&#039;, $code)) {   // noch kein Code (leer oder SoSci-Fehlcode wie -9)
+  $A = &#039;ABCDEFGHJKLMNPQRSTUVWXYZ23456789&#039;;
+  $code = &#039;&#039;; $s = 0;
+  for ($i = 0; $i &lt; 5; $i++) { $k = mt_rand(0, 31); $code .= $A[$k]; $s += (2*$i + 1) * $k; }
+  $code .= $A[$s % 32];
+  put(&#039;TC01_01&#039;, $code);
+}
+]]&gt;&lt;/php&gt;
+&lt;/page&gt;
+
+
+&lt;!-- Page 20 --&gt;
+&lt;page intID=&quot;87&quot;&gt;
+&lt;question id=&quot;ZE01&quot; intID=&quot;88&quot; /&gt;
+&lt;question id=&quot;ZE02&quot; intID=&quot;89&quot; /&gt;
+&lt;/page&gt;
+
+
+&lt;!-- Page 21 --&gt;
+&lt;page intID=&quot;90&quot;&gt;
+&lt;php intID=&quot;91&quot;&gt;&lt;![CDATA[
+replace(&#039;%code%&#039;, value(&#039;TC01_01&#039;));
+question(&#039;TX09&#039;);
+]]&gt;&lt;/php&gt;
+&lt;question id=&quot;TX10&quot; intID=&quot;92&quot; /&gt;
+&lt;/page&gt;
+
+
+&lt;/questionnaire&gt;</attr>
+<attr id="goodbye">
+<![CDATA[=== Vielen Dank für Ihre Teilnahme! ===
+
+Ihre Antworten wurden übermittelt. Sie können das Browserfenster jetzt schließen.]]>
+</attr>
+<attr id="selection">1</attr>
+</attributes.specific>
+</questionnaire>
+</surveyProject>

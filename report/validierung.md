@@ -1,0 +1,159 @@
+# Validierung des ABM: Muster aus fremden Ereignissen (POM) und Sensitivitätsanalyse
+
+**Alle Modellwerte in diesem Bericht sind simuliert.** Die Verhaltensparameter stammen aus simulierten Befragten (`01_survey_simulieren.py`), die Bevölkerung ist synthetisch (`bevoelkerung/`). Die Vergleichswerte aus realen Ereignissen sind echte Messungen mit Quelle; Quellen ohne Prüfung am Original sind als „zu prüfen“ markiert.
+
+Skripte: `validierung/`. Grundlagen: `report/abm_validierung_leitfaden.md` (Abschnitte 2, 3, 5), `report/kipppunkte_methodik.md` (Abschnitt 2), `kontext/empirie_stromausfaelle.md`.
+
+---
+
+## Teil 1 – Präregistrierung (festgelegt am 17.12.2026, ca. 21:00 Uhr, VOR dem ersten Validierungslauf)
+
+**Warum vorher?** Wer erst rechnet und dann Ziele und Toleranzen festlegt, kann sie unbewusst so wählen, dass das Modell besteht. Darum stehen Muster, Zielwerte, Toleranzen, Szenario-Varianten und die Ampelregel hier und maschinenlesbar in `validierung/muster.json`. Der SHA-256-Prüfwert dieser Datei steht in `validierung/praeregistrierung_sha256.txt`; `validierung/01_muster_pruefen.py` bricht ab, wenn die Datei sich verändert hat. Spätere Änderungen gehen nur als „Abweichung“ (Teil 3) mit Begründung.
+
+**Ansatz:** Pattern-oriented modelling (Grimm et al. 2005, *Science* 310, 987–991; DOI nicht geprüft). Das Modell soll mehrere schwache, voneinander unabhängige Muster gleichzeitig treffen. Kalibriert wurde nur an **einem** Muster (Berlin Sept. 2025, Leuchtturm-Nutzung, Regler `anlaufstelle_verschiebung = −6`). Dieses Muster (M1/M1b) läuft als Kontrolle mit, zählt aber **nicht** als Validierung. Alle anderen Muster (M2–M10) waren nie Kalibrierziel: Out-of-sample.
+
+**Ampelregel:** grün = Modellmittel (20 Läufe, synthetische Bevölkerung) liegt im grünen Bereich; gelb = im gelben Bereich (Richtung stimmt, Größe bis etwa Faktor 2 daneben); rot = außerhalb. Bei Quellen „zu prüfen“ höchstens gelb. Zusätzlich wird der Monte-Carlo-Standardfehler berichtet; liegt das Mittel weniger als 2 Standardfehler von einer Grenze entfernt, steht „knapp“ daneben.
+
+| ID | Muster | Variante | Modellgröße | Ziel | grün | gelb | Quelle |
+|---|---|---|---|---|---|---|---|
+| M1 | Leuchtturm-Nutzung (Kontrolle, kalibriert) | Berlin 2025: Sept., 60 h, Warnung nach 6 h | Nutzer-Anteil bis Ende | 1 % | 0,5–3 % | 0,25–6 % | Drs. 19/24122 (Umrechnung zu prüfen) |
+| M1b | Last je Leuchtturm (Kontrolle) | wie M1 | Personen je Leuchtturm und Stunde | 3 | 1,5–6 | 0,75–12 | wie M1 |
+| M2 | Notunterkunft kaum genutzt | Köpenick 2019: Feb., 31 h, Beginn 14 Uhr, 2–10 °C, nur Radio/Lautsprecher | höchste Belegung Wärmestube / Bevölkerung | ≤ 0,1 % | ≤ 0,1 % | ≤ 0,3 % | DRK 2020, Bd. 7 Teil 2; Breuer et al. 2021 |
+| M3 | Zuhause verlassen | Texas 2021: Frost ab Stunde 0, 48 h | Anteil abgereist bis Ende | 18 % | 10–25 % | 5–35 % | Watson et al. 2021 (Hobby School) |
+| M4 | Öffentliche Unterkunft fast nie | wie M3 | geschätzter Anteil jemals in der Wärmestube | 0,4 % | ≤ 1 % | ≤ 3 % | Watson et al. 2021 |
+| M5 | Ein guter Teil hört Radio erst spät | Spanien 2025: 12 h, Beginn 12:33, warm, Meldung nach 1 h | Anteil der zuerst per Radio Erreichten, die erst nach > 2 h erreicht wurden | 35,8 % | 21–51 % | 11–61 % | CIS 3513, P4a |
+| M6 | Wasser fehlt kaum | wie M5 | Anteil ohne Wasser am Ende | 3 % | ≤ 6 % | ≤ 12 % | CIS 3513, P12a |
+| M7 | Medikamente fehlen kaum | wie M5 | Anteil mit leerer Dauermedikation | 0,5 % | ≤ 1 % | ≤ 3 % | CIS 3513, P12a |
+| M8 | Warnreichweite mit Netz (Obergrenze) | S1, Mobilfunk durchgehend da | Gewarnte 12 h nach der Warnung | 95 % | ≥ 85 % | ≥ 70 % | BBK Warntag 2024, vorläufig (zu prüfen) |
+| M9 | Cell Broadcast führt | wie M8 | Rang von CB unter den Erstkanälen | 1 | 1 | 1–2 | wie M8 (zu prüfen) |
+| M10 | Nach 5 h erst die Hälfte informiert | Münsterland 2005: ohne CB/App, Radio nach 1 h | Gewarnte in Stunde 5 | 50 % | 30–70 % | 15–85 % | Ohder & Sticher 2011 nach Menski & Gardemann 2008 (zu prüfen) |
+
+**Bekannte Schwächen, vorab benannt:**
+- Kein reales Ereignis entspricht Sankt Augustin; Köpenick und Berlin hatten ein intaktes Umland, Texas Gasheizungen und vereiste Straßen, Spanien dauerte nur 10–18 h. Die Muster sind Größenordnungen.
+- M5 und M9: Das Modell speichert nur den **ersten** Kanal, über den jemand gewarnt wird; die Umfragen fragen nach allen Kanälen. M5 dürfte dadurch eher zu hoch ausfallen.
+- M4: Das Modell zählt die Belegung je Stunde, nicht Personen; „jemals“ wird als Belegungsstunden / mittlere Aufenthaltsdauer (6 h) geschätzt.
+- M3: Im Modell heißt es „Gebiet verlassen“; in Texas zählte auch der Umzug zu Nachbarn in derselben Stadt.
+
+**Nur Eingabe, keine Validierung** (wird nicht als Treffer gezählt): Batterieradio-Besitz (Spanien 49,6 %; steckt schon in den simulierten Befragten, Bevölkerung 48,5 %), Warnzeitpunkte Berlin 2025/2026 (Eingabe `warnung_ab`), Mobilfunkverlauf (Eingabe `netz_kurve`). Nicht prüfbar: Belegung Berlin Jan. 2026 (keine Zahl), „keine Panik“ (kein Panik-Mechanismus im Modell), Texas „75 % Mühe bei Lebensmitteln“ (anderes Konstrukt).
+
+### Präregistrierung Sensitivitätsanalyse (Punkt 5)
+
+- **Methode:** Morris-Elementareffekte (Morris 1991, *Technometrics* 33(2), 161–174; Campolongo et al. 2007, *Environmental Modelling & Software* 22(10), 1509–1518; DOIs nicht geprüft), eigene Umsetzung in NumPy (kein neues Paket nötig), 4 Stufen je Faktor, Sprung Δ = 2/3 des Bereichs. Danach Sobol-Indizes (Saltelli-Schema, Schätzer nach Jansen; Saltelli et al. 2010, *Computer Physics Communications* 181(2), 259–270; DOI nicht geprüft) für die 5 wichtigsten Faktoren nach μ\*.
+- **Faktoren und Bereiche** (Grundwert in Klammern; alle gesetzte Annahmen aus `daten/szenario.json`, `abm_annahmen`):
+
+| Faktor | Grundwert | Bereich |
+|---|---|---|
+| Notstrom-Anteil Läden | 0,08 | 0,02–0,30 |
+| Notstrom-Anteil Tankstellen | 0,02 | 0–0,20 |
+| Notstrom-Anteil Apotheke/Arzt | 0,05 | 0–0,30 |
+| Diesel-Dauer (h) | 20 | 8–72 |
+| `anlaufstelle_verschiebung` | −6 | −8 bis −4 |
+| sozialer Faktor | 1,0 | 0–2 |
+| Warnung ab Stunde | 3 | 1–12 |
+| Wärmeplätze je 2.500 Ew. | 11 | 5–22 |
+| Anteil, der die Leuchttürme kennt | 0,24 (Bevölkerung) | 0,1–0,9 |
+| Kapazität Leuchtturm je 2.500 Ew. | 13 | 6–26 |
+| Aufstockung nach Warnung | × 2 | × 1–3 |
+| Kapazität Läden je 2.500 Ew. | 96 | 48–192 |
+| Lager Läden je 2.500 Ew. | 2.000 | 1.000–4.000 |
+| Folgegang-Rate bei knappem Vorrat | 0,2 | 0,1–0,4 |
+| Nacht-Faktor | 0,15 | 0,05–0,4 |
+| Akutrate je Tag | 0,01 | 0,005–0,02 |
+| Anteil mit Batterieradio | 0,49 (Bevölkerung) | 0,3–0,6 |
+
+- **Zielgrößen:** Versorgungsgrad (Mittel über 72 h), Anteil ≥ 12 h am Stück unversorgt (`je_luecke_lang` am Ende), Schutzgrad (Mittel), Leuchtturm-Last (Spitze von K an der Anlaufstelle) und Leuchtturm-Nutzer-Anteil.
+- **Szenario:** S1 (Grundszenario), synthetische Bevölkerung, Seeds je Punkt fest (Common Random Numbers zwischen den Punkten einer Trajektorie).
+- **Umfang:** r = 20 Trajektorien × 18 Punkte = 360 Läufe; Konvergenz: Rangfolge nach μ\* mit r = 10 gegen r = 20 (Spearman) und Bootstrap-Intervalle für μ\*. Der Anteil des reinen Zufalls wird mit 20 Wiederholungen am Grundpunkt geschätzt und neben μ\* gestellt.
+- **Hysterese-Test** (`kipppunkte_methodik.md`, Abschnitt 2, Variante Puls-Test): Ein Hin- und Rücklauf über den sozialen Faktor ist im Modell nicht möglich, weil jeder Lauf neu startet (kein Zustand wird übergeben). Darum: Ab Stunde 24 fällt der Leuchtturm 6 h aus (Kapazität 0), danach normal. Vergleich mit dem Lauf ohne Puls bei gleichem Seed, für sozialen Faktor 0,5 / 1 / 2 / 3. **Kriterium:** Kehren Schlange und Kritikalität binnen 12 h nach Ende des Pulses auf den Verlauf ohne Puls zurück (Abstand < 10 % bzw. K-Differenz < 0,1), ist das System dort monostabil → „Überlastschwelle“, kein Kipppunkt. Bleibt die Abweichung bis Stunde 72 oder wächst sie mit dem sozialen Faktor, ist das ein Hinweis auf Selbstverstärkung.
+
+---
+
+## Teil 2 – Ergebnisse (Endlauf)
+
+> **Stand: Endlauf 17.12.2026, 22:40–23:20 Uhr (UTC)**, mit dem fertigen Modell nach Nachtrag 11 von Thread C (`abm.py`, `daten/szenario.json`, Grundszenario R0: Warnung nach 3 h, Mobilfunk Berlin mit Aggregaten, Batterieradio 25 %, BBK-Vorsorge 10 %). 56.060 Agenten (synthetische Bevölkerung, 20 Replikate). Gerechnet in einer Cloud-Umgebung mit Kopien dieser Dateien (Python 3.13, numpy/pandas wie `requirements.txt`), damit der Mac frei blieb; auf dem Mac reproduzierbar mit `./validierung/alle_validierung.sh`. Die Vorschau vom frühen Abend (altes Modell) liegt in `_archiv/validierung_vorschau/`; die Aussagen sind gleich geblieben. Alle Modellwerte sind simuliert.
+
+### 2.1 Muster aus fremden Ereignissen (Punkt 4)
+
+![Ampel](../validierung/V1_muster_ampel.png)
+
+| ID | Muster | Ziel | Modell (Mittel ± MC-SE) | Ampel | Bemerkung |
+|---|---|---|---|---|---|
+| M1 | Leuchtturm-Nutzung Berlin 2025 (Kontrolle, kalibriert) | 1 % | 3,3 % ± 0,03 | 🟡 gelb | Selbst am Kalibrierziel rund dreimal so hoch wie Berlin. Tiefer kommt das Modell nicht, weil Infosuche, Akutfälle ohne Netz und Geräte Menschen ohnehin hinführen (C, Nachtrag 6). |
+| M1b | Last je Leuchtturm (Kontrolle) | 3 /h | 5,1 /h | 🟡 gelb | wie M1; Quelle zu prüfen |
+| M2 | Notunterkunft kaum genutzt (Köpenick 2019) | ≤ 0,1 % | 0,013 % | 🟢 grün | bei 2–10 °C und 31 h kühlen Wohnungen kaum aus; eher schwacher Test |
+| M3 | Zuhause verlassen (Texas 2021) | 18 % | 11,3 % ± 0,1 | 🟢 grün | untere Hälfte des grünen Bereichs; seit Nachtrag 11 entscheidet der Haushalt (vorher 14 %) |
+| M4 | Öffentliche Unterkunft fast nie (Texas 2021) | 0,4 % | 0,15 % | 🟢 grün | Schätzung über Belegungsstunden |
+| M5 | Radio: ein Drittel hört erst nach > 2 h (Spanien 2025) | 35,8 % | 35,9 % ± 0,4 | 🟢 grün | stärkster Treffer, nie kalibriert. Mit spanischem Batterieradio-Anteil (50 % statt 25 %) 32,5 %, ebenfalls grün |
+| M6 | Wasser fehlt kaum (Spanien 2025) | 3 % | 0 % | 🟢 grün | **schwacher Test**: in 12 h kann im Modell kein Wasser ausgehen |
+| M7 | Medikamente fehlen kaum (Spanien 2025) | 0,5 % | 0 % | 🟢 grün | **schwacher Test**, wie M6 |
+| M8 | Warnreichweite mit Netz (Warntag 2024) | 95 % | 99,0 % | 🟡 gelb | Wert im grünen Bereich, Quelle vorläufig; Modell eher optimistisch (Warntag ist schon Obergrenze) |
+| M9 | Cell Broadcast führt (Warntag 2024) | Rang 1 | Rang 1 | 🟡 gelb | getroffen, Quelle vorläufig |
+| M10 | Nach 5 h erst die Hälfte informiert (Münsterland 2005) | 50 % | 74,4 % ± 0,2 | 🟡 gelb | **Modell informiert zu schnell** (Sirene, Nachbarn, Autoradio); Quelle zu prüfen |
+
+**Bilanz:** Kein Muster ist rot. Von den neun Out-of-sample-Mustern (M2–M10) sind vier ohne Einschränkung grün (M2–M5), zwei grün, aber schwache Tests (M6, M7), und drei gelb (M8–M10, alle mit vorläufiger oder Zweitquelle). Die Kontrolle am Kalibrierziel (M1/M1b) ist gelb. Die Gelb-Fälle zeigen eine **gemeinsame Richtung**: Das Modell bringt Menschen eher zu schnell an Informationen (M10, M8) und eher zu oft zum Leuchtturm (M1). Beides hängt zusammen, denn wer gewarnt ist, kennt den Leuchtturm.
+
+### 2.2 Morris-Screening (Punkt 5a)
+
+![Morris](../validierung/V2_morris.png)
+
+Grundszenario R0, 18 Faktoren, r = 20 Trajektorien × 19 Läufe + 20 Läufe am Grundpunkt (400 Läufe). Konvergenz: Rangfolge erste Hälfte gegen alle Trajektorien Spearman 0,90–0,99; die ersten zwei bis drei Faktoren sind in den Bootstrap-Intervallen klar vom Rest getrennt.
+
+| Zielgröße (Wert in R0) | wichtigste Annahmen (μ\*, Änderung über den ganzen Bereich) | Zufall (SD) |
+|---|---|---|
+| Versorgungsgrad (0,77) | sozialer Faktor 0,084 · Kapazität Läden 0,081 · Diesel-Dauer 0,053 · Notstrom Läden 0,038 · BBK-Vorsorge 0,036 | 0,004 |
+| ≥ 12 h unversorgt (26 %) | Kapazität Läden 0,087 · BBK-Vorsorge 0,048 · Notstrom Läden 0,040 · Diesel-Dauer 0,037 | 0,003 |
+| Schutzgrad (0,81) | Akutrate 0,005 · Diesel-Dauer 0,004 · BBK-Vorsorge 0,003 · Notstrom Apotheke/Arzt 0,003 | 0,001 |
+| Leuchtturm-Last (K = 0,53) | Kapazität Leuchtturm 1,02 · Warnung ab 0,50 · Rest ≤ 0,06 | 0,04 |
+| Leuchtturm-Nutzer (4,9 %) | Verschiebung Anlaufstelle 0,020 · Warnung ab 0,010 · sozialer Faktor 0,004 | 0,001 |
+
+**Ohne messbare Wirkung** (μ\* nicht größer als der Zufall) bei allen Zielgrößen: Aufstockung nach der Warnung, Wärmeplätze und der Anteil, der die Leuchttürme vorher kennt. Das Lager der Läden wirkt kaum. Das ist ein Befund: In R0 (ohne Kältewelle) ist die Wärmestube nie voll und der Leuchtturm nie am Limit; der Engpass ist der Durchsatz der wenigen Läden mit Strom, nicht ihr Bestand. Bemerkenswert: Schon die kleine Spanne der BBK-Vorsorge (5–20 % der Haushalte) wirkt so stark wie Notstrom oder Diesel.
+
+### 2.3 Sobol-Indizes (Punkt 5b)
+
+![Sobol](../validierung/V3_sobol.png)
+
+Die fünf Faktoren mit dem größten normierten μ\*: Diesel-Dauer, sozialer Faktor, Kapazität Leuchtturm, Kapazität Läden, BBK-Vorsorge. N = 256, 1.792 Läufe. Konvergenz: ST mit halbem N weicht höchstens um 0,1 ab (meist < 0,02).
+
+| Zielgröße | Varianzanteile ST (95-%-Bootstrap) | Wechselwirkung (ST − S1) | Zufall |
+|---|---|---|---|
+| Versorgungsgrad | sozialer Faktor 0,51 (0,43–0,61) · Kapazität Läden 0,39 (0,33–0,47) · BBK 0,06 | klein (≤ 0,02) | 1 % |
+| ≥ 12 h unversorgt | Kapazität Läden 0,78 (0,65–0,90) · BBK 0,19 (0,16–0,22) · Diesel 0,02 | klein | 1 % |
+| Schutzgrad | BBK 0,53 (0,44–0,63) · sozialer Faktor 0,07 · Diesel 0,06 · Läden 0,06 | mittel | 45 % |
+| Leuchtturm-Last | Kapazität Leuchtturm 0,95 (0,82–1,08) | keine | 4 % |
+| Leuchtturm-Nutzer | sozialer Faktor 0,68 · BBK 0,39 · Läden 0,22 · Diesel 0,10 | **groß** (Summe ST ≈ 1,4) | 17 % |
+
+Bei Versorgung und Leuchtturm-Last verhält sich das Modell **fast additiv**: Jede Annahme wirkt weitgehend für sich. Anders beim Leuchtturm-Besuch: Ob Menschen dort hingehen, entsteht aus dem Zusammenspiel von sozialem Einfluss, Vorsorge und der Lage in den Läden (wer im Laden nichts bekommt, geht eher zum Leuchtturm). Beim Schutzgrad ist fast die Hälfte der Streuung Zufall; die Indizes dort sind nur grob.
+
+### 2.4 Hysterese-/Puls-Test (Punkt 5c)
+
+![Puls-Test](../validierung/V4_hysterese.png)
+
+Der Leuchtturm fällt in Stunde 24–30 aus; die Schlange wächst auf 180–235 Personen. **In allen 50 Paaren (5 Stufen × 10 Seeds) ist die Schlange spätestens eine Stunde nach Wiederöffnung wieder auf dem Verlauf ohne Puls**, auch bei sozialem Faktor 3 und halber Kapazität. Bis Stunde 72 bleibt kein Unterschied (≥ 12 h unversorgt: höchstens 0,13 Prozentpunkte). Das System ist am Leuchtturm **monostabil**: Es gibt dort **keinen Kipppunkt im Sinne einer Bifurkation mit Hysterese**, sondern eine **Überlastschwelle**. Das stützt `report/kipppunkte_methodik.md` („Überlastschwelle“ statt „Kipppunkt“) und Cs Befund, dass über den sozialen Faktor keine Schwelle liegt.
+
+### 2.5 Kurzfazit für die Website (Entwurf)
+
+> **Wie gut ist das Modell?** Wir haben vorab festgelegt, welche Muster aus echten Stromausfällen das Modell treffen muss, mit Zielwert und Toleranz, und erst dann gerechnet. Ohne daran angepasst zu sein, trifft es, dass ein Teil der Menschen sein Zuhause verlässt (Texas 2021), dass Notunterkünfte kaum genutzt werden (Köpenick 2019, Texas) und dass ein Drittel der Radiohörenden erst nach mehr als zwei Stunden einschaltet (Spanien 2025). Es liegt aber auch daneben: Es informiert die Menschen schneller als 2005 im Münsterland und schickt selbst nach der Kalibrierung etwa dreimal so viele zum KAT-Leuchtturm wie in Berlin 2025. Kein Muster ist rot.
+>
+> **Was treibt die Ergebnisse?** Eine Sensitivitätsanalyse über 18 gesetzte Annahmen zeigt: Ob Menschen versorgt bleiben, hängt vor allem davon ab, wie viele Läden im Ausfall verkaufen können, wie stark sich Menschen von ihren Nachbarn mitziehen lassen und wie viele Haushalte vorgesorgt haben. Wie voll die Leuchttürme werden, hängt an ihrer Kapazität und am Zeitpunkt der Warnung. Wärmeplätze und die Aufstockung nach der Warnung ändern im Grundszenario nichts.
+>
+> **Gibt es einen Kipppunkt?** Nein. Nach einem künstlichen sechsstündigen Ausfall des Leuchtturms baut sich die Schlange binnen einer Stunde ab. Es gibt eine Überlastschwelle, aber keinen Zustand, aus dem das System nicht von allein zurückkommt.
+>
+> *Alle Modellwerte sind simuliert; die Vergleichswerte stammen aus Befragungen und Berichten zu realen Ereignissen.*
+
+### 2.6 Was daraus fürs Modell folgt (Vorschläge, nicht umgesetzt)
+
+1. **Informationsgeschwindigkeit dämpfen** (M10, M8): Nachbarn- und Sirenenkanal sind wahrscheinlich zu wirksam (`empfang_pro_stunde.nachbarn`, `sirene_verstehen_faktor`). Erst mit geprüfter Münsterland-Quelle ändern.
+2. **Leuchtturm-Grundlast** (M1): Die Nutzung bleibt auch kalibriert bei gut 3 %; prüfen, ob `info_aufwand` und der Weg „Akutfall ohne Netz → Leuchtturm“ zu stark sind.
+3. **Schwache Tests ersetzen** (M6, M7): Für Wasser und Medikamente ein längeres Ereignis mit Daten suchen.
+4. **Sensitivität im Kälte-Szenario (B1/C3) wiederholen**: Wärmeplätze und Aufstockung wirken erst dort (Aufruf mit anderem Basisszenario wäre eine kleine Erweiterung von `faktoren.einstellungen`).
+5. **Sobol-Auswahl unter Kälte**: dann Wärmeplätze und Warnzeit voraussichtlich unter den Top 5.
+
+## Teil 3 – Abweichungen von der Präregistrierung
+
+1. **Leuchtturm-Last** (Sensitivität): Spitze von K nur über Stunden, in denen der Leuchtturm besetzt ist. Grund: Im Rauchtest zeigte sich, dass `abm.py` vor der Besetzung K = Nachfrage / max(Kapazität, 1) rechnet; mit Warnung in Stunde 1 entstanden künstliche Spitzen K ≈ 20. Festgelegt vor den Läufen mit der Bevölkerung.
+2. **Puls-Test**: Zusätzlich zum präregistrierten Einzelvergleich je Seed ein Vergleich der Mittelwerte über die Seeds. Grund: Auch bei gleichem Seed laufen die Zufallszahlen nach dem Puls auseinander. Beide Kriterien stehen in `validierung/hysterese_zusammenfassung.csv`; mit der Bevölkerung kommen beide zum gleichen Ergebnis.
+3. **Sobol-Auswahl**: Präregistriert war „5 wichtigste nach μ\*“ ohne Regel, wie über Zielgrößen zusammengefasst wird. Gewählt: Maximum des je Zielgröße normierten μ\* (ein Faktor zählt, wenn er für irgendeine Zielgröße wichtig ist). Ein erster Versuch mit mittlerem Rang hätte die Ladenkapazität ausgeschlossen, obwohl sie für die Versorgung der wichtigste Faktor ist; er wurde vor Ende abgebrochen.
+4. **Grundszenario**: Thread C baut das Szenario-Set um (neues Grundszenario R0). Die Varianten in `muster.json` sind Abweichungen vom jeweiligen Grundszenario und gelten unverändert für R0; der Endlauf ist auf R0 gerechnet.
+5. **Batterieradio und BBK-Vorsorge (Nachtrag 11 von C)**: `abm.py` setzt den Batterieradio-Anteil jetzt selbst (Regler `batterieradio_anteil`, 25 %); die präregistrierte Änderung der Agententabelle würde überschrieben. Der Faktor ist darum jetzt dieser Regler mit Bereich 15–50 % (Deutschland ca. 22 %, Spanien 50 %). Neu aufgenommen als 18. Faktor: `bbk_anteil` (Status quo 10 %, Spanne 5–20 % laut `szenario.json`), weil er seit Nachtrag 11 eine zentrale gesetzte Annahme ist. Morris dadurch 19 statt 18 Läufe je Trajektorie.
+6. **Muster M5 zusätzlich mit 50 % Batterieradio** (spanischer Wert) gerechnet, nur als Zusatz; gewertet wird die präregistrierte Variante.
+7. **Leuchtturm-Last**: Seit Nachtrag 11 setzt `abm.py` K = 0, solange der Leuchtturm nicht besetzt ist (Befund aus Abweichung 1, an C gemeldet). Die eigene Umgehung in `faktoren.py` bleibt, ändert aber nichts mehr.

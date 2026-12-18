@@ -1,0 +1,83 @@
+von,nach,art,bootstrap_haeufigkeit,in_falten_gewaehlt,im_endnetz
+Mobilfunk,Warnung,Pflicht (von Hand),1.000,5,True
+Ansteckung,Nachfrage_einkaufen,Vorschlag (von Hand),1.000,5,True
+Notstrom,Nachfrage_anlaufstelle,neu (Kandidat),1.000,5,True
+Notstrom,Nachfrage_apotheke_arzt,neu (Kandidat),1.000,5,True
+Notstrom,Nachfrage_tanken,neu (Kandidat),1.000,5,True
+Notstrom,Nachfrage_einkaufen,neu (Kandidat),1.000,5,True
+Vorsorge,Warnung,Pflicht (von Hand),1.000,5,True
+Nachfrage_apotheke_arzt,Laeden_ueberlastet,Vorschlag (von Hand),1.000,5,True
+Nachfrage_tanken,Laeden_ueberlastet,Vorschlag (von Hand),1.000,5,True
+Kaelte,Nachfrage_anlaufstelle,Vorschlag (von Hand),1.000,5,True
+Ansteckung,Nachfrage_apotheke_arzt,Vorschlag (von Hand),1.000,5,True
+Not_zuhause,Nachfrage_apotheke_arzt,Vorschlag (von Hand),1.000,5,True
+Ansteckung,Nachfrage_tanken,Vorschlag (von Hand),1.000,5,True
+Not_zuhause,Nachfrage_tanken,Vorschlag (von Hand),1.000,5,True
+Mobilfunk,Nachfrage_anlaufstelle,neu (Kandidat),1.000,5,True
+Not_zuhause,Nachfrage_einkaufen,Vorschlag (von Hand),1.000,5,True
+Vorsorge,Not_zuhause,Pflicht (von Hand),1.000,5,True
+Laeden_ueberlastet,Versorgung,Pflicht (von Hand),1.000,5,True
+Not_zuhause,Versorgung,Pflicht (von Hand),1.000,5,True
+Notstrom,Laeden_ueberlastet,Pflicht (von Hand),1.000,5,True
+Laeden_ueberlastet,Versorgungsluecke,Pflicht (von Hand),1.000,5,True
+Notstrom,Not_zuhause,Vorschlag (von Hand),1.000,5,True
+Not_zuhause,Versorgungsluecke,Pflicht (von Hand),1.000,5,True
+Ansteckung,Versorgung,neu (Kandidat),0.990,5,True
+Not_zuhause,Nachfrage_anlaufstelle,Vorschlag (von Hand),0.870,0,True
+Ansteckung,Versorgungsluecke,Vorschlag (von Hand),0.860,1,True
+Mobilfunk,Versorgungsluecke,neu (Kandidat),0.140,1,False
+Vorsorge,Nachfrage_anlaufstelle,neu (Kandidat),0.130,3,False
+Nachfrage_apotheke_arzt,Versorgung,neu (Kandidat),0.010,0,False
+Mobilfunk,Versorgung,neu (Kandidat),0.000,0,False
+Wasser,Versorgungsluecke,neu (Kandidat),0.000,0,False
+Ansteckung,Laeden_ueberlastet,neu (Kandidat),0.000,0,False
+Kaelte,Laeden_ueberlastet,neu (Kandidat),0.000,0,False
+Vorsorge,Laeden_ueberlastet,neu (Kandidat),0.000,0,False
+Wasser,Laeden_ueberlastet,neu (Kandidat),0.000,0,False
+Notstrom,Versorgungsluecke,neu (Kandidat),0.000,0,False
+Notstrom,Versorgung,neu (Kandidat),0.000,0,False
+Kaelte,Versorgungsluecke,neu (Kandidat),0.000,0,False
+Wasser,Versorgung,neu (Kandidat),0.000,0,False
+Vorsorge,Versorgungsluecke,neu (Kandidat),0.000,0,False
+Vorsorge,Versorgung,neu (Kandidat),0.000,0,False
+Kaelte,Versorgung,neu (Kandidat),0.000,0,False
+Warnung,Laeden_ueberlastet,neu (Kandidat),0.000,0,False
+Not_zuhause,Laeden_ueberlastet,neu (Kandidat),0.000,0,False
+Warnung,Versorgungsluecke,neu (Kandidat),0.000,0,False
+Warnung,Versorgung,neu (Kandidat),0.000,0,False
+Nachfrage_anlaufstelle,Laeden_ueberlastet,neu (Kandidat),0.000,0,False
+Nachfrage_einkaufen,Versorgungsluecke,neu (Kandidat),0.000,0,False
+Nachfrage_einkaufen,Versorgung,neu (Kandidat),0.000,0,False
+Nachfrage_tanken,Versorgungsluecke,neu (Kandidat),0.000,0,False
+Nachfrage_tanken,Versorgung,neu (Kandidat),0.000,0,False
+Nachfrage_apotheke_arzt,Versorgungsluecke,neu (Kandidat),0.000,0,False
+Mobilfunk,Laeden_ueberlastet,neu (Kandidat),0.000,0,False
+Wasser,Nachfrage_apotheke_arzt,neu (Kandidat),0.000,0,False
+Vorsorge,Nachfrage_apotheke_arzt,neu (Kandidat),0.000,0,False
+Vorsorge,Nachfrage_tanken,neu (Kandidat),0.000,0,False
+Warnung,Nachfrage_tanken,Vorschlag (von Hand),0.000,0,False
+Warnung,Nachfrage_einkaufen,Vorschlag (von Hand),0.000,0,False
+Kaelte,Nachfrage_tanken,Vorschlag (von Hand),0.000,0,False
+Warnung,Nachfrage_apotheke_arzt,Vorschlag (von Hand),0.000,0,False
+Nachfrage_anlaufstelle,Versorgungsluecke,Vorschlag (von Hand),0.000,0,False
+Kaelte,Not_zuhause,Vorschlag (von Hand),0.000,0,False
+Kaelte,Nachfrage_apotheke_arzt,Vorschlag (von Hand),0.000,0,False
+Warnung,Nachfrage_anlaufstelle,Vorschlag (von Hand),0.000,0,False
+Ansteckung,Nachfrage_anlaufstelle,Vorschlag (von Hand),0.000,0,False
+Nachfrage_einkaufen,Laeden_ueberlastet,Vorschlag (von Hand),0.000,0,False
+Wasser,Not_zuhause,Vorschlag (von Hand),0.000,0,False
+Mobilfunk,Not_zuhause,neu (Kandidat),0.000,0,False
+Notstrom,Warnung,neu (Kandidat),0.000,0,False
+Wasser,Warnung,neu (Kandidat),0.000,0,False
+Kaelte,Warnung,neu (Kandidat),0.000,0,False
+Ansteckung,Warnung,neu (Kandidat),0.000,0,False
+Ansteckung,Not_zuhause,neu (Kandidat),0.000,0,False
+Mobilfunk,Nachfrage_einkaufen,neu (Kandidat),0.000,0,False
+Mobilfunk,Nachfrage_tanken,neu (Kandidat),0.000,0,False
+Mobilfunk,Nachfrage_apotheke_arzt,neu (Kandidat),0.000,0,False
+Wasser,Nachfrage_einkaufen,neu (Kandidat),0.000,0,False
+Wasser,Nachfrage_tanken,neu (Kandidat),0.000,0,False
+Kaelte,Nachfrage_einkaufen,Vorschlag (von Hand),0.000,0,False
+Wasser,Nachfrage_anlaufstelle,neu (Kandidat),0.000,0,False
+Vorsorge,Nachfrage_einkaufen,neu (Kandidat),0.000,0,False
+Nachfrage_anlaufstelle,Versorgung,neu (Kandidat),0.000,0,False

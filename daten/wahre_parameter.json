@@ -1,0 +1,149 @@
+{
+  "link": "cloglog",
+  "handeln": {
+    "Intercept": -6.1,
+    "log_stunde": 0.7,
+    "nachbarn": 2.5,
+    "warnkanal_app": 0.6,
+    "warnkanal_sirene": 0.4,
+    "warnkanal_nachbar": 0.5,
+    "warnung_x_beachten": 0.4,
+    "umwelt": 0.5,
+    "bedrohung": 0.2,
+    "bewaeltigung": 0.35,
+    "bedrohung_x_bewaeltigung": 0.15,
+    "furcht_c": 0.2,
+    "vertrauen_behoerden_c": 0.1,
+    "vorrat_tage": -0.25,
+    "kinder": 0.3,
+    "mobil_eingeschraenkt": -0.6,
+    "pflege": -0.3,
+    "strom_geraet": 0.8,
+    "reaktion_informieren": -0.3,
+    "reaktion_abwarten": -0.8,
+    "reaktion_horten": 0.6,
+    "reaktion_verdraengen": -1.0,
+    "slot_2": 0.0,
+    "slot_3": 0.0
+  },
+  "sd_person": 0.8,
+  "sd_person_vignette": 0.3,
+  "game_verschiebung": 0.6,
+  "aktion": {
+    "tanken": {
+      "Intercept": 0.0,
+      "kinder": 0.0,
+      "alter_10": 0.0,
+      "log_stunde": 0.0,
+      "medikamente": 0.0,
+      "heizung_ohne_strom": 0.0,
+      "vertrauen_hilfsorg_c": 0.0,
+      "kosten_c": 0.0
+    },
+    "apotheke_arzt": {
+      "Intercept": -2.5,
+      "auto": 0.0,
+      "kinder": 0.2,
+      "alter_10": 0.3,
+      "log_stunde": 0.0,
+      "medikamente": 1.2,
+      "heizung_ohne_strom": 0.0,
+      "vertrauen_hilfsorg_c": 0.0,
+      "kosten_c": 0.0
+    },
+    "anlaufstelle": {
+      "Intercept": -4.45,
+      "auto": -0.3,
+      "kinder": 0.3,
+      "alter_10": 0.1,
+      "log_stunde": 0.5,
+      "medikamente": 0.4,
+      "heizung_ohne_strom": -1.0,
+      "vertrauen_hilfsorg_c": 0.5,
+      "kosten_c": 0.0
+    },
+    "gebiet_verlassen": {
+      "Intercept": -5.0,
+      "auto": 1.2,
+      "kinder": 0.4,
+      "alter_10": -0.2,
+      "log_stunde": 0.7,
+      "medikamente": 0.0,
+      "heizung_ohne_strom": -0.8,
+      "vertrauen_hilfsorg_c": 0.0,
+      "kosten_c": -0.5
+    }
+  },
+  "verfuegbarkeit": {
+    "tanken": "auto"
+  },
+  "reaktion": {
+    "informieren": {
+      "Intercept": -0.4,
+      "bedrohung": 0.0,
+      "bewaeltigung": -0.3,
+      "bedrohung_x_bewaeltigung": 0.0,
+      "furcht_c": 0.1,
+      "vertrauen_behoerden_c": -0.4,
+      "info_suche_c": 0.6,
+      "vertrauen_medien_c": 0.3,
+      "verantwortung_behoerden_c": 0.0,
+      "warnung": 0.3,
+      "umwelt": 0.0,
+      "nachbarn": 0.0
+    },
+    "abwarten": {
+      "Intercept": 0.5,
+      "bedrohung": -0.9,
+      "bewaeltigung": 0.2,
+      "bedrohung_x_bewaeltigung": 0.0,
+      "furcht_c": -0.2,
+      "vertrauen_behoerden_c": 0.0,
+      "info_suche_c": -0.2,
+      "vertrauen_medien_c": 0.0,
+      "verantwortung_behoerden_c": 0.4,
+      "warnung": -0.6,
+      "umwelt": -0.3,
+      "nachbarn": -0.8
+    },
+    "maladaptiv": {
+      "Intercept": -1.8,
+      "bedrohung": 0.3,
+      "bewaeltigung": -0.9,
+      "bedrohung_x_bewaeltigung": -0.4,
+      "furcht_c": 0.5,
+      "vertrauen_behoerden_c": -0.3,
+      "info_suche_c": 0.0,
+      "vertrauen_medien_c": 0.0,
+      "verantwortung_behoerden_c": 0.0,
+      "warnung": 0.2,
+      "umwelt": 0.3,
+      "nachbarn": 0.6
+    }
+  },
+  "reaktion_detail": {
+    "horten": 0.55
+  },
+  "padm_latent": {
+    "beachten": {
+      "Intercept": 3.5,
+      "vertrauen_behoerden_c": 0.5
+    },
+    "verstehen": {
+      "Intercept": 3.4,
+      "vertrauen_behoerden_c": 0.3
+    }
+  },
+  "messmodell": {
+    "ladungen_3": [
+      1.15,
+      1.0,
+      0.85
+    ],
+    "rauschen_3": 0.6,
+    "rauschen_2": 0.5,
+    "akquieszenz_sd": 0.2,
+    "methodenfaktor_belohn_kosten_sd": 0.3,
+    "verantwortung_rauschen": 0.6
+  }
+}

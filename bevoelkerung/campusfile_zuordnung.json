@@ -1,0 +1,40 @@
+{
+  "_hinweis": "Zuordnung Mikrozensus-Campus-File 2010 (mz2010_cf.dta, FDZ der Statistischen Ämter) -> Seed. Geprüft am 17.12.2026 gegen das Schlüsselverzeichnis CAMPUS-File 2010 (rohdaten/campusfile/schluesselverzeichnis_cf2010.txt) und die Daten selbst (23.374 Personen, 11.461 Privathaushalte, jeder Haushalt vollständig: Zeilen je Haushalt = ef663).",
+  "datei": "mz2010_cf.dta",
+  "variablen": {
+    "land": "ef1",
+    "auswahlbezirk": "ef3s",
+    "haushalt_im_bezirk": "ef4s",
+    "person_im_haushalt": "ef5s",
+    "privathaushalt": "ef31",
+    "haushalt_hauptwohnsitz": "ef660",
+    "alter": "ef44",
+    "geschlecht": "ef46",
+    "familienstand": "ef49",
+    "stellung_zur_bezugsperson": "ef661",
+    "lebensform_nr": "ef27",
+    "stellung_in_lebensform": "ef35",
+    "hochrechnungsfaktor": "ef952"
+  },
+  "_schluessel": {
+    "haushalt_id": "ef1 * 10^8 + ef3s * 100 + ef4s. ef3s/ef4s sind 'systemfrei' neu nummeriert und wiederholen sich zwischen West (ef1=1) und Ost (ef1=11); ohne ef1 fallen 2.403 Haushalte zusammen.",
+    "ef1": "1 = West (u. a. NRW), 11 = Ost (inkl. Berlin)",
+    "ef31": "1 = Privathaushalt, 2 = Gemeinschaftsunterkunft",
+    "ef660": "1, 2 = Haushalt am Hauptwohnsitz; 3, 4 = Haushalt am Nebenwohnsitz; leer = GU",
+    "ef46": "1 männlich, 2 weiblich (= unser Code)",
+    "ef49": "1 ledig, 2 verheiratet, 3 verwitwet, 4 geschieden, 5 eingetragene Lebenspartnerschaft, 6 eingetr. Lebenspartner verstorben oder Partnerschaft aufgehoben",
+    "ef661": "1 Bezugsperson, 2 Ehepartner(in), 3 (Schwieger-)Kind, 4 Enkel, 5 (Schwieger-)Eltern, 6 Großeltern, 7 Geschwister, 8 sonstige Verwandte, 9 nicht verwandt (auch nichteheliche Partner)",
+    "ef27/ef35": "Lebensformenkonzept: Nummer der Lebensform im Haushalt; Stellung 1 Bezugsperson, 2 Ehe-/Lebenspartner(in), 3 lediges Kind",
+    "ef952": "Standardhochrechnungsfaktor Jahr (je Haushalt konstant), dient als Startgewicht der IPU"
+  },
+  "codes": {
+    "_hinweis": "Schlüssel = Code im Campus-File, Wert = unser Code. Familienstand 5/6 bleiben als eigene Codes (der Zensus 2022 weist sie ebenfalls getrennt aus).",
+    "geschlecht": {"1": 1, "2": 2},
+    "familienstand": {"1": 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6}
+  },
+  "auswahl": {
+    "_hinweis": "Nur Westdeutschland als Seed für Privathaushalte (Sankt Augustin liegt in NRW; Haushaltsstrukturen in Ost und West unterscheiden sich). GU-Personen aus ganz Deutschland, weil es nur 267 gibt.",
+    "land_privathaushalte": [1],
+    "haushalt_hauptwohnsitz": [1, 2]
+  }
+}

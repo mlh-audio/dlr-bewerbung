@@ -1,0 +1,41 @@
+mass,effekt,wert
+versorgungsverlust_h,B1,0.0751
+versorgungsverlust_h,B2,-0.6089
+versorgungsverlust_h,B3,3.9212
+versorgungsverlust_h,B4,0.0298
+versorgungsverlust_h,B1 × B2,0.0065
+versorgungsverlust_h,B1 × B3,-0.0136
+versorgungsverlust_h,B1 × B4,-0.0004
+versorgungsverlust_h,B2 × B3,-0.4136
+versorgungsverlust_h,B2 × B4,-0.018
+versorgungsverlust_h,B3 × B4,0.0171
+anteil_luecke_lang,B1,0.0003
+anteil_luecke_lang,B2,0.0049
+anteil_luecke_lang,B3,-0.0027
+anteil_luecke_lang,B4,-0.0002
+anteil_luecke_lang,B1 × B2,-0.0
+anteil_luecke_lang,B1 × B3,0.0001
+anteil_luecke_lang,B1 × B4,-0.0
+anteil_luecke_lang,B2 × B3,-0.0017
+anteil_luecke_lang,B2 × B4,0.0002
+anteil_luecke_lang,B3 × B4,0.0003
+schutzverlust_h,B1,7.9906
+schutzverlust_h,B2,-0.0112
+schutzverlust_h,B3,-0.0563
+schutzverlust_h,B4,-0.0019
+schutzverlust_h,B1 × B2,-0.0047
+schutzverlust_h,B1 × B3,-0.0298
+schutzverlust_h,B1 × B4,-0.0037
+schutzverlust_h,B2 × B3,-0.0075
+schutzverlust_h,B2 × B4,-0.0067
+schutzverlust_h,B3 × B4,-0.0042
+wartestunden_ueberlastet_je_ew,B1,0.1413
+wartestunden_ueberlastet_je_ew,B2,-0.7784
+wartestunden_ueberlastet_je_ew,B3,4.7814
+wartestunden_ueberlastet_je_ew,B4,0.0369
+wartestunden_ueberlastet_je_ew,B1 × B2,0.0059
+wartestunden_ueberlastet_je_ew,B1 × B3,0.0034
+wartestunden_ueberlastet_je_ew,B1 × B4,-0.0002
+wartestunden_ueberlastet_je_ew,B2 × B3,-0.4095
+wartestunden_ueberlastet_je_ew,B2 × B4,-0.0226
+wartestunden_ueberlastet_je_ew,B3 × B4,0.0126

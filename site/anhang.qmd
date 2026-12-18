@@ -1,0 +1,26 @@
+---
+title: "Anhang"
+description: "Annahmen-Register, Codebook und Prüfberichte."
+---
+
+## Annahmen-Register {#annahmen}
+
+Jede Annahme des Modells mit Wert, Begründung, Quelle und Status („geprüft“ oder „zu prüfen“).
+Mit der Suche oben rechts lassen sich einzelne Annahmen finden.
+
+{{< include _teile/annahmen_register.md >}}
+
+## Prüfberichte {#pruefberichte}
+
+Das Modell wurde in mehreren unabhängigen Durchgängen geprüft (Logik, Wirkungsketten, Statistik).
+Die Berichte liegen im Repository unter `report/`:
+
+- Wirkungsketten-Prüfung: [`report/ketten_pruefung.md`](https://github.com/mlh-audio/blackout-72h-resilience/blob/main/report/ketten_pruefung.md)
+- Statistik-Prüfung: [`report/statistik_pruefung.md`](https://github.com/mlh-audio/blackout-72h-resilience/blob/main/report/statistik_pruefung.md)
+- Logik-Review: [`report/review_3_logik.md`](https://github.com/mlh-audio/blackout-72h-resilience/blob/main/report/review_3_logik.md)
+- Methodische Grundlagen des Fragebogens: [`survey/methodik_grundlagen.md`](https://github.com/mlh-audio/blackout-72h-resilience/blob/main/survey/methodik_grundlagen.md)
+
+## Codebook {#codebook}
+
+Alle Variablen mit Antwortformat, Konstrukt und Modellparameter: [Fragebogen-Ansicht](labor/fragebogen.qmd)
+oder als Datei [`survey/codebook.csv`](https://github.com/mlh-audio/blackout-72h-resilience/blob/main/survey/codebook.csv).

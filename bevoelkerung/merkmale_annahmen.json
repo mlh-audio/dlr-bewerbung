@@ -1,0 +1,133 @@
+{
+  "_hinweis": "Quoten und Regeln für die Merkmale, die NICHT im Zensus-Gitter stehen. Gelesen von merkmale.py. Jede Angabe hat 'quelle'. 'eigene Annahme' heißt: nicht belegt, im Modell als Annahme zu behandeln. 'zu prüfen' heißt: Quelle genannt, aber das Original wurde in diesem Thread nicht gelesen. Alle erzeugten Werte sind SIMULIERT.",
+  "stand": "2026-12-17",
+  "auto": {
+    "ziel_anteil_haushalte": 0.78,
+    "grund_anteil_nach_typ": {
+      "einpersonen_unter65": 0.7,
+      "einpersonen_65_79": 0.6,
+      "einpersonen_ab80": 0.35,
+      "paar": 0.92,
+      "alleinerziehend": 0.75,
+      "mehrpersonen_ohne_kernfamilie": 0.8
+    },
+    "gu": 0.0,
+    "quelle": "Zielanteil 78 % der Haushalte mit Pkw: Destatis 2024, übernommen aus report/annahmen_register.md (dort 'belegt (Größenordnung)'; Original https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Einkommen-Konsum-Lebensbedingungen/Ausstattung-Gebrauchsgueter/aktuell.html). Abstufung nach Haushaltstyp und Alter: eigene Annahme, weil ältere Alleinlebende seltener ein Auto haben; die Abstufung wird per Logit-Verschiebung auf den Zielanteil kalibriert."
+  },
+  "kanal_batterieradio": {
+    "ziel_anteil_haushalte": 0.496,
+    "alterssteigung_logit_je_jahr": 0.02,
+    "quelle": "49,6 % besaßen vor dem Ausfall ein Batterieradio: CIS (2025), Estudio nº 3513, Frage P3, Spanien (übernommen aus kontext/empirie_stromausfaelle.md, Abschnitt 1.5). Übertragbarkeit auf Deutschland unsicher; abm.py/Survey nutzen bisher 0,3–0,34 -> offener Punkt. Altersgradient (Ältere häufiger): eigene Annahme, weil Radio in älteren Haushalten verbreiteter ist; auf den Zielanteil kalibriert."
+  },
+  "heizung_ohne_strom": {
+    "regel": "1, wenn Heizungsart 'Einzel-/Mehrraumöfen' mit Holz oder Kohle (Zensus-Zelle); sonst Kamin-/Holzofen als Zusatzheizung mit Wahrscheinlichkeit nach Eigentum",
+    "zusatzofen_eigentuemer": 0.25,
+    "zusatzofen_mieter": 0.05,
+    "quelle": "Heizungsart und Energieträger: Zensus 2022 (Gitter). Zusatzöfen: eigene Annahme. Größenordnung: rund 11,7 Mio. Einzelraumfeuerstätten (Schornsteinfeger-Erhebung 2024, laut report/annahmen_register.md, zu prüfen) bei rund 41 Mio. Haushalten, in Mehrfamilienhäusern (meist Mieter) seltener. Dass Pellet-Einzelöfen Strom brauchen, Holz-Kaminöfen nicht: eigene Annahme, zu prüfen."
+  },
+  "tau_stunden": {
+    "bereich_nach_baujahr": {
+      "Vor1919": [
+        60,
+        90
+      ],
+      "a1919bis1948": [
+        60,
+        90
+      ],
+      "a1949bis1978": [
+        60,
+        100
+      ],
+      "a1979bis1990": [
+        80,
+        120
+      ],
+      "a1991bis2000": [
+        100,
+        130
+      ],
+      "a2001bis2010": [
+        110,
+        140
+      ],
+      "a2011bis2019": [
+        120,
+        150
+      ],
+      "a2020undspaeter": [
+        120,
+        150
+      ]
+    },
+    "quelle": "Spannweite 60–150 h aus daten/szenario.json (temperatur.tau_stunden_min/max, eigene Annahme dort). Zuordnung zu Baujahren: eigene Annahme, weil ältere Gebäude schlechter gedämmt sind (Wärmeschutzverordnung ab 1977, EnEV ab 2002 – Jahreszahlen zu prüfen). Baujahrklasse je Haushalt aus der Gebäudeverteilung der Zensus-Zelle (gebäude-, nicht wohnungsgewichtet)."
+  },
+  "stockwerk": {
+    "eigentuemer_efh_anteil": 0.85,
+    "mieter_gewichte_0_bis_8": [
+      0.2,
+      0.2,
+      0.18,
+      0.14,
+      0.1,
+      0.07,
+      0.05,
+      0.03,
+      0.03
+    ],
+    "quelle": "eigene Annahme, angelehnt an 01_survey_simulieren.py (45 % Ein-/Zweifamilienhaus, sonst 0–8). Eigentum als Hinweis auf Ein-/Zweifamilienhaus; die Eigentümerquote je Zelle stammt aus dem Zensus 2022. Besser: Zensus-Tabelle 'Gebäude nach Gebäudetyp/Größe' (nicht geladen)."
+  },
+  "medikamente": {
+    "erwachsene": "p = min(0,6; 0,15 + 0,009 · (Alter − 18))",
+    "kinder": 0.05,
+    "gu_ab65": 0.9,
+    "quelle": "Formel für Erwachsene aus 01_survey_simulieren.py (eigene Annahme des Projekts, im Register 'plausibel'). Kinder und GU-Bewohner ab 65 (meist Pflegeheim): eigene Annahme. Amtliche Quelle (z. B. GEDA/RKI) zu prüfen."
+  },
+  "medikamente_vorrat": {
+    "regel": "bei medikamente = 1: latente Tage ~ Gamma(Form 2, Skala 4), auf 0–60 begrenzt, dann Klassenmitte: < 3 Tage -> 1,5; 3–6 Tage -> 4,5; >= 7 Tage -> 10. Sonst 0.",
+    "gamma_form": 2,
+    "gamma_skala": 4,
+    "max_tage": 60,
+    "grenzen_tage": [
+      3,
+      7
+    ],
+    "klassenmitten": [
+      1.5,
+      4.5,
+      10.0
+    ],
+    "quelle": "wie 01_survey_simulieren.py seit Nachtrag 10c (Fragebogen VO04 in Tagesklassen, Methodik-Thread; Klassenmitten 1,5/4,5/10). Gamma-Verteilung der latenten Tage: eigene Annahme des Projekts (wie abm.py-Rückfallregel)."
+  },
+  "mobil_eingeschraenkt": {
+    "erwachsene": "p = min(0,4; 0,02 + 0,006 · max(Alter − 50; 0))",
+    "kinder": 0.01,
+    "gu_ab65": 0.6,
+    "quelle": "Formel aus 01_survey_simulieren.py (eigene Annahme); Kinder und GU: eigene Annahme"
+  },
+  "strom_geraet": {
+    "erwachsene": "p = min(0,05; 0,005 + 0,0005 · (Alter − 18))",
+    "kinder": 0.002,
+    "quelle": "Formel aus 01_survey_simulieren.py (eigene Annahme); Kinder: eigene Annahme"
+  },
+  "gu_vorrat_tage": {
+    "wert": 3.0,
+    "quelle": "eigene Annahme: Einrichtungen (Pflegeheim, Wohnheim) halten einen Grundvorrat; Wert zu prüfen (Heimaufsicht/Rahmenempfehlungen)."
+  },
+  "hot_deck": {
+    "regel": "Alle übrigen Survey-Merkmale (PMT-/PADM-Skalen, Vertrauen, Warnkanäle außer Batterieradio, Informationsquellen, Bus, Pflege von Angehörigen, Vorräte, Wasser, Bargeld, Vorsorge-Ausstattung) werden je erwachsener Person von einem 'Spender' aus daten/personen_skalen.csv (800 SIMULIERTE Befragte aus 01/02) übernommen. Spender werden zufällig in derselben Schicht gezogen: Altersklasse (18–29, 30–49, 50–64, 65–79, 80+) × Kinder im Haushalt × Auto. Leere Schicht -> nur Altersklasse. Haushaltsmerkmale (Vorrat, Wasser, Bargeld, Vorsorge-Ausstattung, Stockwerk) kommen vom Spender der Haushaltsvertretung und gelten für alle Mitglieder. Kinder (< 18) übernehmen alle Verhaltensmerkmale der Haushaltsvertretung (sie entscheiden im ABM nicht selbst).",
+    "quelle": "Methode: Hot-Deck-Imputation / statistisches Matching (Standardverfahren, z. B. D'Orazio, Di Zio & Scanu 2006 – zu prüfen). Die Spenderdaten selbst sind simuliert."
+  },
+  "medikamente_kuehl": {
+    "anteil_bei_medikamenten": 0.15,
+    "quelle": "wie 01_survey_simulieren.py (medikamente_kuehl = medikamente · Bernoulli(0,15), z. B. Insulin); eigene Annahme des Projekts"
+  },
+  "kanal_autoradio": {
+    "anteil_mit_auto": 0.9,
+    "quelle": "wie 01_survey_simulieren.py (WK01_08, eigene Annahme 90 % der Autos mit Radio, ohne Auto 0); hier je Haushalt gezogen"
+  },
+  "haushalt_wasser_liter": {
+    "regel": "haushalt = Haushaltsgröße der Synthese; wasser_liter = wasser_tage · 2 · haushalt",
+    "quelle": "Formel wie 01_survey_simulieren.py (VO01); 2 l je Person und Tag = Annahme des Projekts"
+  }
+}

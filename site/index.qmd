@@ -1,0 +1,131 @@
+---
+title: "Blackout 72 h"
+pagetitle: "Blackout 72 h – Bevölkerungsverhalten bei einem großflächigen Stromausfall"
+description: "Interaktives Paper: von der Befragung über Statistik und agentenbasiertes Modell bis zu Kipppunkten und Szenarien. Alle Daten simuliert."
+page-layout: full
+body-classes: startseite
+toc: false
+title-block-banner: false
+include-after-body:
+  - text: |
+      <script src="./js/vendor/d3.min.js"></script>
+      <script src="./js/vendor/plot.umd.min.js"></script>
+      <script src="./js/hilfen.js"></script>
+      <script src="./js/start.js"></script>
+      <script src="js/stadt.js"></script>
+---
+
+```{=html}
+<section class="held" aria-labelledby="held-titel">
+  <canvas class="stadt" aria-hidden="true"></canvas>
+  <div class="held-inhalt">
+    <span class="hinweis-simuliert">● Alle Daten simuliert · Demonstrationsmodell</span>
+    <h1 id="held-titel">72 Stunden ohne Strom.<br>Was tun die Menschen – und wann reicht die Versorgung nicht mehr?</h1>
+    <p class="unterzeile">Ein interaktives Paper über Bevölkerungsverhalten im Blackout: von der Befragung und
+    einem Serious Game über Statistik und ein agentenbasiertes Modell bis zu Kipppunkten,
+    Szenarien und einem Lagebild für den Krisenstab – am Beispiel Sankt Augustin.</p>
+    <div class="knoepfe">
+      <a class="btn btn-lg btn-akzent" href="tour.html">Geführte Tour starten · 10 min</a>
+      <a class="btn btn-lg btn-hell" href="paper.html">Paper lesen</a>
+      <a class="btn btn-lg btn-hell" href="labor/index.html">Selbst ausprobieren</a>
+    </div>
+  </div>
+</section>
+```
+
+::: {.kennzahlen}
+::: {.kennzahl}
+::: {.wert}
+{{< var kap.S1.ohne12h >}}
+:::
+::: {.titel}
+mindestens 12 h unversorgt
+:::
+::: {.erklaerung}
+Anteil der Haushalte im Grundszenario S1, die irgendwann mindestens 12 Stunden ohne Lebensmittel oder Wasser sind.
+:::
+:::
+::: {.kennzahl}
+::: {.wert .klein}
+{{< var szen.S1.luecke >}} → {{< var szen.S7.luecke >}}
+:::
+::: {.titel}
+Versorgungslücke S1 → S7
+:::
+::: {.erklaerung}
+Fläche unter der Resilienzkurve (Versorgungsgrad). S7: alle Haushalte nach BBK-Ratgeber vorbereitet.
+:::
+:::
+::: {.kennzahl}
+::: {.wert}
+{{< var szen.S1.gewarnt24 >}}
+:::
+::: {.titel}
+nach 24 h gewarnt
+:::
+::: {.erklaerung}
+Sirene, Radio (nur mit Batterie), App (nur mit Mast und Akku), Nachbarn, Lautsprecherwagen.
+:::
+:::
+::: {.kennzahl}
+::: {.wert}
+{{< var recovery.treffer >}} / {{< var recovery.gesamt >}}
+:::
+::: {.titel}
+Parameter wiedergefunden
+:::
+::: {.erklaerung}
+Wahre Parameter der Simulation im 95-%-Intervall der Schätzung (Verifikation, keine Validierung).
+:::
+:::
+:::
+
+## Die Kette in neun Schritten {#kette}
+
+Jeder Schritt baut auf dem vorigen auf. Ein Klick führt zum passenden Abschnitt im Paper.
+
+```{=html}
+<ol class="kette" aria-label="Forschungskette von der Erhebung bis zum Lagebild">
+  <li class="phase-erheben"><a href="paper.html#fragebogen"><span class="nr"></span><span class="was">Befragung</span><span class="wie">PMT- und PADM-Skalen, faktorielle Vignetten</span></a></li>
+  <li class="phase-erheben"><a href="paper.html#serious-game"><span class="nr"></span><span class="was">Serious Game</span><span class="wie">Entscheidungen Stunde für Stunde</span></a></li>
+  <li class="phase-auswerten"><a href="paper.html#messmodell"><span class="nr"></span><span class="was">Messmodell</span><span class="wie">CFA, ω, HTMT, Invarianz</span></a></li>
+  <li class="phase-auswerten"><a href="paper.html#hazardmodell"><span class="nr"></span><span class="was">Entscheidungsmodell</span><span class="wie">Hazard (cloglog), Ziel- und Reaktions-MNL</span></a></li>
+  <li class="phase-modellieren"><a href="paper.html#abm"><span class="nr"></span><span class="was">Agentenmodell</span><span class="wie">Warnkette, Bewertung, Handeln, Kapazitäten</span></a></li>
+  <li class="phase-modellieren"><a href="paper.html#raum"><span class="nr"></span><span class="was">Sankt Augustin</span><span class="wie">Zensus-Gitter, OSM, Straßennetz</span></a></li>
+  <li class="phase-folgern"><a href="paper.html#szenarien"><span class="nr"></span><span class="was">Szenarien S1–S8</span><span class="wie">Kälte, Mobilfunk, Herdeneffekt, Vorsorge</span></a></li>
+  <li class="phase-folgern"><a href="paper.html#kipppunkte"><span class="nr"></span><span class="was">Kipppunkte</span><span class="wie">mit Bootstrap-Unsicherheit</span></a></li>
+  <li class="phase-folgern"><a href="paper.html#lagebild"><span class="nr"></span><span class="was">Lagebild</span><span class="wie">Bayes-Update und Bayes-Netz</span></a></li>
+</ol>
+```
+
+## Wie lange reicht die Versorgung? {#szenarien-ueberblick}
+
+Anteil der Haushalte, die noch Lebensmittel und Wasser haben – im Grundszenario (gelb) und in einem Szenario Ihrer Wahl (blau). Graue Bänder: Nächte.
+
+```{=html}
+<div id="grafik-start-wahl" class="b72-steuerung"></div>
+<div id="grafik-start" class="grafik" data-basis="." aria-label="Resilienzkurven: Versorgungsgrad über 72 Stunden"></div>
+```
+
+<p class="small text-muted">Stand der Ergebnisse: {{< var stand >}}. Alle Werte stammen aus simulierten Daten.
+[Was S1–S8 bedeuten](labor/szenarien.qmd) · [Daten als CSV](daten/verlauf_szenarien.csv)</p>
+
+## Drei Wege durch das Projekt
+
+::: {.kacheln}
+<a class="kachel" href="tour.html">
+<img src="bilder/ergebnisse/13_resilienzkurve.png" alt="">
+<div class="kachel-text"><div class="kachel-titel">Geführte Tour</div>
+<div class="kachel-info">Die ganze Kette vom Netzausfall bis zur Versorgungslücke, Schritt für Schritt beim Scrollen.</div>
+<div class="kachel-meta">10 Minuten</div></div></a>
+<a class="kachel" href="paper.html">
+<img src="bilder/pmt_padm_kette.png" alt="">
+<div class="kachel-text"><div class="kachel-titel">Interaktives Paper</div>
+<div class="kachel-info">Einleitung, Theorie, Methode, Statistik, Ergebnisse, Diskussion und Grenzen nach APA 7 – mit eingebauten Experimenten.</div>
+<div class="kachel-meta">30–45 Minuten</div></div></a>
+<a class="kachel" href="labor/index.html">
+<img src="bilder/spiel/g_kaeltewelle.png" alt="">
+<div class="kachel-text"><div class="kachel-titel">Labor</div>
+<div class="kachel-info">Simulation im Browser, Karte von Sankt Augustin, Szenarien, Lagebild, Fragebogen und Serious Game.</div>
+<div class="kachel-meta">so lange Sie mögen</div></div></a>
+:::

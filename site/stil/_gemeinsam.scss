@@ -1,0 +1,188 @@
+// Gemeinsame Regeln für hell und dunkel. Farben kommen aus den Variablen der beiden Themes.
+// Keine Fremd-Schriften: nur Systemschriften, damit beim Aufruf nichts an Dritte geht.
+
+// ---------- Typografie ----------
+body { font-feature-settings: "kern", "liga", "tnum"; }
+.paper-text main p, .paper-text main li { font-family: $font-family-serif; font-size: 1.07rem; line-height: 1.7; }
+h1, h2, h3, h4, .navbar, .sidebar, .quarto-title-meta { font-family: $font-family-sans-serif; letter-spacing: -0.01em; }
+h2 { margin-top: 2.6rem; padding-bottom: .3rem; border-bottom: 1px solid $rand; }
+.zahl { font-variant-numeric: tabular-nums; }
+
+// ---------- Hinweis „simuliert“ ----------
+.hinweis-simuliert {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: .85rem; font-weight: 600; letter-spacing: .02em;
+  padding: .25rem .7rem; border-radius: 999px;
+  background: rgba($akzent, .15); color: $akzent-text; border: 1px solid rgba($akzent, .5);
+}
+
+// ---------- Startseite: Held ----------
+.held {
+  position: relative; overflow: hidden; color: #f4f1ea;
+  background: radial-gradient(ellipse at 70% 20%, #1d3557 0%, $nacht 60%);
+  border-radius: 14px; padding: 3.2rem 2.2rem 2.6rem; margin: 1rem 0 2.5rem;
+  canvas.stadt { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .9; }
+  .held-inhalt { position: relative; max-width: 46rem; }
+  h1 { color: #fff; font-size: clamp(2rem, 4.5vw, 3.3rem); line-height: 1.08; margin: .8rem 0 1rem; border: 0; }
+  .unterzeile { font-size: 1.2rem; color: #d7dce4; max-width: 38rem; }
+  .knoepfe { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.8rem; }
+  .knoepfe a { text-decoration: none; }
+  .hinweis-simuliert { background: rgba(242,169,0,.18); color: #ffd36b; border-color: rgba(242,169,0,.6); }
+}
+.btn-akzent { background: $akzent; color: #1a1a1a !important; border: 0; font-weight: 600; }
+.btn-akzent:hover { background: lighten($akzent, 8%); }
+.btn-hell { background: rgba(255,255,255,.1); color: #fff !important; border: 1px solid rgba(255,255,255,.35); }
+.btn-hell:hover { background: rgba(255,255,255,.2); }
+
+// ---------- Kennzahlen ----------
+.kennzahlen { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+.kennzahl {
+  border: 1px solid $rand; border-radius: 12px; padding: 1rem 1.1rem; background: $flaeche;
+  .wert { font-size: 2rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .titel { font-weight: 600; margin-top: .2rem; }
+  .erklaerung { font-size: .88rem; color: $text-leise; margin-top: .25rem; }
+}
+
+// ---------- Die Kette (Startseite) ----------
+ol.kette { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: .6rem;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); counter-reset: k; }
+ol.kette li { counter-increment: k; }
+ol.kette a {
+  display: block; height: 100%; text-decoration: none; color: inherit;
+  border: 1px solid $rand; border-left: 4px solid $versorgt; border-radius: 10px; padding: .7rem .8rem; background: $flaeche;
+  transition: transform .15s ease, border-color .15s ease;
+  &:hover, &:focus-visible { transform: translateY(-2px); border-left-color: $akzent; }
+  .nr::before { content: counter(k); font-weight: 700; color: $akzent-text; margin-right: .4rem; }
+  .was { font-weight: 650; }
+  .wie { display: block; font-size: .82rem; color: $text-leise; margin-top: .2rem; }
+}
+ol.kette li.phase-erheben a { border-left-color: #7c6fd6; }
+ol.kette li.phase-auswerten a { border-left-color: #2b8a8a; }
+ol.kette li.phase-modellieren a { border-left-color: $versorgt; }
+ol.kette li.phase-folgern a { border-left-color: $kritisch; }
+
+// ---------- Karten (Labor) ----------
+.kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.1rem; margin: 1.5rem 0; }
+.kachel {
+  display: flex; flex-direction: column; border: 1px solid $rand; border-radius: 12px; overflow: hidden;
+  background: $flaeche; text-decoration: none !important; color: inherit !important;
+  transition: box-shadow .15s ease, transform .15s ease;
+  &:hover, &:focus-visible { box-shadow: 0 6px 24px rgba(0,0,0,.12); transform: translateY(-2px); }
+  img { width: 100%; height: 10rem; object-fit: cover; object-position: top; border-bottom: 1px solid $rand; margin: 0; }
+  .kachel-text { padding: .9rem 1rem 1rem; }
+  .kachel-titel { font-weight: 700; font-size: 1.08rem; }
+  .kachel-info { font-size: .9rem; color: $text-leise; margin-top: .3rem; }
+  .kachel-meta { font-size: .78rem; color: $text-leise; margin-top: .6rem; text-transform: uppercase; letter-spacing: .04em; }
+}
+
+// ---------- Eingebettete Apps ----------
+.app-rahmen {
+  border: 1px solid $rand; border-radius: 12px; overflow: hidden; background: $flaeche; margin: 1.2rem 0 .4rem;
+  iframe { display: block; width: 100%; border: 0; }
+  .app-leiste { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+    padding: .5rem .9rem; font-size: .88rem; border-bottom: 1px solid $rand; background: rgba($versorgt, .06); }
+}
+.app-laden { display: grid; place-items: center; min-height: 18rem; text-align: center; padding: 2rem;
+  background: repeating-linear-gradient(45deg, rgba($versorgt,.04) 0 12px, transparent 12px 24px); }
+
+// ---------- Selbst-ausprobieren-Kasten im Paper ----------
+.ausprobieren {
+  border: 1px solid rgba($akzent, .55); border-left: 5px solid $akzent; border-radius: 10px;
+  padding: 1rem 1.2rem; margin: 1.6rem 0; background: rgba($akzent, .07);
+  .ausprobieren-titel { font-weight: 700; margin-bottom: .3rem; }
+  .ausprobieren-titel::before { content: "▶ "; color: $akzent-text; }
+}
+.platzhalter {
+  border: 1px dashed $text-leise; border-radius: 10px; padding: .8rem 1rem; margin: 1rem 0;
+  color: $text-leise; font-size: .92rem;
+  &::before { content: "Wird nach dem finalen Modelllauf gefüllt · "; font-weight: 700; }
+}
+
+// ---------- APA-Abbildungen ----------
+.apa-abb { margin: 2rem 0; }
+.apa-abb .abb-nr { font-weight: 700; }
+.apa-abb .abb-titel { font-style: italic; display: block; margin-bottom: .5rem; }
+.apa-abb .abb-notiz { font-size: .9rem; color: $text-leise; margin-top: .4rem; }
+.apa-abb .abb-links { font-size: .82rem; margin-top: .25rem; }
+
+// ---------- Geführte Tour (eigene Scroll-Erzählung, ohne Fremdbibliothek) ----------
+.tour { display: grid; grid-template-columns: minmax(16rem, 2fr) 3fr; gap: 2.5rem; position: relative; }
+.tour-grafik { position: sticky; top: 5rem; height: calc(100vh - 7rem); display: grid; place-items: center; }
+.tour-grafik figure {
+  grid-area: 1 / 1; margin: 0; width: 100%; opacity: 0; transform: scale(.985);
+  transition: opacity .5s ease, transform .5s ease; pointer-events: none;
+  &.aktiv { opacity: 1; transform: none; pointer-events: auto; }
+  img, iframe { width: 100%; max-height: calc(100vh - 11rem); object-fit: contain; border-radius: 10px; border: 1px solid $rand; background: #fff; }
+  iframe { height: calc(100vh - 11rem); }
+  figcaption { font-size: .85rem; color: $text-leise; margin-top: .5rem; }
+}
+.tour-text { order: -1; }
+.tour-schritt {
+  min-height: 85vh; display: flex; flex-direction: column; justify-content: center;
+  .karte-text { background: $flaeche; border: 1px solid $rand; border-radius: 12px; padding: 1.2rem 1.3rem; box-shadow: 0 4px 18px rgba(0,0,0,.06);
+    transition: border-color .3s ease; }
+  &.aktiv .karte-text { border-color: $akzent; }
+  .stufe { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: $akzent-text; font-weight: 700; }
+  h3 { margin-top: .3rem; }
+  .mehr { font-size: .88rem; }
+}
+.tour-fortschritt { position: fixed; left: 0; top: 0; height: 3px; background: $akzent; width: 0; z-index: 2000; transition: width .1s linear; }
+@media (max-width: 900px) {
+  .tour { grid-template-columns: 1fr; }
+  .tour-grafik { top: 3.6rem; height: 48vh; z-index: 1; background: $body-bg; padding: .3rem 0; }
+  .tour-grafik figure img, .tour-grafik figure iframe { max-height: 44vh; height: auto; }
+  .tour-grafik figure iframe { height: 44vh; }
+  .tour-text { order: 0; position: relative; z-index: 2; }
+  .tour-schritt { min-height: 70vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour { display: block; }
+  .tour-grafik { display: none; }
+  .tour-schritt { min-height: 0; margin: 2rem 0; }
+  .tour-schritt .grafik-statisch { display: block !important; }
+  .tour-grafik figure, ol.kette a, .kachel { transition: none; }
+}
+.tour-schritt .grafik-statisch { display: none; margin-top: 1rem; img { width: 100%; border-radius: 8px; } }
+
+// ---------- Fragebogen-Ansicht ----------
+.fb-schalter { position: sticky; top: 4.2rem; z-index: 5; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;
+  padding: .6rem .9rem; border: 1px solid $rand; border-radius: 10px; background: $body-bg; margin: 1rem 0; }
+.fb-block { margin: 2rem 0; }
+.fb-item { border: 1px solid $rand; border-radius: 10px; padding: .8rem 1rem; margin: .7rem 0; background: $flaeche; }
+.fb-kennung { font-family: $font-family-monospace; font-size: .8rem; color: $text-leise; }
+.fb-frage { font-weight: 600; margin: .15rem 0 .35rem; }
+.fb-antwort { font-size: .9rem; color: $text-leise; }
+.fb-theorie { display: none; margin-top: .6rem; padding-top: .55rem; border-top: 1px dashed $rand; font-size: .87rem;
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .15rem .8rem; margin: 0; }
+  dt { font-weight: 600; color: $text-leise; } dd { margin: 0; }
+}
+.theorie-an .fb-theorie { display: block; }
+.fb-marke { display: inline-block; font-size: .72rem; font-weight: 700; padding: .05rem .45rem; border-radius: 999px; margin-left: .4rem;
+  background: rgba($versorgt, .14); color: $versorgt-text; vertical-align: middle; }
+
+// ---------- Galerie ----------
+.galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .8rem;
+  figure { margin: 0; } img { width: 100%; border-radius: 8px; border: 1px solid $rand; }
+  figcaption { font-size: .85rem; color: $text-leise; margin-top: .3rem; } }
+
+// ---------- Sonstiges ----------
+:focus-visible { outline: 3px solid $akzent; outline-offset: 2px; }
+.ojs-in-a-box-waiting-for-module-import { min-height: 2rem; }
+.bild-umrandet img { border: 1px solid $rand; border-radius: 8px; }
+
+// ---------- Bedienelemente der Grafiken ----------
+.b72-steuerung { display: flex; flex-wrap: wrap; gap: .8rem 2rem; align-items: flex-start; margin: 1rem 0; }
+fieldset.b72-radio { border: 0; padding: 0; margin: 0 0 .6rem;
+  legend { font-size: .85rem; font-weight: 700; color: $text-leise; margin-bottom: .3rem; float: none; width: auto; }
+  label { display: inline-flex; align-items: center; gap: .3rem; margin: 0 1rem .3rem 0; font-size: .95rem; cursor: pointer; } }
+.b72-regler { display: grid; grid-template-columns: 11rem minmax(8rem, 16rem) 6rem; align-items: center; gap: .6rem; margin: .3rem 0;
+  label { font-weight: 600; font-size: .95rem; } output { font-variant-numeric: tabular-nums; color: $text-leise; }
+  input[type=range] { accent-color: $akzent; } }
+@media (max-width: 600px) { .b72-regler { grid-template-columns: 1fr; gap: .1rem; } }
+.grafik { margin: 1rem 0; min-height: 3rem; svg { max-width: 100%; height: auto; overflow: visible; } }
+
+// ---------- Startseite: Feinschliff ----------
+.startseite #title-block-header { display: none; }
+.btn-hell { backdrop-filter: blur(3px); background: rgba(15,27,45,.55); }
+.kennzahl .wert.klein { font-size: 1.55rem; }
+@media (min-width: 992px) { ol.kette { grid-template-columns: repeat(3, 1fr); } }

@@ -1,0 +1,1001 @@
+seed,replikat,tabelle,rolle,ebene,srmse
+Campus-File,1,Alter 10er,gefittet,Stadt,0.02190830235660471
+Campus-File,1,Alter 10er,gefittet,Zone,0.05676541143808606
+Campus-File,1,Alter 10er,gefittet,Zelle,0.409400832914866
+Campus-File,1,Haushaltsgröße,gefittet,Stadt,0.03836302113947402
+Campus-File,1,Haushaltsgröße,gefittet,Zone,0.0932131664224104
+Campus-File,1,Haushaltsgröße,gefittet,Zelle,0.7795016000229174
+Campus-File,1,Haushaltstyp,gefittet,Stadt,0.03866020431956534
+Campus-File,1,Haushaltstyp,gefittet,Zone,0.08067449435994486
+Campus-File,1,Haushaltstyp,gefittet,Zelle,0.8061172478075276
+Campus-File,1,Seniorenstatus,gefittet,Stadt,0.010657022815935628
+Campus-File,1,Seniorenstatus,gefittet,Zone,0.02722200295754867
+Campus-File,1,Seniorenstatus,gefittet,Zelle,0.34960806008567163
+Campus-File,1,Alter 5 Klassen,zurückgehalten,Stadt,0.020214968352043998
+Campus-File,1,Alter 5 Klassen,zurückgehalten,Zone,0.05653518794593175
+Campus-File,1,Alter 5 Klassen,zurückgehalten,Zelle,0.4217276385769397
+Campus-File,1,Familienstand,zurückgehalten,Stadt,0.08822345820069041
+Campus-File,1,Familienstand,zurückgehalten,Zone,0.12454040589923955
+Campus-File,1,Familienstand,zurückgehalten,Zelle,0.5504907295947803
+Campus-File,1,Lebensform,zurückgehalten,Stadt,0.049420455340805344
+Campus-File,1,Lebensform,zurückgehalten,Zone,0.10886514754050454
+Campus-File,1,Lebensform,zurückgehalten,Zelle,0.9221527574008961
+Campus-File,1,Durchschnittsalter,zurückgehalten,Zelle,0.19250067302205423
+Campus-File,1,Anteil ab 65,zurückgehalten,Zelle,0.5485460476215919
+Campus-File,1,Anteil unter 18,zurückgehalten,Zelle,0.45289124622812116
+Campus-File,1,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.37986859848177884
+Campus-File,2,Alter 10er,gefittet,Stadt,0.01857291279971646
+Campus-File,2,Alter 10er,gefittet,Zone,0.05707936029433913
+Campus-File,2,Alter 10er,gefittet,Zelle,0.40800037529244654
+Campus-File,2,Haushaltsgröße,gefittet,Stadt,0.03008881657207225
+Campus-File,2,Haushaltsgröße,gefittet,Zone,0.07262136799707926
+Campus-File,2,Haushaltsgröße,gefittet,Zelle,0.7680287511854526
+Campus-File,2,Haushaltstyp,gefittet,Stadt,0.03325114964160927
+Campus-File,2,Haushaltstyp,gefittet,Zone,0.06269671546033917
+Campus-File,2,Haushaltstyp,gefittet,Zelle,0.7986329121511607
+Campus-File,2,Seniorenstatus,gefittet,Stadt,0.007906419808754221
+Campus-File,2,Seniorenstatus,gefittet,Zone,0.03311976352758265
+Campus-File,2,Seniorenstatus,gefittet,Zelle,0.355309819393973
+Campus-File,2,Alter 5 Klassen,zurückgehalten,Stadt,0.024274111338815397
+Campus-File,2,Alter 5 Klassen,zurückgehalten,Zone,0.05981845711000912
+Campus-File,2,Alter 5 Klassen,zurückgehalten,Zelle,0.4173779723901946
+Campus-File,2,Familienstand,zurückgehalten,Stadt,0.08548513764564827
+Campus-File,2,Familienstand,zurückgehalten,Zone,0.12045573465568617
+Campus-File,2,Familienstand,zurückgehalten,Zelle,0.5587360765421967
+Campus-File,2,Lebensform,zurückgehalten,Stadt,0.048484776546461064
+Campus-File,2,Lebensform,zurückgehalten,Zone,0.099090151873185
+Campus-File,2,Lebensform,zurückgehalten,Zelle,0.91106032457127
+Campus-File,2,Durchschnittsalter,zurückgehalten,Zelle,0.19288946125598544
+Campus-File,2,Anteil ab 65,zurückgehalten,Zelle,0.5170106108140184
+Campus-File,2,Anteil unter 18,zurückgehalten,Zelle,0.4397013627107202
+Campus-File,2,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.374536903726847
+Campus-File,3,Alter 10er,gefittet,Stadt,0.018711873854575622
+Campus-File,3,Alter 10er,gefittet,Zone,0.05862782322708059
+Campus-File,3,Alter 10er,gefittet,Zelle,0.4050151252357366
+Campus-File,3,Haushaltsgröße,gefittet,Stadt,0.03634089746929392
+Campus-File,3,Haushaltsgröße,gefittet,Zone,0.08390521069755039
+Campus-File,3,Haushaltsgröße,gefittet,Zelle,0.7623653614790293
+Campus-File,3,Haushaltstyp,gefittet,Stadt,0.033956041966317185
+Campus-File,3,Haushaltstyp,gefittet,Zone,0.07001082839736698
+Campus-File,3,Haushaltstyp,gefittet,Zelle,0.7982880019905223
+Campus-File,3,Seniorenstatus,gefittet,Stadt,0.016473427403158904
+Campus-File,3,Seniorenstatus,gefittet,Zone,0.029077373543689708
+Campus-File,3,Seniorenstatus,gefittet,Zelle,0.3602681122111641
+Campus-File,3,Alter 5 Klassen,zurückgehalten,Stadt,0.021420900985981508
+Campus-File,3,Alter 5 Klassen,zurückgehalten,Zone,0.054852667613254996
+Campus-File,3,Alter 5 Klassen,zurückgehalten,Zelle,0.4158251589974792
+Campus-File,3,Familienstand,zurückgehalten,Stadt,0.08943557387073929
+Campus-File,3,Familienstand,zurückgehalten,Zone,0.1285356355876807
+Campus-File,3,Familienstand,zurückgehalten,Zelle,0.5529715956924476
+Campus-File,3,Lebensform,zurückgehalten,Stadt,0.05228502826350965
+Campus-File,3,Lebensform,zurückgehalten,Zone,0.10402819177006692
+Campus-File,3,Lebensform,zurückgehalten,Zelle,0.9115171126546399
+Campus-File,3,Durchschnittsalter,zurückgehalten,Zelle,0.2000640444842261
+Campus-File,3,Anteil ab 65,zurückgehalten,Zelle,0.5423808835589102
+Campus-File,3,Anteil unter 18,zurückgehalten,Zelle,0.4538382538407379
+Campus-File,3,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.37798122936692136
+Campus-File,4,Alter 10er,gefittet,Stadt,0.020021451627225354
+Campus-File,4,Alter 10er,gefittet,Zone,0.05671847468483382
+Campus-File,4,Alter 10er,gefittet,Zelle,0.4095140093147651
+Campus-File,4,Haushaltsgröße,gefittet,Stadt,0.034749275173472004
+Campus-File,4,Haushaltsgröße,gefittet,Zone,0.07199399175261408
+Campus-File,4,Haushaltsgröße,gefittet,Zelle,0.7629310880010102
+Campus-File,4,Haushaltstyp,gefittet,Stadt,0.0330123927654242
+Campus-File,4,Haushaltstyp,gefittet,Zone,0.06632828247842185
+Campus-File,4,Haushaltstyp,gefittet,Zelle,0.7885144718340475
+Campus-File,4,Seniorenstatus,gefittet,Stadt,0.00771147066368127
+Campus-File,4,Seniorenstatus,gefittet,Zone,0.03001065614278136
+Campus-File,4,Seniorenstatus,gefittet,Zelle,0.3589247400749688
+Campus-File,4,Alter 5 Klassen,zurückgehalten,Stadt,0.023099506285141416
+Campus-File,4,Alter 5 Klassen,zurückgehalten,Zone,0.058024561901996285
+Campus-File,4,Alter 5 Klassen,zurückgehalten,Zelle,0.4174702104031146
+Campus-File,4,Familienstand,zurückgehalten,Stadt,0.08938827344976816
+Campus-File,4,Familienstand,zurückgehalten,Zone,0.12773765669786294
+Campus-File,4,Familienstand,zurückgehalten,Zelle,0.5571718186542132
+Campus-File,4,Lebensform,zurückgehalten,Stadt,0.048403311476925365
+Campus-File,4,Lebensform,zurückgehalten,Zone,0.09895495638738122
+Campus-File,4,Lebensform,zurückgehalten,Zelle,0.9072327739724073
+Campus-File,4,Durchschnittsalter,zurückgehalten,Zelle,0.19533725567412502
+Campus-File,4,Anteil ab 65,zurückgehalten,Zelle,0.5440553186057436
+Campus-File,4,Anteil unter 18,zurückgehalten,Zelle,0.4543699135211118
+Campus-File,4,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.36852551483104123
+Campus-File,5,Alter 10er,gefittet,Stadt,0.02235852921807888
+Campus-File,5,Alter 10er,gefittet,Zone,0.06531280837370039
+Campus-File,5,Alter 10er,gefittet,Zelle,0.4172463235382705
+Campus-File,5,Haushaltsgröße,gefittet,Stadt,0.028780904128214
+Campus-File,5,Haushaltsgröße,gefittet,Zone,0.08454079657162192
+Campus-File,5,Haushaltsgröße,gefittet,Zelle,0.7511232513139011
+Campus-File,5,Haushaltstyp,gefittet,Stadt,0.028962410250641557
+Campus-File,5,Haushaltstyp,gefittet,Zone,0.07519431009298481
+Campus-File,5,Haushaltstyp,gefittet,Zelle,0.7890788882191608
+Campus-File,5,Seniorenstatus,gefittet,Stadt,0.012861125135445505
+Campus-File,5,Seniorenstatus,gefittet,Zone,0.03033187299164125
+Campus-File,5,Seniorenstatus,gefittet,Zelle,0.3688838359196895
+Campus-File,5,Alter 5 Klassen,zurückgehalten,Stadt,0.023372061857940215
+Campus-File,5,Alter 5 Klassen,zurückgehalten,Zone,0.05810898636472661
+Campus-File,5,Alter 5 Klassen,zurückgehalten,Zelle,0.4194312058485064
+Campus-File,5,Familienstand,zurückgehalten,Stadt,0.08593789353237574
+Campus-File,5,Familienstand,zurückgehalten,Zone,0.13026238645201468
+Campus-File,5,Familienstand,zurückgehalten,Zelle,0.5477282533955367
+Campus-File,5,Lebensform,zurückgehalten,Stadt,0.05096920274971509
+Campus-File,5,Lebensform,zurückgehalten,Zone,0.11823033168729226
+Campus-File,5,Lebensform,zurückgehalten,Zelle,0.9039095439729784
+Campus-File,5,Durchschnittsalter,zurückgehalten,Zelle,0.20017425094712993
+Campus-File,5,Anteil ab 65,zurückgehalten,Zelle,0.5540045934630725
+Campus-File,5,Anteil unter 18,zurückgehalten,Zelle,0.4543618849971444
+Campus-File,5,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.3728199265724463
+Campus-File,6,Alter 10er,gefittet,Stadt,0.013601017825524926
+Campus-File,6,Alter 10er,gefittet,Zone,0.06445549598001386
+Campus-File,6,Alter 10er,gefittet,Zelle,0.4109689852031991
+Campus-File,6,Haushaltsgröße,gefittet,Stadt,0.03672807025102208
+Campus-File,6,Haushaltsgröße,gefittet,Zone,0.07880020220695225
+Campus-File,6,Haushaltsgröße,gefittet,Zelle,0.7502170135892391
+Campus-File,6,Haushaltstyp,gefittet,Stadt,0.036266498781927184
+Campus-File,6,Haushaltstyp,gefittet,Zone,0.07244072847294801
+Campus-File,6,Haushaltstyp,gefittet,Zelle,0.7816519964691792
+Campus-File,6,Seniorenstatus,gefittet,Stadt,0.012251213995261277
+Campus-File,6,Seniorenstatus,gefittet,Zone,0.0369563342206463
+Campus-File,6,Seniorenstatus,gefittet,Zelle,0.3590402889575484
+Campus-File,6,Alter 5 Klassen,zurückgehalten,Stadt,0.01798623126844393
+Campus-File,6,Alter 5 Klassen,zurückgehalten,Zone,0.06771548140664568
+Campus-File,6,Alter 5 Klassen,zurückgehalten,Zelle,0.42284922924587093
+Campus-File,6,Familienstand,zurückgehalten,Stadt,0.0872267705306366
+Campus-File,6,Familienstand,zurückgehalten,Zone,0.1290946548573639
+Campus-File,6,Familienstand,zurückgehalten,Zelle,0.5593686506269456
+Campus-File,6,Lebensform,zurückgehalten,Stadt,0.052910033435712336
+Campus-File,6,Lebensform,zurückgehalten,Zone,0.09609232396440724
+Campus-File,6,Lebensform,zurückgehalten,Zelle,0.89837338806096
+Campus-File,6,Durchschnittsalter,zurückgehalten,Zelle,0.1938121078541349
+Campus-File,6,Anteil ab 65,zurückgehalten,Zelle,0.5358670796477149
+Campus-File,6,Anteil unter 18,zurückgehalten,Zelle,0.4530357547648293
+Campus-File,6,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.3686797012318141
+Campus-File,7,Alter 10er,gefittet,Stadt,0.022360070531429417
+Campus-File,7,Alter 10er,gefittet,Zone,0.05958896124968942
+Campus-File,7,Alter 10er,gefittet,Zelle,0.42527338195146025
+Campus-File,7,Haushaltsgröße,gefittet,Stadt,0.0447167897360335
+Campus-File,7,Haushaltsgröße,gefittet,Zone,0.08120157777564217
+Campus-File,7,Haushaltsgröße,gefittet,Zelle,0.7725502316152477
+Campus-File,7,Haushaltstyp,gefittet,Stadt,0.042867309175129244
+Campus-File,7,Haushaltstyp,gefittet,Zone,0.07287501595528839
+Campus-File,7,Haushaltstyp,gefittet,Zelle,0.7915901486283216
+Campus-File,7,Seniorenstatus,gefittet,Stadt,0.010670854079903432
+Campus-File,7,Seniorenstatus,gefittet,Zone,0.03483494311736553
+Campus-File,7,Seniorenstatus,gefittet,Zelle,0.36824665793392214
+Campus-File,7,Alter 5 Klassen,zurückgehalten,Stadt,0.0185736518254185
+Campus-File,7,Alter 5 Klassen,zurückgehalten,Zone,0.05841042077261179
+Campus-File,7,Alter 5 Klassen,zurückgehalten,Zelle,0.4298004027755022
+Campus-File,7,Familienstand,zurückgehalten,Stadt,0.08925277241403085
+Campus-File,7,Familienstand,zurückgehalten,Zone,0.1304445370235703
+Campus-File,7,Familienstand,zurückgehalten,Zelle,0.5674319309861193
+Campus-File,7,Lebensform,zurückgehalten,Stadt,0.05547422607842956
+Campus-File,7,Lebensform,zurückgehalten,Zone,0.1051298455011274
+Campus-File,7,Lebensform,zurückgehalten,Zelle,0.9097396521229926
+Campus-File,7,Durchschnittsalter,zurückgehalten,Zelle,0.19084355056549704
+Campus-File,7,Anteil ab 65,zurückgehalten,Zelle,0.5313570064471423
+Campus-File,7,Anteil unter 18,zurückgehalten,Zelle,0.4460060832294772
+Campus-File,7,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.3726457724272128
+Campus-File,8,Alter 10er,gefittet,Stadt,0.021246597077531255
+Campus-File,8,Alter 10er,gefittet,Zone,0.058559150103689867
+Campus-File,8,Alter 10er,gefittet,Zelle,0.40851222715636026
+Campus-File,8,Haushaltsgröße,gefittet,Stadt,0.03334584700041612
+Campus-File,8,Haushaltsgröße,gefittet,Zone,0.0905131655232684
+Campus-File,8,Haushaltsgröße,gefittet,Zelle,0.7969695873160154
+Campus-File,8,Haushaltstyp,gefittet,Stadt,0.033534074587794414
+Campus-File,8,Haushaltstyp,gefittet,Zone,0.07648289575379306
+Campus-File,8,Haushaltstyp,gefittet,Zelle,0.8229669846880351
+Campus-File,8,Seniorenstatus,gefittet,Stadt,0.007133761702023146
+Campus-File,8,Seniorenstatus,gefittet,Zone,0.03350925734097127
+Campus-File,8,Seniorenstatus,gefittet,Zelle,0.35191287193604703
+Campus-File,8,Alter 5 Klassen,zurückgehalten,Stadt,0.02168310950395018
+Campus-File,8,Alter 5 Klassen,zurückgehalten,Zone,0.06256864976648287
+Campus-File,8,Alter 5 Klassen,zurückgehalten,Zelle,0.41510652933523795
+Campus-File,8,Familienstand,zurückgehalten,Stadt,0.08730003046131034
+Campus-File,8,Familienstand,zurückgehalten,Zone,0.12359623719643237
+Campus-File,8,Familienstand,zurückgehalten,Zelle,0.54926547399818
+Campus-File,8,Lebensform,zurückgehalten,Stadt,0.04993354018262698
+Campus-File,8,Lebensform,zurückgehalten,Zone,0.109415679899973
+Campus-File,8,Lebensform,zurückgehalten,Zelle,0.9420319989407826
+Campus-File,8,Durchschnittsalter,zurückgehalten,Zelle,0.19188964439381595
+Campus-File,8,Anteil ab 65,zurückgehalten,Zelle,0.5351799842921268
+Campus-File,8,Anteil unter 18,zurückgehalten,Zelle,0.4630540758936607
+Campus-File,8,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.37429806684664846
+Campus-File,9,Alter 10er,gefittet,Stadt,0.015512390661892344
+Campus-File,9,Alter 10er,gefittet,Zone,0.0601519736711349
+Campus-File,9,Alter 10er,gefittet,Zelle,0.41000448023379693
+Campus-File,9,Haushaltsgröße,gefittet,Stadt,0.044028662414495136
+Campus-File,9,Haushaltsgröße,gefittet,Zone,0.08254461933079696
+Campus-File,9,Haushaltsgröße,gefittet,Zelle,0.7810637974801173
+Campus-File,9,Haushaltstyp,gefittet,Stadt,0.0407214531124124
+Campus-File,9,Haushaltstyp,gefittet,Zone,0.07959079133423103
+Campus-File,9,Haushaltstyp,gefittet,Zelle,0.8025934251737709
+Campus-File,9,Seniorenstatus,gefittet,Stadt,0.010489046093572955
+Campus-File,9,Seniorenstatus,gefittet,Zone,0.02865915079721303
+Campus-File,9,Seniorenstatus,gefittet,Zelle,0.3646949010123037
+Campus-File,9,Alter 5 Klassen,zurückgehalten,Stadt,0.01868575756046548
+Campus-File,9,Alter 5 Klassen,zurückgehalten,Zone,0.05063137216186663
+Campus-File,9,Alter 5 Klassen,zurückgehalten,Zelle,0.4188891411548021
+Campus-File,9,Familienstand,zurückgehalten,Stadt,0.09279773529584096
+Campus-File,9,Familienstand,zurückgehalten,Zone,0.13505141620305233
+Campus-File,9,Familienstand,zurückgehalten,Zelle,0.5540203056982125
+Campus-File,9,Lebensform,zurückgehalten,Stadt,0.05390523417467015
+Campus-File,9,Lebensform,zurückgehalten,Zone,0.10727662437132694
+Campus-File,9,Lebensform,zurückgehalten,Zelle,0.9146541040437136
+Campus-File,9,Durchschnittsalter,zurückgehalten,Zelle,0.20147002702127434
+Campus-File,9,Anteil ab 65,zurückgehalten,Zelle,0.5565015926563336
+Campus-File,9,Anteil unter 18,zurückgehalten,Zelle,0.45207534820365125
+Campus-File,9,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.3792689627397428
+Campus-File,10,Alter 10er,gefittet,Stadt,0.021956452693851207
+Campus-File,10,Alter 10er,gefittet,Zone,0.05865593883025283
+Campus-File,10,Alter 10er,gefittet,Zelle,0.41433595343902335
+Campus-File,10,Haushaltsgröße,gefittet,Stadt,0.036191898913394555
+Campus-File,10,Haushaltsgröße,gefittet,Zone,0.08586074223802093
+Campus-File,10,Haushaltsgröße,gefittet,Zelle,0.7677140367210818
+Campus-File,10,Haushaltstyp,gefittet,Stadt,0.037482380605070365
+Campus-File,10,Haushaltstyp,gefittet,Zone,0.07209517599249904
+Campus-File,10,Haushaltstyp,gefittet,Zelle,0.8024956036226453
+Campus-File,10,Seniorenstatus,gefittet,Stadt,0.00813437035291752
+Campus-File,10,Seniorenstatus,gefittet,Zone,0.026251901823078082
+Campus-File,10,Seniorenstatus,gefittet,Zelle,0.3692601608560097
+Campus-File,10,Alter 5 Klassen,zurückgehalten,Stadt,0.01909042406563713
+Campus-File,10,Alter 5 Klassen,zurückgehalten,Zone,0.0584733952968662
+Campus-File,10,Alter 5 Klassen,zurückgehalten,Zelle,0.42136487659227073
+Campus-File,10,Familienstand,zurückgehalten,Stadt,0.08368340684860694
+Campus-File,10,Familienstand,zurückgehalten,Zone,0.12123193261428092
+Campus-File,10,Familienstand,zurückgehalten,Zelle,0.5662395428597334
+Campus-File,10,Lebensform,zurückgehalten,Stadt,0.05219035675793582
+Campus-File,10,Lebensform,zurückgehalten,Zone,0.10856030704520735
+Campus-File,10,Lebensform,zurückgehalten,Zelle,0.91901283929844
+Campus-File,10,Durchschnittsalter,zurückgehalten,Zelle,0.20387668928166014
+Campus-File,10,Anteil ab 65,zurückgehalten,Zelle,0.5690397080851051
+Campus-File,10,Anteil unter 18,zurückgehalten,Zelle,0.4579249869963003
+Campus-File,10,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.3793806072631469
+Campus-File,11,Alter 10er,gefittet,Stadt,0.021602395649642017
+Campus-File,11,Alter 10er,gefittet,Zone,0.05926694091875941
+Campus-File,11,Alter 10er,gefittet,Zelle,0.41569669350787564
+Campus-File,11,Haushaltsgröße,gefittet,Stadt,0.032605034331900935
+Campus-File,11,Haushaltsgröße,gefittet,Zone,0.0775523407309972
+Campus-File,11,Haushaltsgröße,gefittet,Zelle,0.781504825289842
+Campus-File,11,Haushaltstyp,gefittet,Stadt,0.03408433741019862
+Campus-File,11,Haushaltstyp,gefittet,Zone,0.07168056255479088
+Campus-File,11,Haushaltstyp,gefittet,Zelle,0.8090722331400859
+Campus-File,11,Seniorenstatus,gefittet,Stadt,0.004344889403571956
+Campus-File,11,Seniorenstatus,gefittet,Zone,0.02155146933278253
+Campus-File,11,Seniorenstatus,gefittet,Zelle,0.36038766407015305
+Campus-File,11,Alter 5 Klassen,zurückgehalten,Stadt,0.02235418595898097
+Campus-File,11,Alter 5 Klassen,zurückgehalten,Zone,0.058254264909713936
+Campus-File,11,Alter 5 Klassen,zurückgehalten,Zelle,0.42342771506113475
+Campus-File,11,Familienstand,zurückgehalten,Stadt,0.08290343982290206
+Campus-File,11,Familienstand,zurückgehalten,Zone,0.1251448947815847
+Campus-File,11,Familienstand,zurückgehalten,Zelle,0.5596155515959317
+Campus-File,11,Lebensform,zurückgehalten,Stadt,0.053509221508781214
+Campus-File,11,Lebensform,zurückgehalten,Zone,0.11114320199734566
+Campus-File,11,Lebensform,zurückgehalten,Zelle,0.9237114659952309
+Campus-File,11,Durchschnittsalter,zurückgehalten,Zelle,0.19647463270848056
+Campus-File,11,Anteil ab 65,zurückgehalten,Zelle,0.5302300824846646
+Campus-File,11,Anteil unter 18,zurückgehalten,Zelle,0.45791029331151106
+Campus-File,11,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.3742222562785684
+Campus-File,12,Alter 10er,gefittet,Stadt,0.0208051136724134
+Campus-File,12,Alter 10er,gefittet,Zone,0.05811693615577429
+Campus-File,12,Alter 10er,gefittet,Zelle,0.4176050528398945
+Campus-File,12,Haushaltsgröße,gefittet,Stadt,0.02646482443394411
+Campus-File,12,Haushaltsgröße,gefittet,Zone,0.08357087071160728
+Campus-File,12,Haushaltsgröße,gefittet,Zelle,0.764335701542009
+Campus-File,12,Haushaltstyp,gefittet,Stadt,0.02728620470028466
+Campus-File,12,Haushaltstyp,gefittet,Zone,0.07573353011787354
+Campus-File,12,Haushaltstyp,gefittet,Zelle,0.79469750390199
+Campus-File,12,Seniorenstatus,gefittet,Stadt,0.006492214199825074
+Campus-File,12,Seniorenstatus,gefittet,Zone,0.031475031211247326
+Campus-File,12,Seniorenstatus,gefittet,Zelle,0.3645272574485423
+Campus-File,12,Alter 5 Klassen,zurückgehalten,Stadt,0.01824950089894987
+Campus-File,12,Alter 5 Klassen,zurückgehalten,Zone,0.05682892876377774
+Campus-File,12,Alter 5 Klassen,zurückgehalten,Zelle,0.42140924835337373
+Campus-File,12,Familienstand,zurückgehalten,Stadt,0.08102428479022612
+Campus-File,12,Familienstand,zurückgehalten,Zone,0.11643980265109986
+Campus-File,12,Familienstand,zurückgehalten,Zelle,0.5510637422615816
+Campus-File,12,Lebensform,zurückgehalten,Stadt,0.04728221993066544
+Campus-File,12,Lebensform,zurückgehalten,Zone,0.11270712726257742
+Campus-File,12,Lebensform,zurückgehalten,Zelle,0.9091770994081158
+Campus-File,12,Durchschnittsalter,zurückgehalten,Zelle,0.19818476125690496
+Campus-File,12,Anteil ab 65,zurückgehalten,Zelle,0.5523761201520069
+Campus-File,12,Anteil unter 18,zurückgehalten,Zelle,0.47339018422802126
+Campus-File,12,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.39026455096067547
+Campus-File,13,Alter 10er,gefittet,Stadt,0.026286300646922
+Campus-File,13,Alter 10er,gefittet,Zone,0.06438184720507535
+Campus-File,13,Alter 10er,gefittet,Zelle,0.4182966920747842
+Campus-File,13,Haushaltsgröße,gefittet,Stadt,0.03143631912335411
+Campus-File,13,Haushaltsgröße,gefittet,Zone,0.07200596578588025
+Campus-File,13,Haushaltsgröße,gefittet,Zelle,0.7633062293035412
+Campus-File,13,Haushaltstyp,gefittet,Stadt,0.03427048976596943
+Campus-File,13,Haushaltstyp,gefittet,Zone,0.0674447007162248
+Campus-File,13,Haushaltstyp,gefittet,Zelle,0.8016439691090864
+Campus-File,13,Seniorenstatus,gefittet,Stadt,0.008751643603672579
+Campus-File,13,Seniorenstatus,gefittet,Zone,0.03994431265960456
+Campus-File,13,Seniorenstatus,gefittet,Zelle,0.3830929221898364
+Campus-File,13,Alter 5 Klassen,zurückgehalten,Stadt,0.016058699494480536
+Campus-File,13,Alter 5 Klassen,zurückgehalten,Zone,0.05922548661124642
+Campus-File,13,Alter 5 Klassen,zurückgehalten,Zelle,0.4225895378352596
+Campus-File,13,Familienstand,zurückgehalten,Stadt,0.08653085862945442
+Campus-File,13,Familienstand,zurückgehalten,Zone,0.1278724086646108
+Campus-File,13,Familienstand,zurückgehalten,Zelle,0.5603255341482307
+Campus-File,13,Lebensform,zurückgehalten,Stadt,0.046229298360094324
+Campus-File,13,Lebensform,zurückgehalten,Zone,0.10289734874845091
+Campus-File,13,Lebensform,zurückgehalten,Zelle,0.9182028508380202
+Campus-File,13,Durchschnittsalter,zurückgehalten,Zelle,0.20238542023065487
+Campus-File,13,Anteil ab 65,zurückgehalten,Zelle,0.5823576708239975
+Campus-File,13,Anteil unter 18,zurückgehalten,Zelle,0.4596082681849741
+Campus-File,13,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.3689639959322333
+Campus-File,14,Alter 10er,gefittet,Stadt,0.027640934170419143
+Campus-File,14,Alter 10er,gefittet,Zone,0.06246705085042102
+Campus-File,14,Alter 10er,gefittet,Zelle,0.41795030222033647
+Campus-File,14,Haushaltsgröße,gefittet,Stadt,0.04176848707966615
+Campus-File,14,Haushaltsgröße,gefittet,Zone,0.07443357113766906
+Campus-File,14,Haushaltsgröße,gefittet,Zelle,0.7554828852456096
+Campus-File,14,Haushaltstyp,gefittet,Stadt,0.042106116676983295
+Campus-File,14,Haushaltstyp,gefittet,Zone,0.06502213853440987
+Campus-File,14,Haushaltstyp,gefittet,Zelle,0.7877763605328777
+Campus-File,14,Seniorenstatus,gefittet,Stadt,0.01949906985818654
+Campus-File,14,Seniorenstatus,gefittet,Zone,0.036031675670365006
+Campus-File,14,Seniorenstatus,gefittet,Zelle,0.35512361899421085
+Campus-File,14,Alter 5 Klassen,zurückgehalten,Stadt,0.02126379215537886
+Campus-File,14,Alter 5 Klassen,zurückgehalten,Zone,0.054892562095186746
+Campus-File,14,Alter 5 Klassen,zurückgehalten,Zelle,0.42613208074331266
+Campus-File,14,Familienstand,zurückgehalten,Stadt,0.09022446852556223
+Campus-File,14,Familienstand,zurückgehalten,Zone,0.13295162352610568
+Campus-File,14,Familienstand,zurückgehalten,Zelle,0.5671027867964638
+Campus-File,14,Lebensform,zurückgehalten,Stadt,0.052743098522949804
+Campus-File,14,Lebensform,zurückgehalten,Zone,0.10233293794058931
+Campus-File,14,Lebensform,zurückgehalten,Zelle,0.907421017116415
+Campus-File,14,Durchschnittsalter,zurückgehalten,Zelle,0.19087425529547247
+Campus-File,14,Anteil ab 65,zurückgehalten,Zelle,0.5301692346183065
+Campus-File,14,Anteil unter 18,zurückgehalten,Zelle,0.4644254367462781
+Campus-File,14,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.3759390687319178
+Campus-File,15,Alter 10er,gefittet,Stadt,0.023688148155505816
+Campus-File,15,Alter 10er,gefittet,Zone,0.06516677633946778
+Campus-File,15,Alter 10er,gefittet,Zelle,0.4244140873067562
+Campus-File,15,Haushaltsgröße,gefittet,Stadt,0.03136305061776566
+Campus-File,15,Haushaltsgröße,gefittet,Zone,0.08332842711290693
+Campus-File,15,Haushaltsgröße,gefittet,Zelle,0.7903033205590851
+Campus-File,15,Haushaltstyp,gefittet,Stadt,0.03533298998181216
+Campus-File,15,Haushaltstyp,gefittet,Zone,0.07373964565943401
+Campus-File,15,Haushaltstyp,gefittet,Zelle,0.8088710887508946
+Campus-File,15,Seniorenstatus,gefittet,Stadt,0.0058646290338443
+Campus-File,15,Seniorenstatus,gefittet,Zone,0.03157297464529633
+Campus-File,15,Seniorenstatus,gefittet,Zelle,0.35774565901203353
+Campus-File,15,Alter 5 Klassen,zurückgehalten,Stadt,0.022600832723905877
+Campus-File,15,Alter 5 Klassen,zurückgehalten,Zone,0.06641553661225666
+Campus-File,15,Alter 5 Klassen,zurückgehalten,Zelle,0.4277164652594818
+Campus-File,15,Familienstand,zurückgehalten,Stadt,0.0810617497056737
+Campus-File,15,Familienstand,zurückgehalten,Zone,0.12241809295890793
+Campus-File,15,Familienstand,zurückgehalten,Zelle,0.5464312044761621
+Campus-File,15,Lebensform,zurückgehalten,Stadt,0.05084989303733864
+Campus-File,15,Lebensform,zurückgehalten,Zone,0.10869543699227571
+Campus-File,15,Lebensform,zurückgehalten,Zelle,0.9211356847640128
+Campus-File,15,Durchschnittsalter,zurückgehalten,Zelle,0.19651039475158663
+Campus-File,15,Anteil ab 65,zurückgehalten,Zelle,0.5404459847121308
+Campus-File,15,Anteil unter 18,zurückgehalten,Zelle,0.457800612484501
+Campus-File,15,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.37236982506196686
+Campus-File,16,Alter 10er,gefittet,Stadt,0.01846331808420213
+Campus-File,16,Alter 10er,gefittet,Zone,0.06485499055100041
+Campus-File,16,Alter 10er,gefittet,Zelle,0.4165715093878046
+Campus-File,16,Haushaltsgröße,gefittet,Stadt,0.04134961203105797
+Campus-File,16,Haushaltsgröße,gefittet,Zone,0.06869023929567014
+Campus-File,16,Haushaltsgröße,gefittet,Zelle,0.7785131413048764
+Campus-File,16,Haushaltstyp,gefittet,Stadt,0.038622072982411354
+Campus-File,16,Haushaltstyp,gefittet,Zone,0.057800955025680195
+Campus-File,16,Haushaltstyp,gefittet,Zelle,0.7998533004132562
+Campus-File,16,Seniorenstatus,gefittet,Stadt,0.008470742268778825
+Campus-File,16,Seniorenstatus,gefittet,Zone,0.041074420922114135
+Campus-File,16,Seniorenstatus,gefittet,Zelle,0.3657192845131625
+Campus-File,16,Alter 5 Klassen,zurückgehalten,Stadt,0.018472165270074288
+Campus-File,16,Alter 5 Klassen,zurückgehalten,Zone,0.0678021683819175
+Campus-File,16,Alter 5 Klassen,zurückgehalten,Zelle,0.42522123394572775
+Campus-File,16,Familienstand,zurückgehalten,Stadt,0.08789921196798121
+Campus-File,16,Familienstand,zurückgehalten,Zone,0.12755423551216588
+Campus-File,16,Familienstand,zurückgehalten,Zelle,0.5640606712991044
+Campus-File,16,Lebensform,zurückgehalten,Stadt,0.05862383169521325
+Campus-File,16,Lebensform,zurückgehalten,Zone,0.10051512140752154
+Campus-File,16,Lebensform,zurückgehalten,Zelle,0.9196622460866015
+Campus-File,16,Durchschnittsalter,zurückgehalten,Zelle,0.1890953648133747
+Campus-File,16,Anteil ab 65,zurückgehalten,Zelle,0.5351180794475758
+Campus-File,16,Anteil unter 18,zurückgehalten,Zelle,0.4409272130256896
+Campus-File,16,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.37574066816598256
+Campus-File,17,Alter 10er,gefittet,Stadt,0.023748250164804762
+Campus-File,17,Alter 10er,gefittet,Zone,0.0660149971173581
+Campus-File,17,Alter 10er,gefittet,Zelle,0.42214918997154116
+Campus-File,17,Haushaltsgröße,gefittet,Stadt,0.03550988890122784
+Campus-File,17,Haushaltsgröße,gefittet,Zone,0.08430538075717596
+Campus-File,17,Haushaltsgröße,gefittet,Zelle,0.7836856508508236
+Campus-File,17,Haushaltstyp,gefittet,Stadt,0.03458484632476535
+Campus-File,17,Haushaltstyp,gefittet,Zone,0.07543696215151022
+Campus-File,17,Haushaltstyp,gefittet,Zelle,0.8024927850595112
+Campus-File,17,Seniorenstatus,gefittet,Stadt,0.01166893469000259
+Campus-File,17,Seniorenstatus,gefittet,Zone,0.03570454826507109
+Campus-File,17,Seniorenstatus,gefittet,Zelle,0.37507181990329513
+Campus-File,17,Alter 5 Klassen,zurückgehalten,Stadt,0.016863370998256744
+Campus-File,17,Alter 5 Klassen,zurückgehalten,Zone,0.05397301857288202
+Campus-File,17,Alter 5 Klassen,zurückgehalten,Zelle,0.4285765357953636
+Campus-File,17,Familienstand,zurückgehalten,Stadt,0.08536552299960778
+Campus-File,17,Familienstand,zurückgehalten,Zone,0.12360799025904541
+Campus-File,17,Familienstand,zurückgehalten,Zelle,0.5580124865730758
+Campus-File,17,Lebensform,zurückgehalten,Stadt,0.05669304791586308
+Campus-File,17,Lebensform,zurückgehalten,Zone,0.10509452810253728
+Campus-File,17,Lebensform,zurückgehalten,Zelle,0.9195856890730539
+Campus-File,17,Durchschnittsalter,zurückgehalten,Zelle,0.19390981907792093
+Campus-File,17,Anteil ab 65,zurückgehalten,Zelle,0.5270661369190042
+Campus-File,17,Anteil unter 18,zurückgehalten,Zelle,0.4528786091895639
+Campus-File,17,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.3840907035542691
+Campus-File,18,Alter 10er,gefittet,Stadt,0.016285414895558518
+Campus-File,18,Alter 10er,gefittet,Zone,0.06128963055329145
+Campus-File,18,Alter 10er,gefittet,Zelle,0.41668308266316323
+Campus-File,18,Haushaltsgröße,gefittet,Stadt,0.03194298313621817
+Campus-File,18,Haushaltsgröße,gefittet,Zone,0.08212902141296798
+Campus-File,18,Haushaltsgröße,gefittet,Zelle,0.7764907183851834
+Campus-File,18,Haushaltstyp,gefittet,Stadt,0.03180137283255122
+Campus-File,18,Haushaltstyp,gefittet,Zone,0.074336137121338
+Campus-File,18,Haushaltstyp,gefittet,Zelle,0.8041913180365237
+Campus-File,18,Seniorenstatus,gefittet,Stadt,0.008295101976209732
+Campus-File,18,Seniorenstatus,gefittet,Zone,0.03253624115520468
+Campus-File,18,Seniorenstatus,gefittet,Zelle,0.3510228930760652
+Campus-File,18,Alter 5 Klassen,zurückgehalten,Stadt,0.016656727926712373
+Campus-File,18,Alter 5 Klassen,zurückgehalten,Zone,0.05964073986129987
+Campus-File,18,Alter 5 Klassen,zurückgehalten,Zelle,0.4227277922680714
+Campus-File,18,Familienstand,zurückgehalten,Stadt,0.08907488843189675
+Campus-File,18,Familienstand,zurückgehalten,Zone,0.12607911259614715
+Campus-File,18,Familienstand,zurückgehalten,Zelle,0.5595859753598085
+Campus-File,18,Lebensform,zurückgehalten,Stadt,0.045997541192107215
+Campus-File,18,Lebensform,zurückgehalten,Zone,0.10180385045081347
+Campus-File,18,Lebensform,zurückgehalten,Zelle,0.9189684188717506
+Campus-File,18,Durchschnittsalter,zurückgehalten,Zelle,0.1932912152482808
+Campus-File,18,Anteil ab 65,zurückgehalten,Zelle,0.5145631217662372
+Campus-File,18,Anteil unter 18,zurückgehalten,Zelle,0.4652736766738029
+Campus-File,18,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.3916560072281518
+Campus-File,19,Alter 10er,gefittet,Stadt,0.02531115472138876
+Campus-File,19,Alter 10er,gefittet,Zone,0.06359335676693524
+Campus-File,19,Alter 10er,gefittet,Zelle,0.41268960088119155
+Campus-File,19,Haushaltsgröße,gefittet,Stadt,0.037078335367939516
+Campus-File,19,Haushaltsgröße,gefittet,Zone,0.07001046685637993
+Campus-File,19,Haushaltsgröße,gefittet,Zelle,0.7645508402469254
+Campus-File,19,Haushaltstyp,gefittet,Stadt,0.03846788773539256
+Campus-File,19,Haushaltstyp,gefittet,Zone,0.06506901822432243
+Campus-File,19,Haushaltstyp,gefittet,Zelle,0.8021259414493511
+Campus-File,19,Seniorenstatus,gefittet,Stadt,0.016745029396397763
+Campus-File,19,Seniorenstatus,gefittet,Zone,0.037525089421561665
+Campus-File,19,Seniorenstatus,gefittet,Zelle,0.36463689765325324
+Campus-File,19,Alter 5 Klassen,zurückgehalten,Stadt,0.02680707475964349
+Campus-File,19,Alter 5 Klassen,zurückgehalten,Zone,0.06008278513138935
+Campus-File,19,Alter 5 Klassen,zurückgehalten,Zelle,0.4231922270821907
+Campus-File,19,Familienstand,zurückgehalten,Stadt,0.08718717898271001
+Campus-File,19,Familienstand,zurückgehalten,Zone,0.12579333862912218
+Campus-File,19,Familienstand,zurückgehalten,Zelle,0.5570835150790409
+Campus-File,19,Lebensform,zurückgehalten,Stadt,0.05246576674081996
+Campus-File,19,Lebensform,zurückgehalten,Zone,0.09860950298489977
+Campus-File,19,Lebensform,zurückgehalten,Zelle,0.9163151131181787
+Campus-File,19,Durchschnittsalter,zurückgehalten,Zelle,0.19521753276582526
+Campus-File,19,Anteil ab 65,zurückgehalten,Zelle,0.5548357007788991
+Campus-File,19,Anteil unter 18,zurückgehalten,Zelle,0.44100340281506206
+Campus-File,19,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.37085275817394625
+Campus-File,20,Alter 10er,gefittet,Stadt,0.02592759223175032
+Campus-File,20,Alter 10er,gefittet,Zone,0.06579576100491281
+Campus-File,20,Alter 10er,gefittet,Zelle,0.42873593956187583
+Campus-File,20,Haushaltsgröße,gefittet,Stadt,0.0338384655458558
+Campus-File,20,Haushaltsgröße,gefittet,Zone,0.07720359532104248
+Campus-File,20,Haushaltsgröße,gefittet,Zelle,0.7778530046267779
+Campus-File,20,Haushaltstyp,gefittet,Stadt,0.037765847179791256
+Campus-File,20,Haushaltstyp,gefittet,Zone,0.0698984011721214
+Campus-File,20,Haushaltstyp,gefittet,Zelle,0.7999963445038517
+Campus-File,20,Seniorenstatus,gefittet,Stadt,0.01385515570173087
+Campus-File,20,Seniorenstatus,gefittet,Zone,0.03383366132774026
+Campus-File,20,Seniorenstatus,gefittet,Zelle,0.36704312356095237
+Campus-File,20,Alter 5 Klassen,zurückgehalten,Stadt,0.0215014543299092
+Campus-File,20,Alter 5 Klassen,zurückgehalten,Zone,0.06241832962562772
+Campus-File,20,Alter 5 Klassen,zurückgehalten,Zelle,0.43312975376790014
+Campus-File,20,Familienstand,zurückgehalten,Stadt,0.08536263512583739
+Campus-File,20,Familienstand,zurückgehalten,Zone,0.12211428647630505
+Campus-File,20,Familienstand,zurückgehalten,Zelle,0.5649691526421762
+Campus-File,20,Lebensform,zurückgehalten,Stadt,0.049999104998220766
+Campus-File,20,Lebensform,zurückgehalten,Zone,0.09682839513250449
+Campus-File,20,Lebensform,zurückgehalten,Zelle,0.9136424307674285
+Campus-File,20,Durchschnittsalter,zurückgehalten,Zelle,0.18854254254314862
+Campus-File,20,Anteil ab 65,zurückgehalten,Zelle,0.5663883116260874
+Campus-File,20,Anteil unter 18,zurückgehalten,Zelle,0.48030567282769193
+Campus-File,20,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.3677556828694752
+Ersatz-Seed,1,Alter 10er,gefittet,Stadt,0.04014426245580502
+Ersatz-Seed,1,Alter 10er,gefittet,Zone,0.08147972525643807
+Ersatz-Seed,1,Alter 10er,gefittet,Zelle,0.42162021010212447
+Ersatz-Seed,1,Haushaltsgröße,gefittet,Stadt,0.007106319326493133
+Ersatz-Seed,1,Haushaltsgröße,gefittet,Zone,0.07335521733114114
+Ersatz-Seed,1,Haushaltsgröße,gefittet,Zelle,0.7781642126388741
+Ersatz-Seed,1,Haushaltstyp,gefittet,Stadt,0.016976386445003974
+Ersatz-Seed,1,Haushaltstyp,gefittet,Zone,0.06424343580073372
+Ersatz-Seed,1,Haushaltstyp,gefittet,Zelle,0.8262199977895928
+Ersatz-Seed,1,Seniorenstatus,gefittet,Stadt,0.0030532845347590884
+Ersatz-Seed,1,Seniorenstatus,gefittet,Zone,0.038908535816624006
+Ersatz-Seed,1,Seniorenstatus,gefittet,Zelle,0.37750112984903167
+Ersatz-Seed,1,Alter 5 Klassen,zurückgehalten,Stadt,0.07351435862927114
+Ersatz-Seed,1,Alter 5 Klassen,zurückgehalten,Zone,0.10809432702202122
+Ersatz-Seed,1,Alter 5 Klassen,zurückgehalten,Zelle,0.4290971845753281
+Ersatz-Seed,1,Familienstand,zurückgehalten,Stadt,0.24649722828253282
+Ersatz-Seed,1,Familienstand,zurückgehalten,Zone,0.29700686874573323
+Ersatz-Seed,1,Familienstand,zurückgehalten,Zelle,0.6771580164841601
+Ersatz-Seed,1,Lebensform,zurückgehalten,Stadt,0.1832545850416041
+Ersatz-Seed,1,Lebensform,zurückgehalten,Zone,0.21949000859848852
+Ersatz-Seed,1,Lebensform,zurückgehalten,Zelle,0.9906705217908587
+Ersatz-Seed,1,Durchschnittsalter,zurückgehalten,Zelle,0.20003915428208802
+Ersatz-Seed,1,Anteil ab 65,zurückgehalten,Zelle,0.5043390844883355
+Ersatz-Seed,1,Anteil unter 18,zurückgehalten,Zelle,0.4647732179174228
+Ersatz-Seed,1,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.410284264261964
+Ersatz-Seed,2,Alter 10er,gefittet,Stadt,0.04376590345927164
+Ersatz-Seed,2,Alter 10er,gefittet,Zone,0.07972475202198737
+Ersatz-Seed,2,Alter 10er,gefittet,Zelle,0.4221733407630962
+Ersatz-Seed,2,Haushaltsgröße,gefittet,Stadt,0.026609863807324528
+Ersatz-Seed,2,Haushaltsgröße,gefittet,Zone,0.07422621837874929
+Ersatz-Seed,2,Haushaltsgröße,gefittet,Zelle,0.8045747910806503
+Ersatz-Seed,2,Haushaltstyp,gefittet,Stadt,0.03051579866365626
+Ersatz-Seed,2,Haushaltstyp,gefittet,Zone,0.07420885361350378
+Ersatz-Seed,2,Haushaltstyp,gefittet,Zelle,0.8389581926477191
+Ersatz-Seed,2,Seniorenstatus,gefittet,Stadt,0.015821380191351875
+Ersatz-Seed,2,Seniorenstatus,gefittet,Zone,0.03301323291543666
+Ersatz-Seed,2,Seniorenstatus,gefittet,Zelle,0.39237482296013165
+Ersatz-Seed,2,Alter 5 Klassen,zurückgehalten,Stadt,0.07763399062519827
+Ersatz-Seed,2,Alter 5 Klassen,zurückgehalten,Zone,0.1104687783628346
+Ersatz-Seed,2,Alter 5 Klassen,zurückgehalten,Zelle,0.43946570509064925
+Ersatz-Seed,2,Familienstand,zurückgehalten,Stadt,0.23418490597316394
+Ersatz-Seed,2,Familienstand,zurückgehalten,Zone,0.2888673314662367
+Ersatz-Seed,2,Familienstand,zurückgehalten,Zelle,0.6671672835154275
+Ersatz-Seed,2,Lebensform,zurückgehalten,Stadt,0.18490952732971308
+Ersatz-Seed,2,Lebensform,zurückgehalten,Zone,0.224593218879597
+Ersatz-Seed,2,Lebensform,zurückgehalten,Zelle,0.9943490149031948
+Ersatz-Seed,2,Durchschnittsalter,zurückgehalten,Zelle,0.19936586340595622
+Ersatz-Seed,2,Anteil ab 65,zurückgehalten,Zelle,0.4996875076361388
+Ersatz-Seed,2,Anteil unter 18,zurückgehalten,Zelle,0.47618691195920737
+Ersatz-Seed,2,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.39846673101721986
+Ersatz-Seed,3,Alter 10er,gefittet,Stadt,0.04091587116623091
+Ersatz-Seed,3,Alter 10er,gefittet,Zone,0.08301299143387458
+Ersatz-Seed,3,Alter 10er,gefittet,Zelle,0.4120599635445063
+Ersatz-Seed,3,Haushaltsgröße,gefittet,Stadt,0.009509364689425084
+Ersatz-Seed,3,Haushaltsgröße,gefittet,Zone,0.06544975530807853
+Ersatz-Seed,3,Haushaltsgröße,gefittet,Zelle,0.7951945171838052
+Ersatz-Seed,3,Haushaltstyp,gefittet,Stadt,0.019096107120100018
+Ersatz-Seed,3,Haushaltstyp,gefittet,Zone,0.06681475685081978
+Ersatz-Seed,3,Haushaltstyp,gefittet,Zelle,0.8367749092352098
+Ersatz-Seed,3,Seniorenstatus,gefittet,Stadt,0.015667317487448134
+Ersatz-Seed,3,Seniorenstatus,gefittet,Zone,0.039787047759309406
+Ersatz-Seed,3,Seniorenstatus,gefittet,Zelle,0.38915441804977724
+Ersatz-Seed,3,Alter 5 Klassen,zurückgehalten,Stadt,0.07447127833629863
+Ersatz-Seed,3,Alter 5 Klassen,zurückgehalten,Zone,0.10733151427425972
+Ersatz-Seed,3,Alter 5 Klassen,zurückgehalten,Zelle,0.43009402545743036
+Ersatz-Seed,3,Familienstand,zurückgehalten,Stadt,0.23620707267093127
+Ersatz-Seed,3,Familienstand,zurückgehalten,Zone,0.29613408286236076
+Ersatz-Seed,3,Familienstand,zurückgehalten,Zelle,0.6743324667170265
+Ersatz-Seed,3,Lebensform,zurückgehalten,Stadt,0.18153158694974475
+Ersatz-Seed,3,Lebensform,zurückgehalten,Zone,0.22364021268604406
+Ersatz-Seed,3,Lebensform,zurückgehalten,Zelle,0.994630525965572
+Ersatz-Seed,3,Durchschnittsalter,zurückgehalten,Zelle,0.18697039690010936
+Ersatz-Seed,3,Anteil ab 65,zurückgehalten,Zelle,0.48420443749500713
+Ersatz-Seed,3,Anteil unter 18,zurückgehalten,Zelle,0.47183571575305644
+Ersatz-Seed,3,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.3969115951336212
+Ersatz-Seed,4,Alter 10er,gefittet,Stadt,0.04026895997154568
+Ersatz-Seed,4,Alter 10er,gefittet,Zone,0.07684345292754242
+Ersatz-Seed,4,Alter 10er,gefittet,Zelle,0.4320157419175738
+Ersatz-Seed,4,Haushaltsgröße,gefittet,Stadt,0.014961975391365739
+Ersatz-Seed,4,Haushaltsgröße,gefittet,Zone,0.07473699935149966
+Ersatz-Seed,4,Haushaltsgröße,gefittet,Zelle,0.7764743926425899
+Ersatz-Seed,4,Haushaltstyp,gefittet,Stadt,0.015863619914907267
+Ersatz-Seed,4,Haushaltstyp,gefittet,Zone,0.06729576408711622
+Ersatz-Seed,4,Haushaltstyp,gefittet,Zelle,0.8267509705311483
+Ersatz-Seed,4,Seniorenstatus,gefittet,Stadt,0.017470928822413523
+Ersatz-Seed,4,Seniorenstatus,gefittet,Zone,0.04007037247509394
+Ersatz-Seed,4,Seniorenstatus,gefittet,Zelle,0.38946826864448497
+Ersatz-Seed,4,Alter 5 Klassen,zurückgehalten,Stadt,0.0773528152924711
+Ersatz-Seed,4,Alter 5 Klassen,zurückgehalten,Zone,0.11107533696630992
+Ersatz-Seed,4,Alter 5 Klassen,zurückgehalten,Zelle,0.4393357990899556
+Ersatz-Seed,4,Familienstand,zurückgehalten,Stadt,0.22776542947576126
+Ersatz-Seed,4,Familienstand,zurückgehalten,Zone,0.2828758162704535
+Ersatz-Seed,4,Familienstand,zurückgehalten,Zelle,0.6757309842847434
+Ersatz-Seed,4,Lebensform,zurückgehalten,Stadt,0.17166484837166393
+Ersatz-Seed,4,Lebensform,zurückgehalten,Zone,0.21200989310035281
+Ersatz-Seed,4,Lebensform,zurückgehalten,Zelle,0.9753279189499788
+Ersatz-Seed,4,Durchschnittsalter,zurückgehalten,Zelle,0.20393030904828993
+Ersatz-Seed,4,Anteil ab 65,zurückgehalten,Zelle,0.5167303429089476
+Ersatz-Seed,4,Anteil unter 18,zurückgehalten,Zelle,0.4734703486948051
+Ersatz-Seed,4,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.4043905902551932
+Ersatz-Seed,5,Alter 10er,gefittet,Stadt,0.04021746605216857
+Ersatz-Seed,5,Alter 10er,gefittet,Zone,0.08793607367109126
+Ersatz-Seed,5,Alter 10er,gefittet,Zelle,0.41143088717682375
+Ersatz-Seed,5,Haushaltsgröße,gefittet,Stadt,0.015913521754069702
+Ersatz-Seed,5,Haushaltsgröße,gefittet,Zone,0.07748485436435773
+Ersatz-Seed,5,Haushaltsgröße,gefittet,Zelle,0.7836709979421279
+Ersatz-Seed,5,Haushaltstyp,gefittet,Stadt,0.026928109161067425
+Ersatz-Seed,5,Haushaltstyp,gefittet,Zone,0.07591823102394243
+Ersatz-Seed,5,Haushaltstyp,gefittet,Zelle,0.8268266982152314
+Ersatz-Seed,5,Seniorenstatus,gefittet,Stadt,0.004407135676749199
+Ersatz-Seed,5,Seniorenstatus,gefittet,Zone,0.03465267349494804
+Ersatz-Seed,5,Seniorenstatus,gefittet,Zelle,0.38330539728616986
+Ersatz-Seed,5,Alter 5 Klassen,zurückgehalten,Stadt,0.07383992793531623
+Ersatz-Seed,5,Alter 5 Klassen,zurückgehalten,Zone,0.10818952617690969
+Ersatz-Seed,5,Alter 5 Klassen,zurückgehalten,Zelle,0.4265580590201131
+Ersatz-Seed,5,Familienstand,zurückgehalten,Stadt,0.2505375001541426
+Ersatz-Seed,5,Familienstand,zurückgehalten,Zone,0.30897990311401535
+Ersatz-Seed,5,Familienstand,zurückgehalten,Zelle,0.6746092733320465
+Ersatz-Seed,5,Lebensform,zurückgehalten,Stadt,0.18905898871369917
+Ersatz-Seed,5,Lebensform,zurückgehalten,Zone,0.23542521929659949
+Ersatz-Seed,5,Lebensform,zurückgehalten,Zelle,0.9888081244203579
+Ersatz-Seed,5,Durchschnittsalter,zurückgehalten,Zelle,0.19148884789223572
+Ersatz-Seed,5,Anteil ab 65,zurückgehalten,Zelle,0.5006387850116589
+Ersatz-Seed,5,Anteil unter 18,zurückgehalten,Zelle,0.459893631250464
+Ersatz-Seed,5,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.3973846749708583
+Ersatz-Seed,6,Alter 10er,gefittet,Stadt,0.03413805954424925
+Ersatz-Seed,6,Alter 10er,gefittet,Zone,0.07465829103837715
+Ersatz-Seed,6,Alter 10er,gefittet,Zelle,0.4194218217211944
+Ersatz-Seed,6,Haushaltsgröße,gefittet,Stadt,0.018594067062975794
+Ersatz-Seed,6,Haushaltsgröße,gefittet,Zone,0.07893444585879864
+Ersatz-Seed,6,Haushaltsgröße,gefittet,Zelle,0.7817179421932267
+Ersatz-Seed,6,Haushaltstyp,gefittet,Stadt,0.014947219796285745
+Ersatz-Seed,6,Haushaltstyp,gefittet,Zone,0.07500473868317131
+Ersatz-Seed,6,Haushaltstyp,gefittet,Zelle,0.8240190767478875
+Ersatz-Seed,6,Seniorenstatus,gefittet,Stadt,0.007939307842891787
+Ersatz-Seed,6,Seniorenstatus,gefittet,Zone,0.04135644926407411
+Ersatz-Seed,6,Seniorenstatus,gefittet,Zelle,0.39494008350823245
+Ersatz-Seed,6,Alter 5 Klassen,zurückgehalten,Stadt,0.0708187566281295
+Ersatz-Seed,6,Alter 5 Klassen,zurückgehalten,Zone,0.10844644653321857
+Ersatz-Seed,6,Alter 5 Klassen,zurückgehalten,Zelle,0.4353650874150468
+Ersatz-Seed,6,Familienstand,zurückgehalten,Stadt,0.23332902667413186
+Ersatz-Seed,6,Familienstand,zurückgehalten,Zone,0.2901841665935957
+Ersatz-Seed,6,Familienstand,zurückgehalten,Zelle,0.6767827960102952
+Ersatz-Seed,6,Lebensform,zurückgehalten,Stadt,0.17990057626991715
+Ersatz-Seed,6,Lebensform,zurückgehalten,Zone,0.22706504107700254
+Ersatz-Seed,6,Lebensform,zurückgehalten,Zelle,0.9789822385988767
+Ersatz-Seed,6,Durchschnittsalter,zurückgehalten,Zelle,0.193695713140645
+Ersatz-Seed,6,Anteil ab 65,zurückgehalten,Zelle,0.4983026643012856
+Ersatz-Seed,6,Anteil unter 18,zurückgehalten,Zelle,0.44725243770829226
+Ersatz-Seed,6,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.40777847900380065
+Ersatz-Seed,7,Alter 10er,gefittet,Stadt,0.036566167555829546
+Ersatz-Seed,7,Alter 10er,gefittet,Zone,0.07525242681228507
+Ersatz-Seed,7,Alter 10er,gefittet,Zelle,0.4174073157972454
+Ersatz-Seed,7,Haushaltsgröße,gefittet,Stadt,0.015806004542833235
+Ersatz-Seed,7,Haushaltsgröße,gefittet,Zone,0.06738416947783131
+Ersatz-Seed,7,Haushaltsgröße,gefittet,Zelle,0.7730677503257419
+Ersatz-Seed,7,Haushaltstyp,gefittet,Stadt,0.013876980144142731
+Ersatz-Seed,7,Haushaltstyp,gefittet,Zone,0.06231080267679259
+Ersatz-Seed,7,Haushaltstyp,gefittet,Zelle,0.827635853879919
+Ersatz-Seed,7,Seniorenstatus,gefittet,Stadt,0.006466210781208605
+Ersatz-Seed,7,Seniorenstatus,gefittet,Zone,0.03139393729137427
+Ersatz-Seed,7,Seniorenstatus,gefittet,Zelle,0.37431039840077607
+Ersatz-Seed,7,Alter 5 Klassen,zurückgehalten,Stadt,0.07194191662366077
+Ersatz-Seed,7,Alter 5 Klassen,zurückgehalten,Zone,0.1038141708072146
+Ersatz-Seed,7,Alter 5 Klassen,zurückgehalten,Zelle,0.42963777020050997
+Ersatz-Seed,7,Familienstand,zurückgehalten,Stadt,0.23846740419153464
+Ersatz-Seed,7,Familienstand,zurückgehalten,Zone,0.29860234470669766
+Ersatz-Seed,7,Familienstand,zurückgehalten,Zelle,0.6830582492322298
+Ersatz-Seed,7,Lebensform,zurückgehalten,Stadt,0.18771081025348915
+Ersatz-Seed,7,Lebensform,zurückgehalten,Zone,0.23068371918503014
+Ersatz-Seed,7,Lebensform,zurückgehalten,Zelle,0.9831585032871969
+Ersatz-Seed,7,Durchschnittsalter,zurückgehalten,Zelle,0.1840684603923895
+Ersatz-Seed,7,Anteil ab 65,zurückgehalten,Zelle,0.4643003783000897
+Ersatz-Seed,7,Anteil unter 18,zurückgehalten,Zelle,0.4531511318849376
+Ersatz-Seed,7,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.3936961721366891
+Ersatz-Seed,8,Alter 10er,gefittet,Stadt,0.04405893208433169
+Ersatz-Seed,8,Alter 10er,gefittet,Zone,0.08307122255164778
+Ersatz-Seed,8,Alter 10er,gefittet,Zelle,0.4015731453118012
+Ersatz-Seed,8,Haushaltsgröße,gefittet,Stadt,0.016189376634631145
+Ersatz-Seed,8,Haushaltsgröße,gefittet,Zone,0.06727819870609038
+Ersatz-Seed,8,Haushaltsgröße,gefittet,Zelle,0.7830000008894648
+Ersatz-Seed,8,Haushaltstyp,gefittet,Stadt,0.023693219729733057
+Ersatz-Seed,8,Haushaltstyp,gefittet,Zone,0.06719730249898287
+Ersatz-Seed,8,Haushaltstyp,gefittet,Zelle,0.832232163845385
+Ersatz-Seed,8,Seniorenstatus,gefittet,Stadt,0.005407495636856413
+Ersatz-Seed,8,Seniorenstatus,gefittet,Zone,0.036179464425500046
+Ersatz-Seed,8,Seniorenstatus,gefittet,Zelle,0.37568433989011035
+Ersatz-Seed,8,Alter 5 Klassen,zurückgehalten,Stadt,0.07442937074751484
+Ersatz-Seed,8,Alter 5 Klassen,zurückgehalten,Zone,0.10576496250544472
+Ersatz-Seed,8,Alter 5 Klassen,zurückgehalten,Zelle,0.4205483966851963
+Ersatz-Seed,8,Familienstand,zurückgehalten,Stadt,0.2499544242073244
+Ersatz-Seed,8,Familienstand,zurückgehalten,Zone,0.30437635969259197
+Ersatz-Seed,8,Familienstand,zurückgehalten,Zelle,0.6739095330064372
+Ersatz-Seed,8,Lebensform,zurückgehalten,Stadt,0.19296198978914
+Ersatz-Seed,8,Lebensform,zurückgehalten,Zone,0.23555326949715516
+Ersatz-Seed,8,Lebensform,zurückgehalten,Zelle,0.9904021629096882
+Ersatz-Seed,8,Durchschnittsalter,zurückgehalten,Zelle,0.2066610396045447
+Ersatz-Seed,8,Anteil ab 65,zurückgehalten,Zelle,0.5255335973661927
+Ersatz-Seed,8,Anteil unter 18,zurückgehalten,Zelle,0.44403645003040104
+Ersatz-Seed,8,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.40478353189125293
+Ersatz-Seed,9,Alter 10er,gefittet,Stadt,0.03034580758322758
+Ersatz-Seed,9,Alter 10er,gefittet,Zone,0.0751404998965381
+Ersatz-Seed,9,Alter 10er,gefittet,Zelle,0.4300343557703399
+Ersatz-Seed,9,Haushaltsgröße,gefittet,Stadt,0.013911758910155985
+Ersatz-Seed,9,Haushaltsgröße,gefittet,Zone,0.07673835736529483
+Ersatz-Seed,9,Haushaltsgröße,gefittet,Zelle,0.7781563834502241
+Ersatz-Seed,9,Haushaltstyp,gefittet,Stadt,0.021393472322566432
+Ersatz-Seed,9,Haushaltstyp,gefittet,Zone,0.07593632914863381
+Ersatz-Seed,9,Haushaltstyp,gefittet,Zelle,0.8256077382668244
+Ersatz-Seed,9,Seniorenstatus,gefittet,Stadt,0.0028363297596658388
+Ersatz-Seed,9,Seniorenstatus,gefittet,Zone,0.03842830255667534
+Ersatz-Seed,9,Seniorenstatus,gefittet,Zelle,0.38205771915571674
+Ersatz-Seed,9,Alter 5 Klassen,zurückgehalten,Stadt,0.07013667009777956
+Ersatz-Seed,9,Alter 5 Klassen,zurückgehalten,Zone,0.10280225475616943
+Ersatz-Seed,9,Alter 5 Klassen,zurückgehalten,Zelle,0.4368112048729762
+Ersatz-Seed,9,Familienstand,zurückgehalten,Stadt,0.23473403092761436
+Ersatz-Seed,9,Familienstand,zurückgehalten,Zone,0.2892966606621636
+Ersatz-Seed,9,Familienstand,zurückgehalten,Zelle,0.6704908503544073
+Ersatz-Seed,9,Lebensform,zurückgehalten,Stadt,0.1790505879798041
+Ersatz-Seed,9,Lebensform,zurückgehalten,Zone,0.22425631822255412
+Ersatz-Seed,9,Lebensform,zurückgehalten,Zelle,0.9841575763817626
+Ersatz-Seed,9,Durchschnittsalter,zurückgehalten,Zelle,0.17804583961460027
+Ersatz-Seed,9,Anteil ab 65,zurückgehalten,Zelle,0.460893374104427
+Ersatz-Seed,9,Anteil unter 18,zurückgehalten,Zelle,0.45011479182038877
+Ersatz-Seed,9,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.39532166296006366
+Ersatz-Seed,10,Alter 10er,gefittet,Stadt,0.03209430917473403
+Ersatz-Seed,10,Alter 10er,gefittet,Zone,0.07862292260865032
+Ersatz-Seed,10,Alter 10er,gefittet,Zelle,0.4374575590217161
+Ersatz-Seed,10,Haushaltsgröße,gefittet,Stadt,0.016002031248759173
+Ersatz-Seed,10,Haushaltsgröße,gefittet,Zone,0.07732103076750317
+Ersatz-Seed,10,Haushaltsgröße,gefittet,Zelle,0.7862225048082154
+Ersatz-Seed,10,Haushaltstyp,gefittet,Stadt,0.022310544686289496
+Ersatz-Seed,10,Haushaltstyp,gefittet,Zone,0.07376345147623165
+Ersatz-Seed,10,Haushaltstyp,gefittet,Zelle,0.8369960491863703
+Ersatz-Seed,10,Seniorenstatus,gefittet,Stadt,0.004275375318929138
+Ersatz-Seed,10,Seniorenstatus,gefittet,Zone,0.034478425992206393
+Ersatz-Seed,10,Seniorenstatus,gefittet,Zelle,0.3980969744933354
+Ersatz-Seed,10,Alter 5 Klassen,zurückgehalten,Stadt,0.06568448202805283
+Ersatz-Seed,10,Alter 5 Klassen,zurückgehalten,Zone,0.10499896477414172
+Ersatz-Seed,10,Alter 5 Klassen,zurückgehalten,Zelle,0.44626762128685904
+Ersatz-Seed,10,Familienstand,zurückgehalten,Stadt,0.2337517230108002
+Ersatz-Seed,10,Familienstand,zurückgehalten,Zone,0.29549608901090985
+Ersatz-Seed,10,Familienstand,zurückgehalten,Zelle,0.6945704859601642
+Ersatz-Seed,10,Lebensform,zurückgehalten,Stadt,0.1745936556025898
+Ersatz-Seed,10,Lebensform,zurückgehalten,Zone,0.22102192202970564
+Ersatz-Seed,10,Lebensform,zurückgehalten,Zelle,0.9951568976172717
+Ersatz-Seed,10,Durchschnittsalter,zurückgehalten,Zelle,0.19427695543584328
+Ersatz-Seed,10,Anteil ab 65,zurückgehalten,Zelle,0.4822137631863214
+Ersatz-Seed,10,Anteil unter 18,zurückgehalten,Zelle,0.47536202954865503
+Ersatz-Seed,10,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.4107743475984777
+Ersatz-Seed,11,Alter 10er,gefittet,Stadt,0.035503727703986354
+Ersatz-Seed,11,Alter 10er,gefittet,Zone,0.07416984427445883
+Ersatz-Seed,11,Alter 10er,gefittet,Zelle,0.41406686099108136
+Ersatz-Seed,11,Haushaltsgröße,gefittet,Stadt,0.017698438855115874
+Ersatz-Seed,11,Haushaltsgröße,gefittet,Zone,0.07222624205492206
+Ersatz-Seed,11,Haushaltsgröße,gefittet,Zelle,0.7984733883837352
+Ersatz-Seed,11,Haushaltstyp,gefittet,Stadt,0.018037468672076038
+Ersatz-Seed,11,Haushaltstyp,gefittet,Zone,0.06505194065834316
+Ersatz-Seed,11,Haushaltstyp,gefittet,Zelle,0.8494666109561443
+Ersatz-Seed,11,Seniorenstatus,gefittet,Stadt,0.014730240962331212
+Ersatz-Seed,11,Seniorenstatus,gefittet,Zone,0.03929357749770588
+Ersatz-Seed,11,Seniorenstatus,gefittet,Zelle,0.38710015135585485
+Ersatz-Seed,11,Alter 5 Klassen,zurückgehalten,Stadt,0.07476268450251737
+Ersatz-Seed,11,Alter 5 Klassen,zurückgehalten,Zone,0.1058416161457008
+Ersatz-Seed,11,Alter 5 Klassen,zurückgehalten,Zelle,0.42731722887177137
+Ersatz-Seed,11,Familienstand,zurückgehalten,Stadt,0.2398969036381323
+Ersatz-Seed,11,Familienstand,zurückgehalten,Zone,0.29209143203447596
+Ersatz-Seed,11,Familienstand,zurückgehalten,Zelle,0.6726913122745185
+Ersatz-Seed,11,Lebensform,zurückgehalten,Stadt,0.18426028300956188
+Ersatz-Seed,11,Lebensform,zurückgehalten,Zone,0.2222253067773228
+Ersatz-Seed,11,Lebensform,zurückgehalten,Zelle,1.0027996398973402
+Ersatz-Seed,11,Durchschnittsalter,zurückgehalten,Zelle,0.19050857492684212
+Ersatz-Seed,11,Anteil ab 65,zurückgehalten,Zelle,0.5041875706840622
+Ersatz-Seed,11,Anteil unter 18,zurückgehalten,Zelle,0.473113740445483
+Ersatz-Seed,11,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.405595634223212
+Ersatz-Seed,12,Alter 10er,gefittet,Stadt,0.040472127071371496
+Ersatz-Seed,12,Alter 10er,gefittet,Zone,0.08862641003721206
+Ersatz-Seed,12,Alter 10er,gefittet,Zelle,0.4205962140945185
+Ersatz-Seed,12,Haushaltsgröße,gefittet,Stadt,0.013039969858033728
+Ersatz-Seed,12,Haushaltsgröße,gefittet,Zone,0.06485052300054159
+Ersatz-Seed,12,Haushaltsgröße,gefittet,Zelle,0.7716509969221913
+Ersatz-Seed,12,Haushaltstyp,gefittet,Stadt,0.020532970684748346
+Ersatz-Seed,12,Haushaltstyp,gefittet,Zone,0.06314985142644314
+Ersatz-Seed,12,Haushaltstyp,gefittet,Zelle,0.8260288617609214
+Ersatz-Seed,12,Seniorenstatus,gefittet,Stadt,0.005377811564599125
+Ersatz-Seed,12,Seniorenstatus,gefittet,Zone,0.03585504895857891
+Ersatz-Seed,12,Seniorenstatus,gefittet,Zelle,0.38857474277512094
+Ersatz-Seed,12,Alter 5 Klassen,zurückgehalten,Stadt,0.07878429633667323
+Ersatz-Seed,12,Alter 5 Klassen,zurückgehalten,Zone,0.11520958485779216
+Ersatz-Seed,12,Alter 5 Klassen,zurückgehalten,Zelle,0.43593761516533136
+Ersatz-Seed,12,Familienstand,zurückgehalten,Stadt,0.23642070338806265
+Ersatz-Seed,12,Familienstand,zurückgehalten,Zone,0.29358393261060217
+Ersatz-Seed,12,Familienstand,zurückgehalten,Zelle,0.6690000884558329
+Ersatz-Seed,12,Lebensform,zurückgehalten,Stadt,0.1799767016107948
+Ersatz-Seed,12,Lebensform,zurückgehalten,Zone,0.22123933671283227
+Ersatz-Seed,12,Lebensform,zurückgehalten,Zelle,0.9819481442058094
+Ersatz-Seed,12,Durchschnittsalter,zurückgehalten,Zelle,0.19836194049664074
+Ersatz-Seed,12,Anteil ab 65,zurückgehalten,Zelle,0.49422718358454026
+Ersatz-Seed,12,Anteil unter 18,zurückgehalten,Zelle,0.47461245323612133
+Ersatz-Seed,12,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.404703678735132
+Ersatz-Seed,13,Alter 10er,gefittet,Stadt,0.03927189382084171
+Ersatz-Seed,13,Alter 10er,gefittet,Zone,0.08444717133226405
+Ersatz-Seed,13,Alter 10er,gefittet,Zelle,0.4194883448133103
+Ersatz-Seed,13,Haushaltsgröße,gefittet,Stadt,0.014937805730960107
+Ersatz-Seed,13,Haushaltsgröße,gefittet,Zone,0.06396736192610167
+Ersatz-Seed,13,Haushaltsgröße,gefittet,Zelle,0.7661527342535918
+Ersatz-Seed,13,Haushaltstyp,gefittet,Stadt,0.0202946252907082
+Ersatz-Seed,13,Haushaltstyp,gefittet,Zone,0.068473929544136
+Ersatz-Seed,13,Haushaltstyp,gefittet,Zelle,0.8162373142951582
+Ersatz-Seed,13,Seniorenstatus,gefittet,Stadt,0.013761056303532252
+Ersatz-Seed,13,Seniorenstatus,gefittet,Zone,0.037934463604144486
+Ersatz-Seed,13,Seniorenstatus,gefittet,Zelle,0.3727660270345797
+Ersatz-Seed,13,Alter 5 Klassen,zurückgehalten,Stadt,0.07507217526691695
+Ersatz-Seed,13,Alter 5 Klassen,zurückgehalten,Zone,0.11275058448919074
+Ersatz-Seed,13,Alter 5 Klassen,zurückgehalten,Zelle,0.4323210168588663
+Ersatz-Seed,13,Familienstand,zurückgehalten,Stadt,0.23011795271623126
+Ersatz-Seed,13,Familienstand,zurückgehalten,Zone,0.29604992091267796
+Ersatz-Seed,13,Familienstand,zurückgehalten,Zelle,0.670315706001641
+Ersatz-Seed,13,Lebensform,zurückgehalten,Stadt,0.17266801556475894
+Ersatz-Seed,13,Lebensform,zurückgehalten,Zone,0.22004808467520068
+Ersatz-Seed,13,Lebensform,zurückgehalten,Zelle,0.9694505165716996
+Ersatz-Seed,13,Durchschnittsalter,zurückgehalten,Zelle,0.18935961813091362
+Ersatz-Seed,13,Anteil ab 65,zurückgehalten,Zelle,0.5040428779766152
+Ersatz-Seed,13,Anteil unter 18,zurückgehalten,Zelle,0.46799488567443004
+Ersatz-Seed,13,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.39630805533626495
+Ersatz-Seed,14,Alter 10er,gefittet,Stadt,0.03690765990733166
+Ersatz-Seed,14,Alter 10er,gefittet,Zone,0.08052175209987576
+Ersatz-Seed,14,Alter 10er,gefittet,Zelle,0.42989324915637944
+Ersatz-Seed,14,Haushaltsgröße,gefittet,Stadt,0.008978533127739361
+Ersatz-Seed,14,Haushaltsgröße,gefittet,Zone,0.08182598979345365
+Ersatz-Seed,14,Haushaltsgröße,gefittet,Zelle,0.7927809746218341
+Ersatz-Seed,14,Haushaltstyp,gefittet,Stadt,0.021272584904260806
+Ersatz-Seed,14,Haushaltstyp,gefittet,Zone,0.07622650120198493
+Ersatz-Seed,14,Haushaltstyp,gefittet,Zelle,0.8394619276271337
+Ersatz-Seed,14,Seniorenstatus,gefittet,Stadt,0.012210700730849537
+Ersatz-Seed,14,Seniorenstatus,gefittet,Zone,0.03682369246634246
+Ersatz-Seed,14,Seniorenstatus,gefittet,Zelle,0.38531727142480915
+Ersatz-Seed,14,Alter 5 Klassen,zurückgehalten,Stadt,0.07580454363187357
+Ersatz-Seed,14,Alter 5 Klassen,zurückgehalten,Zone,0.10711928592893513
+Ersatz-Seed,14,Alter 5 Klassen,zurückgehalten,Zelle,0.44072144394553464
+Ersatz-Seed,14,Familienstand,zurückgehalten,Stadt,0.23519461914627088
+Ersatz-Seed,14,Familienstand,zurückgehalten,Zone,0.2889404617565561
+Ersatz-Seed,14,Familienstand,zurückgehalten,Zelle,0.6753091168920415
+Ersatz-Seed,14,Lebensform,zurückgehalten,Stadt,0.17797361957667315
+Ersatz-Seed,14,Lebensform,zurückgehalten,Zone,0.22626213479128393
+Ersatz-Seed,14,Lebensform,zurückgehalten,Zelle,1.000399248768087
+Ersatz-Seed,14,Durchschnittsalter,zurückgehalten,Zelle,0.19061189488684221
+Ersatz-Seed,14,Anteil ab 65,zurückgehalten,Zelle,0.48368340659108894
+Ersatz-Seed,14,Anteil unter 18,zurückgehalten,Zelle,0.45288338670154543
+Ersatz-Seed,14,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.40081220805558343
+Ersatz-Seed,15,Alter 10er,gefittet,Stadt,0.036554942785716665
+Ersatz-Seed,15,Alter 10er,gefittet,Zone,0.08059927145685915
+Ersatz-Seed,15,Alter 10er,gefittet,Zelle,0.4370255825365936
+Ersatz-Seed,15,Haushaltsgröße,gefittet,Stadt,0.018989489268160065
+Ersatz-Seed,15,Haushaltsgröße,gefittet,Zone,0.0731169111814838
+Ersatz-Seed,15,Haushaltsgröße,gefittet,Zelle,0.8023797997882787
+Ersatz-Seed,15,Haushaltstyp,gefittet,Stadt,0.022405825079619364
+Ersatz-Seed,15,Haushaltstyp,gefittet,Zone,0.06512059981679663
+Ersatz-Seed,15,Haushaltstyp,gefittet,Zelle,0.8417854765963965
+Ersatz-Seed,15,Seniorenstatus,gefittet,Stadt,0.014409170699377362
+Ersatz-Seed,15,Seniorenstatus,gefittet,Zone,0.0375548814379266
+Ersatz-Seed,15,Seniorenstatus,gefittet,Zelle,0.39590640490179974
+Ersatz-Seed,15,Alter 5 Klassen,zurückgehalten,Stadt,0.07584891359965998
+Ersatz-Seed,15,Alter 5 Klassen,zurückgehalten,Zone,0.1128690993309728
+Ersatz-Seed,15,Alter 5 Klassen,zurückgehalten,Zelle,0.4493863724785927
+Ersatz-Seed,15,Familienstand,zurückgehalten,Stadt,0.23356124092600183
+Ersatz-Seed,15,Familienstand,zurückgehalten,Zone,0.2907563782917507
+Ersatz-Seed,15,Familienstand,zurückgehalten,Zelle,0.6847572088465722
+Ersatz-Seed,15,Lebensform,zurückgehalten,Stadt,0.18092150929453782
+Ersatz-Seed,15,Lebensform,zurückgehalten,Zone,0.22454802829640094
+Ersatz-Seed,15,Lebensform,zurückgehalten,Zelle,0.9949028109568261
+Ersatz-Seed,15,Durchschnittsalter,zurückgehalten,Zelle,0.19869969615524402
+Ersatz-Seed,15,Anteil ab 65,zurückgehalten,Zelle,0.5001200882019468
+Ersatz-Seed,15,Anteil unter 18,zurückgehalten,Zelle,0.46387517395562483
+Ersatz-Seed,15,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.39879359855980534
+Ersatz-Seed,16,Alter 10er,gefittet,Stadt,0.03819927478009099
+Ersatz-Seed,16,Alter 10er,gefittet,Zone,0.0851736947197218
+Ersatz-Seed,16,Alter 10er,gefittet,Zelle,0.4323087828073121
+Ersatz-Seed,16,Haushaltsgröße,gefittet,Stadt,0.013030645946087232
+Ersatz-Seed,16,Haushaltsgröße,gefittet,Zone,0.06826251401493787
+Ersatz-Seed,16,Haushaltsgröße,gefittet,Zelle,0.7684625176345578
+Ersatz-Seed,16,Haushaltstyp,gefittet,Stadt,0.02183153972549812
+Ersatz-Seed,16,Haushaltstyp,gefittet,Zone,0.0664332656489015
+Ersatz-Seed,16,Haushaltstyp,gefittet,Zelle,0.8157889999509131
+Ersatz-Seed,16,Seniorenstatus,gefittet,Stadt,0.015056079628842443
+Ersatz-Seed,16,Seniorenstatus,gefittet,Zone,0.04215542576035534
+Ersatz-Seed,16,Seniorenstatus,gefittet,Zelle,0.38656861884250265
+Ersatz-Seed,16,Alter 5 Klassen,zurückgehalten,Stadt,0.07445642590862502
+Ersatz-Seed,16,Alter 5 Klassen,zurückgehalten,Zone,0.11422395787898036
+Ersatz-Seed,16,Alter 5 Klassen,zurückgehalten,Zelle,0.44742924276381846
+Ersatz-Seed,16,Familienstand,zurückgehalten,Stadt,0.23138200296949343
+Ersatz-Seed,16,Familienstand,zurückgehalten,Zone,0.28687436179862713
+Ersatz-Seed,16,Familienstand,zurückgehalten,Zelle,0.6787738996505339
+Ersatz-Seed,16,Lebensform,zurückgehalten,Stadt,0.17866172730051266
+Ersatz-Seed,16,Lebensform,zurückgehalten,Zone,0.2209094452425394
+Ersatz-Seed,16,Lebensform,zurückgehalten,Zelle,0.9752640537900246
+Ersatz-Seed,16,Durchschnittsalter,zurückgehalten,Zelle,0.1913958143242349
+Ersatz-Seed,16,Anteil ab 65,zurückgehalten,Zelle,0.48522587988709903
+Ersatz-Seed,16,Anteil unter 18,zurückgehalten,Zelle,0.4643090552606065
+Ersatz-Seed,16,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.4023912690432118
+Ersatz-Seed,17,Alter 10er,gefittet,Stadt,0.03814600482562049
+Ersatz-Seed,17,Alter 10er,gefittet,Zone,0.0799546396536883
+Ersatz-Seed,17,Alter 10er,gefittet,Zelle,0.4155741806974419
+Ersatz-Seed,17,Haushaltsgröße,gefittet,Stadt,0.015244502635864274
+Ersatz-Seed,17,Haushaltsgröße,gefittet,Zone,0.06194348207263936
+Ersatz-Seed,17,Haushaltsgröße,gefittet,Zelle,0.7779969655564253
+Ersatz-Seed,17,Haushaltstyp,gefittet,Stadt,0.01781959959121768
+Ersatz-Seed,17,Haushaltstyp,gefittet,Zone,0.06011175361214285
+Ersatz-Seed,17,Haushaltstyp,gefittet,Zelle,0.835203550170239
+Ersatz-Seed,17,Seniorenstatus,gefittet,Stadt,0.020440580495060656
+Ersatz-Seed,17,Seniorenstatus,gefittet,Zone,0.04496898762149521
+Ersatz-Seed,17,Seniorenstatus,gefittet,Zelle,0.39719559190980236
+Ersatz-Seed,17,Alter 5 Klassen,zurückgehalten,Stadt,0.07978684793307349
+Ersatz-Seed,17,Alter 5 Klassen,zurückgehalten,Zone,0.11476774585177135
+Ersatz-Seed,17,Alter 5 Klassen,zurückgehalten,Zelle,0.43233073243095593
+Ersatz-Seed,17,Familienstand,zurückgehalten,Stadt,0.23175522610110696
+Ersatz-Seed,17,Familienstand,zurückgehalten,Zone,0.28370464812261215
+Ersatz-Seed,17,Familienstand,zurückgehalten,Zelle,0.6638109766455361
+Ersatz-Seed,17,Lebensform,zurückgehalten,Stadt,0.17425465981022412
+Ersatz-Seed,17,Lebensform,zurückgehalten,Zone,0.21362508044025072
+Ersatz-Seed,17,Lebensform,zurückgehalten,Zelle,0.9923144753586084
+Ersatz-Seed,17,Durchschnittsalter,zurückgehalten,Zelle,0.19182327826912884
+Ersatz-Seed,17,Anteil ab 65,zurückgehalten,Zelle,0.4751664479511792
+Ersatz-Seed,17,Anteil unter 18,zurückgehalten,Zelle,0.472941498973644
+Ersatz-Seed,17,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.398232958644528
+Ersatz-Seed,18,Alter 10er,gefittet,Stadt,0.0425058243990797
+Ersatz-Seed,18,Alter 10er,gefittet,Zone,0.07968292319208245
+Ersatz-Seed,18,Alter 10er,gefittet,Zelle,0.43031327012785553
+Ersatz-Seed,18,Haushaltsgröße,gefittet,Stadt,0.0181062222201071
+Ersatz-Seed,18,Haushaltsgröße,gefittet,Zone,0.06732308780482174
+Ersatz-Seed,18,Haushaltsgröße,gefittet,Zelle,0.7756037020700107
+Ersatz-Seed,18,Haushaltstyp,gefittet,Stadt,0.01783110745279189
+Ersatz-Seed,18,Haushaltstyp,gefittet,Zone,0.06479305257588557
+Ersatz-Seed,18,Haushaltstyp,gefittet,Zelle,0.8242107021801752
+Ersatz-Seed,18,Seniorenstatus,gefittet,Stadt,0.0054400896695503955
+Ersatz-Seed,18,Seniorenstatus,gefittet,Zone,0.033957947501151955
+Ersatz-Seed,18,Seniorenstatus,gefittet,Zelle,0.37753209254801345
+Ersatz-Seed,18,Alter 5 Klassen,zurückgehalten,Stadt,0.07575586975187854
+Ersatz-Seed,18,Alter 5 Klassen,zurückgehalten,Zone,0.11041282155540197
+Ersatz-Seed,18,Alter 5 Klassen,zurückgehalten,Zelle,0.4344565381126808
+Ersatz-Seed,18,Familienstand,zurückgehalten,Stadt,0.2408789654482984
+Ersatz-Seed,18,Familienstand,zurückgehalten,Zone,0.2920460861054124
+Ersatz-Seed,18,Familienstand,zurückgehalten,Zelle,0.6722973401579074
+Ersatz-Seed,18,Lebensform,zurückgehalten,Stadt,0.18347845385359648
+Ersatz-Seed,18,Lebensform,zurückgehalten,Zone,0.22363734490069107
+Ersatz-Seed,18,Lebensform,zurückgehalten,Zelle,0.9883181405213708
+Ersatz-Seed,18,Durchschnittsalter,zurückgehalten,Zelle,0.19391241221583527
+Ersatz-Seed,18,Anteil ab 65,zurückgehalten,Zelle,0.4835550844349734
+Ersatz-Seed,18,Anteil unter 18,zurückgehalten,Zelle,0.4617248069401513
+Ersatz-Seed,18,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.4094559231157745
+Ersatz-Seed,19,Alter 10er,gefittet,Stadt,0.033918457285276066
+Ersatz-Seed,19,Alter 10er,gefittet,Zone,0.08465935119204841
+Ersatz-Seed,19,Alter 10er,gefittet,Zelle,0.4448093360839984
+Ersatz-Seed,19,Haushaltsgröße,gefittet,Stadt,0.009009457170439444
+Ersatz-Seed,19,Haushaltsgröße,gefittet,Zone,0.0819480850340598
+Ersatz-Seed,19,Haushaltsgröße,gefittet,Zelle,0.7864344412766916
+Ersatz-Seed,19,Haushaltstyp,gefittet,Stadt,0.015331215177628409
+Ersatz-Seed,19,Haushaltstyp,gefittet,Zone,0.07667997121165443
+Ersatz-Seed,19,Haushaltstyp,gefittet,Zelle,0.8289830859507343
+Ersatz-Seed,19,Seniorenstatus,gefittet,Stadt,0.012014029168056954
+Ersatz-Seed,19,Seniorenstatus,gefittet,Zone,0.03031700447006025
+Ersatz-Seed,19,Seniorenstatus,gefittet,Zelle,0.3984932955149286
+Ersatz-Seed,19,Alter 5 Klassen,zurückgehalten,Stadt,0.07536485033671902
+Ersatz-Seed,19,Alter 5 Klassen,zurückgehalten,Zone,0.10935530350877236
+Ersatz-Seed,19,Alter 5 Klassen,zurückgehalten,Zelle,0.448739708011063
+Ersatz-Seed,19,Familienstand,zurückgehalten,Stadt,0.23123008480251564
+Ersatz-Seed,19,Familienstand,zurückgehalten,Zone,0.29082166027094153
+Ersatz-Seed,19,Familienstand,zurückgehalten,Zelle,0.6774636260562302
+Ersatz-Seed,19,Lebensform,zurückgehalten,Stadt,0.17682227380812865
+Ersatz-Seed,19,Lebensform,zurückgehalten,Zone,0.22252869858126031
+Ersatz-Seed,19,Lebensform,zurückgehalten,Zelle,0.9830865451659121
+Ersatz-Seed,19,Durchschnittsalter,zurückgehalten,Zelle,0.19033454257988014
+Ersatz-Seed,19,Anteil ab 65,zurückgehalten,Zelle,0.48783270799399225
+Ersatz-Seed,19,Anteil unter 18,zurückgehalten,Zelle,0.44459575640030996
+Ersatz-Seed,19,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.3973170601628435
+Ersatz-Seed,20,Alter 10er,gefittet,Stadt,0.0454838214372854
+Ersatz-Seed,20,Alter 10er,gefittet,Zone,0.08525724306794953
+Ersatz-Seed,20,Alter 10er,gefittet,Zelle,0.4221661929303537
+Ersatz-Seed,20,Haushaltsgröße,gefittet,Stadt,0.015475912041020197
+Ersatz-Seed,20,Haushaltsgröße,gefittet,Zone,0.08028644393616945
+Ersatz-Seed,20,Haushaltsgröße,gefittet,Zelle,0.7766756006409644
+Ersatz-Seed,20,Haushaltstyp,gefittet,Stadt,0.02160638678125971
+Ersatz-Seed,20,Haushaltstyp,gefittet,Zone,0.07522566080308307
+Ersatz-Seed,20,Haushaltstyp,gefittet,Zelle,0.8241548302941243
+Ersatz-Seed,20,Seniorenstatus,gefittet,Stadt,0.006078830159894772
+Ersatz-Seed,20,Seniorenstatus,gefittet,Zone,0.04879834988066457
+Ersatz-Seed,20,Seniorenstatus,gefittet,Zelle,0.39586616026733557
+Ersatz-Seed,20,Alter 5 Klassen,zurückgehalten,Stadt,0.07603171177928998
+Ersatz-Seed,20,Alter 5 Klassen,zurückgehalten,Zone,0.1094497661087177
+Ersatz-Seed,20,Alter 5 Klassen,zurückgehalten,Zelle,0.43663637725309834
+Ersatz-Seed,20,Familienstand,zurückgehalten,Stadt,0.24293099201811932
+Ersatz-Seed,20,Familienstand,zurückgehalten,Zone,0.300536625277104
+Ersatz-Seed,20,Familienstand,zurückgehalten,Zelle,0.6808348793977452
+Ersatz-Seed,20,Lebensform,zurückgehalten,Stadt,0.18177390432131343
+Ersatz-Seed,20,Lebensform,zurückgehalten,Zone,0.22974067261706277
+Ersatz-Seed,20,Lebensform,zurückgehalten,Zelle,0.9851576304271209
+Ersatz-Seed,20,Durchschnittsalter,zurückgehalten,Zelle,0.1982679794941545
+Ersatz-Seed,20,Anteil ab 65,zurückgehalten,Zelle,0.4974069849301799
+Ersatz-Seed,20,Anteil unter 18,zurückgehalten,Zelle,0.4524653089828148
+Ersatz-Seed,20,Durchschn. Haushaltsgröße,zurückgehalten,Zelle,0.3954444054738756

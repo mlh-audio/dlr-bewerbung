@@ -1,0 +1,13 @@
+---
+title: "Simulation im Browser"
+description: "Das agentenbasierte Modell als Web-App."
+toc: false
+include-after-body:
+  - text: '<script src="../js/app_laden.js"></script>'
+---
+
+Die Web-App ist ein JavaScript-Port des Python-Modells `abm.py`. Sie läuft vollständig in Ihrem Browser.
+Abweichung zum Python-Modell: höchstens 0,2 Prozentpunkte (Vergleichslauf `web/vergleich.py`).
+[Was im Modell steckt →](../paper.qmd#abm)
+
+{{< include ../_teile/app_simulation_labor.html >}}

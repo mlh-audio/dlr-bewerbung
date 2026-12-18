@@ -1,0 +1,5 @@
+mass,R0,C3,effekt_B1,effekt_B2,effekt_B3,effekt_B4,effekt_C3,summe_einzeleffekte,compound_ueberschuss,ki95_unten,ki95_oben,ueberschuss_relativ_zur_summe,laeufe_je_zelle
+versorgungsverlust_h,16.583,19.9842,0.0696,-0.1992,4.3199,0.0121,3.4012,4.2024,-0.8012,-1.0015,-0.5931,-0.1906,20
+anteil_luecke_lang,0.2624,0.2645,0.0002,0.0061,-0.0016,-0.0009,0.0021,0.0038,-0.0018,-0.0039,0.0004,-0.4551,20
+schutzverlust_h,13.9608,21.8827,8.0277,0.0088,-0.0134,0.0141,7.9219,8.0372,-0.1153,-0.1602,-0.0741,-0.0143,20
+wartestunden_ueberlastet_je_ew,11.9991,16.1696,0.1237,-0.3599,5.1663,0.0321,4.1705,4.9622,-0.7917,-1.0263,-0.5418,-0.1596,20

@@ -1,0 +1,14 @@
+id,name,p_kipp_hergeleitet,laeufe,k_max_hergeleitet,bedarf_1h,bedarf_3h,bedarf_6h,bedarf_je_leuchtturm_h,kraefte_je_leuchtturm,ohne_versorgung_12h,versorgungsgrad_mittel
+R0,Grundszenario,0.0,10,0.545,8,6,3,22.424,2.0,0.261,0.769
+B1,Kältewelle,0.0,10,0.545,8,6,3,22.424,2.0,0.261,0.768
+B2,Späte Warnung (12 h),0.0,10,0.622,10,5,3,18.687,2.0,0.268,0.772
+B3,Herdeneffekt,0.0,10,0.533,8,6,3,22.424,2.0,0.26,0.708
+B4,Leuchttürme nur mit 1 Kraft,0.0,10,0.545,8,6,3,22.424,2.0,0.261,0.769
+C1,Kälte + späte Warnung,0.0,10,0.622,10,5,3,18.687,2.0,0.268,0.771
+C2,+ Herdeneffekt,0.0,10,0.61,10,5,3,18.687,2.0,0.263,0.722
+C3,Worst Case,0.0,10,0.61,10,5,3,18.687,2.0,0.263,0.722
+D1,Vorsorge nach BBK,0.0,10,0.657,10,8,4,29.899,3.0,0.0,0.976
+D2,Robuster Mobilfunk,0.0,10,0.743,10,8,4,29.899,3.0,0.255,0.769
+D3,Diesel-Nachschub für den Handel,0.0,10,0.545,8,6,3,22.424,2.0,0.27,0.777
+D4,Besonnene Bevölkerung,0.0,10,0.532,8,5,3,18.687,2.0,0.261,0.798
+X1,Keine offizielle Warnung,0.0,10,0.012,2,2,2,7.475,1.0,0.283,0.803

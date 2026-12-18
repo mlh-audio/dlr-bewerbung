@@ -1,0 +1,33 @@
+mass,hebel,auf,wirkung,ki95_unten,ki95_oben
+versorgungsverlust_h,D1 Vorsorge nach BBK,R0,-14.8052,-14.926,-14.664
+versorgungsverlust_h,D1 Vorsorge nach BBK,C3,-15.3353,-15.664,-15.0034
+versorgungsverlust_h,D2 Robuster Mobilfunk,R0,-0.0731,-0.1585,0.0222
+versorgungsverlust_h,D2 Robuster Mobilfunk,C3,-0.019,-0.1291,0.1003
+versorgungsverlust_h,D3 Diesel-Nachschub für den Handel,R0,-0.6108,-0.6899,-0.5283
+versorgungsverlust_h,D3 Diesel-Nachschub für den Handel,C3,-0.6264,-0.7038,-0.5485
+versorgungsverlust_h,D4 Besonnene Bevölkerung,R0,-1.979,-2.0527,-1.9058
+versorgungsverlust_h,D4 Besonnene Bevölkerung,C3,-5.1899,-5.3156,-5.0587
+anteil_luecke_lang,D1 Vorsorge nach BBK,R0,-0.2624,-0.2635,-0.2612
+anteil_luecke_lang,D1 Vorsorge nach BBK,C3,-0.2645,-0.2658,-0.2631
+anteil_luecke_lang,D2 Robuster Mobilfunk,R0,-0.0075,-0.0084,-0.0067
+anteil_luecke_lang,D2 Robuster Mobilfunk,C3,-0.0074,-0.0085,-0.0063
+anteil_luecke_lang,D3 Diesel-Nachschub für den Handel,R0,0.0068,0.006,0.0078
+anteil_luecke_lang,D3 Diesel-Nachschub für den Handel,C3,0.0143,0.0136,0.015
+anteil_luecke_lang,D4 Besonnene Bevölkerung,R0,-0.001,-0.0018,-0.0002
+anteil_luecke_lang,D4 Besonnene Bevölkerung,C3,0.0061,0.0053,0.0069
+schutzverlust_h,D1 Vorsorge nach BBK,R0,-1.1048,-1.1244,-1.084
+schutzverlust_h,D1 Vorsorge nach BBK,C3,-0.6141,-0.634,-0.593
+schutzverlust_h,D2 Robuster Mobilfunk,R0,-0.079,-0.0983,-0.056
+schutzverlust_h,D2 Robuster Mobilfunk,C3,-0.065,-0.0862,-0.0451
+schutzverlust_h,D3 Diesel-Nachschub für den Handel,R0,0.0367,0.0214,0.0525
+schutzverlust_h,D3 Diesel-Nachschub für den Handel,C3,0.2109,0.1935,0.2268
+schutzverlust_h,D4 Besonnene Bevölkerung,R0,0.0209,0.0041,0.0384
+schutzverlust_h,D4 Besonnene Bevölkerung,C3,0.1547,0.1397,0.1715
+wartestunden_ueberlastet_je_ew,D1 Vorsorge nach BBK,R0,-10.0289,-10.1656,-9.9012
+wartestunden_ueberlastet_je_ew,D1 Vorsorge nach BBK,C3,-10.9323,-11.2899,-10.5517
+wartestunden_ueberlastet_je_ew,D2 Robuster Mobilfunk,R0,0.0371,-0.0625,0.1415
+wartestunden_ueberlastet_je_ew,D2 Robuster Mobilfunk,C3,0.0792,-0.0486,0.2149
+wartestunden_ueberlastet_je_ew,D3 Diesel-Nachschub für den Handel,R0,-0.4801,-0.5582,-0.4018
+wartestunden_ueberlastet_je_ew,D3 Diesel-Nachschub für den Handel,C3,-0.578,-0.6664,-0.481
+wartestunden_ueberlastet_je_ew,D4 Besonnene Bevölkerung,R0,-2.2238,-2.3006,-2.1474
+wartestunden_ueberlastet_je_ew,D4 Besonnene Bevölkerung,C3,-6.3938,-6.5355,-6.2413

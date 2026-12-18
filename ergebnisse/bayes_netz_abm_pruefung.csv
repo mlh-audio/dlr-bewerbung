@@ -1,0 +1,33 @@
+szenario,groesse,netz,netz_lo90,netz_hi90,abm_anteil,abm_lo90,abm_hi90,abm_laeufe,netz_im_abm_intervall
+R0 Grundszenario,P_versorgungsluecke,0.988,0.984,0.991,1.000,0.957,1.000,60,True
+R0 Grundszenario,P_laeden_ueberlastet_hoch,0.979,0.973,0.984,1.000,0.957,1.000,60,True
+R0 Grundszenario,P_not_zuhause_hoch,0.954,0.939,0.967,1.000,0.957,1.000,60,False
+R0 Grundszenario,P_versorgungsverlust_hoch,0.984,0.978,0.987,1.000,0.957,1.000,60,True
+B1 Kältewelle,P_versorgungsluecke,0.988,0.984,0.991,1.000,0.957,1.000,60,True
+B1 Kältewelle,P_laeden_ueberlastet_hoch,0.979,0.973,0.984,1.000,0.957,1.000,60,True
+B1 Kältewelle,P_not_zuhause_hoch,0.954,0.939,0.967,1.000,0.957,1.000,60,False
+B1 Kältewelle,P_versorgungsverlust_hoch,0.984,0.978,0.987,1.000,0.957,1.000,60,True
+B3 Herdeneffekt (Ansteckung hoch),P_versorgungsluecke,0.996,0.992,0.997,1.000,0.957,1.000,60,True
+B3 Herdeneffekt (Ansteckung hoch),P_laeden_ueberlastet_hoch,0.997,0.994,0.998,1.000,0.957,1.000,60,True
+B3 Herdeneffekt (Ansteckung hoch),P_not_zuhause_hoch,0.954,0.939,0.967,1.000,0.957,1.000,60,False
+B3 Herdeneffekt (Ansteckung hoch),P_versorgungsverlust_hoch,0.996,0.992,0.997,1.000,0.957,1.000,60,True
+B1 + B3 Kälte und Herdeneffekt,P_versorgungsluecke,0.996,0.992,0.997,1.000,0.957,1.000,60,True
+B1 + B3 Kälte und Herdeneffekt,P_laeden_ueberlastet_hoch,0.997,0.994,0.998,1.000,0.957,1.000,60,True
+B1 + B3 Kälte und Herdeneffekt,P_not_zuhause_hoch,0.954,0.939,0.967,1.000,0.957,1.000,60,False
+B1 + B3 Kälte und Herdeneffekt,P_versorgungsverlust_hoch,0.996,0.992,0.997,1.000,0.957,1.000,60,True
+D1 Vorsorge nach BBK,P_versorgungsluecke,0.003,0.003,0.003,0.000,0.000,0.043,60,True
+D1 Vorsorge nach BBK,P_laeden_ueberlastet_hoch,0.296,0.272,0.326,0.367,0.272,0.473,60,True
+D1 Vorsorge nach BBK,P_not_zuhause_hoch,0.001,0.001,0.001,0.000,0.000,0.043,60,True
+D1 Vorsorge nach BBK,P_versorgungsverlust_hoch,0.294,0.269,0.324,0.317,0.228,0.422,60,True
+D2 Robuster Mobilfunk,P_versorgungsluecke,0.988,0.984,0.991,1.000,0.957,1.000,60,True
+D2 Robuster Mobilfunk,P_laeden_ueberlastet_hoch,0.979,0.973,0.984,1.000,0.957,1.000,60,True
+D2 Robuster Mobilfunk,P_not_zuhause_hoch,0.954,0.939,0.967,1.000,0.957,1.000,60,False
+D2 Robuster Mobilfunk,P_versorgungsverlust_hoch,0.984,0.978,0.987,1.000,0.957,1.000,60,True
+Notstrom voll (alle Läden),P_versorgungsluecke,0.207,0.182,0.232,0.400,0.302,0.506,60,False
+Notstrom voll (alle Läden),P_laeden_ueberlastet_hoch,0.001,0.001,0.003,0.000,0.000,0.043,60,True
+Notstrom voll (alle Läden),P_not_zuhause_hoch,0.001,0.001,0.001,0.000,0.000,0.043,60,True
+Notstrom voll (alle Läden),P_versorgungsverlust_hoch,0.003,0.003,0.005,0.000,0.000,0.043,60,True
+Wasser bleibt,P_versorgungsluecke,0.988,0.984,0.991,1.000,0.957,1.000,60,True
+Wasser bleibt,P_laeden_ueberlastet_hoch,0.979,0.973,0.984,1.000,0.957,1.000,60,True
+Wasser bleibt,P_not_zuhause_hoch,0.954,0.939,0.967,1.000,0.957,1.000,60,False
+Wasser bleibt,P_versorgungsverlust_hoch,0.984,0.978,0.987,1.000,0.957,1.000,60,True

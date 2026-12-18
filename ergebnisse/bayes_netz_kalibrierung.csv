@@ -1,0 +1,20 @@
+teil,was,modell,kurz,n,brier,brier_skill,bss_lo90,bss_hi90,log_score,log_lo90,log_hi90,auc,auc_lo90,auc_hi90,kal_steigung,kal_mittel_abweichung,brier_grundrate
+vorwaerts,Versorgungslücke,Netz ergänzt (ESS 5),netz,2000.0000,0.0320,0.8479,0.8272,0.8686,0.1075,0.0953,0.1195,0.9826,0.9783,0.9866,1.2805,-0.0000,
+vorwaerts,Versorgungslücke,Netz von Hand,hand,2000.0000,0.0272,0.8704,0.8522,0.8885,0.0977,0.0865,0.1085,0.9927,0.9899,0.9948,1.4734,0.0022,
+vorwaerts,Versorgungslücke,Tabelle direkt,tabelle,2000.0000,0.0185,0.9122,0.8977,0.9255,0.0998,0.0921,0.1077,0.9966,0.9945,0.9982,1.9270,0.0219,
+vorwaerts,Versorgungslücke,Grundrate,grundrate,2000.0000,0.2102,0.0000,0.0000,0.0000,0.6115,0.5972,0.6262,0.4724,0.4478,0.4938,-4.0448,0.0000,
+vorwaerts,Versorgungslücke,Netz ergänzt (ESS 1),ess1,2000.0000,0.0319,0.8481,0.8272,0.8689,0.1055,0.0932,0.1176,0.9826,0.9783,0.9866,1.2024,-0.0005,
+vorwaerts,Versorgungslücke,Netz ergänzt (ESS 10),ess10,2000.0000,0.0320,0.8477,0.8270,0.8682,0.1099,0.0979,0.1218,0.9826,0.9783,0.9866,1.3519,0.0005,
+vergleich,BSS Netz ergänzt − Tabelle direkt (gepaart),,,,,-0.0643,-0.0827,-0.0475,0.0077,-0.0019,0.0181,,,,,,
+diagnose_mit_not,Mobilfunk gestuft,Netz ergänzt,Mobilfunk,2000.0000,0.2081,0.1680,0.1499,0.1857,0.5847,,,0.6796,0.6609,0.7008,1.1458,,0.2501
+diagnose_mit_not,Notstrom wenig,Netz ergänzt,Notstrom,2000.0000,0.0000,0.9998,0.9998,0.9998,0.0037,,,1.0000,1.0000,1.0000,5.9562,,0.2506
+diagnose_mit_not,Wasser fällt aus,Netz ergänzt,Wasser,2000.0000,0.2498,0.0000,-0.0000,0.0000,0.6928,,,0.4808,0.4615,0.5014,-4.0189,,0.2498
+diagnose_mit_not,keine BBK-Vorsorge,Netz ergänzt,Vorsorge,2000.0000,0.0000,0.9999,0.9999,1.0000,0.0013,,,1.0000,1.0000,1.0000,5.8603,,0.2503
+diagnose_mit_not,Kältewelle,Netz ergänzt,Kaelte,2000.0000,0.2501,0.0000,-0.0000,0.0000,0.6933,,,0.4864,0.4686,0.5092,-4.0139,,0.2501
+diagnose_mit_not,Ansteckung hoch,Netz ergänzt,Ansteckung,2000.0000,0.1887,0.2409,0.2222,0.2597,0.5353,,,0.7399,0.7251,0.7553,1.0260,,0.2486
+diagnose_ohne_not,Mobilfunk gestuft,Netz ergänzt,Mobilfunk,2000.0000,0.2126,0.1500,0.1316,0.1685,0.5996,,,0.6897,0.6701,0.7097,1.1301,,0.2501
+diagnose_ohne_not,Notstrom wenig,Netz ergänzt,Notstrom,2000.0000,0.0363,0.8551,0.8397,0.8728,0.1152,,,0.9902,0.9882,0.9924,1.1869,,0.2506
+diagnose_ohne_not,Wasser fällt aus,Netz ergänzt,Wasser,2000.0000,0.2498,0.0000,-0.0000,0.0000,0.6928,,,0.4808,0.4607,0.5001,-4.0189,,0.2498
+diagnose_ohne_not,keine BBK-Vorsorge,Netz ergänzt,Vorsorge,2000.0000,0.0380,0.8483,0.8290,0.8655,0.1246,,,0.9889,0.9858,0.9913,1.2090,,0.2503
+diagnose_ohne_not,Kältewelle,Netz ergänzt,Kaelte,2000.0000,0.2501,0.0000,-0.0000,0.0000,0.6933,,,0.4864,0.4675,0.5065,-4.0139,,0.2501
+diagnose_ohne_not,Ansteckung hoch,Netz ergänzt,Ansteckung,2000.0000,0.1951,0.2152,0.1963,0.2335,0.5520,,,0.7115,0.6929,0.7296,0.9841,,0.2486

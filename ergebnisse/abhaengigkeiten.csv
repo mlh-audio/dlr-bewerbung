@@ -1,0 +1,10 @@
+service,haengt_ab_von,wirkung,parameter
+tanken,"Strom (Zapfsäulen, Kasse)",ohne Notstrom keine Kapazität,"notstrom_anteil, rest_ohne_strom"
+tanken,Diesel für Notstrom,nach notstrom_stunden fällt auch die Notstrom-Kapazität weg (Kaskade),notstrom_stunden
+apotheke_arzt,"Strom (Kühlung, Kasse, E-Rezept)",ohne Notstrom nur Rest-Kapazität,"notstrom_anteil, rest_ohne_strom"
+einkaufen,"Strom (Kasse, Kartenzahlung, Kühlung)",ohne Notstrom nur Barverkauf,"notstrom_anteil, rest_ohne_strom"
+anlaufstelle,Mobilfunk (Notruf),"ohne Netz mehr Nachfrage, weil Notrufe nur dort möglich sind",netz_anlaufstelle_bonus
+apotheke_arzt,Mobilfunk (Telefon-Sprechstunde),ohne Netz gehen mehr Menschen persönlich hin,netz_arzt_bonus
+Heizung (Haushalte),"Strom (Umwälzpumpe, Steuerung)","bei Frost: Wärmestube oder Abreise, wer ohne Strom nicht heizen kann",kaelte_waerme_bonus
+Warnung,"Mobilfunk (App, Cell Broadcast, soziale Medien)","ohne Netz nur noch Batterie-/Autoradio, Sirene, Nachbarn","warnkanaele, empfang_pro_stunde"
+gebiet_verlassen,tanken,Abreisende mit Auto tanken oft vorher -> zusätzliche Last an der Tankstelle,abreise_tanken_anteil

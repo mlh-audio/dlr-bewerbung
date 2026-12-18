@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sankt Augustin im Stromausfall – räumlich verankertes Agentenmodell</title>
+<!--
+  RÄUMLICH VERANKERTES AGENTENMODELL: SANKT AUGUSTIN
+  ===================================================
+  Eine einzige Datei, läuft ohne Installation und ohne Internet: einfach im Browser öffnen.
+  Diese Datei wird von st_augustin/03_karte_bauen.py aus karte_vorlage.html erzeugt.
+  Änderungen am Aussehen bitte in karte_vorlage.html machen, nicht in der fertigen Datei.
+
+  Aufbau:
+    1. <style>                 Aussehen
+    2. <body>                  Karte, Bedienelemente, Erklärungen
+    3. script "daten"          eingebettete Geodaten + Simulationsergebnisse (vom Python-Skript)
+    4. script "karte"          Zeichnen der Karte, Animation der Agenten, Bedienung
+
+  Die Simulation selbst läuft NICHT im Browser, sondern in Python (02_simulation_raeumlich.py).
+  Der Browser spielt nur die gespeicherten Läufe ab. So zeigt die Karte genau das,
+  was das Python-Modell (gleiche Logik wie abm.py) berechnet hat.
+
+  Echt: Orte der Einrichtungen und Straßen (OpenStreetMap), Einwohnerverteilung (Zensus 2022).
+  Simuliert: das gesamte Verhalten der Menschen. Lern- und Demonstrationsmodell.
+-->
+<style>
+  :root {
+    --hintergrund: #f5f6f8; --karte: #ffffff; --text: #1d2530; --leise: #5b6675; --linie: #dde1e7;
+    --akzent: #1f4e79;
+    /* Zustandsfarben wie in der Web-Demo (web/index.html) */
+    --z0: #aab3bf; --z1: #e4572e; --z2: #3d7cc9; --z3: #4fa36a; --z4: #6b2d5c; --z5: #e0a100;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         color: var(--text); background: var(--hintergrund); display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 9px 16px;
+           background: var(--karte); border-bottom: 1px solid var(--linie); }
+  header h1 { font-size: 17px; margin: 0; font-weight: 650; }
+  header .unter { color: var(--leise); font-size: 13px; }
+  .hinweis { margin-left: auto; background: #fff4d6; border: 1px solid #e8c25a; color: #6a4a00;
+             padding: 5px 10px; border-radius: 6px; font-weight: 600; font-size: 13px; }
+  main { flex: 1; display: grid; grid-template-columns: 300px 1fr 330px; gap: 12px; padding: 12px 16px; min-height: 0; }
+  .spalte { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto; }
+  .kasten { background: var(--karte); border: 1px solid var(--linie); border-radius: 10px; padding: 11px 13px; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--leise); margin: 0 0 8px; }
+  button { font: inherit; border: 1px solid #b9c2cf; background: #fff; border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+  button:hover { background: #eef2f7; }
+  button.haupt { background: var(--akzent); color: #fff; border-color: var(--akzent); min-width: 96px; }
+  .szen { display: flex; flex-direction: column; gap: 4px; }
+  .szen button { text-align: left; font-size: 13px; padding: 6px 9px; }
+  .szen button.aktiv { background: #e5eef8; border-color: var(--akzent); font-weight: 600; }
+  .zeile { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 13px; flex-wrap: wrap; }
+  input[type=range] { width: 100%; accent-color: var(--akzent); }
+  label.chk { display: flex; gap: 6px; align-items: center; font-size: 13px; margin: 3px 0; cursor: pointer; }
+  #kartenbox { position: relative; background: #eef0ec; border: 1px solid var(--linie); border-radius: 10px; overflow: hidden; min-height: 420px; }
+  #karte { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
+  #karte.ziehen { cursor: grabbing; }
+  .uhr { position: absolute; left: 12px; top: 10px; background: rgba(255,255,255,.93); border: 1px solid var(--linie);
+         border-radius: 8px; padding: 6px 11px; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .uhr b { font-size: 22px; } .uhr small { color: var(--leise); display: block; font-size: 12px; }
+  .ereignis { position: absolute; left: 12px; top: 74px; display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
+  .ereignis span { background: #1d2530; color: #fff; font-size: 12px; padding: 3px 8px; border-radius: 5px; width: fit-content; }
+  .ereignis span.warn { background: #b45309; } .ereignis span.netz { background: #555; } .ereignis span.kaelte { background: #1d6fa5; }
+  .legende { position: absolute; right: 10px; bottom: 10px; background: rgba(255,255,255,.93); border: 1px solid var(--linie);
+             border-radius: 8px; padding: 7px 10px; font-size: 12px; pointer-events: none; }
+  .legende div { display: flex; align-items: center; gap: 6px; margin: 1px 0; }
+  .pkt { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+  .sym { width: 14px; text-align: center; font-weight: 700; flex: none; }
+  .quelle { position: absolute; left: 10px; bottom: 8px; font-size: 11px; color: #444; background: rgba(255,255,255,.85);
+            padding: 2px 6px; border-radius: 4px; pointer-events: none; }
+  #tipp { position: absolute; pointer-events: none; background: #fff; border: 1px solid #9aa5b4; border-radius: 7px;
+          padding: 7px 10px; font-size: 12.5px; box-shadow: 0 3px 10px rgba(0,0,0,.15); display: none; max-width: 260px; }
+  .zahlen { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .zahl { background: #f7f8fa; border-radius: 7px; padding: 6px 8px; }
+  .zahl b { font-size: 19px; font-variant-numeric: tabular-nums; display: block; }
+  .zahl small { color: var(--leise); font-size: 11.5px; }
+  canvas.diagramm { width: 100%; height: 150px; display: block; }
+  .legende-dg { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12px; margin-top: 4px; }
+  .legende-dg span::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 5px;
+                             vertical-align: 3px; background: var(--f); }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  td, th { padding: 3px 4px; border-bottom: 1px solid #eef0f3; text-align: left; }
+  td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+  .k { display: inline-block; min-width: 38px; text-align: center; border-radius: 4px; padding: 0 4px; color: #fff; font-weight: 600; }
+  p.text { font-size: 12.5px; margin: 6px 0; color: #333; }
+  details summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+  details p, details li { font-size: 12.5px; color: #333; }
+  details ul { padding-left: 18px; margin: 6px 0; }
+  .einsicht { border-left: 4px solid var(--akzent); }
+  @media (max-width: 1200px) { main { grid-template-columns: 1fr; } #kartenbox { height: 70vh; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sankt Augustin: 72 Stunden ohne Strom</h1>
+  <span class="unter">Räumlich verankertes agentenbasiertes Modell · echte Orte, simuliertes Verhalten</span>
+  <span class="hinweis">Simulierte Daten · Lern- und Demonstrationsmodell</span>
+</header>
+<main>
+  <!-- ============ linke Spalte: Bedienung ============ -->
+  <section class="spalte">
+    <div class="kasten">
+      <h2>Szenario</h2>
+      <div class="szen" id="szenarien"></div>
+      <p class="text" id="szKontext"></p>
+    </div>
+    <div class="kasten">
+      <h2>Zeit</h2>
+      <div class="zeile">
+        <button class="haupt" id="abspielen">▶ Abspielen</button>
+        <button id="zurueck" title="Zum Anfang">⏮</button>
+        <select id="tempo" title="Abspielgeschwindigkeit">
+          <option value="0.5">1 h = 2 s</option>
+          <option value="1" selected>1 h = 1 s</option>
+          <option value="2.5">1 h = 0,4 s</option>
+        </select>
+      </div>
+      <input type="range" id="zeit" min="0" max="72" step="0.01" value="0">
+    </div>
+    <div class="kasten">
+      <h2>Ebenen</h2>
+      <label class="chk"><input type="checkbox" id="ebAgenten" checked> Menschen (1 Punkt = 1 Mensch, zufällig in seiner 100-m-Zelle)</label>
+      <label class="chk"><input type="checkbox" id="ebDichte"> Bevölkerungsdichte (Zensus 2022)</label>
+      <label class="chk"><input type="checkbox" id="ebFunk" checked> Mobilfunk-Abdeckung (1 Mast je 1-km-Quadrat, schematisch)</label>
+      <label class="chk"><input type="checkbox" id="ebNamen"> Namen der Einrichtungen</label>
+      <label class="chk"><input type="checkbox" id="ebAlle" checked> Auch Arztpraxen zeigen</label>
+      <div class="zeile"><button id="ansicht">Ganze Gemeinde zeigen</button></div>
+      <p class="text">Mausrad = zoomen, ziehen = verschieben, Einrichtung anfahren = Details.</p>
+    </div>
+    <div class="kasten">
+      <details open>
+        <summary>Was ist echt, was ist angenommen?</summary>
+        <p><b>Echt (Daten):</b></p>
+        <ul>
+          <li>Lage von <span id="nEinr"></span> Einrichtungen (Supermärkte, Tankstellen, Apotheken, Arztpraxen, Krankenhaus) und das Wegenetz aus OpenStreetMap</li>
+          <li>Die 6 KAT-Leuchttürme (Feuerwehrhäuser), die die Stadt Sankt Augustin als Anlaufstellen bei Energieausfall nennt</li>
+          <li>Wie viele Menschen wo wohnen: Zensus 2022, 100-m-Gitter (<span id="nEw"></span> Einwohner)</li>
+        </ul>
+        <p><b>Synthetisch:</b> Die Bevölkerung (Alter, Haushalte, Auto, Heizung, Stockwerk …) ist eine synthetische Bevölkerung 1:1, an Zensus-Randsummen angepasst (IPU, Mikrozensus-Campus-File als Startwerte, siehe <code>bevoelkerung/</code>). Die Karte zeigt nur <b>Zählwerte je 100-m-Zelle</b>; die Punkte sind zufällig in der Zelle verteilt und keine Haushalte.</p>
+        <p><b>Simuliert:</b> Alles Verhalten, mit genau dem Modell aus <code>abm.py</code> (PMT, Warnkette nach PADM, Hazardmodell, Zielwahl, Schlangen je Service, Notstrom, Wasser, Bargeld, Akutfälle). Die Entscheidungsregeln sind aus <i>synthetischen</i> Befragungs- und Spieldaten geschätzt.</p>
+        <p><b>Angenommen (nicht erhoben, Begründungen in <code>daten/szenario.json</code>):</b></p>
+        <ul>
+          <li>Kapazität je Service aus <code>abm.py</code>, hochgerechnet auf <span id="nEw2"></span> Einwohner. Je KAT-Leuchtturm rund 48 Anliegen pro Stunde (4 Kräfte × 12), nach der Warnung doppelt so viel.</li>
+          <li>Verteilung auf die Orte: gleich, bei Apotheke/Arzt nach Typ (Apotheke 2 : Praxis 1 : Krankenhaus 6)</li>
+          <li>Welcher Ort: Die Schlangen rechnet <code>abm.py</code> je Service. Danach wird jeder Wartende einem Ort zugeordnet, nähere und größere wahrscheinlicher (P ∝ Gewicht × exp(−Weg/1 km), OSM-Wegenetz), nur Orte mit Strom. Die Last je Ort ist also eine Auswertung, niemand weicht einem vollen Laden aus.</li>
+          <li>Notstrom: nur wenige Läden, Tankstellen und Apotheken (mindestens einer je Art), das Krankenhaus und alle Leuchttürme. Diesel reicht 20 h, nur die Leuchttürme werden nachgetankt. Ohne Strom ist eine Tankstelle dunkel (grau gestrichelt).</li>
+          <li>Mobilfunk: ein Mast je 1-km-Zelle, schematisch. Nach 1–2 h fällt etwa die Hälfte aus, nach 8 h laufen nur noch wenige.</li>
+          <li>Wer abreist, verlässt das Modell über den nächsten Ortsausgang. Niemand kauft in Nachbarorten ein.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ Mitte: Karte ============ -->
+  <section id="kartenbox">
+    <canvas id="karte"></canvas>
+    <div class="uhr"><b id="uhrStunde">Stunde 0</b><small id="uhrText">Stromausfall beginnt</small></div>
+    <div class="ereignis" id="ereignisse"></div>
+    <div class="legende">
+      <div><span class="pkt" style="background:var(--z0)"></span>zuhause, noch nicht los</div>
+      <div><span class="pkt" style="background:var(--z2)"></span>unterwegs / gerade bedient</div>
+      <div><span class="pkt" style="background:var(--z1)"></span>steht in der Schlange</div>
+      <div><span class="pkt" style="background:var(--z3)"></span>versorgt, wieder zuhause</div>
+      <div><span class="pkt" style="background:var(--z4)"></span>zuhause, Essen aufgebraucht</div>
+      <div><span class="pkt" style="background:var(--z5)"></span>fährt aus dem Gebiet (Abreise)</div>
+      <div style="margin-top:4px"><span class="sym">■</span>Supermarkt <span class="sym">▲</span>Tankstelle <span class="sym">✚</span>Apotheke/Arzt</div>
+      <div><span class="sym" style="color:#6d28d9">◆</span>KAT-Leuchtturm (Anlaufstelle der Stadt)</div>
+      <div>Ring um Einrichtung: Auslastung <span class="k" style="background:#4fa36a">&lt;0,8</span><span class="k" style="background:#d99a1e">&lt;1</span><span class="k" style="background:#c0392b">&gt;1</span> · <span style="border:2px dashed #505050;padding:0 5px">&nbsp;</span> ohne Strom zu</div>
+      <div><span style="background:rgba(41,128,185,0.2);border:1px solid rgba(41,128,185,0.6);padding:0 7px">&nbsp;</span> Mobilfunk da &nbsp; <span style="border:1px dashed rgba(192,57,43,0.8);padding:0 7px">&nbsp;</span> Mast ausgefallen</div>
+    </div>
+    <div class="quelle">Karte: © OpenStreetMap-Mitwirkende (ODbL) · Bevölkerung: Destatis, Zensus 2022</div>
+    <div id="tipp"></div>
+  </section>
+
+  <!-- ============ rechte Spalte: Zahlen ============ -->
+  <section class="spalte">
+    <div class="kasten">
+      <h2>Jetzt in der Gemeinde</h2>
+      <div class="zahlen">
+        <div class="zahl"><b id="zLos">–</b><small>schon mindestens einmal losgegangen</small></div>
+        <div class="zahl"><b id="zSchlange">–</b><small>Menschen in Schlangen</small></div>
+        <div class="zahl"><b id="zGewarnt">–</b><small>von der Warnung erreicht</small></div>
+        <div class="zahl"><b id="zVers">–</b><small>Versorgungsgrad: zuhause versorgt, nicht in der Schlange</small></div>
+        <div class="zahl"><b id="zLang">–</b><small>bisher ≥ 12 h am Stück ohne Essen oder Wasser</small></div>
+        <div class="zahl"><b id="zNetz">–</b><small>haben Handynetz (Mast läuft, Akku voll genug)</small></div>
+        <div class="zahl"><b id="zInnen">–</b><small>Innentemperatur im Mittel</small></div>
+        <div class="zahl"><b id="zWeg">–</b><small>haben das Gebiet verlassen</small></div>
+        <div class="zahl"><b id="zAbfahrt">–</b><small>Abfahrten in dieser Stunde</small></div>
+      </div>
+    </div>
+    <div class="kasten">
+      <h2>Versorgung der Bevölkerung</h2>
+      <canvas class="diagramm" id="diagramm0"></canvas>
+      <div class="legende-dg" id="dgLegende0"></div>
+      <h2 style="margin-top:10px">Auslastung je Service (Nachfrage / Kapazität, log. Skala)</h2>
+      <canvas class="diagramm" id="diagramm"></canvas>
+      <div class="legende-dg" id="dgLegende"></div>
+      <p class="text">Über der gestrichelten Linie (= 1) stehen mehr Menschen an, als bedient werden können. Läden ohne Notstrom sind fast immer weit überlastet. Entscheidend für „gekippt“ ist der KAT-Leuchtturm. Grau hinterlegt: Nacht.</p>
+    </div>
+    <div class="kasten">
+      <h2>Am stärksten belastet (jetzt)</h2>
+      <table id="top"><tbody></tbody></table>
+    </div>
+    <div class="kasten">
+      <h2>Aus <span id="nMc"></span> Läufen dieses Szenarios</h2>
+      <table id="mc"><tbody></tbody></table>
+      <p class="text">„Kippt“ = die KAT-Leuchttürme zusammen sind 3 Stunden am Stück überlastet (wie <code>abm.gekippt</code>). Weil das die Not der Bevölkerung nicht abbildet, stehen Versorgungsgrad und lange Versorgungslücken daneben.</p>
+    </div>
+    <div class="kasten einsicht">
+      <h2>Alle Szenarien im Vergleich</h2>
+      <p class="text" id="einsicht"></p>
+      <table id="sens"><tbody></tbody></table>
+    </div>
+    <div class="kasten">
+      <details>
+        <summary>Quellen und Lizenzen</summary>
+        <ul id="quellen"></ul>
+      </details>
+    </div>
+  </section>
+</main>
+
+<!-- ================= 3. Eingebettete Daten (von 03_karte_bauen.py eingesetzt) ================= -->
+<script id="daten">
+const GEO = /*GEO*/null;
+const SIM = /*SIM*/null;
+</script>
+
+<!-- ================= 4. Karte, Animation, Bedienung ================= -->
+<script id="karte-js">
+"use strict";
+// ---------------------------------------------------------------------------
+// Grundgrößen
+// ---------------------------------------------------------------------------
+const N = SIM.n_agenten;                       // Zahl der Agenten
+const EW_JE = SIM.annahmen.einwohner_je_agent; // 1 Agent = so viele Menschen
+const EINR = GEO.einrichtungen;
+const F = EINR.length;                         // Index F = "draußen ohne festen Ort"
+const H = SIM.standard_szenario.stunden;       // 72
+const AKT = SIM.services;              // die 4 Ziele mit Schlange (gebiet_verlassen hat keine)
+const AKT_NAME = {einkaufen: "Einkaufen", tanken: "Tanken", apotheke_arzt: "Apotheke/Arzt", anlaufstelle: "Anlaufstelle"};
+const AKT_FARBE = {einkaufen: "#1f77b4", tanken: "#ff7f0e", apotheke_arzt: "#d62728", anlaufstelle: "#7b3fa0"};
+const FARBE = ["#aab3bf", "#e4572e", "#3d7cc9", "#4fa36a", "#6b2d5c", "#e0a100"];   // Zustände 0–5 wie abm.py
+const ABGEREIST = 5;
+const CO = SIM.code_ort;               // ab diesem Code trägt der Code den Ort: CO + 2·Einrichtung (+1 = bedient)
+
+// Punkte: je 100-m-Zelle so viele, wie dort Menschen wohnen (SIM.zellen_ew), zufällig in der
+// Zelle verteilt (fester Zufall, damit das Bild bei jedem Öffnen gleich aussieht). Ein Punkt ist
+// KEIN Haushalt: Die Daten enthalten nur Zählwerte je Zelle (Datenschutz, Campus-File).
+let zufall = 12345;
+const zz = () => ((zufall = (zufall * 1103515245 + 12345) % 2147483648) / 2147483648);
+const AX = new Float64Array(N), AY = new Float64Array(N);
+const ZELL_START = new Int32Array(GEO.zellen.length + 1);
+{ let i = 0;
+  GEO.zellen.forEach(([x, y], z) => {
+    ZELL_START[z] = i;
+    for (let k = 0; k < SIM.zellen_ew[z]; k++, i++) { AX[i] = x - 50 + 100 * zz(); AY[i] = y - 50 + 100 * zz(); }
+  });
+  ZELL_START[GEO.zellen.length] = i; }
+// Für die Abreise: der nächste Ortsausgang (Stelle, an der eine große Straße die Gemeindegrenze kreuzt)
+const AUSGANG = new Int16Array(N);
+for (let i = 0; i < N; i++) {
+  let best = 0, bd = Infinity;
+  GEO.ausgaenge.forEach(([x, y], k) => { const d = (x - AX[i]) ** 2 + (y - AY[i]) ** 2; if (d < bd) { bd = d; best = k; } });
+  AUSGANG[i] = best;
+}
+
+// ---------------------------------------------------------------------------
+// Gespeicherte Läufe entpacken: Base64 -> gzip -> Bytes (Stunde × Agent)
+// ---------------------------------------------------------------------------
+async function entpacke(b64) {
+  const roh = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const strom = new Blob([roh]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return new Uint8Array(await new Response(strom).arrayBuffer());
+}
+// Aus den Zählwerten (Zelle, Code, Anzahl) je Stunde einen Code je Punkt machen: In jeder Zelle
+// bekommen die ersten Punkte den ersten Code, die nächsten den nächsten usw.
+async function baueCodes(S) {
+  const b = await entpacke(S.zaehl);
+  const w = new Uint16Array(b.buffer, b.byteOffset, b.byteLength / 2);
+  const codes = new Uint8Array(H * N);
+  let k = 0;
+  S.zaehl_laengen.forEach((anz, h) => {
+    const fuell = new Int32Array(GEO.zellen.length);
+    for (let r = 0; r < anz; r++, k += 3) {
+      const z = w[k], c = w[k + 1], n = w[k + 2], s0 = ZELL_START[z] + fuell[z];
+      codes.fill(c, h * N + s0, h * N + s0 + n); fuell[z] += n;
+    }
+  });
+  return codes;
+}
+const CODES = {};      // szenario -> Uint8Array(H*N)
+const PLAETZE = {};    // szenario -> Array je Stunde: Platz in der Schlange je Agent
+
+// Code eines Agenten in Stunde h (h = 0: Beginn, alle zuhause)
+function code(szen, h, i) { return h <= 0 ? 0 : CODES[szen][(h - 1) * N + i]; }
+
+// Für jede Stunde: der wievielte an seiner Einrichtung ist Agent i? (für die Spirale)
+function plaetze(szen, h) {
+  PLAETZE[szen] = PLAETZE[szen] || [];
+  if (PLAETZE[szen][h]) return PLAETZE[szen][h];
+  const platz = new Int16Array(N), zaehler = new Int16Array(F + 1);
+  if (h > 0) for (let i = 0; i < N; i++) {
+    const c = code(szen, h, i);
+    if (c >= CO) { const f = (c - CO) >> 1; platz[i] = zaehler[f]++; }
+  }
+  return (PLAETZE[szen][h] = platz);
+}
+
+// ---------------------------------------------------------------------------
+// Ansicht: Welt-Koordinaten (Meter) <-> Bildschirm-Pixel
+// ---------------------------------------------------------------------------
+const cv = document.getElementById("karte");
+const ctx = cv.getContext("2d");
+const ansicht = {cx: 0, cy: 0, m: 0.1};        // Mitte (m) und Maßstab (Pixel pro Meter)
+let B = 0, HO = 0, DPR = 1;                     // Breite, Höhe (CSS-Pixel), Pixeldichte
+const sx = x => (x - ansicht.cx) * ansicht.m + B / 2;
+const sy = y => HO / 2 - (y - ansicht.cy) * ansicht.m;      // y zeigt in der Karte nach Norden (oben)
+
+function ganzeGemeinde() {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const ring of GEO.grenze) for (const [x, y] of ring) {
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+  }
+  ansicht.cx = (x0 + x1) / 2; ansicht.cy = (y0 + y1) / 2;
+  ansicht.m = 0.94 * Math.min(B / (x1 - x0), HO / (y1 - y0));
+  grundkarteNeu = true;
+}
+
+// ---------------------------------------------------------------------------
+// Grundkarte (ändert sich nur beim Zoomen/Verschieben) in eigene Leinwand zeichnen
+// ---------------------------------------------------------------------------
+const grund = document.createElement("canvas");
+const gctx = grund.getContext("2d");
+let grundkarteNeu = true;
+
+function linie(c, pkte) {
+  c.moveTo(sx(pkte[0][0]), sy(pkte[0][1]));
+  for (let k = 1; k < pkte.length; k++) c.lineTo(sx(pkte[k][0]), sy(pkte[k][1]));
+}
+
+function zeichneGrundkarte() {
+  grund.width = B * DPR; grund.height = HO * DPR;
+  const c = gctx;
+  c.setTransform(DPR, 0, 0, DPR, 0, 0);
+  c.fillStyle = "#e9ebe4"; c.fillRect(0, 0, B, HO);
+  // Gemeindefläche heller
+  c.beginPath(); for (const ring of GEO.grenze) { linie(c, ring); c.closePath(); }
+  c.fillStyle = "#fbfbf8"; c.fill();
+  // Bevölkerungsdichte (optional): 100-m-Zellen, je dunkler, desto mehr Einwohner
+  if (document.getElementById("ebDichte").checked) {
+    const g = 100 * ansicht.m;
+    for (const [x, y, ew] of GEO.zellen) {
+      c.fillStyle = `rgba(120, 80, 160, ${Math.min(0.08 + ew / 260, 0.75)})`;
+      c.fillRect(sx(x - 50), sy(y + 50), g + 0.5, g + 0.5);
+    }
+  }
+  // Gewässer
+  c.fillStyle = "#b9d3ea";
+  for (const w of GEO.karte.wasser) { c.beginPath(); linie(c, w); c.closePath(); c.fill(); }
+  c.strokeStyle = "#8fb8de"; c.lineWidth = Math.max(2, 25 * ansicht.m); c.lineCap = "round"; c.lineJoin = "round";
+  c.beginPath(); for (const w of GEO.karte.fluss) linie(c, w); c.stroke();
+  // Straßen: kleine zuerst, große obendrauf
+  const breite = [Math.max(2.4, 14 * ansicht.m), Math.max(1.6, 10 * ansicht.m), Math.max(1.1, 7 * ansicht.m), Math.max(0.6, 5 * ansicht.m)];
+  const farbe = ["#e8b04a", "#f1cf7a", "#ffffff", "#ffffff"];
+  for (let kl = 3; kl >= 0; kl--) {
+    c.beginPath(); for (const s of GEO.karte.strasse[kl]) linie(c, s);
+    c.strokeStyle = "#c9ccd1"; c.lineWidth = breite[kl] + 1.2; c.stroke();
+    c.strokeStyle = farbe[kl]; c.lineWidth = breite[kl]; c.stroke();
+  }
+  // Bahn gestrichelt
+  c.setLineDash([5, 4]); c.strokeStyle = "#7d7d7d"; c.lineWidth = 1.2;
+  c.beginPath(); for (const s of GEO.karte.bahn) linie(c, s); c.stroke(); c.setLineDash([]);
+  // Gemeindegrenze
+  c.beginPath(); for (const ring of GEO.grenze) { linie(c, ring); c.closePath(); }
+  c.strokeStyle = "#6c4a8a"; c.lineWidth = 2; c.setLineDash([8, 4]); c.stroke(); c.setLineDash([]);
+  grundkarteNeu = false;
+}
+
+// ---------------------------------------------------------------------------
+// Zustand der Bedienung
+// ---------------------------------------------------------------------------
+let szen = Object.keys(SIM.szenarien)[0];
+let t = 0;                 // Zeit in Stunden (mit Nachkommastellen für flüssige Bewegung)
+let laeuft = false;
+let zuletzt = null;        // Zeitstempel des letzten Bildes
+let schwebt = -1;          // Einrichtung unter der Maus
+
+// Position eines Agenten (in Pixeln) für einen Code in Stunde h
+function position(i, c, h, platz) {
+  if (c === ABGEREIST) { const [x, y] = GEO.ausgaenge[AUSGANG[i]]; return [sx(x), sy(y)]; }   // Ortsausgang
+  if (c < CO) return [sx(AX[i]), sy(AY[i])];                   // zuhause
+  const f = (c - CO) >> 1;
+  // An der Einrichtung: Sonnenblumen-Spirale, damit man die Länge der Schlange sieht
+  // Bei 56.000 Menschen stehen an einem Ort oft Tausende: dichtere Spirale (Fläche ∝ Anzahl)
+  const k = platz[i], r = 6 + 0.9 * Math.sqrt(k), w = k * 2.39996;
+  return [sx(EINR[f].x) + r * Math.cos(w), sy(EINR[f].y) + r * Math.sin(w)];
+}
+const glatt = u => u * u * (3 - 2 * u);   // sanftes Anfahren und Abbremsen
+// Jede Stunde besteht aus "Gehen" (erste 40 %) und "Dasein" (Rest): So sieht man die Schlangen
+// die meiste Zeit an ihrem Ort, statt dass alle ständig in Bewegung sind.
+const GEHEN = 0.4;
+const fortschritt = () => glatt(Math.min(1, (t - Math.floor(t)) / GEHEN));
+// Welche gespeicherte Stunde gerade "gilt" (für Zahlen, Ringe, Tabelle): 1 … 72
+const stundeJetzt = () => Math.max(1, Math.min(H, t - Math.floor(t) >= GEHEN ? Math.floor(t) + 1 : Math.floor(t)));
+
+// ---------------------------------------------------------------------------
+// Ein Bild zeichnen
+// ---------------------------------------------------------------------------
+function zeichne() {
+  if (grundkarteNeu) zeichneGrundkarte();
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.drawImage(grund, 0, 0, B, HO);
+  const S = SIM.szenarien[szen];
+  if (!CODES[szen]) return;
+  const h0 = Math.floor(t), h1 = Math.min(h0 + 1, H), u = fortschritt();
+  const hJetzt = stundeJetzt();
+
+  // Mobilfunk-Abdeckung: Jede 1-km-Zelle steht schematisch für einen Mast.
+  //   Mast läuft  -> blaues Quadrat (hier gibt es Netz)
+  //   Mast aus    -> Quadrat verschwindet, nur ein rot gestrichelter Rand bleibt (hier war Netz)
+  // Die Ausfallstunde je Mast kommt aus abm.simuliere (mast_an); ein ausgefallener Mast geht
+  // Seit Nachtrag 11 kann ein Mast wieder angehen (Netz kehrt gestuft zurück): Zustand je Stunde
+  // aus S.mast_an_h ("0"/"1" je Mast); ältere Daten ohne dieses Feld nutzen die Ausfallstunde.
+  if (document.getElementById("ebFunk").checked) {
+    const fm = SIM.annahmen.funkzelle_m, g = fm * ansicht.m;
+    SIM.funkzellen_xy.forEach(([x, y], z) => {
+      const px = sx(x), py = sy(y + fm);
+      if (mastAn(S, z)) {
+        ctx.fillStyle = "rgba(41,128,185,0.13)"; ctx.fillRect(px, py, g, g);
+        ctx.strokeStyle = "rgba(41,128,185,0.45)"; ctx.lineWidth = 0.8; ctx.strokeRect(px + 0.5, py + 0.5, g - 1, g - 1);
+      } else {
+        ctx.strokeStyle = "rgba(192,57,43,0.45)"; ctx.lineWidth = 0.8; ctx.setLineDash([4, 4]);
+        ctx.strokeRect(px + 0.5, py + 0.5, g - 1, g - 1); ctx.setLineDash([]);
+      }
+    });
+  }
+
+  // Auslastungsringe zuerst (liegen UNTER den Menschen, damit man die Schlangen sieht)
+  const alleAerzte = document.getElementById("ebAlle").checked;
+  const zeigen = j => !(EINR[j].art === "Arztpraxis" && !alleAerzte && j !== schwebt);
+  if (t >= GEHEN) EINR.forEach((e, j) => {
+    if (!zeigen(j)) return;
+    if (dunkelOrt(S, hJetzt, j)) {   // ohne Strom zu: graues, gestricheltes Quadrat
+      ctx.strokeStyle = "rgba(80,80,80,.85)"; ctx.lineWidth = 2; ctx.setLineDash([3, 2]);
+      ctx.strokeRect(sx(e.x) - 10, sy(e.y) - 10, 20, 20); ctx.setLineDash([]);
+    }
+    const nf = S.nachfrage_e[hJetzt - 1][j];
+    if (nf === 0) return;
+    const K = lastE(S, hJetzt - 1, j);
+    ctx.strokeStyle = K > 1 ? "rgba(192,57,43,.75)" : K > 0.8 ? "rgba(217,154,30,.8)" : "rgba(79,163,106,.8)";
+    ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(sx(e.x), sy(e.y), 9 + Math.min(K, 4) * 3, 0, 6.2832); ctx.stroke();
+  });
+
+  // Menschen: Position zwischen Stunde h0 und h1 überblenden
+  if (document.getElementById("ebAgenten").checked) {
+    const p0 = plaetze(szen, h0), p1 = plaetze(szen, h1);
+    const rad = Math.max(0.8, Math.min(2.6, 9 * ansicht.m));
+    // Erst die Zuhause-Gebliebenen, dann alle Bewegten obendrauf
+    const BUENDEL = FARBE.map(() => []);
+    for (let durchgang = 0; durchgang < 2; durchgang++) {
+      if (durchgang === 1) BUENDEL.forEach((liste, z) => {
+        if (!liste.length) return;
+        ctx.fillStyle = FARBE[z]; ctx.beginPath();
+        for (let q = 0; q < liste.length; q += 2) ctx.rect(liste[q] - rad * 0.7, liste[q + 1] - rad * 0.7, rad * 1.4, rad * 1.4);
+        ctx.fill();
+      });
+      for (let i = 0; i < N; i++) {
+        const c0 = code(szen, h0, i), c1 = code(szen, h1, i);
+        if (c0 === ABGEREIST) continue;                 // schon weg: nicht mehr zeichnen
+        const draussen = c0 >= ABGEREIST || c1 >= ABGEREIST;
+        if ((durchgang === 0) === draussen) continue;
+        let x, y, z;
+        if (!draussen) {      // zuhause: kleines Quadrat, je Farbe gebündelt (schnell bei 56.000 Punkten)
+          z = (u < 0.5 ? c0 : c1); BUENDEL[z].push(sx(AX[i]), sy(AY[i])); continue; }
+        else {
+          const [xa, ya] = position(i, c0, h0, p0), [xb, yb] = position(i, c1, h1, p1);
+          x = xa + (xb - xa) * u; y = ya + (yb - ya) * u;
+          // Farbe: Wer zwischen zwei Orten unterwegs ist, ist blau. Wer an derselben Einrichtung
+          // bleibt (rückt nur in der Schlange auf) oder schon angekommen ist (u = 1), bekommt
+          // die Farbe seines Zustands: Schlange rot, gerade bedient blau, zuhause wie oben.
+          // Wer abreist, ist die ganze Zeit gelb.
+          const gleicherOrt = c0 >= CO && c1 >= CO && (c0 - CO) >> 1 === (c1 - CO) >> 1;
+          const ziel = u >= 1 || gleicherOrt || c1 === ABGEREIST ? c1 : -1;
+          z = ziel < 0 ? 2 : (ziel >= CO ? (((ziel - CO) & 1) ? 2 : 1) : ziel);
+        }
+        ctx.fillStyle = FARBE[z];
+        ctx.fillRect(x - rad * 0.6, y - rad * 0.6, rad * 1.2, rad * 1.2);
+      }
+    }
+  }
+
+  // Symbole der Einrichtungen obendrauf
+  const namen = document.getElementById("ebNamen").checked;
+  EINR.forEach((e, j) => {
+    if (!zeigen(j)) return;
+    const x = sx(e.x), y = sy(e.y);
+    zeichneSymbol(x, y, e, j === schwebt);
+    if (namen && e.art !== "Arztpraxis") {
+      ctx.font = "11px sans-serif"; ctx.lineWidth = 3; ctx.strokeStyle = "#fff"; ctx.fillStyle = "#222";
+      ctx.strokeText(e.name, x + 9, y - 8); ctx.fillText(e.name, x + 9, y - 8);
+    }
+  });
+}
+
+function zeichneSymbol(x, y, e, hervor) {
+  const s = hervor ? 1.4 : 1;
+  ctx.lineWidth = 1.3; ctx.strokeStyle = "#fff";
+  ctx.fillStyle = {einkaufen: "#1f4e79", tanken: "#b45309", apotheke_arzt: "#b91c1c", anlaufstelle: "#6d28d9"}[e.service];
+  ctx.beginPath();
+  if (e.service === "anlaufstelle") {   // Raute
+    ctx.moveTo(x, y - 8 * s); ctx.lineTo(x + 7 * s, y); ctx.lineTo(x, y + 8 * s); ctx.lineTo(x - 7 * s, y); ctx.closePath(); }
+  else if (e.service === "einkaufen") ctx.rect(x - 5 * s, y - 5 * s, 10 * s, 10 * s);
+  else if (e.service === "tanken") { ctx.moveTo(x, y - 6.5 * s); ctx.lineTo(x + 6 * s, y + 5 * s); ctx.lineTo(x - 6 * s, y + 5 * s); ctx.closePath(); }
+  else { const a = 2.2 * s, b = 6 * s;   // Kreuz
+    ctx.moveTo(x - a, y - b); ctx.lineTo(x + a, y - b); ctx.lineTo(x + a, y - a); ctx.lineTo(x + b, y - a); ctx.lineTo(x + b, y + a);
+    ctx.lineTo(x + a, y + a); ctx.lineTo(x + a, y + b); ctx.lineTo(x - a, y + b); ctx.lineTo(x - a, y + a); ctx.lineTo(x - b, y + a);
+    ctx.lineTo(x - b, y - a); ctx.lineTo(x - a, y - a); ctx.closePath(); }
+  if (e.art === "Arztpraxis") ctx.globalAlpha = 0.75;
+  ctx.fill(); ctx.stroke(); ctx.globalAlpha = 1;
+}
+
+// ---------------------------------------------------------------------------
+// Seitenleisten: Zahlen, Diagramm, Tabellen
+// ---------------------------------------------------------------------------
+const pz = x => (100 * x).toLocaleString("de-DE", {maximumFractionDigits: 0}) + " %";
+// Auslastung je Ort: seit Nachtrag 6 direkt aus der Simulation (last_e, 0 = geschlossen),
+// sonst wie früher Wartende / Kapazität
+const lastE = (S, i, j) => S.last_e ? S.last_e[i][j] : S.nachfrage_e[i][j] / Math.max(SIM.kap_e[j], 1e-9);
+// Läuft Mast z in der aktuellen Stunde? (vor Stunde 1: alle an)
+const mastAn = (S, z) => {
+  if (t < 1) return true;
+  if (S.mast_an_h) return S.mast_an_h[Math.min(H, Math.floor(t)) - 1][z] === "1";
+  return t < S.ausfall_fz[z];
+};
+const dunkelOrt = (S, h, j) => S.dunkel_ab_e && S.dunkel_ab_e[j] > 0 && h >= S.dunkel_ab_e[j];
+// Für kleine Anteile: "<1 %" statt einer gerundeten 0 (z. B. 0,4 % ohne Vorrat ist nicht "niemand")
+const pzKlein = x => (x > 0 && x < 0.005) ? "<1 %" : pz(x);
+const zahl = x => Math.round(x).toLocaleString("de-DE");
+
+function aktualisiereZahlen() {
+  const S = SIM.szenarien[szen], v = S.verlauf;
+  const h = stundeJetzt();
+  const i = h - 1, start = t < GEHEN;
+  document.getElementById("uhrStunde").textContent = `Stunde ${Math.floor(t)}`;
+  const tag = Math.floor(t / 24) + 1;
+  const uhr = v.uhrzeit ? v.uhrzeit[Math.max(i, 0)] : null;
+  const uhrTxt = uhr == null || uhr < 0 ? "" : ` · ${uhr} Uhr${v.nacht[Math.max(i, 0)] ? " 🌙" : ""}`;
+  document.getElementById("uhrText").textContent = (start ? "Stromausfall beginnt" : `Tag ${tag} des Stromausfalls`) + uhrTxt;
+  const z = (id, txt) => { document.getElementById(id).textContent = txt; };
+  z("zLos", start ? "0 %" : pz(v.anteil_los[i]));
+  z("zSchlange", zahl(start ? 0 : AKT.reduce((s, a) => s + v[`nachfrage_${a}`][i], 0) * EW_JE));
+  z("zGewarnt", start ? "0 %" : pz(v.anteil_gewarnt[i]));
+  z("zVers", start ? "100 %" : pz(v.versorgungsgrad[i]));
+  z("zLang", start ? "0 %" : pzKlein(v.je_luecke_lang[i]));
+  z("zNetz", start ? "100 %" : pz(v.anteil_netz[i]));
+  z("zInnen", (start ? SIM.standard_szenario.temperatur_start : v.temperatur_innen_mittel[i]).toFixed(1).replace(".", ",") + " °C" +
+    (start ? "" : ` (außen ${String(v.temperatur_aussen[i]).replace(".", ",")} °C)`));
+  z("zWeg", start ? "0 %" : pzKlein(v.anteil_abgereist[i]));
+  z("zAbfahrt", start ? "0" : zahl(v.abreisen[i] * EW_JE));
+
+  // Ereignis-Hinweise oben links
+  const e = S.einstellungen, sz = SIM.standard_szenario, liste = [];
+  const warnAb = "warnung_ab" in e ? e.warnung_ab : sz.warnung_ab;
+  liste.push(`<span>⚡ Strom weg seit ${Math.floor(t)} h</span>`);
+  if (warnAb != null && t >= warnAb) liste.push(`<span class="warn">📢 offizielle Warnung seit Stunde ${warnAb}</span>`);
+  const aus = S.ausfall_fz.filter((a, z) => !mastAn(S, z)).length;
+  if (aus > 0) liste.push(`<span class="netz">📵 ${aus} von ${S.ausfall_fz.length} Masten ohne Netz</span>`);
+  const aufAb = "aufstockung_ab" in e ? e.aufstockung_ab : sz.aufstockung_ab;
+  const aufStart = aufAb === "warnung" ? warnAb : aufAb;
+  if (aufStart != null && t >= aufStart + sz.warnung_kapazitaet_vorlauf)
+    liste.push(`<span>🏠 Leuchttürme verstärkt (× ${sz.warnung_kapazitaet.anlaufstelle})</span>`);
+  const diesel = "notstrom_stunden" in e ? e.notstrom_stunden : sz.notstrom_stunden;
+  if (diesel != null && t > diesel) liste.push(`<span>⛽ Diesel für Notstrom leer (außer Leuchttürme)</span>`);
+  if (!start && v.anteil_ohne_leitungswasser[i] > 0.005) liste.push(`<span>🚰 ${pz(v.anteil_ohne_leitungswasser[i])} ohne Leitungswasser</span>`);
+  if (e.kaelte_ab != null && t >= e.kaelte_ab) liste.push(`<span class="kaelte">❄ Kältewelle seit Stunde ${e.kaelte_ab}</span>`);
+  if ((e.sozial_faktor || 1) !== 1) liste.push(`<span>👥 Nachbar-Effekt × ${String(e.sozial_faktor).replace(".", ",")}</span>`);
+  if (e.bbk_vorsorge) liste.push(`<span>🎒 alle mit Vorsorge nach BBK</span>`);
+  if (e.kapazitaet && e.kapazitaet.anlaufstelle != null) liste.push(`<span>🏠 Leuchttürme schwach besetzt</span>`);
+  if ("notstrom_stunden" in e && e.notstrom_stunden == null) liste.push(`<span>⛽ Diesel wird nachgeliefert</span>`);
+  document.getElementById("ereignisse").innerHTML = liste.join("");
+
+  // Top-Liste: Einrichtungen mit der höchsten Auslastung in dieser Stunde
+  const zeilen = EINR.map((x, j) => ({j, nf: start ? 0 : S.nachfrage_e[i][j], K: start ? 0 : lastE(S, i, j)}))
+    .filter(q => q.nf > 0).sort((a, b) => b.K - a.K).slice(0, 6);
+  document.querySelector("#top tbody").innerHTML =
+    `<tr><th>Einrichtung</th><th class="r">Wartende</th><th class="r">Last</th></tr>` +
+    (zeilen.length ? zeilen.map(q => `<tr><td>${EINR[q.j].name}<br><small style="color:#5b6675">${EINR[q.j].art}</small></td>
+      <td class="r">${zahl(q.nf * EW_JE)}</td><td class="r"><span class="k" style="background:${kFarbe(q.K)}">${q.K.toFixed(1).replace(".", ",")}</span></td></tr>`).join("")
+      : `<tr><td colspan="3" style="color:#5b6675">noch niemand unterwegs</td></tr>`);
+  zeichneDiagramm();
+}
+const kFarbe = K => K > 1 ? "#c0392b" : K > 0.8 ? "#d99a1e" : "#4fa36a";
+const komma = (x, d = 1) => x == null ? "–" : x.toFixed(d).replace(".", ",");
+
+function zeigeMonteCarlo() {
+  const m = SIM.szenarien[szen].mc;
+  document.getElementById("nMc").textContent = SIM.laeufe_mc;
+  document.getElementById("szKontext").textContent = SIM.szenarien[szen].kontext;
+  document.querySelector("#mc tbody").innerHTML = [
+    ["Läufe, in denen die Leuchttürme kippen", pz(m.p_kippt)],
+    ["Versorgungsgrad im Mittel über 72 h", pz(m.versorgungsgrad_mittel)],
+    ["≥ 12 h am Stück ohne Essen oder Wasser", pz(m.je_luecke_lang)],
+    ["Versorgungsverlust (Fläche, Stunden)", komma(m.versorgungsverlust_h) + " h"],
+    ["höchste Last der Leuchttürme", komma(m.anlauf_K_max, 2)],
+    ["Wartezeit an überlasteten Orten, je Einwohner", komma(m.wartestunden_ueberlastet) + " h"],
+    ["Orte ≥ 3 h am Stück über Kapazität", `${komma(m.orte_ueberlastet, 0)} von ${F}`],
+    ["haben bis 72 h das Gebiet verlassen", pz(m.abgereist)],
+  ].map(([a, b]) => `<tr><td>${a}</td><td class="r"><b>${b}</b></td></tr>`).join("");
+}
+
+// Diagramm-Hilfe: Achsen, Nacht, Jetzt-Linie
+function achsen(canvas, ymin, ymax, ticks, fmt, log) {
+  const r = canvas.getBoundingClientRect(), c = canvas.getContext("2d");
+  canvas.width = r.width * DPR; canvas.height = r.height * DPR; c.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const W = r.width, Hh = r.height, l = 32, o = 8, un = 18, re = 6;
+  const f = log ? Math.log10 : (k => k);
+  const X = h => l + (h / H) * (W - l - re), Y = k => o + (1 - (f(Math.max(k, ymin)) - f(ymin)) / (f(ymax) - f(ymin))) * (Hh - o - un);
+  const v = SIM.szenarien[szen].verlauf;
+  if (v.nacht) { c.fillStyle = "#f1f3f6"; v.nacht.forEach((nt, i) => { if (nt) c.fillRect(X(i + 0.5), o, X(i + 1.5) - X(i + 0.5), Hh - o - un); }); }
+  c.font = "10px sans-serif"; c.fillStyle = "#5b6675"; c.strokeStyle = "#eef0f3";
+  for (const k of ticks) { c.beginPath(); c.moveTo(l, Y(k)); c.lineTo(W - re, Y(k)); c.stroke(); c.fillText(fmt(k), 2, Y(k) + 3); }
+  for (let h = 0; h <= H; h += 24) c.fillText(`${h} h`, X(h) - 8, Hh - 4);
+  return {c, X, Y, o, un, Hh, v};
+}
+function linieZ(c, X, Y, werte, farbe, breite = 1.6, strich = []) {
+  c.strokeStyle = farbe; c.lineWidth = breite; c.setLineDash(strich); c.beginPath();
+  werte.forEach((k, i) => i ? c.lineTo(X(i + 1), Y(k)) : c.moveTo(X(1), Y(k))); c.stroke(); c.setLineDash([]);
+}
+const VERS_LINIEN = [["versorgungsgrad", "Versorgungsgrad", "#2e7d32"], ["je_luecke_lang", "≥ 12 h ohne Essen/Wasser (bisher)", "#c0392b"],
+                     ["anteil_netz", "mit Handynetz", "#7f8c8d"]];
+function zeichneDiagramm() {
+  // 1) Versorgung in Prozent
+  {
+    const {c, X, Y, o, un, Hh, v} = achsen(document.getElementById("diagramm0"), 0, 1, [0, 0.25, 0.5, 0.75, 1], k => `${k * 100} %`, false);
+    for (const [sp, , f] of VERS_LINIEN) linieZ(c, X, Y, v[sp], f);
+    c.strokeStyle = "#1d2530"; c.lineWidth = 1; c.beginPath(); c.moveTo(X(t), o); c.lineTo(X(t), Hh - un); c.stroke();
+  }
+  // 2) Auslastung je Service, logarithmisch (Läden bis Faktor 100 überlastet, Leuchtturm unter 1)
+  {
+    const {c, X, Y, o, un, Hh, v} = achsen(document.getElementById("diagramm"), 0.05, 200, [0.1, 1, 10, 100], k => String(k).replace(".", ","), true);
+    c.setLineDash([4, 3]); c.strokeStyle = "#333"; c.beginPath(); c.moveTo(X(0), Y(1)); c.lineTo(X(H), Y(1)); c.stroke(); c.setLineDash([]);
+    for (const a of AKT) linieZ(c, X, Y, v[`kritikalitaet_${a}`], AKT_FARBE[a], a === "anlaufstelle" ? 2.4 : 1.4);
+    c.strokeStyle = "#1d2530"; c.lineWidth = 1; c.beginPath(); c.moveTo(X(t), o); c.lineTo(X(t), Hh - un); c.stroke();
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Bedienung
+// ---------------------------------------------------------------------------
+function groesse() {
+  const r = cv.getBoundingClientRect();
+  DPR = window.devicePixelRatio || 1; B = r.width; HO = r.height;
+  cv.width = B * DPR; cv.height = HO * DPR;
+  grundkarteNeu = true;
+}
+
+async function waehleSzenario(key) {
+  szen = key;
+  document.querySelectorAll(".szen button").forEach(b => b.classList.toggle("aktiv", b.dataset.k === key));
+  if (!CODES[key]) CODES[key] = await baueCodes(SIM.szenarien[key]);
+  zeigeMonteCarlo(); aktualisiereZahlen(); zeichne();
+}
+
+function schleife(jetzt) {
+  if (laeuft) {
+    if (zuletzt != null) t = Math.min(H, t + (jetzt - zuletzt) / 1000 * Number(document.getElementById("tempo").value));
+    zuletzt = jetzt;
+    if (t >= H) { laeuft = false; document.getElementById("abspielen").textContent = "▶ Abspielen"; }
+    document.getElementById("zeit").value = t;
+    aktualisiereZahlen();
+  }
+  zeichne();
+  requestAnimationFrame(schleife);
+}
+
+function start() {
+  const box = document.getElementById("szenarien");
+  for (const [k, s] of Object.entries(SIM.szenarien)) {
+    const b = document.createElement("button"); b.textContent = s.titel; b.dataset.k = k;
+    b.onclick = () => waehleSzenario(k); box.appendChild(b);
+  }
+  document.getElementById("nEinr").textContent = F;
+  document.getElementById("dgLegende").innerHTML = AKT.map(a => `<span style="--f:${AKT_FARBE[a]}">${AKT_NAME[a]}</span>`).join("");
+  document.getElementById("dgLegende0").innerHTML = VERS_LINIEN.map(([, n, f]) => `<span style="--f:${f}">${n}</span>`).join("");
+  document.getElementById("nEw").textContent = zahl(GEO.zellen.reduce((s, z) => s + z[2], 0));
+  document.getElementById("nEw2").textContent = zahl(N);
+  document.getElementById("quellen").innerHTML = Object.values(GEO.quellen).map(q => `<li>${q}</li>`).join("") +
+    `<li>Abgerufen am ${GEO.abgerufen}. Arztpraxen ohne Namen dargestellt.</li>` +
+    `<li>Verhaltensparameter: geschätzt aus <b>synthetischen</b> Daten (daten/parameter.json), Annahmen aus abm.py (STANDARD_SZENARIO).</li>`;
+  document.getElementById("einsicht").innerHTML =
+    `Je Szenario ${SIM.laeufe_mc} Läufe mit allen ${zahl(N)} Menschen. Die Not zeigt sich vor allem in der Versorgung zuhause, ` +
+    `weil nur wenige Läden Notstrom haben. „Warten“ = Stunden je Einwohner in Schlangen an überlasteten Orten (in 72 h). Klick auf eine Zeile wählt das Szenario.`;
+  document.querySelector("#sens tbody").innerHTML =
+    `<tr><th>Szenario</th><th class="r">kippt</th><th class="r">versorgt Ø</th><th class="r">≥ 12 h ohne</th><th class="r">Warten</th></tr>` +
+    Object.entries(SIM.szenarien).map(([k, S]) => `<tr data-k="${k}" style="cursor:pointer"><td>${S.titel}</td>` +
+      `<td class="r"><span class="k" style="background:${kFarbe(S.mc.p_kippt * 2)}">${pz(S.mc.p_kippt)}</span></td>` +
+      `<td class="r">${pz(S.mc.versorgungsgrad_mittel)}</td><td class="r">${pz(S.mc.je_luecke_lang)}</td><td class="r">${komma(S.mc.wartestunden_ueberlastet)} h</td></tr>`).join("");
+  document.querySelectorAll("#sens tr[data-k]").forEach(tr => tr.onclick = () => waehleSzenario(tr.dataset.k));
+
+  // Zeit und Ebenen
+  document.getElementById("abspielen").onclick = () => {
+    if (t >= H) t = 0;
+    laeuft = !laeuft; zuletzt = null;
+    document.getElementById("abspielen").textContent = laeuft ? "⏸ Pause" : "▶ Abspielen";
+  };
+  document.getElementById("zurueck").onclick = () => { t = 0; document.getElementById("zeit").value = 0; aktualisiereZahlen(); };
+  document.getElementById("zeit").oninput = ev => { t = Number(ev.target.value); aktualisiereZahlen(); };
+  document.getElementById("ebDichte").onchange = () => { grundkarteNeu = true; };
+  document.getElementById("ansicht").onclick = ganzeGemeinde;
+
+  // Zoomen mit dem Mausrad, um den Mauszeiger herum
+  cv.addEventListener("wheel", ev => {
+    ev.preventDefault();
+    const r = cv.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
+    const wx = ansicht.cx + (mx - B / 2) / ansicht.m, wy = ansicht.cy - (my - HO / 2) / ansicht.m;
+    ansicht.m = Math.min(1.5, Math.max(0.02, ansicht.m * Math.exp(-ev.deltaY * 0.0015)));
+    ansicht.cx = wx - (mx - B / 2) / ansicht.m; ansicht.cy = wy + (my - HO / 2) / ansicht.m;
+    grundkarteNeu = true;
+  }, {passive: false});
+  // Verschieben durch Ziehen; Einrichtung unter der Maus anzeigen
+  let zug = null;
+  cv.addEventListener("mousedown", ev => { zug = {x: ev.clientX, y: ev.clientY, cx: ansicht.cx, cy: ansicht.cy}; cv.classList.add("ziehen"); });
+  window.addEventListener("mouseup", () => { zug = null; cv.classList.remove("ziehen"); });
+  window.addEventListener("mousemove", ev => {
+    if (zug) {
+      ansicht.cx = zug.cx - (ev.clientX - zug.x) / ansicht.m; ansicht.cy = zug.cy + (ev.clientY - zug.y) / ansicht.m;
+      grundkarteNeu = true; return;
+    }
+    const r = cv.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
+    let best = -1, bd = 12;
+    EINR.forEach((e, j) => { const d = Math.hypot(sx(e.x) - mx, sy(e.y) - my); if (d < bd) { bd = d; best = j; } });
+    schwebt = (mx >= 0 && my >= 0 && mx <= B && my <= HO) ? best : -1;
+    const tipp = document.getElementById("tipp");
+    if (schwebt < 0) { tipp.style.display = "none"; return; }
+    const e = EINR[schwebt], h = stundeJetzt();
+    const S = SIM.szenarien[szen];
+    const nf = t >= GEHEN ? S.nachfrage_e[h - 1][schwebt] : 0, K = t >= GEHEN ? lastE(S, h - 1, schwebt) : 0;
+    const oz = (SIM.standard_szenario.oeffnungszeiten || {})[e.service];
+    tipp.innerHTML = `<b>${e.name}</b><br>${e.art}${e.adresse ? " · " + e.adresse : ""}<br>Kapazität (Annahme): ca. ${zahl(SIM.kap_e[schwebt] * EW_JE)} Menschen pro Öffnungsstunde` +
+      (oz ? ` · geöffnet ${oz[0]}–${oz[1]} Uhr` : (e.service === "anlaufstelle" ? " · rund um die Uhr" : "")) +
+      (dunkelOrt(S, h, schwebt) ? `<br><b style="color:#b91c1c">ohne Strom geschlossen seit Stunde ${S.dunkel_ab_e[schwebt]}</b>` : "") +
+      `<br>Wartende jetzt: <b>${zahl(nf * EW_JE)}</b> · Last <span class="k" style="background:${kFarbe(K)}">${K.toFixed(1).replace(".", ",")}</span>` +
+      `<br><small style="color:#5b6675">OSM ${e.osm}</small>`;
+    tipp.style.display = "block";
+    tipp.style.left = Math.min(mx + 14, B - 270) + "px"; tipp.style.top = (my + 12) + "px";
+  });
+
+  window.addEventListener("resize", () => { groesse(); zeichneDiagramm(); });
+  groesse(); ganzeGemeinde();
+  waehleSzenario(Object.keys(SIM.szenarien)[0]);
+  requestAnimationFrame(schleife);
+}
+start();
+</script>
+</body>
+</html>

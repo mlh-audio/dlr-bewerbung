@@ -1,0 +1,26 @@
+rolle,tabelle,ebene,Campus-File_mean,Ersatz-Seed_mean,Campus-File_std,Ersatz-Seed_std
+gefittet,Alter 10er,Stadt,0.0213,0.0385,0.0037,0.004
+gefittet,Alter 10er,Zelle,0.4155,0.4236,0.0064,0.0105
+gefittet,Alter 10er,Zone,0.0613,0.0809,0.0033,0.0043
+gefittet,Haushaltsgröße,Stadt,0.0353,0.015,0.0049,0.0043
+gefittet,Haushaltsgröße,Zelle,0.7714,0.7828,0.0126,0.011
+gefittet,Haushaltsgröße,Zone,0.0799,0.0724,0.0068,0.0063
+gefittet,Haushaltstyp,Stadt,0.0357,0.0201,0.004,0.0041
+gefittet,Haushaltstyp,Zelle,0.7996,0.8302,0.0092,0.0085
+gefittet,Haushaltstyp,Zone,0.0712,0.0692,0.0058,0.0055
+gefittet,Seniorenstatus,Stadt,0.0104,0.0101,0.0039,0.0055
+gefittet,Seniorenstatus,Zelle,0.3625,0.3871,0.0083,0.0084
+gefittet,Seniorenstatus,Zone,0.0326,0.0378,0.0048,0.0045
+zurückgehalten,Alter 5 Klassen,Stadt,0.0205,0.0746,0.0028,0.0032
+zurückgehalten,Alter 5 Klassen,Zelle,0.4227,0.4359,0.0047,0.0079
+zurückgehalten,Alter 5 Klassen,Zone,0.0592,0.1091,0.0045,0.0036
+zurückgehalten,Anteil ab 65,Zelle,0.5434,0.4926,0.0173,0.0159
+zurückgehalten,Anteil unter 18,Zelle,0.456,0.4622,0.0102,0.011
+zurückgehalten,Durchschn. Haushaltsgröße,Zelle,0.376,0.4014,0.0067,0.0054
+zurückgehalten,Durchschnittsalter,Zelle,0.1954,0.1936,0.0045,0.0067
+zurückgehalten,Familienstand,Stadt,0.0868,0.2369,0.003,0.0064
+zurückgehalten,Familienstand,Zelle,0.5576,0.6757,0.0065,0.0068
+zurückgehalten,Familienstand,Zone,0.126,0.2934,0.0045,0.0065
+zurückgehalten,Lebensform,Stadt,0.0514,0.1808,0.0033,0.0055
+zurückgehalten,Lebensform,Zelle,0.9154,0.9875,0.0091,0.0087
+zurückgehalten,Lebensform,Zone,0.1048,0.2239,0.0058,0.006

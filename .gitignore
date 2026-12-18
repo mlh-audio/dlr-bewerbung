@@ -1,0 +1,52 @@
+# Python-Umgebung und Zwischendateien
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Große Rohdownloads (Zensus-ZIP 22 MB, OSM-Abfragen); werden von
+# st_augustin/01_daten_holen.py neu geholt. Die aufbereiteten Daten in
+# st_augustin/daten/ bleiben im Repo, damit die Karte ohne Internet baubar ist.
+st_augustin/rohdaten/
+
+# Echte Spiel-Logs (Teilnehmende) nie veröffentlichen; steht auch in game/.gitignore
+game/logs/
+
+# Ausgaben von ./alles_ausfuehren.sh --schnell (Rauchtest der Power-Analyse)
+ergebnisse/*_rauchtest*
+
+# SoSci-Survey-API-Key (nur lokal, niemals committen)
+survey/.sosci_key
+# SoSci-Export mit persönlichen Angaben (Impressum) – nur lokal
+survey/sosci_vorlage.xml
+
+# Echte Befragungsdaten aus SoSci (pseudonymisiert) nie veröffentlichen
+survey/export/
+
+# --- Veröffentlichung (Website/GitHub, Entscheidung Marvin 17.12.2026) ---
+# Alte Fassungen: git ersetzt das Archiv
+_archiv/
+# Arbeitsanweisungen an die KI (Prozessdoku bleibt lokal)
+CLAUDE.md
+START_PROMPT.md
+PROMPT_*.md
+# Bewerbungsbezogenes
+kontext/stellenanzeige_dlr_6923.md
+kontext/lichte_forschung.md
+report/anschreiben_absatz.md
+
+# --- Paket V2, M0 (18.12.2026) ---
+# EMF-Punktliste der Bundesnetzagentur (CC BY-ND, nur intern als Sensitivität).
+# Öffentlich ist nur die eigene Aggregation je 1-km-Zelle (emf_standorte_st_augustin_je_1km.csv).
+kontext/emf_standorte_st_augustin.csv
+kontext/emf_standorte_st_augustin.md
+# Kontaktnetze der synthetischen Bevölkerung (agentenfein, stehen auch unter bevoelkerung/agenten/)
+bevoelkerung/agenten/
+bevoelkerung/**/netz_*
+# Campus-File und alles daraus Abgeleitete (doppelt abgesichert, siehe bevoelkerung/.gitignore)
+bevoelkerung/rohdaten/
+bevoelkerung/daten/seed_*.csv
+*.dta
+validierung/*_rauchtest*

@@ -1,0 +1,12 @@
+# Feste Versionen, mit denen der Gesamtlauf am 17.12.2026 getestet wurde (Python 3.10.17).
+# Installieren: .venv/bin/python -m pip install -r requirements.txt
+numpy==2.2.6
+pandas==2.3.3
+matplotlib==3.10.9
+statsmodels==0.15.0   # Mixed Model, multinomiales Logit
+scipy==1.15.3         # Optimierung (Power-Analyse), Nachbarsuche (Karte)
+pygame==2.6.1         # Serious Game (game/)
+pyproj==3.7.1         # Koordinaten umrechnen (st_augustin/)
+shapely==2.1.2        # Gemeindegrenze, Punkt-in-Fläche (st_augustin/)
+pgmpy==1.1.2          # Bayes-Netz (10_bayes_netz.py); zieht networkx, scikit-learn u. a. nach
+semopy==2.3.11         # konfirmatorische Faktorenanalyse, Messinvarianz (02_auswertung.py)

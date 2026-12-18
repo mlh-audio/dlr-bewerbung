@@ -1,0 +1,83 @@
+art,von,nach,G,df,p,cmi_nats,p_holm
+Kante im Netz (von Hand),Mobilfunk,Warnung,420.1,2,5.852e-92,0.105,4.096e-91
+Kante im Netz (neu),Mobilfunk,Nachfrage_anlaufstelle,855.5,19,3.357e-169,0.2139,1.343e-168
+Kante im Netz (von Hand),Vorsorge,Warnung,806.6,2,7.186e-176,0.2016,7.186e-175
+Kante im Netz (von Hand),Vorsorge,Not_zuhause,2769,3,0,0.6922,0
+Kante im Netz (von Hand),Not_zuhause,Versorgungsluecke,854.2,10,4.46e-177,0.2136,4.905e-176
+Kante im Netz (von Hand),Not_zuhause,Versorgung,1206,14,1.101e-248,0.3014,1.652e-247
+Kante im Netz (von Hand),Not_zuhause,Nachfrage_apotheke_arzt,1772,11,0,0.4429,0
+Kante im Netz (von Hand),Not_zuhause,Nachfrage_tanken,2434,17,0,0.6085,0
+Kante im Netz (von Hand),Not_zuhause,Nachfrage_einkaufen,1390,11,1.779e-291,0.3475,3.025e-290
+Kante im Netz (von Hand),Not_zuhause,Nachfrage_anlaufstelle,267,23,1.985e-43,0.06675,5.955e-43
+Kante im Netz (von Hand),Laeden_ueberlastet,Versorgungsluecke,150.6,6,5.707e-30,0.03766,5.707e-30
+Kante im Netz (von Hand),Laeden_ueberlastet,Versorgung,1121,16,1.427e-228,0.2802,1.997e-227
+Kante im Netz (von Hand),Notstrom,Laeden_ueberlastet,356,6,8.005e-74,0.089,4.003e-73
+Kante im Netz (von Hand),Notstrom,Not_zuhause,1179,1,2.422e-258,0.2947,3.876e-257
+Kante im Netz (neu),Notstrom,Nachfrage_anlaufstelle,277.5,15,2.604e-50,0.06937,2.604e-50
+Kante im Netz (neu),Notstrom,Nachfrage_apotheke_arzt,1354,10,7.61e-285,0.3386,3.805e-284
+Kante im Netz (neu),Notstrom,Nachfrage_tanken,296.8,6,3.919e-61,0.07421,7.839e-61
+Kante im Netz (neu),Notstrom,Nachfrage_einkaufen,1468,9,1.534e-310,0.367,9.201e-310
+Kante im Netz (von Hand),Nachfrage_tanken,Laeden_ueberlastet,345.2,8,9.792e-70,0.08629,3.917e-69
+Kante im Netz (von Hand),Nachfrage_apotheke_arzt,Laeden_ueberlastet,402.7,6,7.402e-84,0.1007,4.441e-83
+Kante im Netz (von Hand),Kaelte,Nachfrage_anlaufstelle,805.1,17,3.707e-160,0.2013,3.337e-159
+Kante im Netz (von Hand),Ansteckung,Nachfrage_apotheke_arzt,561.1,10,3.79e-114,0.1403,3.032e-113
+Kante im Netz (von Hand),Ansteckung,Nachfrage_tanken,996.1,10,1.326e-207,0.249,1.591e-206
+Kante im Netz (von Hand),Ansteckung,Nachfrage_einkaufen,1094,12,1.313e-226,0.2734,1.706e-225
+Kante im Netz (neu),Ansteckung,Versorgung,599,10,2.841e-122,0.1498,8.524e-122
+Kante im Netz (von Hand),Ansteckung,Versorgungsluecke,158.2,4,3.627e-33,0.03954,7.255e-33
+fehlende Kante,Wasser,Not_zuhause,34.86,1,3.534e-09,0.008716,1.697e-07
+fehlende Kante,Kaelte,Not_zuhause,0.07312,1,0.7869,1.828e-05,1
+fehlende Kante,Nachfrage_anlaufstelle,Versorgungsluecke,37.24,8,1.04e-05,0.00931,0.0004367
+fehlende Kante,Warnung,Nachfrage_einkaufen,9.921,7,0.1931,0.00248,1
+fehlende Kante,Kaelte,Nachfrage_einkaufen,12.21,7,0.09372,0.003054,1
+fehlende Kante,Warnung,Nachfrage_tanken,7.329,10,0.694,0.001832,1
+fehlende Kante,Kaelte,Nachfrage_tanken,10.91,10,0.3644,0.002728,1
+fehlende Kante,Warnung,Nachfrage_apotheke_arzt,38.88,7,2.059e-06,0.00972,9.059e-05
+fehlende Kante,Kaelte,Nachfrage_apotheke_arzt,20.5,7,0.004584,0.005125,0.1696
+fehlende Kante,Warnung,Nachfrage_anlaufstelle,26.91,23,0.2599,0.006727,1
+fehlende Kante,Ansteckung,Nachfrage_anlaufstelle,181.8,58,1.08e-14,0.04545,5.614e-13
+fehlende Kante,Nachfrage_einkaufen,Laeden_ueberlastet,54.23,7,2.115e-09,0.01356,1.036e-07
+fehlende Kante,Mobilfunk,Not_zuhause,6.277,1,0.01223,0.001569,0.4282
+fehlende Kante,Notstrom,Warnung,0.1607,3,0.9837,4.018e-05,1
+fehlende Kante,Wasser,Warnung,2.13,3,0.5459,0.0005325,1
+fehlende Kante,Kaelte,Warnung,1.077,3,0.7827,0.0002691,1
+fehlende Kante,Ansteckung,Warnung,5.396,6,0.4941,0.001349,1
+fehlende Kante,Ansteckung,Not_zuhause,6.399,2,0.04078,0.0016,1
+fehlende Kante,Mobilfunk,Nachfrage_einkaufen,19.56,7,0.006608,0.00489,0.2379
+fehlende Kante,Mobilfunk,Nachfrage_tanken,37.27,10,5.076e-05,0.009318,0.002081
+fehlende Kante,Mobilfunk,Nachfrage_apotheke_arzt,129.4,7,8.211e-25,0.03236,4.516e-23
+fehlende Kante,Wasser,Nachfrage_einkaufen,2.304,6,0.8898,0.0005759,1
+fehlende Kante,Wasser,Nachfrage_tanken,7.686,9,0.566,0.001922,1
+fehlende Kante,Wasser,Nachfrage_apotheke_arzt,1.197,6,0.9771,0.0002991,1
+fehlende Kante,Wasser,Nachfrage_anlaufstelle,20.18,27,0.823,0.005046,1
+fehlende Kante,Vorsorge,Nachfrage_einkaufen,0,0,,0,
+fehlende Kante,Vorsorge,Nachfrage_tanken,0,0,,0,
+fehlende Kante,Vorsorge,Nachfrage_apotheke_arzt,0,0,,0,
+fehlende Kante,Vorsorge,Nachfrage_anlaufstelle,0,0,,0,
+fehlende Kante,Mobilfunk,Laeden_ueberlastet,68.87,7,2.494e-12,0.01722,1.272e-10
+fehlende Kante,Wasser,Laeden_ueberlastet,10.02,7,0.1875,0.002505,1
+fehlende Kante,Vorsorge,Laeden_ueberlastet,41.12,3,6.158e-09,0.01028,2.894e-07
+fehlende Kante,Kaelte,Laeden_ueberlastet,3.379,7,0.8479,0.0008448,1
+fehlende Kante,Ansteckung,Laeden_ueberlastet,93.03,10,1.342e-15,0.02326,7.11e-14
+fehlende Kante,Mobilfunk,Versorgungsluecke,95.87,3,1.198e-20,0.02397,6.467e-19
+fehlende Kante,Mobilfunk,Versorgung,4.581,5,0.4691,0.001145,1
+fehlende Kante,Notstrom,Versorgungsluecke,0,0,,0,
+fehlende Kante,Notstrom,Versorgung,0,0,,0,
+fehlende Kante,Wasser,Versorgungsluecke,1.734,4,0.7846,0.0004334,1
+fehlende Kante,Wasser,Versorgung,6.389,6,0.3811,0.001597,1
+fehlende Kante,Vorsorge,Versorgungsluecke,0,0,,0,
+fehlende Kante,Vorsorge,Versorgung,0,0,,0,
+fehlende Kante,Kaelte,Versorgungsluecke,5.681,4,0.2243,0.00142,1
+fehlende Kante,Kaelte,Versorgung,11.25,6,0.08108,0.002811,1
+fehlende Kante,Warnung,Laeden_ueberlastet,29.55,7,0.000115,0.007386,0.004601
+fehlende Kante,Not_zuhause,Laeden_ueberlastet,41.12,4,2.535e-08,0.01028,1.166e-06
+fehlende Kante,Warnung,Versorgungsluecke,31.82,3,5.71e-07,0.007955,2.569e-05
+fehlende Kante,Warnung,Versorgung,14.49,6,0.02465,0.003622,0.8382
+fehlende Kante,Nachfrage_anlaufstelle,Laeden_ueberlastet,36.47,14,0.0008877,0.009117,0.03373
+fehlende Kante,Nachfrage_einkaufen,Versorgungsluecke,5.352,3,0.1478,0.001338,1
+fehlende Kante,Nachfrage_einkaufen,Versorgung,50.51,3,6.234e-11,0.01263,3.117e-09
+fehlende Kante,Nachfrage_tanken,Versorgungsluecke,1.159,2,0.5601,0.0002898,1
+fehlende Kante,Nachfrage_tanken,Versorgung,31.42,4,2.518e-06,0.007854,0.0001083
+fehlende Kante,Nachfrage_apotheke_arzt,Versorgungsluecke,20.43,3,0.0001384,0.005107,0.005396
+fehlende Kante,Nachfrage_apotheke_arzt,Versorgung,201.5,4,1.774e-42,0.05038,9.932e-41
+fehlende Kante,Nachfrage_anlaufstelle,Versorgung,10.87,10,0.3675,0.002718,1

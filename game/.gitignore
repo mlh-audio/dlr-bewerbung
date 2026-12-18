@@ -1,0 +1,4 @@
+# Spiel-Logs enthalten Antworten von Personen: nicht ins Repository
+logs/
+logs_test/
+logs_demo/

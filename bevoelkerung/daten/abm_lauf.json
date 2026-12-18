@@ -1,0 +1,32 @@
+{
+ "hinweis": "Lasttest mit simulierter Bevölkerung, keine Aussage über Sankt Augustin",
+ "gitter_2500": {
+  "laufzeit_s": 0.3,
+  "stunden": 72,
+  "anteil_los_ende": 0.938,
+  "anteil_gewarnt_ende": 0.984,
+  "anteil_ohne_vorrat_ende": 0.2648,
+  "anteil_abgereist_ende": 0.2228,
+  "kritikalitaet_anlaufstelle_max": 0.481,
+  "kritikalitaet_einkaufen_max": 39.786,
+  "versorgungsgrad_min": 0.437
+ },
+ "stadt": {
+  "agenten": 56060,
+  "k_nachbarn": 8,
+  "funkzellen": 38,
+  "einwohner_faktor": 22.424,
+  "ladezeit_s": 2.2,
+  "laufzeit_s": 2.8,
+  "stunden": 72,
+  "anteil_los_ende": 0.9389,
+  "anteil_gewarnt_ende": 0.9912,
+  "anteil_ohne_vorrat_ende": 0.2476,
+  "anteil_abgereist_ende": 0.258,
+  "kritikalitaet_anlaufstelle_max": 0.536,
+  "kritikalitaet_einkaufen_max": 40.492,
+  "versorgungsgrad_min": 0.457
+ },
+ "spitzenspeicher_mb": 607.0,
+ "rechner": "Darwin arm64, Python 3.10.17"
+}

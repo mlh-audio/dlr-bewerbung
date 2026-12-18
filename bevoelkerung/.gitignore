@@ -1,0 +1,8 @@
+# Rohdaten: Zensus-ZIPs (groß, werden von 01 neu geholt) und das Mikrozensus-Campus-File
+# (Lizenz: wissenschaftliche Lehre; Mikrodaten nicht veröffentlichen)
+rohdaten/
+
+# Aus dem Campus-File gelesener Seed und die Replikate (Kopien von Campus-File-Haushalten)
+daten/seed_*.csv
+daten/campusfile_variablen.txt
+agenten/

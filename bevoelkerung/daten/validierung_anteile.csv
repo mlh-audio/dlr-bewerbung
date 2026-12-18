@@ -1,0 +1,23 @@
+tabelle,klasse,seed,synth_prozent,zensus_prozent
+Familienstand,ledig,Campus-File,38.84,39.14
+Familienstand,verheiratet,Campus-File,45.27,46.69
+Familienstand,verwitwet,Campus-File,9.67,6.35
+Familienstand,geschieden,Campus-File,6.17,7.72
+Familienstand,eingetr. LP,Campus-File,0.04,0.1
+Lebensform,allein,Campus-File,41.14,39.84
+Lebensform,Ehepaar,Campus-File,45.05,44.84
+Lebensform,nichtehel./eingetr. LP,Campus-File,4.63,6.08
+Lebensform,Mutter allein,Campus-File,6.0,5.62
+Lebensform,Vater allein,Campus-File,1.02,1.35
+Lebensform,Mehrpers. o. Kernfam.,Campus-File,2.16,2.27
+Familienstand,ledig,Ersatz-Seed,44.91,39.14
+Familienstand,verheiratet,Ersatz-Seed,37.92,46.69
+Familienstand,verwitwet,Ersatz-Seed,6.09,6.35
+Familienstand,geschieden,Ersatz-Seed,11.08,7.72
+Familienstand,eingetr. LP,Ersatz-Seed,0.0,0.1
+Lebensform,allein,Ersatz-Seed,39.83,39.84
+Lebensform,Ehepaar,Ersatz-Seed,39.11,44.84
+Lebensform,nichtehel./eingetr. LP,Ersatz-Seed,10.85,6.08
+Lebensform,Mutter allein,Ersatz-Seed,6.01,5.62
+Lebensform,Vater allein,Ersatz-Seed,1.61,1.35
+Lebensform,Mehrpers. o. Kernfam.,Ersatz-Seed,2.58,2.27

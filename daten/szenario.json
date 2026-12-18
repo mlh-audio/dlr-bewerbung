@@ -1,0 +1,1047 @@
+{
+  "_hinweis": "Gemeinsame Szenario-Definition (seit 17.12.2026). ABM, Spiel, Survey-Texte, Karte und Web lesen dieselben Werte. ALLE Zahlen sind gesetzte Annahmen, keine Messung. Zu jeder Annahme steht im Feld 'begruendung' des Blocks, warum sie so gesetzt ist, welchen Typ sie hat (Literatur = Zahl steht so in der Quelle; Annahme = eigene Setzung mit Begründung; kalibriert = früher so gewählt, dass ein Modellergebnis eintritt) und woher sie kommt. Quellen: siehe report/annahmen_register.md, Teil 4; 'prüfen' = Original vor Zitat lesen.",
+  "start_uhr": 7,
+  "temperatur": {
+    "aussen_tag": 3.0,
+    "aussen_nacht": 0.0,
+    "tag_von_uhr": 8,
+    "tag_bis_uhr": 17,
+    "innen_start": 20.0,
+    "tau_stunden_min": 60.0,
+    "tau_stunden_max": 150.0,
+    "innen_mit_ofen": 18.0,
+    "warm_schwelle": 16.0,
+    "kalt_schwelle": 12.0,
+    "_tau": "Zeitkonstante der Abkühlung je Haushalt, gleichverteilt (Altbau schnell, gedämmter Neubau langsam). Newtonsche Abkühlung: T_innen -> T_aussen mit exp(-1/tau) pro Stunde.",
+    "begruendung": {
+      "aussen_tag": {
+        "typ": "Annahme",
+        "begruendung": "Januar im Rheinland: tags um 3 °C, nachts um 0 °C (Größenordnung des Klimamittels).",
+        "quelle": "DWD-Klimamittel Bonn (prüfen)"
+      },
+      "tau_stunden_min": {
+        "typ": "Annahme",
+        "begruendung": "Zeitkonstante der Auskühlung je Haushalt, gleichverteilt 60–150 h (Altbau schnell, gedämmter Neubau langsam). Ergibt im Mittel 16 °C nach 24 h und 12 °C nach 72 h; Köpenick 2019: Gebäude kühlten allmählich aus.",
+        "quelle": "eigene Annahme; DRK-Schriftenreihe Bd. 7 Teil 2 (prüfen)"
+      },
+      "innen_mit_ofen": {
+        "typ": "Annahme",
+        "begruendung": "Mit Holz- oder Kaminofen bleibt meist ein Raum bei etwa 18 °C.",
+        "quelle": "eigene Annahme"
+      },
+      "warm_schwelle": {
+        "typ": "Annahme",
+        "begruendung": "Unter 16 °C wird es spürbar unbequem (Wärmestube, Abreise werden attraktiver); unter 12 °C gesundheitlich riskant für Ältere (Arzt).",
+        "quelle": "eigene Annahme"
+      },
+      "heizung_braucht_strom": {
+        "typ": "Literatur",
+        "begruendung": "Auch Gas-, Öl- und Fernwärmeheizungen brauchen Strom für Zündung und Umwälzpumpe (20–30 W); darum kühlen alle Wohnungen ab Stunde 0 aus.",
+        "quelle": "https://www.berlin.de/rbmskzl/_assets/aktuelles/expertenbericht_resilienz_final.pdf (PDF-S. 7)"
+      }
+    }
+  },
+  "kaeltewelle": {
+    "ab_stunde": 36,
+    "aussen_tag": -8.0,
+    "aussen_nacht": -12.0,
+    "_text": "Strenger Frost bis -12 °C ab dem zweiten Tag (Stunde 36). Im ABM nur aktiv, wenn ein Szenario kaelte_ab setzt.",
+    "begruendung": {
+      "aussen_nacht": {
+        "typ": "Annahme",
+        "begruendung": "Strenger Frost ab dem zweiten Tag (−8 °C tags, −12 °C nachts) als zweite Krise. Für das Rheinland streng, aber nicht unrealistisch; Winterausfälle mit Frost: Münsterland 2005, Berlin 2026.",
+        "quelle": "eigene Annahme; Münsterland 2005 (Primärquelle prüfen), https://www.berlin.de/rbmskzl/_assets/aktuelles/expertenbericht_resilienz_final.pdf"
+      }
+    }
+  },
+  "netz": {
+    "verfuegbarkeit": [
+      [
+        0,
+        1.0
+      ],
+      [
+        1,
+        0.1
+      ],
+      [
+        2,
+        0.15
+      ],
+      [
+        4,
+        0.25
+      ],
+      [
+        8,
+        0.35
+      ],
+      [
+        24,
+        0.55
+      ],
+      [
+        48,
+        0.7
+      ]
+    ],
+    "_verfuegbarkeit": "Stufen [ab_stunde, Anteil funktionierender Mobilfunkstandorte]; gilt bis zur nächsten Stufe. Masten mit ~30 min bis wenigen Stunden Batterie, wenige gehärtete Standorte (Rumpfnetz).",
+    "mast_block_zellen": 10,
+    "_mast": "Ein Mast versorgt ein Quadrat von 10 × 10 Gitterzellen (25 Masten im 50×50-Gitter); fällt er aus, haben alle dort kein Netz.",
+    "akku_start_min": 0.3,
+    "akku_start_max": 1.0,
+    "akku_verbrauch_pro_h": 0.02,
+    "akku_verbrauch_ohne_netz_pro_h": 0.03,
+    "_akku": "Handy-Akku 30–100 % zu Beginn; 2 %/h, ohne Netz (Netzsuche) 3 %/h; Laden im Auto (halber Verbrauch) und an der Anlaufstelle (voll).",
+    "_quelle": "Berlin Jan. 2026 (Expertenkommission: ~30 min Batterie), Stadt Stuttgart (2–4 h), Bundestag Drs. 21/7504, TAB-Bericht Drs. 17/5672; zu prüfen",
+    "begruendung": {
+      "verfuegbarkeit": {
+        "typ": "abgeleitet aus Berlin Jan. 2026 (Stützpunkte belegt, Zwischenwerte interpoliert)",
+        "begruendung": "Standard: varianten.berlin_aggregate; Sensitivität: varianten.grossflaechig.",
+        "quelle": "inside-digital.de 05.01.2026 (Angaben der Netzbetreiber); Drs. 19/23917; Drs. 19/24951; Herleitung kontext/empirie_stromausfaelle.md, Abschnitt 6"
+      },
+      "mast_block_zellen": {
+        "typ": "Annahme",
+        "begruendung": "Ein Mast versorgt ein Quadrat von 10 × 10 Zellen (25 Masten im Gitter); fällt er aus, haben alle dort kein Netz. Größe frei gewählt.",
+        "quelle": "eigene Annahme"
+      },
+      "akku_start_min": {
+        "typ": "Annahme",
+        "begruendung": "Handy-Akku zu Beginn 30–100 %, Verbrauch 2 %/h (Standby 1–2 Tage), ohne Netz 3 %/h (Netzsuche). Laden im Auto und an der Anlaufstelle (KAT-Leuchttürme als Ladepunkte).",
+        "quelle": "eigene Annahme; Ladepunkte: https://www.berlin.de/rbmskzl/_assets/aktuelles/expertenbericht_resilienz_final.pdf"
+      },
+      "powerbank": {
+        "typ": "Annahme",
+        "begruendung": "Wer laut Survey eine Powerbank hat (BBK-Liste), kann das Handy einmal voll nachladen.",
+        "quelle": "BBK-Ratgeber (prüfen)"
+      }
+    },
+    "varianten": {
+      "grossflaechig": {
+        "verfuegbarkeit": [
+          [
+            0,
+            1.0
+          ],
+          [
+            1,
+            0.1
+          ],
+          [
+            12,
+            0.15
+          ],
+          [
+            24,
+            0.2
+          ],
+          [
+            48,
+            0.25
+          ]
+        ],
+        "typ": "Annahme (abgeleitet aus Berlin 2025/2026)",
+        "begruendung": "Großflächiger Ausfall ohne Aggregat-Nachschub: Akkupuffer ca. 30 min, alle Netze fallen zugleich aus, darum ≈ 90 % der Standorte aus nach 1 h. Danach nur langsame Erholung über Standorte mit fester Netzersatzanlage und wenige Aggregate (viele Standorte konkurrieren um Aggregate und Diesel): höchstens 20–30 % in Betrieb bis 72 h. Zwischenstufen interpoliert. Worst-Case-Sensitivität (Regler in 09).",
+        "quelle": "Abgeordnetenhaus Berlin Drs. 19/23917 (30 min Akku, alle Netze zeitgleich aus); Expertenkommission Berlin 2026, S. 13/32; DRK Bd. 7 Teil 2, S. 9 (Köpenick 2019); Herleitung kontext/empirie_stromausfaelle.md, Abschnitt 6"
+      },
+      "berlin_aggregate": {
+        "verfuegbarkeit": [
+          [
+            0,
+            1.0
+          ],
+          [
+            1,
+            0.1
+          ],
+          [
+            2,
+            0.15
+          ],
+          [
+            4,
+            0.25
+          ],
+          [
+            8,
+            0.35
+          ],
+          [
+            24,
+            0.55
+          ],
+          [
+            48,
+            0.7
+          ]
+        ],
+        "typ": "abgeleitet aus Berlin Jan. 2026 (Stützpunkte belegt, Zwischenwerte interpoliert)",
+        "begruendung": "Örtlich begrenzter Ausfall in einer Großstadt mit schnell verfügbaren Betreiber-Aggregaten: ≈ 90 % aus nach 30–60 min, erste Aggregate am ersten Morgen, nach ≈ 48 h ≈ 70 % wieder in Betrieb (Telekom 19/29, Vodafone 29/39). Standard (Marvins Entscheidung 17.12.2026), weil belegt; für einen großflächigen Ausfall eher optimistisch, darum läuft die Variante grossflaechig als Worst-Case-Sensitivität mit.",
+        "quelle": "inside-digital.de 05.01.2026 (Angaben der Netzbetreiber); Drs. 19/23917; Drs. 19/24951; Herleitung kontext/empirie_stromausfaelle.md, Abschnitt 6"
+      }
+    },
+    "standard_variante": "berlin_aggregate",
+    "_varianten": "Welche Kurve gilt, steht in standard_variante; die andere ist Sensitivität (Regler in 09). Standort aus ≠ Fläche ohne Empfang: Nachbarstandorte decken teils ab."
+  },
+  "notstrom": {
+    "anteil": {
+      "einkaufen": 0.08,
+      "tanken": 0.02,
+      "apotheke_arzt": 0.05,
+      "anlaufstelle": 1.0
+    },
+    "diesel_stunden": 20,
+    "rest_ohne_strom": {
+      "einkaufen": 0.15,
+      "tanken": 0.0,
+      "apotheke_arzt": 0.2,
+      "anlaufstelle": 0.5
+    },
+    "diesel_nachschub": [
+      "anlaufstelle"
+    ],
+    "begruendung": {
+      "anteil.einkaufen": {
+        "typ": "Annahme",
+        "begruendung": "Nur ein kleiner Teil der Supermärkte hat Notstrom (keine Zählung). 8 %: nur ausgewiesene Märkte.",
+        "quelle": "https://lebensmittelpraxis.de/zentrale-management/35606-brennpunkt-energieversorgung-wenn-der-blackout-droht.html; Wert eigene Annahme"
+      },
+      "anteil.tanken": {
+        "typ": "Annahme",
+        "begruendung": "Für öffentliche Tankstellen gibt es weder Notstrompflicht noch Zahlen; notstromfähig sind vor allem Behörden- und Schwerpunkttankstellen, die nur Einsatzkräfte (BOS/KRITIS) bedienen. Für die Bevölkerung darum nur 2 %.",
+        "quelle": "Bayerischer Landtag Drs. 18/27449; Correctiv 07.01.2026 (prüfen); BBK PiB Bd. 18 (prüfen)"
+      },
+      "anteil.apotheke_arzt": {
+        "typ": "Annahme",
+        "begruendung": "Keine Notstrompflicht für Apotheken; in Berlin 2026 nur 'einige' von 205 Praxen im Notbetrieb. Apotheken etwa 5 %, Praxen darunter; zusammen 5 %.",
+        "quelle": "https://www.pharmazeutische-zeitung.de/verpflichtungen-fuer-apotheken-im-fall-eines-stromausfalls-161655/; https://www.aerzteblatt.de/news/205-arztpraxen-liegen-im-berliner-stromausfallgebiet-fb74ac63-9776-4cb5-89e6-344a42982037"
+      },
+      "anteil.anlaufstelle": {
+        "typ": "Literatur",
+        "begruendung": "Die KAT-Leuchttürme in Sankt Augustin liegen an Feuerwehrhäusern mit Notstrom.",
+        "quelle": "Stadt Sankt Augustin, Seite 'Ausfall der Energieinfrastruktur'"
+      },
+      "rest_ohne_strom": {
+        "typ": "Annahme",
+        "begruendung": "Ohne Strom: Supermarkt 15 % (Barverkauf an der Tür, ohne Kassen, Kühlung, Türen), Zapfsäulen 0 % (brauchen Strom), Apotheke 20 % (Papierbetrieb tagsüber), Anlaufstelle 50 %.",
+        "quelle": "Tankstellen: TAB https://dserver.bundestag.de/btd/17/056/1705672.pdf; sonst eigene Annahme"
+      },
+      "diesel_stunden": {
+        "typ": "Literatur",
+        "begruendung": "Ohne Nachschub ist der Diesel nach etwa 20 h leer: In Berlin 2026 reichten 1.800 l in einer Klinik rund 20 h. Nur die Anlaufstellen werden von der Stadt nachgetankt.",
+        "quelle": "https://www.berlin.de/rbmskzl/_assets/aktuelles/expertenbericht_resilienz_final.pdf (PDF-S. 7)"
+      }
+    }
+  },
+  "wasser": {
+    "leitung_aus_ab_stunde": 24,
+    "verfuegbarkeit": [
+      [
+        0,
+        1.0
+      ],
+      [
+        24,
+        0.95
+      ],
+      [
+        48,
+        0.85
+      ]
+    ],
+    "stockwerk_zuerst_ab": 6,
+    "anlaufstelle_bonus": 0.5,
+    "begruendung": {
+      "verfuegbarkeit": {
+        "typ": "Annahme",
+        "begruendung": "Die Wasserversorgung blieb in Köpenick 2019 und Berlin 2026 weitgehend stabil (Werke mit Notstrom, Hochbehälter). Nur obere Stockwerke mit Druckerhöhung verlieren den Druck: 5 % ab 24 h, 15 % ab 48 h. Der regionale Versorger (Wahnbachtalsperrenverband) beschafft Notstromaggregate. Lokalen Wert beim Versorger erfragen.",
+        "quelle": "https://www.berlin.de/rbmskzl/_assets/aktuelles/expertenbericht_resilienz_final.pdf (PDF-S. 27); DRK-Schriftenreihe Bd. 7 Teil 2 (prüfen)"
+      },
+      "stockwerk_zuerst_ab": {
+        "typ": "Annahme",
+        "begruendung": "Ab dem 6. Stock reicht der Netzdruck ohne Druckerhöhung oft nicht.",
+        "quelle": "Berliner Zeitung zum Stromausfall Berlin (ab 6. Stock Eimerkette; prüfen)"
+      },
+      "anlaufstelle_bonus": {
+        "typ": "Annahme",
+        "begruendung": "Ohne Wasser geht man eher zur Trinkwasserausgabe am KAT-Leuchtturm; Stärke frei gewählt.",
+        "quelle": "eigene Annahme"
+      }
+    }
+  },
+  "sirene": {
+    "reichweite": 0.6,
+    "begruendung": {
+      "reichweite": {
+        "typ": "Annahme",
+        "begruendung": "60 % wohnen im Hörbereich einer funktionierenden Sirene. Ältere Motorsirenen brauchen Netzstrom; der Bestand in Sankt Augustin ist nicht bekannt.",
+        "quelle": "eigene Annahme"
+      }
+    }
+  },
+  "grundannahmen": {
+    "dauer_stunden": 72,
+    "warnung_ab": 3,
+    "aufstockung": "Die Stadt verstärkt die KAT-Leuchttürme nach der Warnung (doppeltes Personal)",
+    "begruendung": {
+      "dauer_stunden": {
+        "typ": "Annahme",
+        "begruendung": "72 h ist der übliche Planungsfall für Selbsthilfe; Berlin 2026 dauerte gut vier Tage.",
+        "quelle": "https://www.berlin.de/rbmskzl/_assets/aktuelles/expertenbericht_resilienz_final.pdf (PDF-S. 34)"
+      },
+      "warnung_ab": {
+        "typ": "Literatur",
+        "begruendung": "In Berlin 2026 kam die erste MoWaS-Warnung 2 h 45 min nach dem Anschlag. Darum ab Stunde 3. Eine späte Warnung (12 h) ist Szenario S9.",
+        "quelle": "https://www.berlin.de/rbmskzl/_assets/aktuelles/expertenbericht_resilienz_final.pdf (PDF-S. 6)"
+      }
+    }
+  },
+  "szenarien": [
+    {
+      "id": "R0",
+      "gruppe": "A Referenz",
+      "name": "Grundszenario",
+      "abm": {},
+      "kontext": "72 h Stromausfall im Januar ab 6 Uhr. Wohnungen kühlen aus, Mobilfunk bricht nach etwa 30 min Akkupuffer größtenteils weg (rund 90 % der Masten aus) und kommt über Aggregate gestuft zurück (Berlin 2026: rund 70 % nach 48 h), kaum Notstrom an Läden, Tankstellen und Apotheken (Diesel nach 20 h leer), Wasser bleibt weitgehend. Warnung nach 3 h, die KAT-Leuchttürme sind ab 2 h mit 4 Kräften besetzt und werden nach der Warnung verstärkt.",
+      "begruendung": "Bezugspunkt für alle Vergleiche. Warnzeit wie Berlin 2026 (2 h 45 min), Notstrom- und Wasserwerte siehe Blöcke notstrom und wasser."
+    },
+    {
+      "id": "B1",
+      "gruppe": "B Einzelner Stressor",
+      "name": "Kältewelle",
+      "abm": {
+        "kaelte_ab": 36
+      },
+      "kontext": "Wie R0, ab Stunde 36 strenger Frost (tags −8 °C, nachts bis −12 °C): Wohnungen kühlen schneller aus.",
+      "begruendung": "Ein Unterschied zu R0. Kälte ist der typische Verstärker eines Winter-Blackouts (siehe Block kaeltewelle)."
+    },
+    {
+      "id": "B2",
+      "gruppe": "B Einzelner Stressor",
+      "name": "Späte Warnung (12 h)",
+      "abm": {
+        "warnung_ab": 12
+      },
+      "kontext": "Wie R0, aber die erste Warnung kommt erst nach 12 h, wenn das Mobilfunknetz schon weitgehend ausgefallen ist.",
+      "begruendung": "Ein Unterschied zu R0. Zeigt, was die schnelle Warnung (Berlin 2026) wert ist; 12 h war die Annahme früherer Planungsübungen (eigene Annahme)."
+    },
+    {
+      "id": "B3",
+      "gruppe": "B Einzelner Stressor",
+      "name": "Herdeneffekt",
+      "abm": {
+        "sozial_faktor": 2.0
+      },
+      "kontext": "Wie R0, aber Gerüchte und Hamsterkäufe: Der aus den Daten geschätzte Nachbar-Effekt wirkt doppelt so stark.",
+      "begruendung": "Ein Unterschied zu R0. Stresstest für den sozialen Einfluss, der im Modell geschätzt und nicht belegt ist."
+    },
+    {
+      "id": "B4",
+      "gruppe": "B Einzelner Stressor",
+      "name": "Leuchttürme nur mit 1 Kraft",
+      "abm": {
+        "kapazitaet": {
+          "anlaufstelle": 3.25
+        },
+        "aufstockung_ab": null
+      },
+      "kontext": "Wie R0, aber die KAT-Leuchttürme sind nur mit einer Kraft besetzt und werden nicht verstärkt (Personal von Feuerwehr und Hilfsorganisationen ist gebunden).",
+      "begruendung": "Ein Unterschied zu R0 (Kapazität 13 → 3,25 je 2.500 Ew., keine Aufstockung). Ersetzt das alte S6, das mit R0 identisch war, weil die Leuchttürme in R0 nie voll sind."
+    },
+    {
+      "id": "C1",
+      "gruppe": "C Compound-Leiter",
+      "name": "Kälte + späte Warnung",
+      "abm": {
+        "kaelte_ab": 36,
+        "warnung_ab": 12
+      },
+      "kontext": "B1 und B2 zugleich.",
+      "begruendung": "Erste Stufe der Leiter: zwei Stressoren, die sich über die Informationskette verstärken können (später gewarnt, schneller kalt)."
+    },
+    {
+      "id": "C2",
+      "gruppe": "C Compound-Leiter",
+      "name": "+ Herdeneffekt",
+      "abm": {
+        "kaelte_ab": 36,
+        "warnung_ab": 12,
+        "sozial_faktor": 2.0
+      },
+      "kontext": "C1 und B3 zugleich.",
+      "begruendung": "Zweite Stufe der Leiter."
+    },
+    {
+      "id": "C3",
+      "gruppe": "C Compound-Leiter",
+      "name": "Worst Case",
+      "abm": {
+        "kaelte_ab": 36,
+        "warnung_ab": 12,
+        "sozial_faktor": 2.0,
+        "kapazitaet": {
+          "anlaufstelle": 3.25
+        },
+        "aufstockung_ab": null
+      },
+      "kontext": "C2 und B4 zugleich: Kältewelle, späte Warnung, Herdeneffekt und schwach besetzte Leuchttürme.",
+      "begruendung": "Dritte Stufe. Compound-Effekt = (C3 − R0) − Σ(Bi − R0), mit Intervall (05, Abschnitt F, vollfaktorielles 2⁴-Design)."
+    },
+    {
+      "id": "D1",
+      "gruppe": "D Hebel auf R0",
+      "name": "Vorsorge nach BBK",
+      "abm": {
+        "bbk_vorsorge": true
+      },
+      "kontext": "R0 mit Hebel: Alle Haushalte sind nach dem BBK-Ratgeber ausgestattet: 10 Tage Lebensmittel und Wasser, Batterieradio, Bargeld, Hausapotheke, Powerbank.",
+      "begruendung": "Vorsorge ist der Hebel, den Bevölkerungsschutz-Kampagnen ansprechen; 10 Tage = BBK-Ratgeber (Stand prüfen)."
+    },
+    {
+      "id": "D2",
+      "gruppe": "D Hebel auf R0",
+      "name": "Robuster Mobilfunk",
+      "abm": {
+        "netz_kurve": [
+          [
+            0,
+            1.0
+          ],
+          [
+            72,
+            1.0
+          ]
+        ]
+      },
+      "kontext": "R0 mit Hebel: Alle Masten haben 72 h Notstrom: Warnungen, Notruf und Kartenzahlung bleiben möglich.",
+      "begruendung": "Empfehlung der Berliner Expertenkommission 2026 (prüfen); trennt den Effekt der Informationskette vom Rest."
+    },
+    {
+      "id": "D3",
+      "gruppe": "D Hebel auf R0",
+      "name": "Diesel-Nachschub für den Handel",
+      "abm": {
+        "notstrom_stunden": null
+      },
+      "kontext": "R0 mit Hebel: Läden, Tankstellen und Apotheken mit Notstrom bekommen Diesel nachgeliefert; ihr Notstrom endet nicht nach 20 h.",
+      "begruendung": "Der Notstrom-Hebel (07) zeigt: Ohne Nachschub endet die Wirkung mit dem Tank; der Anteil der Läden mit Aggregat allein bringt wenig."
+    },
+    {
+      "id": "D4",
+      "gruppe": "D Hebel auf R0",
+      "name": "Besonnene Bevölkerung",
+      "abm": {
+        "sozial_faktor": 0.5
+      },
+      "kontext": "R0 mit Hebel: Der Nachbar-Effekt wirkt nur halb so stark wie geschätzt.",
+      "begruendung": "Berichte aus Köpenick 2019 betonen eher Besonnenheit als Herdenverhalten (prüfen); Gegenstück zu B3."
+    },
+    {
+      "id": "D1_C3",
+      "gruppe": "D Hebel auf C3",
+      "name": "Vorsorge nach BBK im Worst Case",
+      "abm": {
+        "kaelte_ab": 36,
+        "warnung_ab": 12,
+        "sozial_faktor": 2.0,
+        "kapazitaet": {
+          "anlaufstelle": 3.25
+        },
+        "aufstockung_ab": null,
+        "bbk_vorsorge": true
+      },
+      "kontext": "C3 mit Hebel: Alle Haushalte sind nach dem BBK-Ratgeber ausgestattet: 10 Tage Lebensmittel und Wasser, Batterieradio, Bargeld, Hausapotheke, Powerbank.",
+      "begruendung": "Vorsorge ist der Hebel, den Bevölkerungsschutz-Kampagnen ansprechen; 10 Tage = BBK-Ratgeber (Stand prüfen). Angewendet auf C3, um zu sehen, ob der Hebel auch unter Compound-Last trägt."
+    },
+    {
+      "id": "D2_C3",
+      "gruppe": "D Hebel auf C3",
+      "name": "Robuster Mobilfunk im Worst Case",
+      "abm": {
+        "kaelte_ab": 36,
+        "warnung_ab": 12,
+        "sozial_faktor": 2.0,
+        "kapazitaet": {
+          "anlaufstelle": 3.25
+        },
+        "aufstockung_ab": null,
+        "netz_kurve": [
+          [
+            0,
+            1.0
+          ],
+          [
+            72,
+            1.0
+          ]
+        ]
+      },
+      "kontext": "C3 mit Hebel: Alle Masten haben 72 h Notstrom: Warnungen, Notruf und Kartenzahlung bleiben möglich.",
+      "begruendung": "Empfehlung der Berliner Expertenkommission 2026 (prüfen); trennt den Effekt der Informationskette vom Rest. Angewendet auf C3, um zu sehen, ob der Hebel auch unter Compound-Last trägt."
+    },
+    {
+      "id": "D3_C3",
+      "gruppe": "D Hebel auf C3",
+      "name": "Diesel-Nachschub für den Handel im Worst Case",
+      "abm": {
+        "kaelte_ab": 36,
+        "warnung_ab": 12,
+        "sozial_faktor": 2.0,
+        "kapazitaet": {
+          "anlaufstelle": 3.25
+        },
+        "aufstockung_ab": null,
+        "notstrom_stunden": null
+      },
+      "kontext": "C3 mit Hebel: Läden, Tankstellen und Apotheken mit Notstrom bekommen Diesel nachgeliefert; ihr Notstrom endet nicht nach 20 h.",
+      "begruendung": "Der Notstrom-Hebel (07) zeigt: Ohne Nachschub endet die Wirkung mit dem Tank; der Anteil der Läden mit Aggregat allein bringt wenig. Angewendet auf C3, um zu sehen, ob der Hebel auch unter Compound-Last trägt."
+    },
+    {
+      "id": "D4_C3",
+      "gruppe": "D Hebel auf C3",
+      "name": "Besonnene Bevölkerung im Worst Case",
+      "abm": {
+        "kaelte_ab": 36,
+        "warnung_ab": 12,
+        "sozial_faktor": 0.5,
+        "kapazitaet": {
+          "anlaufstelle": 3.25
+        },
+        "aufstockung_ab": null
+      },
+      "kontext": "C3 mit Hebel: Der Nachbar-Effekt wirkt nur halb so stark wie geschätzt.",
+      "begruendung": "Berichte aus Köpenick 2019 betonen eher Besonnenheit als Herdenverhalten (prüfen); Gegenstück zu B3. Angewendet auf C3, um zu sehen, ob der Hebel auch unter Compound-Last trägt."
+    },
+    {
+      "id": "X1",
+      "gruppe": "Anhang Sensitivität",
+      "name": "Keine offizielle Warnung",
+      "abm": {
+        "warnung_ab": null
+      },
+      "kontext": "Die Behörden warnen nicht (oder die Warnung geht unter); damit fehlt auch die Verstärkung der Leuchttürme.",
+      "begruendung": "Nur Sensitivität: Ohne Warnung kennen fast niemand die Leuchttürme. Ergebnis immer mit dem Schutzgrad zusammen lesen."
+    }
+  ],
+  "_regler": "Warnmix (Kanäle), Vorsorge-Kampagne (Bewältigung, Vorrat) und Vertrauen in Behörden sind Regler, keine eigenen Szenarien.",
+  "oeffnungszeiten": {
+    "einkaufen": [
+      7,
+      21
+    ],
+    "tanken": [
+      6,
+      22
+    ],
+    "apotheke_arzt": [
+      8,
+      20
+    ]
+  },
+  "geschlossen_rest": {
+    "apotheke_arzt": 0.2
+  },
+  "bargeld": {
+    "einkauf_euro": 40,
+    "karte_braucht_netz": true,
+    "anteil_falls_unbekannt": 0.5,
+    "ohne_bargeld_erfolg": 0.3,
+    "begruendung": {
+      "karte_braucht_netz": {
+        "typ": "Literatur",
+        "begruendung": "Geldautomaten fallen aus; Kartenzahlung braucht Netz am Standort.",
+        "quelle": "Stadt Nürnberg, Notfallvorsorge (prüfen)"
+      },
+      "einkauf_euro": {
+        "typ": "Annahme",
+        "begruendung": "Ein Notfalleinkauf kostet etwa 40 €; wer weniger Bargeld hat, kann nicht bar zahlen.",
+        "quelle": "eigene Annahme"
+      },
+      "ohne_bargeld_erfolg": {
+        "typ": "Annahme",
+        "begruendung": "Ohne Geld klappt ein Kauf nur gelegentlich (anschreiben, leihen): 30 %. Frei gewählt.",
+        "quelle": "eigene Annahme"
+      }
+    }
+  },
+  "bbk": {
+    "wasser_liter_pro_person_tag": 2,
+    "vorrat_tage_empfohlen": 10,
+    "batterieradio": 1,
+    "bargeld": 1,
+    "begruendung": {
+      "vorrat_tage_empfohlen": {
+        "typ": "Literatur",
+        "begruendung": "BBK-Ratgeber: Vorrat für 10 Tage, 2 l Wasser pro Person und Tag, Batterieradio, Bargeld.",
+        "quelle": "BBK-Ratgeber 'Vorsorgen für Krisen und Katastrophen' (Original prüfen); Stadt Bonn, Landeshauptstadt München"
+      }
+    }
+  },
+  "begruendung": {
+    "start_uhr": {
+      "typ": "Annahme",
+      "begruendung": "Ausfall um 6 Uhr an einem Werktag im Januar; Stunde 1 = 7 Uhr. Der Berliner Anschlag 2026 begann ebenfalls gegen 6 Uhr.",
+      "quelle": "https://www.berlin.de/rbmskzl/_assets/aktuelles/expertenbericht_resilienz_final.pdf (PDF-S. 6)"
+    }
+  },
+  "begruendung_oeffnung": {
+    "oeffnungszeiten": {
+      "typ": "Annahme",
+      "begruendung": "Übliche Ladenöffnung in NRW; Apotheke/Praxis tagsüber.",
+      "quelle": "eigene Annahme"
+    },
+    "geschlossen_rest": {
+      "typ": "Annahme",
+      "begruendung": "Außerhalb der Öffnung bleibt der Apotheken-Notdienst (Notdienstpflicht gilt auch im Stromausfall) mit etwa einem Fünftel der Leistung.",
+      "quelle": "https://www.pharmazeutische-zeitung.de/verpflichtungen-fuer-apotheken-im-fall-eines-stromausfalls-161655/ (Notdienstpflicht); Anteil eigene Annahme"
+    }
+  },
+  "lautsprecher": {
+    "empfang_pro_stunde": 0.05,
+    "ab_stunden_nach_warnung": 2,
+    "nur_tags": true,
+    "begruendung": {
+      "empfang_pro_stunde": {
+        "typ": "Annahme",
+        "begruendung": "Lautsprecherwagen und Aushänge waren in Berlin 2026 der Hauptweg, erreichten aber 'nur einen Teil'. Darum je Stunde tagsüber 5 % der noch nicht Gewarnten, ab 2 h nach der Warnung (Fahrzeuge müssen anrücken).",
+        "quelle": "https://www.berlin.de/rbmskzl/_assets/aktuelles/expertenbericht_resilienz_final.pdf (PDF-S. 8); Rate eigene Annahme"
+      }
+    }
+  },
+  "abm_annahmen": {
+    "kapazitaet": {
+      "wert": {
+        "einkaufen": 96,
+        "tanken": 64,
+        "apotheke_arzt": 56,
+        "anlaufstelle": 13
+      },
+      "typ": "Annahme / kalibriert (alt)",
+      "begruendung": "Anlaufstelle (seit Nachtrag 10 hergeleitet, nicht kalibriert): Sankt Augustin hat 56.060 Ew. und 6 KAT-Leuchttürme, also rund 9.300 Ew. je Leuchtturm; die 2.500 Agenten sind 27 % davon. Grundbesetzung 4 Kräfte (Dessau-Roßlau plant 2, dazu Hilfsorganisationen) × 12 kurze Anliegen pro Stunde (5 min: Notruf weitergeben, Auskunft, Wasser, Handy anstecken) = 48 je Leuchtturm, davon 27 % = 13. Supermarkt, Tankstelle, Apotheke: Normal-Kapazität aus früherer Kalibrierung (Nachtrag 5/6); Größenordnung etwa das 2- bis 3-fache des normalen Kundenstroms (Überschlag, nicht belegt). Im Ausfall zählt ohnehin vor allem der Notstrom-Anteil.",
+      "quelle": "Einwohner: Zensus 2022; Leuchttürme: Stadt Sankt Augustin; Personal: Stadt Dessau-Roßlau; Minuten je Anliegen eigene Annahme"
+    },
+    "warnung_kapazitaet": {
+      "wert": {
+        "einkaufen": 1.0,
+        "tanken": 1.0,
+        "apotheke_arzt": 1.0,
+        "anlaufstelle": 2.0
+      },
+      "typ": "Annahme",
+      "begruendung": "Nach der Warnung verdoppelt die Stadt das Personal an den Leuchttürmen (Bandbreite × 1 bis × 3; × 1 ist Szenario S6). Unsicher, darum in 05 als Kapazitätsbedarf ausgewiesen.",
+      "quelle": "eigene Annahme"
+    },
+    "warnung_kapazitaet_vorlauf": {
+      "wert": 6,
+      "typ": "Annahme",
+      "begruendung": "Zusätzliches Personal braucht nach der Warnung etwa 6 h, bis es da ist.",
+      "quelle": "eigene Annahme"
+    },
+    "anlaufstelle_ab": {
+      "wert": 2,
+      "typ": "Annahme",
+      "begruendung": "KAT-Leuchttürme sind nicht ab Minute 0 besetzt: Die Freiwillige Feuerwehr muss alarmiert werden und anrücken (etwa 2 h).",
+      "quelle": "eigene Annahme"
+    },
+    "lager": {
+      "wert": {
+        "einkaufen": 2000,
+        "tanken": 1300,
+        "apotheke_arzt": 1000,
+        "anlaufstelle": null
+      },
+      "typ": "kalibriert (alt)",
+      "begruendung": "Bedienungen bis 'ausverkauft'. Früher so gewählt, dass im Grundszenario gut 80 % verbraucht werden (Größenordnung ein Tagesbestand); keine Nachlieferung in 72 h, weil Logistik Strom und Diesel braucht.",
+      "quelle": "eigene Annahme"
+    },
+    "geduld_stunden": {
+      "wert": 6,
+      "typ": "Annahme",
+      "begruendung": "Nach 6 h in der Schlange gibt man auf (Kälte, Dunkelheit, Kinder zu Hause).",
+      "quelle": "eigene Annahme"
+    },
+    "nacht_faktor": {
+      "wert": 0.15,
+      "typ": "Annahme",
+      "begruendung": "Nachts (22–7 Uhr) gehen kaum Menschen los, auch im Notfall wartet man meist bis zum Morgen.",
+      "quelle": "eigene Annahme"
+    },
+    "dunkel_faktor": {
+      "wert": 0.6,
+      "typ": "Annahme",
+      "begruendung": "Morgens vor 8 und abends ab 17 Uhr ist es im Januar dunkel, ohne Strom auch ohne Straßenlicht und Ampeln. Dann gehen weniger Menschen los (× 0,6; nachts 22–7 Uhr gilt der Nachtfaktor 0,15).",
+      "quelle": "eigene Annahme; Sonnenzeiten Januar Sankt Augustin (prüfen)"
+    },
+    "not_wahrscheinlichkeit": {
+      "wert": 0.5,
+      "typ": "Annahme",
+      "begruendung": "Wer nichts mehr zu essen oder trinken hat, geht mit 50 % je Stunde los.",
+      "quelle": "eigene Annahme"
+    },
+    "nachkauf_tage": {
+      "wert": 3.0,
+      "typ": "Annahme",
+      "begruendung": "Ein Einkauf im Notbetrieb deckt etwa 3 Tage (Mengen werden oft begrenzt).",
+      "quelle": "eigene Annahme"
+    },
+    "abreise_tanken_anteil": {
+      "wert": 0.5,
+      "typ": "Annahme",
+      "begruendung": "Die Hälfte der Abreisenden mit Auto will vorher tanken; geht nur, wenn eine Tankstelle offen ist (sonst fährt man mit dem, was im Tank ist).",
+      "quelle": "eigene Annahme"
+    },
+    "ausverkauft_malus": {
+      "wert": 3.0,
+      "typ": "Annahme",
+      "begruendung": "Dass ein Laden ausverkauft ist, spricht sich herum; man geht kaum noch hin.",
+      "quelle": "eigene Annahme"
+    },
+    "warnung_stau_malus": {
+      "wert": 1.0,
+      "typ": "Annahme",
+      "begruendung": "Wer die Warnung verstanden hat, meidet überlastete Stellen.",
+      "quelle": "eigene Annahme"
+    },
+    "netz_anlaufstelle_bonus": {
+      "wert": 0.5,
+      "typ": "Annahme",
+      "begruendung": "Ohne Netz kann man einen Notruf nur am KAT-Leuchtturm absetzen; Mechanismus belegt, Stärke gewählt.",
+      "quelle": "Stadt Köln, Katastrophenschutz-Leuchttürme (prüfen)"
+    },
+    "netz_arzt_bonus": {
+      "wert": 0.5,
+      "typ": "Annahme",
+      "begruendung": "Ohne Telefon kann man den Arzt nicht anrufen und geht persönlich hin.",
+      "quelle": "eigene Annahme"
+    },
+    "strom_geraet_bonus": {
+      "wert": 2.0,
+      "typ": "Annahme",
+      "begruendung": "Wer ein medizinisches Gerät mit leerem Akku hat (nach 8 h), muss zum Strom an der Anlaufstelle.",
+      "quelle": "eigene Annahme"
+    },
+    "ohne_geld_malus": {
+      "wert": 1.5,
+      "typ": "Annahme",
+      "begruendung": "Wer einmal ohne Geld abgewiesen wurde, meidet danach Läden.",
+      "quelle": "eigene Annahme"
+    },
+    "horten_extra_tage": {
+      "wert": 3.0,
+      "typ": "Annahme",
+      "begruendung": "Ein Hortkauf nimmt 3 Tage zusätzlich mit.",
+      "quelle": "eigene Annahme"
+    },
+    "kaelte_abreise_bonus": {
+      "wert": 0.6,
+      "typ": "Annahme",
+      "begruendung": "Wer friert, fährt eher zu Verwandten; ohne Datengrundlage, gehört in eine Vignette.",
+      "quelle": "eigene Annahme"
+    },
+    "empfang_pro_stunde": {
+      "wert": {
+        "app": 0.9,
+        "cb": 0.95,
+        "radio": 0.3,
+        "batterieradio": 0.3,
+        "sirene": 0.8,
+        "social": 0.4,
+        "nachbarn": 0.3
+      },
+      "typ": "Annahme",
+      "begruendung": "Wahrscheinlichkeit je Stunde, dass eine Warnung über einen vorhandenen, funktionierenden Kanal ankommt. Push-Kanäle (App, Cell Broadcast) hoch, Radio nur, wenn es läuft. Besser wären die BBK-Warntag-Umfragen.",
+      "quelle": "eigene Annahme; BBK-Warntag-Umfragen (beschaffen)"
+    },
+    "versorgung_luecke_stunden": {
+      "wert": 12,
+      "typ": "Annahme",
+      "begruendung": "Maß für die Bevölkerung neben dem Kippen der Anlaufstelle: Wer mindestens 12 h am Stück weder Essen noch Wasser hat, gilt als unversorgt. Ein halber Tag ist spürbar, aber noch nicht lebensbedrohlich; frei gewählt, Empfehlung aus dem Annahmen-Register.",
+      "quelle": "eigene Annahme"
+    },
+    "akut_rate_pro_tag": {
+      "wert": 0.01,
+      "typ": "Annahme",
+      "begruendung": "Akute Fälle während des Ausfalls (Kind wird krank, Infekt, Sturz im Dunkeln, Verbrennung an Kerze/Kocher, Unterkühlung): 1 % je Person und Tag. Größenordnung: In Deutschland gibt es rund 10 Arztkontakte je Person und Jahr, also etwa 3 % je Tag; davon ist nur ein Teil akut und nicht aufschiebbar. Im Ausfall kommen Unfälle dazu.",
+      "quelle": "eigene Annahme; Arztkontakte je Einwohner: Destatis/Zi (prüfen)"
+    },
+    "akut_kinder_faktor": {
+      "wert": 2.0,
+      "typ": "Annahme",
+      "begruendung": "Kinder werden häufiger akut krank (Fieber, Infekte); darum doppelte Rate in Haushalten mit Kindern.",
+      "quelle": "eigene Annahme"
+    },
+    "akut_hausapotheke_loest": {
+      "wert": 0.5,
+      "typ": "Annahme",
+      "begruendung": "Mit Hausapotheke (BBK-Empfehlung: Fiebermittel, Verbandszeug) lässt sich etwa die Hälfte der Fälle zu Hause lösen; ohne Hausapotheke muss man los.",
+      "quelle": "eigene Annahme"
+    },
+    "akut_arzt_bonus": {
+      "wert": 2.0,
+      "typ": "Annahme",
+      "begruendung": "Ein offener Akutfall zieht stark zu Apotheke/Arzt oder, ohne Netz für den Notruf 112, zum KAT-Leuchtturm (Notrufannahme).",
+      "quelle": "Notruf an KAT-Leuchttürmen: Stadt Köln (prüfen); Stärke eigene Annahme"
+    },
+    "medikamente_nachkauf_tage": {
+      "wert": 7,
+      "typ": "Annahme",
+      "begruendung": "Wer Dauermedikamente braucht und dessen Vorrat (Survey-Frage medikamente_vorrat) leer ist, muss zur Apotheke; dort gibt es eine Wochenpackung. Ohne Netz geht das E-Rezept nicht, darum Papierbetrieb (rest_ohne_strom).",
+      "quelle": "Pharmazeutische Zeitung 06.01.2026 (Notdienstpflicht); Packungsgröße eigene Annahme"
+    },
+    "anlaufstelle_unbekannt_malus": {
+      "wert": 1.5,
+      "typ": "Annahme",
+      "begruendung": "Viele kennen die KAT-Leuchttürme nicht. Wer sie nicht als Infoquelle angibt (Survey: info_anlaufstelle) und noch nicht gewarnt wurde (Warntexte nennen die Anlaufstellen), geht deutlich seltener hin. So hängt der Weg zur Hilfe an der Informationskette.",
+      "quelle": "eigene Annahme"
+    },
+    "akut_schwer_anteil": {
+      "wert": 0.3,
+      "typ": "Annahme",
+      "begruendung": "Etwa ein Drittel der akuten Fälle braucht Rettungsdienst oder Klinik (Sturz mit Bruch, Atemnot, Unterkühlung, CO-Vergiftung). Der Rest lässt sich beim Arzt oder in der Apotheke lösen.",
+      "quelle": "eigene Annahme"
+    },
+    "rettungsdienst_pro_stunde": {
+      "wert": 0.5,
+      "typ": "Annahme",
+      "begruendung": "Einsatzkapazität des Rettungsdienstes je Stunde für 2.500 Ew. Normal sind etwa 0,16 Einsätze je Einwohner und Jahr, also rund 0,05 je Stunde für 2.500 Ew.; im Ausfall verstärkt der Kreis (zusätzliche Fahrzeuge, Hilfsorganisationen) und Fahrten dauern länger. Darum 10× Normalbedarf. Krankenhaus mit Notstrom gilt als aufnahmefähig.",
+      "quelle": "Rettungsdienstbedarfsplan Rhein-Sieg-Kreis (prüfen); Einsätze je Einwohner: Bundesanstalt für Straßenwesen, Leistungen des Rettungsdienstes (prüfen)"
+    },
+    "waerme_plaetze": {
+      "wert": 11,
+      "typ": "Annahme",
+      "begruendung": "Wärmestube als Platzangebot statt Durchsatz: rund 40 Plätze je KAT-Leuchtturm (Fahrzeughalle/Schulungsraum eines Feuerwehrhauses), umgerechnet auf 2.500 Ew. (27 % eines Leuchtturm-Gebiets) = 11. Mehr Plätze brauchen Notunterkünfte (Berlin 2026 erst ab Tag 3).",
+      "quelle": "eigene Annahme; Notunterkünfte: Expertenbericht Berlin 2026, PDF-S. 6"
+    },
+    "waerme_dauer_min": {
+      "wert": 4,
+      "typ": "Annahme",
+      "begruendung": "Aufenthalt in der Wärmestube 4–8 Stunden (aufwärmen, essen, Handy laden), danach zurück nach Hause.",
+      "quelle": "eigene Annahme"
+    },
+    "waerme_dauer_max": {
+      "wert": 8,
+      "typ": "Annahme",
+      "begruendung": "siehe waerme_dauer_min",
+      "quelle": "eigene Annahme"
+    },
+    "autoradio_rate": {
+      "wert": 0.05,
+      "typ": "Annahme",
+      "begruendung": "Autoradio hört nur, wer gerade unterwegs war oder sich bewusst ins Auto setzt (5 % je Stunde). Vorher galt es rund um die Uhr für alle Autobesitzer und war der stärkste Kanal (Kettenprüfung B6).",
+      "quelle": "eigene Annahme"
+    },
+    "auto_laden_pro_fahrt": {
+      "wert": 0.3,
+      "typ": "Annahme",
+      "begruendung": "Das Handy lädt nur während einer Fahrt (etwa 30 % in einer halben Stunde); vorher halbierte ein Auto den Verbrauch dauerhaft.",
+      "quelle": "eigene Annahme"
+    },
+    "leuchtturm_laden": {
+      "wert": 0.5,
+      "typ": "Annahme",
+      "begruendung": "Am Leuchtturm gibt es begrenzte Steckplätze; in einer Stunde lädt das Handy etwa zur Hälfte.",
+      "quelle": "eigene Annahme"
+    },
+    "einkauf_kosten_euro": {
+      "wert": 40,
+      "typ": "Annahme",
+      "begruendung": "Jeder Einkauf, Tankvorgang oder rezeptfreie Kauf kostet etwa 40 € und wird vom Bargeld abgezogen (wie im Spiel). Arzt und Rezept kosten nichts (Versichertenkarte, Papierrezept).",
+      "quelle": "Bundesbank: im Mittel rund 100 € im Portemonnaie (prüfen)"
+    },
+    "bus_shuttle_ab": {
+      "wert": null,
+      "typ": "Annahme",
+      "begruendung": "Busse fahren im Blackout nicht regulär (Depot-Diesel, Zapfsäulen ohne Strom, Ampeln aus), Bahnen gar nicht. Abreise also nur mit eigenem Auto; ein Shuttle-Verkehr ab Stunde X lässt sich als Szenario einschalten.",
+      "quelle": "TAB-Bericht 17/5672 (Verkehr; prüfen)"
+    },
+    "geraet_akku_stunden": {
+      "wert": 8,
+      "typ": "Annahme",
+      "begruendung": "Akku eines medizinischen Geräts (z. B. Sauerstoffkonzentrator, Heimbeatmung) hält etwa 8 h; danach muss es am Leuchtturm geladen werden, Laden setzt den Akku zurück.",
+      "quelle": "eigene Annahme"
+    },
+    "kuehlpflichtige_medikamente": {
+      "wert": "nicht modelliert",
+      "typ": "bewusst weggelassen",
+      "begruendung": "Im Januar (0–3 °C draußen) lassen sich Insulin & Co. auf Balkon oder Fensterbank bei 2–8 °C halten; das Risiko ist eher Einfrieren in der Kältewelle. Die Survey-Frage medikamente_kuehl bleibt für echte Daten und ein Sommer-Szenario.",
+      "quelle": "ABDA, Patienteninformation kühlpflichtige Arzneimittel (prüfen)"
+    },
+    "diesel_nachschub_quelle": {
+      "wert": "anlaufstelle",
+      "typ": "Annahme",
+      "begruendung": "Die Leuchttürme werden über Behörden-/Schwerpunkttankstellen des Kreises nachgetankt; das gilt als gesichert. Holz für Öfen gilt als vorhanden. Die 20 h Dieselreichweite stammen aus einer Klinik und sind auf Läden übertragen (Sensitivität in 07).",
+      "quelle": "Bayerischer Landtag Drs. 18/27449 (Behördentankstellen)"
+    },
+    "folgegang_modus": {
+      "wert": "bedarf",
+      "typ": "Annahme",
+      "begruendung": "Das Hazardmodell aus Survey und Spiel beschreibt nur das ERSTE Losgehen. Wie oft Menschen danach noch einmal gehen, wurde nicht gemessen. Darum gehen Versorgte nur wieder los, wenn Vorrat oder Wasser knapp werden oder ein Notfall eintritt (Statistikprüfung S4).",
+      "quelle": "eigene Annahme"
+    },
+    "folge_schwelle_tage": {
+      "wert": 1.0,
+      "typ": "Annahme",
+      "begruendung": "Nachgekauft wird, wenn weniger als ein Tag Vorrat oder Wasser übrig ist.",
+      "quelle": "eigene Annahme"
+    },
+    "folge_rate": {
+      "wert": 0.2,
+      "typ": "Annahme",
+      "begruendung": "Ist der Vorrat knapp, geht man mit 20 % je Stunde los (im Mittel nach 5 Stunden, nachts gedämpft); langsamer als im Notfall (50 %).",
+      "quelle": "eigene Annahme"
+    },
+    "absicht_korrektur": {
+      "wert": true,
+      "typ": "Annahme",
+      "begruendung": "Die Spiel-Verschiebung (+0,6 auf der cloglog-Skala) ist ein Format-Effekt Spiel gegen Survey, KEIN gemessener Abstand zwischen Absicht und echtem Verhalten: beide Formate sind hypothetisch (Statistikprüfung S5). Das ABM rechnet standardmäßig auf Spiel-Niveau (stündliche Entscheidungen wie im Ausfall); 09 zeigt zum Vergleich das Survey-Niveau als Regler. Abgleich mit echten Verhaltensdaten (Köpenick 2019, Berlin 2026) steht aus.",
+      "quelle": "Absichts-Verhaltens-Lücke allgemein: Sheeran 2002 (DOI geprüft); Größe hier nicht identifiziert"
+    },
+    "anlaufstelle_verschiebung": {
+      "wert": -6.0,
+      "typ": "kalibriert (an Messwert)",
+      "begruendung": "Die Zielwahl für die Anlaufstelle stammt aus simulierten Antworten und lag weit über der Wirklichkeit (S1: rund ein Drittel der Menschen ging hin). In Berlin (Sept. 2025, rund 60 h, rund 50.000 Haushalte) nutzten nur etwa 800 Personen die 4 KAT-Leuchttürme, also rund 1 % bzw. 3 pro Stunde und Leuchtturm. Darum wird der Nutzen der Anlaufstelle so verschoben, dass eine Sommer-Variante von S1 (keine Auskühlung, Wasser stabil, 60 h) dieser Messlatte nahekommt: −6 ergibt 3,3 % Nutzer und rund 5 Bedienungen pro Stunde je Leuchtturm. Kleiner wird es nicht, weil Infosuche, Akutfälle ohne Netz und medizinische Geräte die Menschen unabhängig davon zum Leuchtturm führen. Das ist eine Kalibrierung an einer beobachteten Nutzung, nicht an einem gewünschten Kipp-Ergebnis. Im Januar steigt die Nachfrage über Kälte, Wasser und Akutfälle.",
+      "quelle": "kontext/empirie_stromausfaelle.md (Berlin-Treptow/Köpenick Sept. 2025; Original prüfen)"
+    }
+  },
+  "_szenario_aufbau": "Seit 17.12.2026 (von Marvin freigegeben) als Leiter: A Referenz R0; B je ein Stressor; C Compound-Leiter C1=B1+B2, C2=C1+B3, C3=C2+B4; D Hebel je auf R0 und auf C3; X1 Sensitivität. Compound-Effekt = (C3 − R0) − Σ(Bi − R0), geschätzt im vollfaktoriellen 2⁴-Design.",
+  "szenarien_alt": {
+    "_hinweis": "Frühere Szenarien S1–S10 (bis 17.12.2026), nur zur Nachverfolgung; nicht mehr gerechnet.",
+    "zuordnung": {
+      "S1": "R0",
+      "S2": "B1",
+      "S3": "D2",
+      "S4": "B3",
+      "S5": "X1",
+      "S6": "entfällt (identisch mit R0), ersetzt durch B4",
+      "S7": "D1",
+      "S8": "C3 (jetzt mit später Warnung und 1 Kraft)",
+      "S9": "B2",
+      "S10": "D4"
+    },
+    "liste": [
+      {
+        "id": "S1",
+        "name": "Grundszenario",
+        "kontext": "72 h Stromausfall im Januar ab 6 Uhr. Wohnungen kühlen aus, Mobilfunk fällt gestuft aus, kaum Notstrom an Läden, Tankstellen und Apotheken (Diesel nach 20 h leer), Wasser bleibt weitgehend. Warnung ab 3 h, die KAT-Leuchttürme sind ab 2 h besetzt und werden nach der Warnung verstärkt.",
+        "abm": {}
+      },
+      {
+        "id": "S2",
+        "name": "+ Kältewelle",
+        "kontext": "Wie S1, ab Stunde 36 strenger Frost (tags −8 °C, nachts bis −12 °C): Wohnungen kühlen schneller aus.",
+        "abm": {
+          "kaelte_ab": 36
+        }
+      },
+      {
+        "id": "S3",
+        "name": "Robuster Mobilfunk",
+        "kontext": "Politik-Hebel: alle Masten mit 72 h Notstrom (Empfehlung der Berliner Expertenkommission 2026). Warnungen, Notruf und Kartenzahlung bleiben möglich.",
+        "abm": {
+          "netz_kurve": [
+            [
+              0,
+              1.0
+            ],
+            [
+              72,
+              1.0
+            ]
+          ]
+        }
+      },
+      {
+        "id": "S4",
+        "name": "Starker Herdeneffekt",
+        "kontext": "Gerüchte und Hamsterkäufe: Der aus den Daten geschätzte Nachbar-Effekt wirkt doppelt so stark (Stresstest).",
+        "abm": {
+          "sozial_faktor": 2.0
+        }
+      },
+      {
+        "id": "S5",
+        "name": "Keine offizielle Warnung",
+        "kontext": "Die Behörden warnen nicht (oder die Warnung geht unter); damit fehlt auch die Verstärkung der Leuchttürme.",
+        "abm": {
+          "warnung_ab": null
+        }
+      },
+      {
+        "id": "S6",
+        "name": "Warnung, Anlaufstellen nicht verstärkt",
+        "kontext": "Warnung ab 3 h, aber die Stadt kann die KAT-Leuchttürme nicht verstärken: Personal von Feuerwehr und Hilfsorganisationen ist selbst gebunden.",
+        "abm": {
+          "aufstockung_ab": null
+        }
+      },
+      {
+        "id": "S7",
+        "name": "Vorsorge nach BBK",
+        "kontext": "Alle Haushalte sind nach dem BBK-Ratgeber ausgestattet: 10 Tage Lebensmittel und Wasser, Batterieradio, Bargeld.",
+        "abm": {
+          "bbk_vorsorge": true
+        }
+      },
+      {
+        "id": "S8",
+        "name": "Worst Case",
+        "kontext": "Kältewelle, starker Herdeneffekt und keine Verstärkung der Leuchttürme zugleich.",
+        "abm": {
+          "kaelte_ab": 36,
+          "sozial_faktor": 2.0,
+          "aufstockung_ab": null
+        }
+      },
+      {
+        "id": "S9",
+        "name": "Späte Warnung (12 h)",
+        "kontext": "Die erste Warnung kommt erst nach 12 h, wenn das Mobilfunknetz schon weitgehend ausgefallen ist (früherer Modellstand).",
+        "abm": {
+          "warnung_ab": 12
+        }
+      },
+      {
+        "id": "S10",
+        "name": "Besonnene Bevölkerung",
+        "kontext": "Der Nachbar-Effekt wirkt nur halb so stark wie geschätzt. Berichte aus Köpenick 2019 betonen eher Besonnenheit als Herdenverhalten.",
+        "abm": {
+          "sozial_faktor": 0.5
+        }
+      }
+    ]
+  },
+  "regler": {
+    "bbk_anteil": {
+      "wert": 0.1,
+      "bereich": [
+        0,
+        1
+      ],
+      "einheit": "Anteil der Haushalte",
+      "typ": "Annahme (aus Befragungen abgeleitet)",
+      "begruendung": "Status quo der vollständigen BBK-Vorsorge (≥ 10 Tage Essen UND Wasser UND Batterieradio): 10 %, Spanne 5–20 %. Schon beim Essen allein hatten 2013 nur rund 17 % Vorrat für etwa zwei Wochen; Wasser und Radio fehlen deutlich häufiger, darum liegt die volle Vorsorge sicher darunter. Teilvorsorge (≥ 3 Tage) hat etwa die Hälfte (YouGov 2026). Regler 0–100 %: wer laut Daten schon vorgesorgt hat, bleibt dabei; weitere Haushalte werden zufällig ergänzt (alle Mitglieder gemeinsam). D1 = 100 %.",
+      "quelle": "NeuENV-Befragung 2013 nach BT-Drs. 20/3009 (16,6 % Lebensmittel für ca. 2 Wochen; Original prüfen); YouGov/dpa 9.–12.01.2026, n = 2.080 (51 % ≥ 3 Tage Vorrat; Originaltabelle prüfen); Herleitung kontext/empirie_stromausfaelle.md, Abschnitt 5",
+      "spanne": [
+        0.05,
+        0.2
+      ]
+    },
+    "einwohner_faktor": {
+      "wert": 1.0,
+      "typ": "technisch",
+      "begruendung": "Skaliert alle Werte, die je 2.500 Ew. gelten, auf die Agentenzahl (Bevölkerungsmodus: 56.060/2.500).",
+      "quelle": "eigene Festlegung"
+    },
+    "batterieradio_anteil": {
+      "wert": 0.25,
+      "spanne": [
+        0.2,
+        0.5
+      ],
+      "einheit": "Anteil der Personen",
+      "typ": "Annahme (aus Befragungen abgeleitet)",
+      "begruendung": "Für Deutschland gibt es nur eine nicht repräsentative Umfrage: ca. 22 % haben ein Batterie- oder Kurbelradio. In Spanien hörten beim Blackout 2025 49,6 % Radio über batteriebetriebene Geräte. Deshalb 25 % als Basis; 50 % (Spanien) bleibt als Sensitivität (Regler in 09). Von Marvin am 17.12.2026 so entschieden.",
+      "quelle": "vergleich.org, Umfrage n = 518, 09.10.2026, https://www.vergleich.org/stromausfall-vorbereitung/ (Repräsentativität unklar); CIS Spanien 2025, Studie 3513 (Original prüfen); kontext/empirie_stromausfaelle.md, Abschnitte 1.5 und 5"
+    }
+  }
+}
