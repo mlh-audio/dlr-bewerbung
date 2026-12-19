@@ -1222,3 +1222,5 @@ Design A (3 × 2⁷ = 384 Zellen) × 20 Läufe ≈ 7.700 Läufe ≈ 2 h; × 40 L
 - G6 Abwasser: braucht Stockwerk/Keller-Merkmal (Vorschlag F an Bevölkerung).
 - G3 Gerätepflege (Strom für Heimbeatmung, Sauerstoff) ist über `strom_geraet` aus V1 abgedeckt, nicht neu.
 - Annahmen-Register (Thread E) braucht die neuen Einträge aus szenario.json.
+
+**Entscheidung Marvin (19.12.2026):** Hilfe-Rate und Budget kommen in Design B und in die Präregistrierung; der Bericht zeigt V2 mit und ohne Nachbarschaftshilfe (`hilfe_rate` 0). Messung über ein Survey-Modul „Soziale Unterstützung“ (Methodik), Kalibrierung der Spanne später an Literatur bzw. Berlin-Hindcast.

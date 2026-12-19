@@ -1520,6 +1520,7 @@
       "typ": "Daten (Netz) + Annahme",
       "begruendung": "Abreisen kann nur, wer Verwandte außerhalb hat (verwandte_ausserhalb, p = 0,7 je Haushalt).",
       "quelle": "bevoelkerung/netz_annahmen.json"
-    }
+    },
+    "_entscheidung_hilfe": "Marvin 19.12.2026: hilfe_rate und hilfe_budget_h kommen in die Sensitivitätsanalyse (Design B) und in die Präregistrierung; der Bericht zeigt V2 mit und ohne Nachbarschaftshilfe. Messung über das Survey-Modul 'Soziale Unterstützung' (Methodik); Spanne später an Literatur bzw. Berlin-Hindcast kalibrieren (nur Kalibriermuster)."
   }
 }
