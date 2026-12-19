@@ -49,7 +49,8 @@ Glied dieser Kette:
 | 11–15 | V | Instruktion, Kern-Vignetten (3 von 32) je 5 Zeiträume + Gesamtreaktion, Manipulationscheck AC02 | `handeln`, `aktion`, `reaktion` |
 | 16 | A | Verhalten unterwegs und danach (vor Block K, damit nicht am Ende) | Annahmen in `STANDARD_SZENARIO` |
 | 17–18 | K | Compound-Vignetten Handynetz × Kältewelle (2 von 4) | Compound-Annahmen |
-| 19–21 | S, Z | Serious Game (+ Teilnahmecode), Abschluss, Code-Anzeige und Aufklärung | Verknüpfung, Datenqualität |
+| 19–20 | H | Soziales Netz (OSSS-3, LSNS-6, Netzstruktur) und Hilfe im Stromausfall (seit 19.12.2026) | Netz V2: Schichten, Isolation, `hilfe_*`, `nachsehen_*` |
+| 21–23 | N, S, Z | Akutfall, Anlaufstelle, Serious Game (+ Teilnahmecode), Abschluss, Code-Anzeige und Aufklärung | Akutfälle, Verknüpfung, Datenqualität |
 
 **Gesamtdauer:** ca. 20 Minuten (Fassung 1: 15–17 min; im Pretest messen, ggf. FU01 oder Block A kürzen).
 **Zielgruppe:** Erwachsene ab 18 Jahren in Deutschland. Online-Access-Panels decken Ältere und Pflegehaushalte schlecht ab (Methodik-Review 3.11): Quoten oder probabilistisches Panel prüfen.
@@ -270,9 +271,43 @@ Textbausteine: `%warnweg%` = {{WARNWEG}} · `%netz%` = {{NETZ}} · `%kaelte%` = 
 
 ---
 
-## Block N, S und Z – Akutfall, Anlaufstelle, Serious Game und Abschluss (Seiten 19–21)
+## Block H – Soziales Netz und Hilfe im Stromausfall (Seiten 19–20, seit 19.12.2026)
 
-**Seite 19, oben: Akutfall und Kenntnis der Anlaufstelle** (seit 17.12.2026, Kettenprüfung B16 und K13). Ohne neue Seite, vor der Spielfrage.
+Eingebaut nach Marvins Freigabe vom 19.12.2026. Begründung, Quellen und Zuordnung zum Modell stehen in `survey/vorschlag_nachbarschaftshilfe.md`. Anlass: In V2 hängt das Ergebnis stark an der Nachbarschaftshilfe, und deren Stärke war bisher nur angenommen.
+
+**Seite 19 – Soziales Netz**
+
+{{TEXT:netz_intro}}
+
+{{TAB:SU01 SU02 SU03 LN01 NZ01 NZ02 NZ03}}
+
+**Seite 20 – Hilfe im Stromausfall**
+
+{{TEXT:hilfe_intro}}
+
+`%vorrat%` kommt aus dem Zufallsgenerator VT03: „einen Tag“, „drei Tage“ oder „eine Woche“, je ein Drittel der Befragten.
+
+{{TAB:HB01 HB02 HB03}}
+
+**Kennzeichnung der deutschen Fassungen (bitte nicht entfernen, bis geklärt):**
+- **SU01–SU03, OSSS-3:** *Arbeitsübersetzung* aus dem Englischen (Kocalevent et al., 2018). Vor dem Einsatz durch den deutschen Wortlaut der Normierungsstudie ersetzen. Sonst gelten die deutschen Normwerte (M = 10,2, SD = 2,3) nicht.
+- **LN01, LSNS-6:** *eigene Übersetzung* (Lubben et al., 2006). Eine offizielle deutsche Fassung ist auf der Website des Boston College nicht gelistet. Die Nutzung für die Forschung ist erlaubt (kurzes Formular an J. Lubben). Vor dem Einsatz bei den Autor:innen nach der Hamburger Fassung fragen, sonst nach TRAPD übersetzen.
+- **NZ01–NZ03, HB01–HB03:** *eigene Adaption* in Anlehnung an OSSS-3, LSNS-6 und DEAS. Die Fragen sind nicht validiert.
+
+**Warum hier?**
+- Fragen zu Nachbarn *vor* den Vignetten würden den Vignettenfaktor „Nachbarn unterwegs“ beeinflussen. Deshalb steht der Block danach, aber vor Akutfall und Spielfrage, damit er nicht ganz am Ende liegt.
+- Zwei Seiten statt einer, weil eine Seite mit 14 Fragen auf dem Smartphone zu lang wäre.
+
+**HB01 als Split-Ballot:** Der eigene Vorrat (1 Tag, 3 Tage, eine Woche) wird experimentell variiert. So lässt sich `hilfe_schwelle_tage` aus der Bereitschaftskurve schätzen, statt danach zu fragen.
+
+**Grenzen:**
+- HB01–HB03 messen Absichten in einer gedachten Lage. Hilfsbereitschaft wird dabei überschätzt (soziale Erwünschtheit), und HB01 fragt bewusst nach einer schutzwürdigen Empfängerin.
+- Ins Modell gehen die Antworten deshalb über eine Kalibrierung ein, nicht als Wahrscheinlichkeit 1:1. Die Kalibrierungsregel vorab präregistrieren.
+- **Zeitbedarf:** etwa 2,3 Minuten, im Pretest messen. Nicht aufgenommen: kollektive Wirksamkeit (bräuchte viele Befragte je Viertel), H2 (Hilfe-Budget), DEAS-Fragen zu tatsächlicher Hilfe.
+
+## Block N, S und Z – Akutfall, Anlaufstelle, Serious Game und Abschluss (Seiten 21–23)
+
+**Seite 21, oben: Akutfall und Kenntnis der Anlaufstelle** (seit 17.12.2026, Kettenprüfung B16 und K13). Ohne neue Seite, vor der Spielfrage.
 
 {{TEXT:akutfall}}
 

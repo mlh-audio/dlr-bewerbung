@@ -50,7 +50,8 @@ Glied dieser Kette:
 | 11–15 | V | Instruktion, Kern-Vignetten (3 von 32) je 5 Zeiträume + Gesamtreaktion, Manipulationscheck AC02 | `handeln`, `aktion`, `reaktion` |
 | 16 | A | Verhalten unterwegs und danach (vor Block K, damit nicht am Ende) | Annahmen in `STANDARD_SZENARIO` |
 | 17–18 | K | Compound-Vignetten Handynetz × Kältewelle (2 von 4) | Compound-Annahmen |
-| 19–21 | S, Z | Serious Game (+ Teilnahmecode), Abschluss, Code-Anzeige und Aufklärung | Verknüpfung, Datenqualität |
+| 19–20 | H | Soziales Netz (OSSS-3, LSNS-6, Netzstruktur) und Hilfe im Stromausfall (seit 19.12.2026) | Netz V2: Schichten, Isolation, `hilfe_*`, `nachsehen_*` |
+| 21–23 | N, S, Z | Akutfall, Anlaufstelle, Serious Game (+ Teilnahmecode), Abschluss, Code-Anzeige und Aufklärung | Akutfälle, Verknüpfung, Datenqualität |
 
 **Gesamtdauer:** ca. 20 Minuten (Fassung 1: 15–17 min; im Pretest messen, ggf. FU01 oder Block A kürzen).
 **Zielgruppe:** Erwachsene ab 18 Jahren in Deutschland. Online-Access-Panels decken Ältere und Pflegehaushalte schlecht ab (Methodik-Review 3.11): Quoten oder probabilistisches Panel prüfen.
@@ -464,9 +465,63 @@ Textbausteine: `%warnweg%` = *0:* Die Behörden haben eine offizielle Warnung ü
 
 ---
 
-## Block N, S und Z – Akutfall, Anlaufstelle, Serious Game und Abschluss (Seiten 19–21)
+## Block H – Soziales Netz und Hilfe im Stromausfall (Seiten 19–20, seit 19.12.2026)
 
-**Seite 19, oben: Akutfall und Kenntnis der Anlaufstelle** (seit 17.12.2026, Kettenprüfung B16 und K13). Ohne neue Seite, vor der Spielfrage.
+Eingebaut nach Marvins Freigabe vom 19.12.2026. Begründung, Quellen und Zuordnung zum Modell stehen in `survey/vorschlag_nachbarschaftshilfe.md`. Anlass: In V2 hängt das Ergebnis stark an der Nachbarschaftshilfe, und deren Stärke war bisher nur angenommen.
+
+**Seite 19 – Soziales Netz**
+
+> Nun geht es um die Menschen in Ihrem Umfeld: Familie, Freunde und Nachbarn.
+
+| Kennung | Frage / Item | Antwortformat | Werte (SoSci) |
+|---|---|---|---|
+| `SU01` | Wie viele Menschen stehen Ihnen so nahe, dass Sie sich auf sie verlassen können, wenn Sie ernste persönliche Probleme haben? | Einfachauswahl | 1 = keine · 2 = 1–2 · 3 = 3–5 · 4 = mehr als 5 |
+| `SU02` | Wie viel Anteilnahme und Interesse zeigen andere Menschen an dem, was Sie tun? | Einfachauswahl | 1 = keine · 2 = wenig · 3 = weder viel noch wenig · 4 = etwas · 5 = viel |
+| `SU03` | Wie leicht ist es für Sie, praktische Hilfe von Nachbarn zu bekommen, wenn Sie sie brauchen? | Einfachauswahl | 1 = sehr schwierig · 2 = schwierig · 3 = möglich · 4 = leicht · 5 = sehr leicht |
+| `LN01` | *Denken Sie zuerst an Ihre Verwandten (durch Geburt, Heirat, Adoption usw.), dann an Ihre Freunde (auch solche aus der Nachbarschaft).* | Skala 5-stufig | 1 = keinem · 2 = einem · 3 = zwei · 4 = drei oder vier · 5 = fünf bis acht · 6 = neun oder mehr |
+| `LN01_01` | Mit wie vielen Verwandten sehen oder hören Sie sich mindestens einmal im Monat? | ″ | ″ |
+| `LN01_02` | Mit wie vielen Verwandten fühlen Sie sich so wohl, dass Sie mit ihnen über Privates sprechen können? | ″ | ″ |
+| `LN01_03` | Wie vielen Verwandten fühlen Sie sich so nahe, dass Sie sie um Hilfe bitten könnten? | ″ | ″ |
+| `LN01_04` | Mit wie vielen Freunden sehen oder hören Sie sich mindestens einmal im Monat? | ″ | ″ |
+| `LN01_05` | Mit wie vielen Freunden fühlen Sie sich so wohl, dass Sie mit ihnen über Privates sprechen können? | ″ | ″ |
+| `LN01_06` | Wie vielen Freunden fühlen Sie sich so nahe, dass Sie sie um Hilfe bitten könnten? | ″ | ″ |
+| `NZ01` | Wie viele Ihrer Nachbarinnen und Nachbarn (im Haus oder in der Straße) kennen Sie so gut, dass Sie bei ihnen klingeln und um etwas bitten würden? | Einfachauswahl | 1 = keine · 2 = eine/einen · 3 = zwei · 4 = drei oder vier · 5 = fünf bis acht · 6 = neun oder mehr |
+| `NZ02` | Haben Sie Verwandte oder Freunde außerhalb Ihrer Region, bei denen Sie bei Bedarf mehrere Tage unterkommen könnten? | Einfachauswahl | 1 = ja · 2 = nein · 3 = weiß nicht |
+| `NZ03` | Sind Sie in einer Chat-Gruppe mit Nachbarn aus Ihrem Haus oder Ihrer Straße (z. B. WhatsApp, Signal, nebenan.de)? | Einfachauswahl | 1 = ja · 2 = nein |
+
+**Seite 20 – Hilfe im Stromausfall**
+
+> Stellen Sie sich noch einmal einen Stromausfall vor, der drei Tage dauert.
+> Eine ältere Nachbarin, die allein lebt, hat am zweiten Tag kein Trinkwasser mehr und kaum noch etwas zu essen.
+> Sie selbst haben noch Vorräte für etwa **%vorrat%**.
+
+`%vorrat%` kommt aus dem Zufallsgenerator VT03: „einen Tag“, „drei Tage“ oder „eine Woche“, je ein Drittel der Befragten.
+
+| Kennung | Frage / Item | Antwortformat | Werte (SoSci) |
+|---|---|---|---|
+| `HB01` | Würden Sie ihr etwas davon abgeben? | Einfachauswahl | 1 = sicher nicht · 2 = eher nicht · 3 = vielleicht · 4 = eher ja · 5 = sicher ja |
+| `HB02` | Gibt es in Ihrer Nähe ältere oder hilfsbedürftige Menschen, bei denen Sie während eines solchen Stromausfalls von sich aus nachsehen würden? | Einfachauswahl | 1 = nein, ich kenne dort niemanden · 2 = nein, eher nicht · 3 = ja, schon am ersten Tag · 4 = ja, aber erst am zweiten Tag oder später |
+| `HB03` | Angenommen, Ihnen selbst gehen am zweiten Tag Wasser und Essen aus. An wen würden Sie sich zuerst wenden? | Einfachauswahl | 1 = an Nachbarn im Haus · 2 = an Nachbarn in der Straße · 3 = an Familie in der Stadt · 4 = an Freunde oder Bekannte in der Stadt · 5 = an die Notfall-Anlaufstelle · 6 = an niemanden, ich komme allein zurecht |
+
+**Kennzeichnung der deutschen Fassungen (bitte nicht entfernen, bis geklärt):**
+- **SU01–SU03, OSSS-3:** *Arbeitsübersetzung* aus dem Englischen (Kocalevent et al., 2018). Vor dem Einsatz durch den deutschen Wortlaut der Normierungsstudie ersetzen. Sonst gelten die deutschen Normwerte (M = 10,2, SD = 2,3) nicht.
+- **LN01, LSNS-6:** *eigene Übersetzung* (Lubben et al., 2006). Eine offizielle deutsche Fassung ist auf der Website des Boston College nicht gelistet. Die Nutzung für die Forschung ist erlaubt (kurzes Formular an J. Lubben). Vor dem Einsatz bei den Autor:innen nach der Hamburger Fassung fragen, sonst nach TRAPD übersetzen.
+- **NZ01–NZ03, HB01–HB03:** *eigene Adaption* in Anlehnung an OSSS-3, LSNS-6 und DEAS. Die Fragen sind nicht validiert.
+
+**Warum hier?**
+- Fragen zu Nachbarn *vor* den Vignetten würden den Vignettenfaktor „Nachbarn unterwegs“ beeinflussen. Deshalb steht der Block danach, aber vor Akutfall und Spielfrage, damit er nicht ganz am Ende liegt.
+- Zwei Seiten statt einer, weil eine Seite mit 14 Fragen auf dem Smartphone zu lang wäre.
+
+**HB01 als Split-Ballot:** Der eigene Vorrat (1 Tag, 3 Tage, eine Woche) wird experimentell variiert. So lässt sich `hilfe_schwelle_tage` aus der Bereitschaftskurve schätzen, statt danach zu fragen.
+
+**Grenzen:**
+- HB01–HB03 messen Absichten in einer gedachten Lage. Hilfsbereitschaft wird dabei überschätzt (soziale Erwünschtheit), und HB01 fragt bewusst nach einer schutzwürdigen Empfängerin.
+- Ins Modell gehen die Antworten deshalb über eine Kalibrierung ein, nicht als Wahrscheinlichkeit 1:1. Die Kalibrierungsregel vorab präregistrieren.
+- **Zeitbedarf:** etwa 2,3 Minuten, im Pretest messen. Nicht aufgenommen: kollektive Wirksamkeit (bräuchte viele Befragte je Viertel), H2 (Hilfe-Budget), DEAS-Fragen zu tatsächlicher Hilfe.
+
+## Block N, S und Z – Akutfall, Anlaufstelle, Serious Game und Abschluss (Seiten 21–23)
+
+**Seite 21, oben: Akutfall und Kenntnis der Anlaufstelle** (seit 17.12.2026, Kettenprüfung B16 und K13). Ohne neue Seite, vor der Spielfrage.
 
 > **Noch eine Situation.** Es ist der zweite Abend ohne Strom, 23 Uhr.
 > %wer% bekommt hohes Fieber, und es geht %ihm% zusehends schlechter. Das Handynetz funktioniert nicht, Sie können also niemanden anrufen.

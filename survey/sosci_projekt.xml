@@ -1806,6 +1806,24 @@
 </attr>
 </attributes.specific>
 </question>
+<question>
+<description>VT03</description>
+<class>random</class>
+<title />
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+<attr id="rows">1</attr>
+<attr id="data">
+<![CDATA[1 1 Tag
+2 3 Tage
+3 eine Woche]]>
+</attr>
+</attributes.specific>
+</question>
 </section>
 <section>
 <title>Kern-Vignetten: Zeiträume</title>
@@ -3896,10 +3914,490 @@
 </question>
 </section>
 <section>
+<title>Soziale Unterstützung (OSSS-3, Arbeitsübersetzung)</title>
+<attributes.specific program="ofb">
+<attr id="id">SU</attr>
+<attr id="pos">33</attr>
+</attributes.specific>
+<question>
+<description>SU01</description>
+<class>select</class>
+<title>Wie viele Menschen stehen Ihnen so nahe, dass Sie sich auf sie verlassen können, wenn Sie ernste persönliche Probleme haben?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+<item>
+<text>keine</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>1–2</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>3–5</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>mehr als 5</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>SU02</description>
+<class>select</class>
+<title>Wie viel Anteilnahme und Interesse zeigen andere Menschen an dem, was Sie tun?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+<item>
+<text>keine</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>wenig</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>weder viel noch wenig</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>etwas</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>viel</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>SU03</description>
+<class>select</class>
+<title>Wie leicht ist es für Sie, praktische Hilfe von Nachbarn zu bekommen, wenn Sie sie brauchen?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+<item>
+<text>sehr schwierig</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>schwierig</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>möglich</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>leicht</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>sehr leicht</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Soziales Netz (LSNS-6, eigene Übersetzung)</title>
+<attributes.specific program="ofb">
+<attr id="id">LN</attr>
+<attr id="pos">34</attr>
+</attributes.specific>
+<question>
+<description>LN01</description>
+<class>scale</class>
+<title>Denken Sie zuerst an Ihre Verwandten (durch Geburt, Heirat, Adoption usw.), dann an Ihre Freunde (auch solche aus der Nachbarschaft).</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<labels>
+<li i="1">keinem</li>
+<li i="2">einem</li>
+<li i="3">zwei</li>
+<li i="4">drei oder vier</li>
+<li i="5">fünf bis acht</li>
+<li i="6">neun oder mehr</li>
+</labels>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+<attr id="scale.niveau">6</attr>
+<attr id="scale.display">complete</attr>
+</attributes.specific>
+<item>
+<text>Mit wie vielen Verwandten sehen oder hören Sie sich mindestens einmal im Monat?</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Mit wie vielen Verwandten fühlen Sie sich so wohl, dass Sie mit ihnen über Privates sprechen können?</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Wie vielen Verwandten fühlen Sie sich so nahe, dass Sie sie um Hilfe bitten könnten?</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Mit wie vielen Freunden sehen oder hören Sie sich mindestens einmal im Monat?</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Mit wie vielen Freunden fühlen Sie sich so wohl, dass Sie mit ihnen über Privates sprechen können?</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>Wie vielen Freunden fühlen Sie sich so nahe, dass Sie sie um Hilfe bitten könnten?</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Netz im Stromausfall (eigene Adaption)</title>
+<attributes.specific program="ofb">
+<attr id="id">NZ</attr>
+<attr id="pos">35</attr>
+</attributes.specific>
+<question>
+<description>NZ01</description>
+<class>select</class>
+<title>Wie viele Ihrer Nachbarinnen und Nachbarn (im Haus oder in der Straße) kennen Sie so gut, dass Sie bei ihnen klingeln und um etwas bitten würden?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+<item>
+<text>keine</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>eine/einen</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>zwei</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>drei oder vier</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>fünf bis acht</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>neun oder mehr</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>NZ02</description>
+<class>select</class>
+<title>Haben Sie Verwandte oder Freunde außerhalb Ihrer Region, bei denen Sie bei Bedarf mehrere Tage unterkommen könnten?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+<item>
+<text>ja</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>nein</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>weiß nicht</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>NZ03</description>
+<class>select</class>
+<title>Sind Sie in einer Chat-Gruppe mit Nachbarn aus Ihrem Haus oder Ihrer Straße (z. B. WhatsApp, Signal, nebenan.de)?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+<item>
+<text>ja</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>nein</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
+<title>Hilfe im Stromausfall (eigene Adaption)</title>
+<attributes.specific program="ofb">
+<attr id="id">HB</attr>
+<attr id="pos">36</attr>
+</attributes.specific>
+<question>
+<description>HB01</description>
+<class>select</class>
+<title>Würden Sie ihr etwas davon abgeben?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+<item>
+<text>sicher nicht</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>eher nicht</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>vielleicht</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>eher ja</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>sicher ja</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>HB02</description>
+<class>select</class>
+<title>Gibt es in Ihrer Nähe ältere oder hilfsbedürftige Menschen, bei denen Sie während eines solchen Stromausfalls von sich aus nachsehen würden?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+<item>
+<text>nein, ich kenne dort niemanden</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>nein, eher nicht</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>ja, schon am ersten Tag</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>ja, aber erst am zweiten Tag oder später</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+</question>
+<question>
+<description>HB03</description>
+<class>select</class>
+<title>Angenommen, Ihnen selbst gehen am zweiten Tag Wasser und Essen aus. An wen würden Sie sich zuerst wenden?</title>
+<explanation />
+<inputPosition>right</inputPosition>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+<item>
+<text>an Nachbarn im Haus</text>
+<attributes.specific program="ofb">
+<attr id="id">1</attr>
+<attr id="pos">1</attr>
+</attributes.specific>
+</item>
+<item>
+<text>an Nachbarn in der Straße</text>
+<attributes.specific program="ofb">
+<attr id="id">2</attr>
+<attr id="pos">2</attr>
+</attributes.specific>
+</item>
+<item>
+<text>an Familie in der Stadt</text>
+<attributes.specific program="ofb">
+<attr id="id">3</attr>
+<attr id="pos">3</attr>
+</attributes.specific>
+</item>
+<item>
+<text>an Freunde oder Bekannte in der Stadt</text>
+<attributes.specific program="ofb">
+<attr id="id">4</attr>
+<attr id="pos">4</attr>
+</attributes.specific>
+</item>
+<item>
+<text>an die Notfall-Anlaufstelle</text>
+<attributes.specific program="ofb">
+<attr id="id">5</attr>
+<attr id="pos">5</attr>
+</attributes.specific>
+</item>
+<item>
+<text>an niemanden, ich komme allein zurecht</text>
+<attributes.specific program="ofb">
+<attr id="id">6</attr>
+<attr id="pos">6</attr>
+</attributes.specific>
+</item>
+</question>
+</section>
+<section>
 <title>Serious Game</title>
 <attributes.specific program="ofb">
 <attr id="id">SG</attr>
-<attr id="pos">33</attr>
+<attr id="pos">37</attr>
 </attributes.specific>
 <question>
 <description>SG02</description>
@@ -3932,7 +4430,7 @@
 <title>Teilnahmecode</title>
 <attributes.specific program="ofb">
 <attr id="id">TC</attr>
-<attr id="pos">34</attr>
+<attr id="pos">38</attr>
 </attributes.specific>
 <question>
 <description>TC01</description>
@@ -3958,7 +4456,7 @@
 <title>Abschluss</title>
 <attributes.specific program="ofb">
 <attr id="id">ZE</attr>
-<attr id="pos">35</attr>
+<attr id="pos">39</attr>
 </attributes.specific>
 <question>
 <description>ZE01</description>
@@ -4010,7 +4508,7 @@
 <title>Texte</title>
 <attributes.specific program="ofb">
 <attr id="id">TX</attr>
-<attr id="pos">36</attr>
+<attr id="pos">40</attr>
 </attributes.specific>
 <question>
 <description>Text: einleitung</description>
@@ -4224,6 +4722,42 @@ veröffentlicht dazu den Ratgeber „Vorsorgen für Krisen und Katastrophen“ m
 <attributes.specific program="ofb">
 <attr id="id">11</attr>
 <attr id="pos">11</attr>
+<attr id="alignment">default</attr>
+<attr id="character">html</attr>
+</attributes.specific>
+</question>
+<question>
+<description>Text: netz_intro</description>
+<class>TextContent</class>
+<title />
+<explanation />
+<inputPosition>right</inputPosition>
+<lead>
+<![CDATA[<p>Nun geht es um die Menschen in Ihrem Umfeld: Familie, Freunde und Nachbarn.</p>]]>
+</lead>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">12</attr>
+<attr id="pos">12</attr>
+<attr id="alignment">default</attr>
+<attr id="character">html</attr>
+</attributes.specific>
+</question>
+<question>
+<description>Text: hilfe_intro</description>
+<class>TextContent</class>
+<title />
+<explanation />
+<inputPosition>right</inputPosition>
+<lead>
+<![CDATA[<p style='background:#f4f4f4;padding:10px'>Stellen Sie sich noch einmal einen Stromausfall vor, der drei Tage dauert.
+Eine ältere Nachbarin, die allein lebt, hat am zweiten Tag kein Trinkwasser mehr und kaum noch etwas zu essen.
+Sie selbst haben noch Vorräte für etwa <b>%vorrat%</b>.</p>]]>
+</lead>
+<order>default</order>
+<attributes.specific program="ofb">
+<attr id="id">13</attr>
+<attr id="pos">13</attr>
 <attr id="alignment">default</attr>
 <attr id="character">html</attr>
 </attributes.specific>
@@ -4493,15 +5027,42 @@ if ($kaelte == 1) { question(&#039;KW02&#039;); }
 
 &lt;!-- Page 19 --&gt;
 &lt;page intID=&quot;81&quot;&gt;
-&lt;php intID=&quot;82&quot;&gt;&lt;![CDATA[
+&lt;question id=&quot;TX12&quot; intID=&quot;82&quot; /&gt;
+&lt;question id=&quot;SU01&quot; intID=&quot;83&quot; /&gt;
+&lt;question id=&quot;SU02&quot; intID=&quot;84&quot; /&gt;
+&lt;question id=&quot;SU03&quot; intID=&quot;85&quot; /&gt;
+&lt;question id=&quot;LN01&quot; intID=&quot;86&quot; /&gt;
+&lt;question id=&quot;NZ01&quot; intID=&quot;87&quot; /&gt;
+&lt;question id=&quot;NZ02&quot; intID=&quot;88&quot; /&gt;
+&lt;question id=&quot;NZ03&quot; intID=&quot;89&quot; /&gt;
+&lt;/page&gt;
+
+
+&lt;!-- Page 20 --&gt;
+&lt;page intID=&quot;90&quot;&gt;
+&lt;question id=&quot;VT03&quot; intID=&quot;91&quot; /&gt;
+&lt;php intID=&quot;92&quot;&gt;&lt;![CDATA[
+$v = max(1, (int)value(&#039;VT03x01&#039;));  // leer/fehlend -&gt; 1
+replace(&#039;%vorrat%&#039;, array(1 =&gt; &#039;einen Tag&#039;, 2 =&gt; &#039;drei Tage&#039;, 3 =&gt; &#039;eine Woche&#039;)[$v]);
+question(&#039;TX13&#039;);
+]]&gt;&lt;/php&gt;
+&lt;question id=&quot;HB01&quot; intID=&quot;93&quot; /&gt;
+&lt;question id=&quot;HB02&quot; intID=&quot;94&quot; /&gt;
+&lt;question id=&quot;HB03&quot; intID=&quot;95&quot; /&gt;
+&lt;/page&gt;
+
+
+&lt;!-- Page 21 --&gt;
+&lt;page intID=&quot;96&quot;&gt;
+&lt;php intID=&quot;97&quot;&gt;&lt;![CDATA[
 if (value(&#039;MA03&#039;) == 1) { replace(&#039;%wer%&#039;, &#039;Ihr Kind&#039;); replace(&#039;%ihm%&#039;, &#039;ihm&#039;); }
 else { replace(&#039;%wer%&#039;, &#039;Jemand in Ihrem Haushalt&#039;); replace(&#039;%ihm%&#039;, &#039;ihm oder ihr&#039;); }
 question(&#039;TX11&#039;);
 ]]&gt;&lt;/php&gt;
-&lt;question id=&quot;NF01&quot; intID=&quot;83&quot; /&gt;
-&lt;question id=&quot;AS01&quot; intID=&quot;84&quot; /&gt;
-&lt;question id=&quot;SG02&quot; intID=&quot;85&quot; /&gt;
-&lt;php intID=&quot;86&quot;&gt;&lt;![CDATA[
+&lt;question id=&quot;NF01&quot; intID=&quot;98&quot; /&gt;
+&lt;question id=&quot;AS01&quot; intID=&quot;99&quot; /&gt;
+&lt;question id=&quot;SG02&quot; intID=&quot;100&quot; /&gt;
+&lt;php intID=&quot;101&quot;&gt;&lt;![CDATA[
 $code = (string)value(&#039;TC01_01&#039;);
 if (!preg_match(&#039;/^[A-Z2-9]{6}$/&#039;, $code)) {   // noch kein Code (leer oder SoSci-Fehlcode wie -9)
   $A = &#039;ABCDEFGHJKLMNPQRSTUVWXYZ23456789&#039;;
@@ -4514,20 +5075,20 @@ if (!preg_match(&#039;/^[A-Z2-9]{6}$/&#039;, $code)) {   // noch kein Code (leer
 &lt;/page&gt;
 
 
-&lt;!-- Page 20 --&gt;
-&lt;page intID=&quot;87&quot;&gt;
-&lt;question id=&quot;ZE01&quot; intID=&quot;88&quot; /&gt;
-&lt;question id=&quot;ZE02&quot; intID=&quot;89&quot; /&gt;
+&lt;!-- Page 22 --&gt;
+&lt;page intID=&quot;102&quot;&gt;
+&lt;question id=&quot;ZE01&quot; intID=&quot;103&quot; /&gt;
+&lt;question id=&quot;ZE02&quot; intID=&quot;104&quot; /&gt;
 &lt;/page&gt;
 
 
-&lt;!-- Page 21 --&gt;
-&lt;page intID=&quot;90&quot;&gt;
-&lt;php intID=&quot;91&quot;&gt;&lt;![CDATA[
+&lt;!-- Page 23 --&gt;
+&lt;page intID=&quot;105&quot;&gt;
+&lt;php intID=&quot;106&quot;&gt;&lt;![CDATA[
 replace(&#039;%code%&#039;, value(&#039;TC01_01&#039;));
 question(&#039;TX09&#039;);
 ]]&gt;&lt;/php&gt;
-&lt;question id=&quot;TX10&quot; intID=&quot;92&quot; /&gt;
+&lt;question id=&quot;TX10&quot; intID=&quot;107&quot; /&gt;
 &lt;/page&gt;
 
 

@@ -581,3 +581,41 @@ else { replace('%wer%', 'Jemand in Ihrem Haushalt'); replace('%ihm%', 'ihm oder 
 question('TX11');
 ```
 Danach einen Testlauf mit MA03 = nein machen. Der Text muss lauten: „Jemand in Ihrem Haushalt bekommt hohes Fieber, und es geht ihm oder ihr zusehends schlechter.“ Mit MA03 = ja bleibt der Text unverändert.
+
+## Nachtrag 19.12.2026 (Modul soziales Netz und Nachbarschaftshilfe, Projekt 573432)
+
+Freigegeben von Marvin am 19.12.2026. Begründung und Quellen: `survey/vorschlag_nachbarschaftshilfe.md`. Neu sind **zwei Seiten zwischen den Compound-Vignetten (Seite 18) und der Seite mit Akutfall/Spielfrage**. Diese Seite wird dadurch zu Seite 21; die Endseiten werden zu 22 und 23.
+
+### 1. Fragen anlegen
+Die API kann keine Fragen anlegen, nur Items. Daher die Rubriken und Fragen von Hand anlegen. Danach `.venv/bin/python survey/sosci_hochladen.py pruefen 573432 --items-ergaenzen` ausführen; das füllt die Items von LN01 (ändert nichts Bestehendes). Anzulegen sind VT03 in der Rubrik VT und vier neue Rubriken:
+- **Rubrik SU** „Soziale Unterstützung (OSSS-3, Arbeitsübersetzung)“: SU01 (4 Optionen), SU02 (5), SU03 (5), je Auswahl.
+- **Rubrik LN** „Soziales Netz (LSNS-6, eigene Übersetzung)“: LN01 als Skala mit 6 Items und 6 Stufen („keinem“ … „neun oder mehr“).
+- **Rubrik NZ** „Netz im Stromausfall (eigene Adaption)“: NZ01 (6 Optionen), NZ02 (ja/nein/weiß nicht), NZ03 (ja/nein).
+- **Rubrik HB** „Hilfe im Stromausfall (eigene Adaption)“: HB01 (5), HB02 (4), HB03 (6).
+- **VT03**: Zufallsgenerator mit 3 Zetteln („1 Tag“, „3 Tage“, „eine Woche“), 1 Zettel ziehen, gleich verteilt, gezogener Code wird als VT03x01 gespeichert. Gleiche Einstellungen wie VT01/VT02.
+
+Den genauen Wortlaut aller Fragen und Optionen enthält `survey/sosci_projekt.xml` (oder `survey/fragebogen.md`, Block H).
+
+### 2. Textbausteine
+- `netz_intro`: „Nun geht es um die Menschen in Ihrem Umfeld: Familie, Freunde und Nachbarn.“
+- `hilfe_intro`: der grau hinterlegte Kasten mit der Platzhalter-Stelle `%vorrat%` (Wortlaut im XML, Textbaustein TX13).
+
+### 3. Seite 19 (neu): Soziales Netz
+Textbaustein `netz_intro`, dann SU01, SU02, SU03, LN01, NZ01, NZ02, NZ03.
+
+### 4. Seite 20 (neu): Hilfe im Stromausfall
+VT03, danach PHP-Code, dann HB01, HB02, HB03.
+```php
+$v = max(1, (int)value('VT03x01'));  // leer/fehlend -> 1
+replace('%vorrat%', array(1 => 'einen Tag', 2 => 'drei Tage', 3 => 'eine Woche')[$v]);
+question('TX13');
+```
+Die Kennung TX13 muss zum Textbaustein `hilfe_intro` passen; bei abweichender Nummer im Live-Projekt anpassen.
+
+### 5. Kontrolle
+- `pruefen 573432` muss OK melden.
+- Drei Testdurchläufe: Im Kasten auf Seite 20 erscheinen „einen Tag“, „drei Tage“ und „eine Woche“ jeweils mindestens einmal.
+- Im Datensatz steht VT03x01 mit 1, 2 oder 3.
+- Die Seite mit Akutfall und Spielfrage folgt direkt nach Seite 20.
+
+**Hinweis:** Die deutschen Fassungen von OSSS-3 und LSNS-6 sind Arbeits- bzw. eigene Übersetzungen. Vor einer echten Erhebung muss der Wortlaut ersetzt bzw. nach TRAPD geprüft werden (siehe `fragebogen.md`, Block H).

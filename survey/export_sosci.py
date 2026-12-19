@@ -146,6 +146,39 @@ NEUE_SPALTEN = {
 }
 # Akutfall NF01 (Codes 1–5, 6 = weiß nicht -> fehlend) und Kenntnis der Anlaufstelle AS01
 AKUT_REAKTION = {1: "anlaufstelle", 2: "wache", 3: "nachbarn", 4: "klinik_selbst", 5: "zuhause_warten"}
+# Soziales Netz und Nachbarschaftshilfe (seit 19.12.2026; survey/vorschlag_nachbarschaftshilfe.md)
+NETZ_KLASSEN = {1: 0, 2: 1, 3: 2, 4: 3.5, 5: 6.5, 6: 10}     # „keine“ … „neun oder mehr“ -> Klassenmitte (10 gesetzt)
+LSNS_ISOLIERT_UNTER = 12     # Grenzwert der Literatur; laut Lubben et al. (2006) noch nachzulesen
+NACHSEHEN = {1: "kenne_niemanden", 2: "eher_nicht", 3: "erster_tag", 4: "spaeter"}
+HILFE_SUCHE = {1: "haus", 2: "strasse", 3: "familie", 4: "freunde", 5: "anlaufstelle", 6: "niemand"}
+HILFE_VORRAT_TAGE = {1: 1, 2: 3, 3: 7}                        # VT03: Variante in HB01
+
+
+def zusatz_spalten(df, meldungen):
+    """Spalten, die (noch) nicht in daten/personen.csv stehen müssen: Akutfall, Anlaufstelle
+    und das Netz-Modul. Stehen sie dort, werden sie an ihrer Stelle gefüllt, sonst hinten angehängt."""
+    z = pd.DataFrame(index=df.index)
+    z["akut_reaktion"] = zahl(spalte(df, "NF01", meldungen)).map(AKUT_REAKTION)
+    z["kennt_anlaufstelle"] = zahl(spalte(df, "AS01", meldungen)).map({1.0: 1, 2.0: 0, 3.0: 0})
+    # OSSS-3: Codes wie im Original (1–4, 1–5, 1–5), Summe 3–14 nur bei drei Antworten
+    for j in (1, 2, 3):
+        z[f"osss_{j}"] = zahl(spalte(df, f"SU0{j}", meldungen)).where(lambda x: x >= 1)
+    z["osss_summe"] = z[["osss_1", "osss_2", "osss_3"]].sum(axis=1, min_count=3)
+    # LSNS-6: SoSci 1–6 -> 0–5, Summe 0–30 nur vollständig; isoliert = Summe < 12
+    for j in range(1, 7):
+        z[f"lsns_{j}"] = zahl(spalte(df, f"LN01_{j:02d}", meldungen)).where(lambda x: x.between(1, 6)) - 1
+    z["lsns_summe"] = z[[f"lsns_{j}" for j in range(1, 7)]].sum(axis=1, min_count=6)
+    z["lsns_isoliert"] = (z["lsns_summe"] < LSNS_ISOLIERT_UNTER).astype(float).where(z["lsns_summe"].notna())
+    z["nachbarn_kontakte"] = zahl(spalte(df, "NZ01", meldungen)).map(NETZ_KLASSEN)
+    z["verwandte_ausserhalb"] = umkodieren(spalte(df, "NZ02", meldungen), "janein")
+    z["nachbar_chat"] = umkodieren(spalte(df, "NZ03", meldungen), "janein")
+    z["hilfe_vorrat_tage"] = zahl(spalte(df, "VT03x01", meldungen)).map(HILFE_VORRAT_TAGE)
+    z["hilfe_abgeben"] = zahl(spalte(df, "HB01", meldungen)).where(lambda x: x.between(1, 5))
+    z["nachsehen"] = zahl(spalte(df, "HB02", meldungen)).map(NACHSEHEN)
+    z["hilfe_suche"] = zahl(spalte(df, "HB03", meldungen)).map(HILFE_SUCHE)
+    return z
+
+
 GESUNDHEIT = ["medikamente", "strom_geraet", "medikamente_kuehl", "medikamente_vorrat"]   # nur mit EI02 = 1
 
 # ---------------------------------------------------------------------------
@@ -354,6 +387,7 @@ def personen(df, meldungen):
     # ohne Strom kann der Vorrat nicht länger reichen als mit Strom -> auf MB02 begrenzen
     vorrat = mb03.where(mb03.isna() | mb02.isna(), np.minimum(mb03, mb02)).fillna(mb02).clip(upper=VORRAT_KAPPE)
     bbk = vorsorge(df, vorrat, meldungen)
+    extra = zusatz_spalten(df, meldungen)
     for c in spalten:
         if c == "person":
             aus[c] = ERSTE_ID + np.arange(len(df))
@@ -361,8 +395,8 @@ def personen(df, meldungen):
             aus[c] = vorrat
         elif c in bbk.columns:
             aus[c] = bbk[c]
-        elif c in ("akut_reaktion", "kennt_anlaufstelle"):
-            pass                                        # unten gesetzt
+        elif c in extra.columns:
+            aus[c] = extra[c]
         elif c == "mobil_eingeschraenkt":
             aus[c] = zahl(spalte(df, "MA09", meldungen)).map({1.0: 0, 2.0: 1, 3.0: 1})
         elif c in ZUORDNUNG or c in NEUE_SPALTEN:
@@ -373,17 +407,13 @@ def personen(df, meldungen):
     for c, (name, art) in NEUE_SPALTEN.items():          # noch nicht in daten/personen.csv
         if c not in aus.columns:
             aus[c] = umkodieren(spalte(df, name, meldungen), art)
-    akut = zahl(spalte(df, "NF01", meldungen)).map(AKUT_REAKTION)
-    kennt = zahl(spalte(df, "AS01", meldungen)).map({1.0: 1, 2.0: 0, 3.0: 0})
-    for c, werte in (("akut_reaktion", akut), ("kennt_anlaufstelle", kennt)):
-        if c in spalten:
-            aus[c] = werte
     for c in BBK_SPALTEN:                                  # BBK-Spalten, falls 01 sie noch nicht erzeugt
         if c not in aus.columns:
             aus[c] = bbk[c]
-    for c, werte in (("akut_reaktion", akut), ("kennt_anlaufstelle", kennt)):
+    aus = aus.copy()                                     # Frame entfragmentieren (nur Performance)
+    for c in extra.columns:                              # Zusatzspalten hinten anhängen
         if c not in aus.columns:
-            aus[c] = werte
+            aus[c] = extra[c]
     # Gesundheitsangaben nur mit Einwilligung (SoSci zeigt sie sonst gar nicht, doppelt sicher)
     ohne = zahl(spalte(df, "EI02", meldungen)) != 1
     aus.loc[ohne, GESUNDHEIT] = np.nan
@@ -544,6 +574,9 @@ def kunstdaten(n=10, seed=1):
              "MA01_01": str(rng.integers(18, 80)), "MA03": "2", "MA04": "1", "MB01": "3",
              "MB02_01": "4,5", "MB03_01": "-1" if i == 0 else "30", "MA09": str(1 + i % 3),
              "MA02_01": "2", "VO01_01": "12", "VO02": str(1 + i % 5), "VO04": "1", "NF01": str(1 + i % 6), "AS01": str(1 + i % 3),
+             "SU01": "3", "SU02": "4", "SU03": str(1 + i % 5), **{f"LN01_{j:02d}": "3" for j in range(1, 7)},
+             "NZ01": str(1 + i % 6), "NZ02": "1", "NZ03": "2", "VT03x01": str(1 + i % 3), "HB01": "4",
+             "HB02": str(1 + i % 4), "HB03": str(1 + i % 6),
              **{f"VO03_{j:02d}": str(1 + (i + j) % 2) for j in range(1, 10)},
              "MA10": "1", "MA11": "3", "MB04": "1", "MB06": "2", "MB07": "2", "MB08": "1",
              "TC01_01": php_code(rng),
@@ -580,7 +613,7 @@ def selbsttest():
     spalten = pd.read_csv(DATEN / "personen.csv", nrows=0).columns.tolist()
     neu = [c for c in NEUE_SPALTEN if c not in spalten]
     neu += [c for c in BBK_SPALTEN if c not in spalten]
-    neu += [c for c in ("akut_reaktion", "kennt_anlaufstelle") if c not in spalten]
+    neu += [c for c in zusatz_spalten(df, []).columns if c not in spalten]
     assert pers.columns.tolist() == spalten + neu + ["teilnahmecode"], "Spaltenformat weicht ab"
     # BBK: 12 Liter, 2 Personen -> 3 Tage; Index = (0,3 + 0,45 + Ausstattung) / 3
     assert pers.loc[0, "wasser_tage"] == 3.0 and pers.loc[0, "bargeld_euro"] == 25
@@ -588,6 +621,11 @@ def selbsttest():
     assert pd.isna(pers.loc[1, "medikamente_vorrat"])    # ohne EI02 kein Gesundheitsdatum
     assert pers.loc[0, "medikamente_vorrat"] == 1.5      # VO04 = 1 („weniger als 3 Tage“)
     assert pers.loc[0, "akut_reaktion"] == "anlaufstelle" and pers.loc[0, "kennt_anlaufstelle"] == 1
+    # Netz-Modul: LSNS 6 × 2 = 12 -> nicht isoliert; OSSS 3 + 4 + 1 = 8; NZ01 = 1 -> 0 Kontakte
+    assert pers.loc[0, "lsns_summe"] == 12 and pers.loc[0, "lsns_isoliert"] == 0
+    assert pers.loc[0, "osss_summe"] == 8 and pers.loc[0, "nachbarn_kontakte"] == 0
+    assert pers.loc[0, "hilfe_vorrat_tage"] == 1 and pers.loc[0, "nachsehen"] == "kenne_niemanden"
+    assert pers.loc[0, "verwandte_ausserhalb"] == 1 and pers.loc[0, "nachbar_chat"] == 0
     a0 = np.mean([1 - (j % 2) for j in range(1, 10)] + [1, 1])   # Person 0: VO03_j = 1+(j%2), WK01_01/_04 = 1
     assert abs(pers.loc[0, "bbk_index"] - round((0.3 + 0.45 + a0) / 3, 3)) < 1e-9
     assert len(pers) == 6 and pers["person"].iloc[0] == ERSTE_ID

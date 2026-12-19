@@ -292,7 +292,10 @@ RUBRIKEN = {
     "VT": ("Zufall Vignetten", [
         frage("VT01", "random", "Kern-Vignetten: 3 von 32 Typen ohne Zurücklegen (4 Warnkanäle x 2 Umweltreize x 4 Nachbarn-Anteile)",
               optionen=[f"Typ {i}" for i in range(1, 33)], ziehen=3),
-        frage("VT02", "random", "Compound-Vignetten: 2 von 4 Typen ohne Zurücklegen", optionen=[f"Typ {i}" for i in range(1, 5)], ziehen=2)]),
+        frage("VT02", "random", "Compound-Vignetten: 2 von 4 Typen ohne Zurücklegen", optionen=[f"Typ {i}" for i in range(1, 5)], ziehen=2),
+        # seit 19.12.2026: eigener Vorrat in HB01 (Split-Ballot, schätzt hilfe_schwelle_tage)
+        frage("VT03", "random", "Hilfe-Frage HB01: eigener Vorrat 1 von 3 (1 Tag, 3 Tage, eine Woche)",
+              optionen=["1 Tag", "3 Tage", "eine Woche"], ziehen=1)]),
     # VH01-VH05 = Situation 1, VH06-VH10 = Situation 2, VH11-VH15 = Situation 3 (je ein Zeitraum)
     "VH": ("Kern-Vignetten: Zeiträume", [
         frage(f"VH{5 * (s - 1) + t:02d}", "select",
@@ -354,6 +357,44 @@ RUBRIKEN = {
               "(z. B. „Katastrophenschutz-Leuchttürme“). Dort kann man Hilfe holen, einen Notruf absetzen und Informationen bekommen. "
               "Wissen Sie, wo die nächste Anlaufstelle für Ihre Wohnung ist?",
               optionen=["ja, ich weiß, wo sie ist", "ich habe davon gehört, weiß aber nicht, wo", "nein, davon wusste ich nichts"])]),
+    # --- Soziales Netz und Nachbarschaftshilfe (seit 19.12.2026, Marvins Freigabe) ---------
+    # Vorschlag und Quellen: survey/vorschlag_nachbarschaftshilfe.md. Anlass: In V2 hängt das
+    # Ergebnis stark an der Nachbarschaftshilfe, deren Stärke bisher nur angenommen ist.
+    # Kennzeichnung der deutschen Fassungen:
+    #   SU01–SU03 OSSS-3 (Kocalevent et al., 2018): ARBEITSÜBERSETZUNG aus dem Englischen; vor dem
+    #     Einsatz durch den deutschen Wortlaut der Normierungsstudie ersetzen, sonst gelten die Normen nicht.
+    #   LN01 LSNS-6 (Lubben et al., 2006): EIGENE ÜBERSETZUNG; keine offizielle deutsche Fassung
+    #     (Website Boston College, 12/2026). Vor dem Einsatz Übersetzung nach TRAPD.
+    #   NZ01–NZ03, HB01–HB03: EIGENE ADAPTION in Anlehnung an OSSS-3, LSNS-6 und DEAS; nicht validiert.
+    "SU": ("Soziale Unterstützung (OSSS-3, Arbeitsübersetzung)", [
+        frage("SU01", "select", "Wie viele Menschen stehen Ihnen so nahe, dass Sie sich auf sie verlassen können, wenn Sie ernste persönliche Probleme haben?",
+              optionen=["keine", "1–2", "3–5", "mehr als 5"]),
+        frage("SU02", "select", "Wie viel Anteilnahme und Interesse zeigen andere Menschen an dem, was Sie tun?",
+              optionen=["keine", "wenig", "weder viel noch wenig", "etwas", "viel"]),
+        frage("SU03", "select", "Wie leicht ist es für Sie, praktische Hilfe von Nachbarn zu bekommen, wenn Sie sie brauchen?",
+              optionen=["sehr schwierig", "schwierig", "möglich", "leicht", "sehr leicht"])]),
+    "LN": ("Soziales Netz (LSNS-6, eigene Übersetzung)", [
+        frage("LN01", "scale", "Denken Sie zuerst an Ihre Verwandten (durch Geburt, Heirat, Adoption usw.), dann an Ihre Freunde (auch solche aus der Nachbarschaft).",
+              items=["Mit wie vielen Verwandten sehen oder hören Sie sich mindestens einmal im Monat?",
+                     "Mit wie vielen Verwandten fühlen Sie sich so wohl, dass Sie mit ihnen über Privates sprechen können?",
+                     "Wie vielen Verwandten fühlen Sie sich so nahe, dass Sie sie um Hilfe bitten könnten?",
+                     "Mit wie vielen Freunden sehen oder hören Sie sich mindestens einmal im Monat?",
+                     "Mit wie vielen Freunden fühlen Sie sich so wohl, dass Sie mit ihnen über Privates sprechen können?",
+                     "Wie vielen Freunden fühlen Sie sich so nahe, dass Sie sie um Hilfe bitten könnten?"],
+              optionen=["keinem", "einem", "zwei", "drei oder vier", "fünf bis acht", "neun oder mehr"])]),
+    "NZ": ("Netz im Stromausfall (eigene Adaption)", [
+        frage("NZ01", "select", "Wie viele Ihrer Nachbarinnen und Nachbarn (im Haus oder in der Straße) kennen Sie so gut, dass Sie bei ihnen klingeln und um etwas bitten würden?",
+              optionen=["keine", "eine/einen", "zwei", "drei oder vier", "fünf bis acht", "neun oder mehr"]),
+        ja_nein("NZ02", "Haben Sie Verwandte oder Freunde außerhalb Ihrer Region, bei denen Sie bei Bedarf mehrere Tage unterkommen könnten?", "weiß nicht"),
+        ja_nein("NZ03", "Sind Sie in einer Chat-Gruppe mit Nachbarn aus Ihrem Haus oder Ihrer Straße (z. B. WhatsApp, Signal, nebenan.de)?")]),
+    "HB": ("Hilfe im Stromausfall (eigene Adaption)", [
+        frage("HB01", "select", "Würden Sie ihr etwas davon abgeben?",
+              optionen=["sicher nicht", "eher nicht", "vielleicht", "eher ja", "sicher ja"]),
+        frage("HB02", "select", "Gibt es in Ihrer Nähe ältere oder hilfsbedürftige Menschen, bei denen Sie während eines solchen Stromausfalls von sich aus nachsehen würden?",
+              optionen=["nein, ich kenne dort niemanden", "nein, eher nicht", "ja, schon am ersten Tag", "ja, aber erst am zweiten Tag oder später"]),
+        frage("HB03", "select", "Angenommen, Ihnen selbst gehen am zweiten Tag Wasser und Essen aus. An wen würden Sie sich zuerst wenden?",
+              optionen=["an Nachbarn im Haus", "an Nachbarn in der Straße", "an Familie in der Stadt", "an Freunde oder Bekannte in der Stadt",
+                        "an die Notfall-Anlaufstelle", "an niemanden, ich komme allein zurecht"])]),
     "SG": ("Serious Game", [
         frage("SG02", "select", "Möchten Sie jetzt das Online-Spiel spielen (ca. 10 Minuten)?", optionen=["ja", "nein"])]),
     # Teilnahmecode (seit 17.12.2026): verknüpft Fragebogen und Spiel. Interne Variable:
@@ -413,6 +454,10 @@ veröffentlicht dazu den Ratgeber „Vorsorgen für Krisen und Katastrophen“ m
     # und im Live-Projekt sind TX01–TX10 schon vergeben.
     "akutfall": """<p style='background:#f4f4f4;padding:10px'><b>Noch eine Situation.</b> Es ist der zweite Abend ohne Strom, 23 Uhr.
 %wer% bekommt hohes Fieber, und es geht %ihm% zusehends schlechter. Das Handynetz funktioniert nicht, Sie können also niemanden anrufen.</p>""",
+    "netz_intro": "<p>Nun geht es um die Menschen in Ihrem Umfeld: Familie, Freunde und Nachbarn.</p>",
+    "hilfe_intro": """<p style='background:#f4f4f4;padding:10px'>Stellen Sie sich noch einmal einen Stromausfall vor, der drei Tage dauert.
+Eine ältere Nachbarin, die allein lebt, hat am zweiten Tag kein Trinkwasser mehr und kaum noch etwas zu essen.
+Sie selbst haben noch Vorräte für etwa <b>%vorrat%</b>.</p>""",
 }
 
 
@@ -439,6 +484,10 @@ if (!preg_match('/^[A-Z2-9]{6}$/', $code)) {   // noch kein Code (leer oder SoSc
 PHP_AKUTFALL = """if (value('MA03') == 1) { replace('%wer%', 'Ihr Kind'); replace('%ihm%', 'ihm'); }
 else { replace('%wer%', 'Jemand in Ihrem Haushalt'); replace('%ihm%', 'ihm oder ihr'); }
 question('{TX:akutfall}');"""
+# HB01: Vorrat aus dem Zufallsgenerator VT03 (1 = 1 Tag, 2 = 3 Tage, 3 = eine Woche)
+PHP_HILFE = """$v = max(1, (int)value('VT03x01'));  // leer/fehlend -> 1
+replace('%vorrat%', array(1 => 'einen Tag', 2 => 'drei Tage', 3 => 'eine Woche')[$v]);
+question('{TX:hilfe_intro}');"""
 PHP_CODE_ANZEIGEN = """replace('%code%', value('TC01_01'));
 question('{TX:spielcode}');"""
 
@@ -517,6 +566,12 @@ SEITEN = [
      ("php", "if (value('MA04') == 1) { question('AV07'); }")],
     [("php", _php_compound(1))],
     [("php", _php_compound(2))],
+    # Soziales Netz und Nachbarschaftshilfe (seit 19.12.2026): zwei Seiten NACH den Vignetten,
+    # damit Fragen zu Nachbarn den Vignettenfaktor „Nachbarn unterwegs“ nicht beeinflussen
+    [("text", "netz_intro"), ("frage", "SU01"), ("frage", "SU02"), ("frage", "SU03"), ("frage", "LN01"),
+     ("frage", "NZ01"), ("frage", "NZ02"), ("frage", "NZ03")],
+    # Blackout-Hilfe auf einer zweiten Seite (eine lange Seite wäre auf dem Smartphone zu viel)
+    [("frage", "VT03"), ("php", PHP_HILFE), ("frage", "HB01"), ("frage", "HB02"), ("frage", "HB03")],
     # Akutfall und Kenntnis der Anlaufstelle (seit 17.12.2026) auf der Spielseite: keine neue Seite
     [("php", PHP_AKUTFALL), ("frage", "NF01"), ("frage", "AS01"), ("frage", "SG02"), ("php", PHP_TEILNAHMECODE)],
     [("frage", "ZE01"), ("frage", "ZE02")],

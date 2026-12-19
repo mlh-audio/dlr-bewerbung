@@ -190,6 +190,13 @@ Fragebogen: [`fragebogen.md`](fragebogen.md). **Alle bisher ausgewerteten Daten 
 | `kampagne_bewaeltigung` | Annahme (abm.STANDARD_SZENARIO) | IX:bewaeltigung |
 | `kampagne_vorrat_tage` | Annahme (abm.STANDARD_SZENARIO) | MB03 |
 | `vertrauen_verschiebung` | Annahme (abm.STANDARD_SZENARIO) | AK01_01, AK01_02 |
+| `netz_haus_rate` | Annahme (abm.STANDARD_SZENARIO) | NZ01, WK01_06 |
+| `netz_telefon_rate` | Annahme (abm.STANDARD_SZENARIO) | LN01_03, LN01_06 |
+| `netz_gruppe_rate` | Annahme (abm.STANDARD_SZENARIO) | NZ03 |
+| `hilfe_rate_tag` | Annahme (abm.STANDARD_SZENARIO) | HB01, SU03 |
+| `hilfe_schwelle_tage` | Annahme (abm.STANDARD_SZENARIO) | HB01 |
+| `nachsehen_rate_tag` | Annahme (abm.STANDARD_SZENARIO) | HB02 |
+| `nachsehen_abstand_h` | Annahme (abm.STANDARD_SZENARIO) | HB02 |
 
 **Bewusst keine Befragungsgrößen** (Einstellungen in `STANDARD_SZENARIO`):
 
@@ -248,6 +255,41 @@ Fragebogen: [`fragebogen.md`](fragebogen.md). **Alle bisher ausgewerteten Daten 
 - `anlaufstelle_verschiebung`: Kalibrierung der Zielwahl an einen Messwert (Berlin 2025): ersetzt keine Befragungsgröße, korrigiert sie
 - `bbk_anteil`: Szenario-Regler: Anteil der Haushalte, die nach BBK vorsorgen (0–1). Gesetzt, keine Befragungsgröße; der Ist-Stand kommt aus bbk_index (VO01–VO04, Seite 6)
 - `batterieradio_anteil`: Szenario-Regler: Anteil der Haushalte mit Batterie-/Kurbelradio (Status quo und Sensitivität gesetzt). Keine Befragungsgröße; der Ist-Stand kommt aus kanal_batterieradio (WK01_04)
+- `mast_redundanz`: Schalter Mastmodell (Standorte je Zelle): Technik
+- `winter_kopplungen`: Schalter Winter-Kopplungen: Szenario-Einstellung
+- `kaelte_akku_faktor`: Akkuverbrauch bei Kälte: technische Annahme
+- `kaelte_mast_faktor`: Mast-Ausfall bei Frost: technische Annahme
+- `kaelte_akut_faktor`: Akutrate bei Kälte: medizinische Annahme
+- `pflege_kaelte_akut_faktor`: Akutrate Pflegebedürftiger bei Kälte: medizinische Annahme
+- `leitung_frost_temperatur`: Einfrieren der Wasserleitung: technische Annahme
+- `feuerwehr_geteilt`: Schalter Feuerwehr zwischen Einsatz und Leuchtturm geteilt: Organisation
+- `kraefte_kapazitaet`: Anliegen je Kraft und Stunde: Organisation
+- `feuerwehr_bindung`: im Einsatz gebundene Kräfte: Organisation
+- `feuerwehr_kaelte_bindung`: zusätzliche Bindung in der Kältewelle: Organisation
+- `feuerwehr_mindest_kraefte`: Mindestbesetzung Leuchtturm: Organisation
+- `feuerwehr_je_einsatz`: Kräfte je Einsatz: Organisation
+- `kritis_gesundheit`: Schalter Gesundheits-KRITIS: Szenario-Einstellung
+- `rd_referenz_dauer`: Einsatzdauer Rettungsdienst: Infrastruktur
+- `rd_uebergabe_min`: Versorgung und Übergabe in der Klinik: Infrastruktur
+- `kinderklinik_nur_kinder`: Aufnahmeregel der Kinderklinik: Infrastruktur
+- `kritis_heime`: Schalter Pflegeheime: Szenario-Einstellung
+- `heim_vorrat_tage`: Vorrat der Pflegeheime: Einrichtungen, nicht Haushalte
+- `heim_tau_faktor`: Auskühlen großer Gebäude: technische Annahme
+- `dialyse_anteil`: Anteil Dialysepatienten: Statistik (Gesundheitsdaten werden dazu nicht erfragt)
+- `dialyse_intervall`: Dialyse-Rhythmus: medizinische Annahme
+- `dialyse_toleranz`: Toleranz nach verpasster Dialyse: medizinische Annahme
+- `netz_v2`: Hauptschalter Netz V2: Szenario-Einstellung
+- `komplexe_ansteckung`: Schalter komplexe Ansteckung: Modellierungsentscheidung (die Vignette variiert Anteile, keine Kontaktzahlen)
+- `ansteckung_min_kontakte`: Mindestkontakte bei komplexer Ansteckung: Modellierungsentscheidung
+- `geruechte_anteil`: Anteil falscher Netz-Warnungen: nur Sensitivität
+- `hilfe_stunden_tag`: Verteilung der Hilfe auf Tagstunden: Modellierungsentscheidung
+- `hilfe_menge_h`: Menge einer Hilfe (eine Tagesration): Annahme (Frage H2 wurde nicht aufgenommen)
+- `hilfe_budget_h`: Hilfe-Budget je Haushalt: Annahme (Frage H2 wurde nicht aufgenommen)
+- `hilfe_budget_faktor`: Faktor auf das Hilfe-Budget: Sensitivität
+- `nachsehen_alter`: Zielgruppe des Nachsehens (ab 75): Setzung
+- `pflegedienst_besuch_h`: Besuchstakt ambulanter Dienste: Organisation
+- `pflegedienst_sprit_h`: Spritreichweite der Dienste: Infrastruktur
+- `pflegedienst_rest`: Touren ohne Nachtanken: Infrastruktur
 - `einwohner_faktor`: Skalierung auf die Einwohnerzahl (Karte, ganze Stadt): technische Einstellung
 - `aufstockung_ab`: Zeitpunkt der Kapazitätsaufstockung (mit der Warnung, nie oder ab Stunde x): Maßnahme der Behörden, Szenario-Einstellung
 - `link` (parameter.json): Link-Funktion des Hazardmodells (z. B. cloglog), Entscheidung in 02_auswertung.py
@@ -360,7 +402,7 @@ Fragebogen: [`fragebogen.md`](fragebogen.md). **Alle bisher ausgewerteten Daten 
 | `WK01_03` | `kanal_radio` | Ich höre regelmäßig Radio. | ja/nein + weiß nicht | SoSci 1 = ja -> 1, 2 = nein -> 0, -9 -> fehlend | nominal (dichotom) | PADM: Warnkanal (Empfang) | PADM | padm.empfang.radio warnkanaele empfang_pro_stunde | im Modell |  |
 | `WK01_04` | `kanal_batterieradio` | Ich habe ein Radio, das ohne Steckdose funktioniert (Batterie, Kurbel, Solar; Autoradio zählt hier nicht). | ja/nein + weiß nicht | SoSci 1 = ja -> 1, 2 = nein -> 0, -9 -> fehlend | nominal (dichotom) | PADM: Warnkanal (Empfang) | PADM | padm.empfang.batterieradio warnkanaele empfang_pro_stunde | im Modell | ersetzt MB05. Seit 17.12.2026 ohne Autoradio (Kettenprüfung B6); das steht jetzt in WK01_08. |
 | `WK01_05` | `kanal_sirene` | In meiner Wohnung kann ich eine Sirene hören. | ja/nein + weiß nicht | SoSci 1 = ja -> 1, 2 = nein -> 0, -9 -> fehlend | nominal (dichotom) | PADM: Warnkanal (Empfang) | PADM | padm.empfang.sirene warnkanaele empfang_pro_stunde | im Modell |  |
-| `WK01_06` | `kanal_nachbarn` | Nachbarn würden mir Bescheid sagen. | ja/nein + weiß nicht | SoSci 1 = ja -> 1, 2 = nein -> 0, -9 -> fehlend | nominal (dichotom) | PADM: Warnkanal (Empfang) | PADM | padm.empfang.nachbarn empfang_pro_stunde | im Modell |  |
+| `WK01_06` | `kanal_nachbarn` | Nachbarn würden mir Bescheid sagen. | ja/nein + weiß nicht | SoSci 1 = ja -> 1, 2 = nein -> 0, -9 -> fehlend | nominal (dichotom) | PADM: Warnkanal (Empfang) | PADM | padm.empfang.nachbarn empfang_pro_stunde netz_haus_rate | im Modell | netz_haus_rate (Warnung im selben Haus, V2) ist Annahme; WK01_06 und NZ01 begrenzen sie. |
 | `WK01_07` | `kanal_social` | Ich verfolge Nachrichten in sozialen Medien (z. B. Facebook, Instagram, WhatsApp-Gruppen). | ja/nein + weiß nicht | SoSci 1 = ja -> 1, 2 = nein -> 0, -9 -> fehlend | nominal (dichotom) | PADM: Warnkanal (Empfang) | PADM | padm.empfang.social warnkanaele empfang_pro_stunde | im Modell |  |
 | `WK01_08` | `kanal_autoradio` | Ich habe Zugang zu einem Auto mit Radio, in dem ich bei einem Stromausfall Nachrichten hören könnte. | ja/nein + weiß nicht | SoSci 1 = ja -> 1, 2 = nein -> 0, -9 -> fehlend | nominal (dichotom) | PADM: Warnkanal (Empfang) | PADM | autoradio_rate | im Modell | Seit 17.12.2026 (Kettenprüfung B6), getrennt vom Batterieradio WK01_04. Im ABM bisher über auto (MA04) genähert; kanal_autoradio ist genauer. autoradio_rate (5 % je Stunde bewusst ins Auto) ist Annahme. |
 | `BA01_01` | `beachten_1` | Wenn ich eine offizielle Warnung erhalte, lese oder höre ich sie vollständig. | Likert 5-stufig | 1-5 | ordinal (als metrisch behandelt) | PADM: Beachten von Warnungen | PADM | padm.beachten.* handeln.warnung_x_beachten padm.beachten_steigung | im Modell | Skala beachten = Mittelwert. Im ABM: Wahrscheinlichkeit, eine empfangene Warnung zu beachten. handeln.warnung_x_beachten: Warnung wirkt stärker bei hoher Beachtung (Review 2, PADM). padm.beachten_steigung: Steigung der Beachtenswahrscheinlichkeit über die Skala. |
@@ -421,6 +463,24 @@ Fragebogen: [`fragebogen.md`](fragebogen.md). **Alle bisher ausgewerteten Daten 
 
 | Kennung | Pipeline | Fragetext | Format | Werte | Messniveau | Konstrukt | Theorie | Modellparameter | Status | Hinweis |
 |---|---|---|---|---|---|---|---|---|---|---|
+| `SU01` | `osss_1` | Wie viele Menschen stehen Ihnen so nahe, dass Sie sich auf sie verlassen können, wenn Sie ernste persönliche Probleme haben? | Einfachauswahl | 1 = keine, 2 = 1–2, 3 = 3–5, 4 = mehr als 5 | ordinal | Soziale Unterstützung | Soziales Kapital | - | Erweiterung | OSSS-3 (Kocalevent et al., 2018). ARBEITSÜBERSETZUNG: vor dem Einsatz durch den deutschen Wortlaut der Normierungsstudie ersetzen, sonst gelten die Normwerte nicht. |
+| `SU02` | `osss_2` | Wie viel Anteilnahme und Interesse zeigen andere Menschen an dem, was Sie tun? | Einfachauswahl | 1 = keine … 5 = viel | ordinal | Soziale Unterstützung | Soziales Kapital | - | Erweiterung | OSSS-3 (Kocalevent et al., 2018). ARBEITSÜBERSETZUNG: vor dem Einsatz durch den deutschen Wortlaut der Normierungsstudie ersetzen, sonst gelten die Normwerte nicht. |
+| `SU03` | `osss_3` | Wie leicht ist es für Sie, praktische Hilfe von Nachbarn zu bekommen, wenn Sie sie brauchen? | Einfachauswahl | 1 = sehr schwierig … 5 = sehr leicht | ordinal | Soziale Unterstützung (Nachbarn) | Soziales Kapital | hilfe_rate_tag | Annahme→Erhebung | OSSS-3 (Kocalevent et al., 2018). ARBEITSÜBERSETZUNG: vor dem Einsatz durch den deutschen Wortlaut der Normierungsstudie ersetzen, sonst gelten die Normwerte nicht. Alltagsanker für hilfe_rate_tag aus Sicht der Empfangenden; Kalibrierung, nicht 1:1. |
+| `SU (abgeleitet)` | `osss_summe` | (abgeleitet) Summe OSSS-3 | berechnet | 3-14 (3–8 gering, 9–11 mittel, 12–14 stark) | metrisch | Soziale Unterstützung | Soziales Kapital | - | Erweiterung | Nur bei drei Antworten. Deutsche Norm 2008: M = 10,2, SD = 2,3 (Kocalevent et al., 2018); α = .64, eher Index als Skala. |
+| `LN01_01` | `lsns_1` | Mit wie vielen Verwandten sehen oder hören Sie sich mindestens einmal im Monat? | Skala 6 Stufen | SoSci 1–6 -> 0 = keinem … 5 = neun oder mehr | ordinal | Soziales Netz Familie | Soziales Kapital | - | Erweiterung | LSNS-6 (Lubben et al., 2006). EIGENE ÜBERSETZUNG, keine offizielle deutsche Fassung; vor dem Einsatz TRAPD. Nutzung für Forschung erlaubt (Boston College, Formular an J. Lubben). |
+| `LN01_02` | `lsns_2` | Mit wie vielen Verwandten fühlen Sie sich so wohl, dass Sie mit ihnen über Privates sprechen können? | Skala 6 Stufen | SoSci 1–6 -> 0 = keinem … 5 = neun oder mehr | ordinal | Soziales Netz Familie | Soziales Kapital | - | Erweiterung | LSNS-6 (Lubben et al., 2006). EIGENE ÜBERSETZUNG, keine offizielle deutsche Fassung; vor dem Einsatz TRAPD. Nutzung für Forschung erlaubt (Boston College, Formular an J. Lubben). |
+| `LN01_03` | `lsns_3` | Wie vielen Verwandten fühlen Sie sich so nahe, dass Sie sie um Hilfe bitten könnten? | Skala 6 Stufen | SoSci 1–6 -> 0 = keinem … 5 = neun oder mehr | ordinal | Soziales Netz Familie | Soziales Kapital | netz_telefon_rate | Annahme→Erhebung | LSNS-6 (Lubben et al., 2006). EIGENE ÜBERSETZUNG, keine offizielle deutsche Fassung; vor dem Einsatz TRAPD. Nutzung für Forschung erlaubt (Boston College, Formular an J. Lubben). _03/_06 (um Hilfe bitten) = helfende Kanten F/B; netz_telefon_rate (Familie/Bekannte über 1 km) bleibt Annahme. |
+| `LN01_04` | `lsns_4` | Mit wie vielen Freunden sehen oder hören Sie sich mindestens einmal im Monat? | Skala 6 Stufen | SoSci 1–6 -> 0 = keinem … 5 = neun oder mehr | ordinal | Soziales Netz Freunde | Soziales Kapital | - | Erweiterung | LSNS-6 (Lubben et al., 2006). EIGENE ÜBERSETZUNG, keine offizielle deutsche Fassung; vor dem Einsatz TRAPD. Nutzung für Forschung erlaubt (Boston College, Formular an J. Lubben). |
+| `LN01_05` | `lsns_5` | Mit wie vielen Freunden fühlen Sie sich so wohl, dass Sie mit ihnen über Privates sprechen können? | Skala 6 Stufen | SoSci 1–6 -> 0 = keinem … 5 = neun oder mehr | ordinal | Soziales Netz Freunde | Soziales Kapital | - | Erweiterung | LSNS-6 (Lubben et al., 2006). EIGENE ÜBERSETZUNG, keine offizielle deutsche Fassung; vor dem Einsatz TRAPD. Nutzung für Forschung erlaubt (Boston College, Formular an J. Lubben). |
+| `LN01_06` | `lsns_6` | Wie vielen Freunden fühlen Sie sich so nahe, dass Sie sie um Hilfe bitten könnten? | Skala 6 Stufen | SoSci 1–6 -> 0 = keinem … 5 = neun oder mehr | ordinal | Soziales Netz Freunde | Soziales Kapital | netz_telefon_rate | Annahme→Erhebung | LSNS-6 (Lubben et al., 2006). EIGENE ÜBERSETZUNG, keine offizielle deutsche Fassung; vor dem Einsatz TRAPD. Nutzung für Forschung erlaubt (Boston College, Formular an J. Lubben). _03/_06 (um Hilfe bitten) = helfende Kanten F/B; netz_telefon_rate (Familie/Bekannte über 1 km) bleibt Annahme. |
+| `LN (abgeleitet)` | `lsns_summe, lsns_isoliert` | (abgeleitet) Summe LSNS-6 und Isolation | berechnet | 0-30; isoliert = Summe < 12 | metrisch / dichotom | Soziale Isolation | Soziales Kapital | - | Erweiterung | Nur vollständig. Grenzwert 12 laut Literatur, in Lubben et al. (2006) nachzulesen. Prüfwert für isoliert im Netz (Annahme allein ab 75: 15 %, sonst 5 %). |
+| `NZ01` | `nachbarn_kontakte` | Wie viele Ihrer Nachbarinnen und Nachbarn (im Haus oder in der Straße) kennen Sie so gut, dass Sie bei ihnen klingeln und um etwas bitten würden? | Einfachauswahl | keine/1/2/3–4/5–8/9+ -> 0/1/2/3,5/6,5/10 | ordinal (als Zahl: Klassenmitte) | Netz Nachbarschaft | Soziales Kapital | netz_haus_rate | Annahme→Erhebung | EIGENE ADAPTION (nicht validiert), siehe survey/vorschlag_nachbarschaftshilfe.md. Grad der Schicht N (Annahme 4, Spanne 2–8); mit MA08/MA12 nach Haus und Straße trennen. |
+| `NZ02` | `verwandte_ausserhalb` | Haben Sie Verwandte oder Freunde außerhalb Ihrer Region, bei denen Sie bei Bedarf mehrere Tage unterkommen könnten? | ja/nein/weiß nicht | 1 = ja -> 1, 2 = nein -> 0, 3 -> fehlend | nominal (dichotom) | Netz außerhalb | PADM: Förderer (Abreise) | - | Annahme→Erhebung | EIGENE ADAPTION (nicht validiert), siehe survey/vorschlag_nachbarschaftshilfe.md. Ersetzt verwandte_ausserhalb p = 0,7 (bevoelkerung/netz_annahmen.json) -> abreise_mit_ziel. |
+| `NZ03` | `nachbar_chat` | Sind Sie in einer Chat-Gruppe mit Nachbarn aus Ihrem Haus oder Ihrer Straße (z. B. WhatsApp, Signal, nebenan.de)? | ja/nein | 1 = ja -> 1, 2 = nein -> 0 | nominal (dichotom) | Netz digital | PADM: Warnkanal | netz_gruppe_rate | Annahme→Erhebung | EIGENE ADAPTION (nicht validiert), siehe survey/vorschlag_nachbarschaftshilfe.md. Mitgliedschaft digitale Gruppe (Annahme p = 0,2). In Online-Stichproben nach oben verzerrt, gewichten. netz_gruppe_rate (Weitergabe je Stunde) bleibt Annahme. |
+| `VT03` | `hilfe_vorrat_tage` | (Zufallsgenerator) eigener Vorrat in HB01 | Zufall 1 von 3 | 1 = 1 Tag, 2 = 3 Tage, 3 = eine Woche -> 1/3/7 | ordinal (experimentell) | Split-Ballot | - | - | Erweiterung | Experimentelle Variation des eigenen Vorrats in HB01; schätzt hilfe_schwelle_tage. |
+| `HB01` | `hilfe_abgeben` | (Ältere Nachbarin, allein, am zweiten Tag ohne Wasser; eigener Vorrat %vorrat%) Würden Sie ihr etwas davon abgeben? | Einfachauswahl | 1 = sicher nicht … 5 = sicher ja | ordinal | Hilfebereitschaft im Blackout | Soziales Kapital / prosoziales Verhalten | hilfe_rate_tag hilfe_schwelle_tage | Annahme→Erhebung | EIGENE ADAPTION (nicht validiert), siehe survey/vorschlag_nachbarschaftshilfe.md. Absicht, nicht Verhalten: überschätzt Hilfe (soziale Erwünschtheit, schutzwürdige Empfängerin). hilfe_rate_tag kalibrieren (nicht 1:1); hilfe_schwelle_tage = Vorrat bei 50 % Bereitschaft (logistische Kurve über VT03). |
+| `HB02` | `nachsehen` | Gibt es in Ihrer Nähe ältere oder hilfsbedürftige Menschen, bei denen Sie während eines solchen Stromausfalls von sich aus nachsehen würden? | Einfachauswahl | 1 = kenne_niemanden, 2 = eher_nicht, 3 = erster_tag, 4 = spaeter | nominal | Nachsehen bei Älteren | Soziales Kapital | nachsehen_rate_tag nachsehen_abstand_h | Annahme→Erhebung | EIGENE ADAPTION (nicht validiert), siehe survey/vorschlag_nachbarschaftshilfe.md. Anteil erster_tag/spaeter begrenzt nachsehen_rate_tag und nachsehen_abstand_h (Kalibrierung). |
+| `HB03` | `hilfe_suche` | Angenommen, Ihnen selbst gehen am zweiten Tag Wasser und Essen aus. An wen würden Sie sich zuerst wenden? | Einfachauswahl | 1 = haus, 2 = strasse, 3 = familie, 4 = freunde, 5 = anlaufstelle, 6 = niemand | nominal | Hilfesuche | PADM: Schutzhandlung | - | Erweiterung | EIGENE ADAPTION (nicht validiert), siehe survey/vorschlag_nachbarschaftshilfe.md. Gewicht der Schichten N/F/B gegenüber dem Leuchtturm; niemand = sucht keine Hilfe. Im Modell bisher implizit. |
 | `TC01_01` | `teilnahmecode` | (intern, nicht sichtbar) Teilnahmecode für das Spiel; auf der Endseite angezeigt | interne Variable, per PHP erzeugt (Seite mit SG02) | 6 Zeichen aus ABCDEFGHJKLMNPQRSTUVWXYZ23456789; Zeichen 6 = Prüfziffer A[(1k1+3k2+5k3+7k4+9k5) mod 32] | nominal (ID) | Verknüpfung Survey ↔ Spiel | - | - | Verknüpfung | Verknüpfungsvariable, kein Modellparameter. Steht in survey/export/personen_echt.csv als letzte Spalte teilnahmecode; über sie werden die Spiel-Logs (game/, Referenz game/teilnahmecode.py) denselben Personen zugeordnet. export_sosci.py prüft die Prüfziffer; ungültige oder doppelte Codes werden gemeldet und leer gelassen. Pseudonym im Sinne von Art. 4 Nr. 5 DSGVO. Ersetzt den früheren Platzhalter SG01. |
 | `SG02` | `-` | Möchten Sie jetzt das Online-Spiel spielen? | Einfachauswahl | 1 = ja, 0 = nein | nominal | Verknüpfung | - | - | Datenqualität | Selbstselektion ins Spiel dokumentieren; in der Auswertung als Kontrollgröße für game_verschiebung nutzen. |
 
