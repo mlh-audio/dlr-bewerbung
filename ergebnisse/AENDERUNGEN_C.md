@@ -1210,7 +1210,7 @@ Feuerwehr-Kopplung exakt 0: Die Leuchttürme sind in V2 nicht der Engpass (kmax 
 **Wichtig:** Fast der ganze Rückgang kommt von der Nachbarschaftshilfe, und deren Größe ist reine Annahme.
 Sensitivität R0, Y1 Stadt: V2 4,8 %, hilfe_rate 0,05 → 6,5 %, Budget 24 h → 7,1 %, beides → 8,2 %, ohne Hilfe 12,9 %.
 Der G1-Abstand zur Mitte schrumpft von +10,9 auf +1,0 pp, weil Nachsehen und Hilfe gezielt Älteren zugutekommen.
-Das ist ein Modellbefund unter Annahmen, kein empirischer Befund. Vorschlag: Hilfe-Rate und Budget gehören in Design B
+Das ist ein Modellbefund unter Annahmen, kein empirischer Befund. Vorschlag: Hilfe-Rate und Budget gehören in Design S (Sensitivität)
 (Sensitivität) und vor Design A in die Präregistrierung; ohne Kalibriermuster zur Nachbarschaftshilfe sollte der Bericht
 V2 mit und ohne Hilfe nebeneinander zeigen.
 
@@ -1223,7 +1223,7 @@ Design A (3 × 2⁷ = 384 Zellen) × 20 Läufe ≈ 7.700 Läufe ≈ 2 h; × 40 L
 - G3 Gerätepflege (Strom für Heimbeatmung, Sauerstoff) ist über `strom_geraet` aus V1 abgedeckt, nicht neu.
 - Annahmen-Register (Thread E) braucht die neuen Einträge aus szenario.json.
 
-**Entscheidung Marvin (19.12.2026):** Hilfe-Rate und Budget kommen in Design B und in die Präregistrierung; der Bericht zeigt V2 mit und ohne Nachbarschaftshilfe (`hilfe_rate` 0). Messung über ein Survey-Modul „Soziale Unterstützung“ (Methodik), Kalibrierung der Spanne später an Literatur bzw. Berlin-Hindcast.
+**Entscheidung Marvin (19.12.2026):** Hilfe-Rate und Budget kommen in Design S (Sensitivität) und in die Präregistrierung; der Bericht zeigt V2 mit und ohne Nachbarschaftshilfe (`hilfe_rate` 0). Messung über ein Survey-Modul „Soziale Unterstützung“ (Methodik), Kalibrierung der Spanne später an Literatur bzw. Berlin-Hindcast.
 
 ### 2b, Korrektur nach Gegencheck (report/gegencheck_2b.md), 19.12.2026
 
@@ -1257,14 +1257,14 @@ V1-Gleichheitstest GRÜN (72 s). Knockout 540 Läufe neu (alle 20 Replikate, gep
 **V2 gegen V1 (Y1, R0):** Stadt 12,9 % → 12,0 %, G1 23,1 % → 17,2 %, Mitte 12,2 % → 11,7 %; G1 − Mitte +10,9 → +5,5 pp. Kälte (B1 ↔ K1+S): Stadt 21,4 → 20,6 %, G1 38,6 → 29,8 %.
 
 **Lesart**
-- Die Nachbarschaftshilfe dominiert nicht mehr (Stadt +1,5 pp statt +8,2). Der Netz-Effekt konzentriert sich auf G1 und läuft vor allem über das Nachsehen (Notruf für Ältere ohne eigenes Netz), danach Hilfe und Pflegedienst. Alle drei Raten sind Annahmen → Design B.
+- Die Nachbarschaftshilfe dominiert nicht mehr (Stadt +1,5 pp statt +8,2). Der Netz-Effekt konzentriert sich auf G1 und läuft vor allem über das Nachsehen (Notruf für Ältere ohne eigenes Netz), danach Hilfe und Pflegedienst. Alle drei Raten sind Annahmen → Design S (Sensitivität).
 - Y4 (Schutzverlust) reagiert auf fast keinen Baustein (|Δ| < 0,2 h). Größter Wert: „ohne Heime“ +0,18 h (Definitionseffekt: Heimbewohner gelten mit Schalter als geschützt). Y4 ist für Winter und KRITIS kein trennscharfes Maß; Y5 (Akutfälle) und eine Kennzahl „verpasste Dialysen“ sind dafür besser.
-- Winter-Kopplungen auch mit 6 °C schwach (Y1 Stadt −0,3, G1 −1,2 pp; Y4 −0,03 h). Nicht als „Compound bleibt sub-additiv auch mit Kopplungen“ berichten; obere Spanne in Design B.
+- Winter-Kopplungen auch mit 6 °C schwach (Y1 Stadt −0,3, G1 −1,2 pp; Y4 −0,03 h). Nicht als „Compound bleibt sub-additiv auch mit Kopplungen“ berichten; obere Spanne in Design S (Sensitivität).
 - Feuerwehr weiterhin exakt 0, weil der Leuchtturm nie der Engpass ist (kmax ≈ 0,75 mit, 0,63 ohne Kopplung). Erst Faktor F Stufe 1 prüft die Kopplung.
 - Offen (P2/P3): Nullmodell des Netzes (gradtreu umverdrahtet), Shapley-Zerlegung, n_alter „abgestuft“ als Sensitivität.
 
 ### 2b, Review-Nachprüfung (19.12.2026): alle P1 behoben, Design A logisch freigegeben mit Bedingungen
-1. `hilfe_rate_tag`, `nachsehen_rate_tag`, `n_isoliert` und die Winter-Stärken kommen in Design B und die Präregistrierung.
+1. `hilfe_rate_tag`, `nachsehen_rate_tag`, `n_isoliert` und die Winter-Stärken kommen in Design S (Sensitivität) und die Präregistrierung.
 2. Faktoren F und S in Design A nicht als „wirkt nicht“ deuten (F: Leuchtturm kein Engpass; S: Kopplungen schwach).
 3. Für Winter/KRITIS Y5 (Akutfälle) und die neue Kennzahl `dialyse_verpasst` (je Lauf, nur mit `kritis_gesundheit`; V2-Basis R0: 6–12 je Lauf) statt Y4.
 4. Die Zahlen vor der Korrektur nicht weiterverwenden.
@@ -1294,7 +1294,7 @@ Alles hinter Schaltern mit Standard = Stand 2b, V1-Gleichheitstest GRÜN (74 s).
 - `tank_modul`: 60 % der Auto-Haushalte haben genug Sprit (Spanne 40–80 %); die übrigen müssen erst tanken, bei geschlossener Tankstelle bleiben sie.
 - `festnetz_usv_anteil` (Standard 0, Spanne 0–0,1): Notruf von zu Hause übers Festnetz mit Batterie.
 - Bargeld, Kartenzahlung, Apotheke, Tankstelle und ÖPNV gab es seit V1; hier nichts Neues.
-- Nicht verändert (Projektregel: kein Tuning an Validierungsmustern): Tempo der Informationskette (K3) und Akutrate (K8). Beide gehen mit Spanne in Design B und als Grenze in den Bericht (`netz_v2._grenzen_2c`).
+- Nicht verändert (Projektregel: kein Tuning an Validierungsmustern): Tempo der Informationskette (K3) und Akutrate (K8). Beide gehen mit Spanne in Design S (Sensitivität) und als Grenze in den Bericht (`netz_v2._grenzen_2c`).
 
 **Ergebnisse** (12_v2_knockout.py, 700 + 60 Läufe, 20 je Variante, gepaart, 6 min)
 
@@ -1313,7 +1313,7 @@ V1 und V2 mit derselben neuen Messung (V1 neu gerechnet, nicht gepaart):
 - Winter-Kopplungen: Y1 K1+S Stadt −0,4, G1 −1,1 pp; Akutfälle Y5b Stadt −105, G1 −219 je 1.000. Die Kopplung wirkt jetzt sichtbar über die Gesundheit.
 - Leitungsfrost alt gegen neu: kaum Unterschied in Y1 (−0,1 pp).
 - F1 (1 Kraft je Leuchtturm, K ≈ 8,6): ohne Vorrang und ohne Feuerwehr-Kopplung je praktisch 0. Schwere Fälle kommen selten bis zum Leuchtturm; der Notruf läuft fast immer über Mobilfunk, Nachsehen oder Heim. Faktor F wirkt also auch mit Vorrang kaum auf die Maße. Das ist ein Befund über die Notruf-Wege, nicht über die Kopplung.
-- Achtung Abreise: Mit dem Tank-Modul reisen 9 % ab (Texas 2021, Muster M3: 18 %). Das ist ein Validierungsmuster, also nicht nachstellen; im Bericht als Abweichung nennen. `tank_genug_anteil` gehört in Design B.
+- Achtung Abreise: Mit dem Tank-Modul reisen 9 % ab (Texas 2021, Muster M3: 18 %). Das ist ein Validierungsmuster, also nicht nachstellen; im Bericht als Abweichung nennen. `tank_genug_anteil` gehört in Design S (Sensitivität).
 
 Zeit: 3,7 s je Lauf auf 1 Kern, 0,89 s mit 8 Prozessen.
 
@@ -1321,7 +1321,7 @@ Zeit: 3,7 s je Lauf auf 1 Kern, 0,89 s mit 8 Prozessen.
 - **T1 behoben:** Wer abreisen will, zu wenig Sprit hat und die Tankstelle zu findet, stand bisher in der Schlange mit Ziel `gebiet_verlassen` (R0 bis zu 500 gleichzeitig, 12.354 Personenstunden). Jetzt bleibt er zu Hause (`neu_in_schlange &= ~(ziel == i_abreise)`, nur mit `tank_modul`). V1-Test GRÜN (69 s). Kontrolle mit 6 Seeds: R0 Y1 1,7 %, Y2 20,5 h, Abreise 9 %; K1+S Y1 8,7 %, Y2 26,4 h.
 - Für Bericht und Präregistrierung (keine Codeänderung):
   - Leitungsfrost 56 % ohne Leitung ist eine Obergrenze.
-  - `tank_genug_anteil`: 0,6 eher niedrig. Der Standard bleibt, Spanne 0,4–0,9 in Design B, nicht an M3 einstellen.
+  - `tank_genug_anteil`: 0,6 eher niedrig. Der Standard bleibt, Spanne 0,4–0,9 in Design S (Sensitivität), nicht an M3 einstellen.
   - Pflegedienst reagiert auf keinen Faktor; als Grenze berichten.
   - F bleibt als Nullfaktor in Design A und wird so präregistriert.
   - Die Interaktion A × K × S wird je Maß präregistriert.
@@ -1393,6 +1393,15 @@ Grundlage: `report/feuerwehr_pflege_modellierung.md`, Bauvorschläge 4.0–4.6 (
 - **Diesel-Nachschub (`fw_diesel_nachschub`, Standard an):** Nach 24 h ohne offene Tankstelle bringen BOS Diesel aus eigener Reserve. Das bindet 0,5 Kräfte je Heim (Spanne 0,25–1). Ohne den Schalter entspricht das Verhalten dem bisherigen Stand.
   - Ergebnis (6 Seeds): Mit Nachschub sind es 182–191 Heim-Stunden, versorgt bis Stunde 71. Ohne Nachschub sind es 85, letzte versorgte Stunde 34.
   - G2 Y2 ändert sich nicht (22,66 gegen 22,65). Die Wärme im Heim trifft nur wenige der G2-Personen. Y5c-Differenzen liegen im Rauschen (R6).
-  - Für Design B als Faktor „Nachschub ja/nein“ vermerkt (`szenario.json → kraefte_v2.fw_diesel_nachschub`).
+  - Für Design S (Sensitivität) als Faktor „Nachschub ja/nein“ vermerkt (`szenario.json → kraefte_v2.fw_diesel_nachschub`).
 - **Heimbewohner** werden nach den Bewohnerzahlen aus `kritis.json` verteilt (167/106/261/49) statt gleichmäßig.
 - **V1-Gleichheitstest:** GRÜN (70 s).
+
+### Abschlussprüfung V2 (20.12.2026): Punkte für C
+- **P5 gestrichen** (`report/paket_v2.md`, auf Bitte des Koordinators): S wirkt auch bei K = 0. Design A rechnet alle 384 Zellen.
+- **Begriff:** Die Sensitivitätsrechnung heißt in `szenario.json` und hier jetzt „Design S (Sensitivität)“. „Design B“ ist im Designpapier für die Storylines reserviert.
+- **Krankentransporte als Grundlast im RTW-Pool** (`rd_transporte_je_h_100k` 1,3, Spanne 0,5–2,6; Dauer 1,5 h, Spanne 1–2,5). Anker ist Berlin 2026 mit 136 Transporten in rund 104 h. Die Transporte werden nach den Notrufen disponiert.
+  - Test mit 6 Seeds, R0: 60 Transporte je Lauf. Die mittlere Wartezeit auf den RTW steigt von 0,09 auf 0,28 h, Notrufe über 1 h von 3 auf 8. Y5c bleibt im Rauschen (Stadt 15,7 gegen 15,2).
+  - Mit 2,6 je Stunde: Wartezeit 0,5 h, am Ende 4–11 Transporte offen.
+  - Mit RTW 2/2: Wartezeit 7,5–7,8 h, Y5c Stadt 29–36. Fast alle Transporte bleiben offen (46–48).
+  - Der RTW wird also erst mit weniger Fahrzeugen knapp. Die RTW-Zahl gehört in Design S (Spanne 2–6).

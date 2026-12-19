@@ -252,6 +252,7 @@ Der kritische Pfad ist M0 → M1a → **C (M2)** → M3 → M4 → M5. Mit paral
 | P3 | **Ein Pool für den ganzen Plan** statt eines Pools je `monte_carlo`-Aufruf; alle 5.760 Läufe in eine Aufgabenliste, längste zuerst | 5–15 % (weniger Fork-Starts, keine leeren Kerne am Ende jeder Zelle) | gering | ja (Seeds bleiben je Lauf fest) | **ja, in 2a** |
 | P4 | **Nur Kennzahlen zurückgeben**: Arbeiter liefern je Lauf eine Zeile Kennzahlen + Gruppen-Histogramm statt der ganzen Stundentabelle | 5–20 % Zeit, deutlich weniger Speicher; macht 8 Prozesse mit V2 sicherer | gering; Stundenverläufe nur für die Zellen, die Grafiken brauchen | ja (Ergebnis gleich, nur weniger gespeichert) | **ja, in 2a** |
 | P5 | **Kopplungstest nur dort, wo S wirken kann**: Wenn die Winter-Kopplungen nur bei Frost greifen, sind die 64 Zellen mit Kältestufe 0 bei S = an und S = aus identisch | 1.920 Läufe (≈ 30 min bei 8 s) | falsch, wenn S auch ohne Kältewelle wirkt (Nächte um 0 °C) → vorher an 3 Zellen prüfen, dass die Läufe bitgleich sind; sonst rechnen | – (V2) | **ja, mit Prüfung** |
+| P5 | **GESTRICHEN (Abschlussprüfung 20.12.2026):** S wirkt auch bei K = 0 (Nächte um 0 °C kühlen Wohnungen aus; Y1 +0,10 pp, Y2 +0,16 h, G2 Y1 +0,41 pp). Design A rechnet alle 384 Zellen, S ist ein echter Faktor. Siehe report/abschlusspruefung_v2.md, Punkt 2. | – | – | – | **nein** |
 | P6 | **Läufe aus Design C mehrfach nutzen**: Die 3.000 Läufe von Design C variieren die 6 unsicheren Parameter schon. History Matching und Sobol je Gruppe rechnen auf diesen Läufen bzw. auf ihrem Emulator statt eigener Läufe | ca. 3.000 Läufe für HM + 1–2 h direkte Sobol-Läufe | Emulatorfehler; Kalibriermuster müssen aus denselben Läufen berechenbar sein → Validierungs-Thread prüft Emulator per Kreuzvalidierung; direkter Sobol nur noch für die 3 wichtigsten Faktoren | – | **ja** |
 | P7 | **Vektorisieren / dünne Matrizen** für Netz und Hilfe (`scipy.sparse`, keine Python-Schleifen über Haushalte) | entscheidet, ob V2 bei 3–5 s oder 10–20 s je Lauf landet | gering, wenn von Anfang an so gebaut | V1-Pfad unberührt | **ja, Bauvorgabe für 2b** |
 | P8 | **Numba** für die heißesten Schleifen (nur wenn P1 Python-Schleifen zeigt) | 2–5× an der Stelle, gesamt meist 20–40 % | Numba hat einen eigenen Zufallsgenerator und andere Rechenreihenfolge → kann V1-Bitgleichheit brechen; neue Abhängigkeit | nur, wenn Numba **nicht** im V1-Pfad und **ohne** Zufall in der Numba-Funktion arbeitet | **erst nach P1–P4 und P7**, nur V2-Pfad |
@@ -266,7 +267,7 @@ Der kritische Pfad ist M0 → M1a → **C (M2)** → M3 → M4 → M5. Mit paral
 | Block | ohne Optimierung | mit P2–P6, P9 |
 |---|---|---|
 | Vorprüfung + Design A | 6.270 Läufe, 1 h 45 min | 5.760 Läufe, 1 h 35 min (Vorprüfung im Cache) |
-| Kopplungstest | 5.760 Läufe, 1 h 36 min | 3.840 Läufe, 1 h 4 min (P5) |
+| Kopplungstest | 5.760 Läufe, 1 h 36 min | 5.760 Läufe, 1 h 36 min (P5 gestrichen) |
 | Zusätze | 750 Läufe, 13 min | 750 Läufe, 13 min |
 | Design C + RDM | 6.000 Läufe, 1 h 40 min | 6.000 Läufe, 1 h 40 min (dient zugleich HM und Sobol, P6) |
 | History Matching | 3.000 Läufe, 50 min | 0 (P6) |

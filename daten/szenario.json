@@ -1152,7 +1152,7 @@
       },
       "tank_modul": {
         "typ": "Annahme",
-        "begruendung": "60 % der Auto-Haushalte haben genug Sprit für die Fahrt zu Verwandten (Spanne 40–80 %); die übrigen müssen erst tanken, bei geschlossener Tankstelle bleiben sie. Nachprüfung: 0,6 eher niedrig, 0,75–0,85 plausibel. Der Standard bleibt 0,6, damit er nicht nachträglich in Richtung Texas-Muster M3 verschoben wird. In Design B läuft die Spanne 0,4–0,9; einen Wert innerhalb legt die Präregistrierung fest, sobald eine Quelle zum Tankfüllstand da ist.",
+        "begruendung": "60 % der Auto-Haushalte haben genug Sprit für die Fahrt zu Verwandten (Spanne 40–80 %); die übrigen müssen erst tanken, bei geschlossener Tankstelle bleiben sie. Nachprüfung: 0,6 eher niedrig, 0,75–0,85 plausibel. Der Standard bleibt 0,6, damit er nicht nachträglich in Richtung Texas-Muster M3 verschoben wird. In Design S (Sensitivität) läuft die Spanne 0,4–0,9; einen Wert innerhalb legt die Präregistrierung fest, sobald eine Quelle zum Tankfüllstand da ist.",
         "quelle": "eigene Annahme (Tankfüllstand-Verteilung zu prüfen)",
         "spanne": [
           0.4,
@@ -1475,7 +1475,7 @@
     }
   },
   "netz_v2": {
-    "_hinweis": "Paket 2b, Schalter netz_v2. Alle Raten sind Annahmen; die Spannen sind für die Sensitivität (Design B).",
+    "_hinweis": "Paket 2b, Schalter netz_v2. Alle Raten sind Annahmen; die Spannen sind für die Sensitivität (Design S).",
     "netz_haus_rate": {
       "typ": "Annahme",
       "begruendung": "Im selben Haus erfährt man es fast sofort (Treppenhaus, Klopfen).",
@@ -1580,7 +1580,7 @@
       "begruendung": "Abreisen kann nur, wer Verwandte außerhalb hat (verwandte_ausserhalb, p = 0,7 je Haushalt).",
       "quelle": "bevoelkerung/netz_annahmen.json"
     },
-    "_entscheidung_hilfe": "Marvin 19.12.2026: Hilfe-Rate (seit Gegencheck hilfe_rate_tag) und hilfe_budget_h kommen in die Sensitivitätsanalyse (Design B) und in die Präregistrierung; der Bericht zeigt V2 mit und ohne Nachbarschaftshilfe. Messung über das Survey-Modul 'Soziale Unterstützung' (Methodik); Spanne später an Literatur bzw. Berlin-Hindcast kalibrieren (nur Kalibriermuster).",
+    "_entscheidung_hilfe": "Marvin 19.12.2026: Hilfe-Rate (seit Gegencheck hilfe_rate_tag) und hilfe_budget_h kommen in die Sensitivitätsanalyse (Design S) und in die Präregistrierung; der Bericht zeigt V2 mit und ohne Nachbarschaftshilfe. Messung über das Survey-Modul 'Soziale Unterstützung' (Methodik); Spanne später an Literatur bzw. Berlin-Hindcast kalibrieren (nur Kalibriermuster).",
     "hilfe_rate_tag": {
       "typ": "Annahme",
       "begruendung": "Seit Gegencheck 2b je BEDÜRFTIGEM Haushalt mit mindestens einem möglichen Helfer: Wahrscheinlichkeit, an einem Tag Hilfe von Haus, Nachbarn oder Familie zu bekommen (auf 14 Tagstunden verteilt, × Helfergewicht ≤ 1). Messbar als 'Anteil, der in 72 h Hilfe von Nachbarn bekam' (Survey-Modul Soziale Unterstützung). Ein Helfer je Hilfe; Essen und Wasser werden beim Helfer abgezogen (Wasser nur ohne Leitung).",
@@ -1613,10 +1613,10 @@
         0.1
       ]
     },
-    "_grenzen_2c": "Kettenprüfung V2: Informationskette zu schnell (99,9 % gewarnt, K3) und Akutrate über Normalbedarf (K8). Beide werden NICHT an Validierungsmustern eingestellt (Projektregel), sondern mit Spanne in Design B gerechnet und als Grenze berichtet: Empfangsraten der Netz-Warnung (netz_haus_rate 0,3–0,9, netz_telefon_rate 0,1–0,6) und akut_rate_pro_tag 0,3–1 %."
+    "_grenzen_2c": "Kettenprüfung V2: Informationskette zu schnell (99,9 % gewarnt, K3) und Akutrate über Normalbedarf (K8). Beide werden NICHT an Validierungsmustern eingestellt (Projektregel), sondern mit Spanne in Design S (Sensitivität) gerechnet und als Grenze berichtet: Empfangsraten der Netz-Warnung (netz_haus_rate 0,3–0,9, netz_telefon_rate 0,1–0,6) und akut_rate_pro_tag 0,3–1 %."
   },
   "kraefte_v2": {
-    "_hinweis": "Paket 2d. Alle Werte Annahmen mit Spanne für Design B. Berlin-2026-Zahlen sind Muster, keine Parameter.",
+    "_hinweis": "Paket 2d. Alle Werte Annahmen mit Spanne für Design S (Sensitivität). Berlin-2026-Zahlen sind Muster, keine Parameter.",
     "notfall_je_1000_jahr": {
       "typ": "Daten",
       "begruendung": "Bundesschnitt 88,3 Notfälle je 1.000 Ew. und Jahr; für Sankt Augustin rund 0,56 je Stunde.",
@@ -1821,7 +1821,7 @@
     },
     "fw_diesel_nachschub": {
       "typ": "Annahme",
-      "begruendung": "Abschlussprüfung 2d: Öffentliche Tankstellen sind im Ausfall praktisch nie offen. Feuerwehr/THW bringen Diesel aus eigener Reserve zu den Heim-Aggregaten; das bindet 0,5 Kräfte je versorgtem Heim aus dem Pool (nach Brand/CO und Aggregat-Betrieb). In Berlin fehlte eine geplante Treibstofflogistik, darum für Design B auch 'kein Nachschub' (Schalter aus).",
+      "begruendung": "Abschlussprüfung 2d: Öffentliche Tankstellen sind im Ausfall praktisch nie offen. Feuerwehr/THW bringen Diesel aus eigener Reserve zu den Heim-Aggregaten; das bindet 0,5 Kräfte je versorgtem Heim aus dem Pool (nach Brand/CO und Aggregat-Betrieb). In Berlin fehlte eine geplante Treibstofflogistik, darum für Design S (Sensitivität) auch 'kein Nachschub' (Schalter aus).",
       "quelle": "Expertenkommission Berlin 2026, S. 6 (Mangel an Diesel, keine Treibstofflogistik)",
       "spanne": {
         "kraefte_je_heim": [
@@ -1834,6 +1834,21 @@
         ]
       },
       "design_b": "Nachschub ja/nein als Faktor"
+    },
+    "rd_transporte": {
+      "typ": "Annahme mit Anker",
+      "begruendung": "Abschlussprüfung V2: Verlegungen und Krankentransporte als Grundlast im RTW-Pool, damit der RTW nicht nur an Notrufen hängt. Berlin 2026: 136 Transporte bis 8.1. 17:29 (rund 104 h) für rund 100.000 Ew. ≈ 1,3 je Stunde und 100.000 Ew.; für Sankt Augustin ≈ 0,73 je Stunde. Poisson je Stunde, nach den Notrufen disponiert (planbar), Bindung 1,5 h × fahrzeit_faktor_ausfall. Ob die 136 alle RTW binden oder auch KTW, ist offen (prüfen).",
+      "quelle": "Abgeordnetenhaus Berlin, Schriftliche Anfrage 19/25204 (2.3.2026)",
+      "spanne": {
+        "je_h_100k": [
+          0.5,
+          2.6
+        ],
+        "dauer_h": [
+          1.0,
+          2.5
+        ]
+      }
     }
   }
 }

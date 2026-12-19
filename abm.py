@@ -587,6 +587,9 @@ STANDARD_SZENARIO = {
     "rd_anfahrt_min": 8.0,           # Anfahrt zum Patienten (Hilfsfrist 8 min, RDBP)
     "rd_versorgung_min": 20.0,       # Versorgung vor Ort
     "fahrzeit_faktor_ausfall": 1.25, # Ampeln aus, Dunkelheit (Spanne 1,0–1,5)
+    "rd_transporte_je_h_100k": 1.3, # Verlegungen/Krankentransporte, die RTW binden (Berlin 2026: 136 in 104 h
+                                     # für ≈ 100.000 Ew.; Spanne 0,5–2,6), ohne Patient im Modell
+    "rd_transport_dauer_h": 1.5,     # Bindung je Transport (Laden, Fahrt, Übergabe, Rückfahrt; Spanne 1–2,5)
     "rtw_sprit_h": 24,               # so lange reicht der Tank ohne Tankstelle; danach rtw_ohne_sprit
     "rtw_ohne_sprit": 0.8,           # Anteil einsatzbereiter RTW ohne öffentliche Tankstelle (eigene Reserve)
     "fw_pool": False,                # Feuerwehr als gemeinsamer Personalpool mit Vorrangfolge
@@ -1380,9 +1383,10 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         notruf_seit = np.full(n, -1.0)                # Stunde, seit der der Notruf wartet
         skala = n / 56060.0                            # Fahrzeuge sind für ganz Sankt Augustin angegeben
         rtw_frei_ab = None
+        transport_seit = []                            # Warteschlange der Krankentransporte (Entstehungsstunde)
         kz_2d = {"rd_einsaetze": 0, "rd_wartestunden": 0.0, "rd_ueber_1h": 0, "rd1_einsaetze": 0,
                  "geraet_notfaelle": 0, "fw_brand": 0.0, "fw_lt_faktor_min": 1.0, "fw_heime_versorgt": 0,
-                 "fw_heim_stunden": 0}
+                 "fw_heim_stunden": 0, "rd_transporte": 0, "rd_transporte_offen": 0}
     # --- Paket 2c: Tank und Festnetz (eigener Zufallsstrom, nur wenn eingeschaltet) ---
     if sz["tank_modul"] or sz["festnetz_usv_anteil"] > 0:
         rng_c = np.random.default_rng([int(seed or 0), 2028])
@@ -1911,6 +1915,18 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
                 kz_2d["rd_wartestunden"] += warte
                 kz_2d["rd_ueber_1h"] += int(warte > 1.0)
                 kz_2d["rd1_einsaetze"] += int(rd1[i])
+            # Abschlussprüfung: Verlegungen und Krankentransporte als Grundlast (Poisson je Stunde),
+            # nach den Notrufen (planbar), älteste zuerst. Sie binden RTW, ohne Patienten im Modell.
+            transport_seit.extend([h] * int(rng_d.poisson(sz["rd_transporte_je_h_100k"] * n / 100000.0)))
+            while transport_seit:
+                k_rtw = int(np.argmin(rtw_frei_ab))
+                start = max(rtw_frei_ab[k_rtw], float(h))
+                if start >= h + 1:
+                    break
+                transport_seit.pop(0)
+                rtw_frei_ab[k_rtw] = start + sz["rd_transport_dauer_h"] * sz["fahrzeit_faktor_ausfall"]
+                kz_2d["rd_transporte"] += 1
+            kz_2d["rd_transporte_offen"] = len(transport_seit)
             passt = np.array(passt, int)
             if len(passt):
                 akut[passt] = False; akut_schwer[passt] = False; notruf[passt] = False
