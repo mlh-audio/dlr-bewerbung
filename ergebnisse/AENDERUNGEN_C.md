@@ -1313,6 +1313,6 @@ V1 und V2 mit derselben neuen Messung (V1 neu gerechnet, nicht gepaart):
 - Winter-Kopplungen: Y1 K1+S Stadt −0,4, G1 −1,1 pp; Akutfälle Y5b Stadt −105, G1 −219 je 1.000. Die Kopplung wirkt jetzt sichtbar über die Gesundheit.
 - Leitungsfrost alt gegen neu: kaum Unterschied in Y1 (−0,1 pp).
 - F1 (1 Kraft je Leuchtturm, K ≈ 8,6): ohne Vorrang und ohne Feuerwehr-Kopplung je praktisch 0. Schwere Fälle kommen selten bis zum Leuchtturm; der Notruf läuft fast immer über Mobilfunk, Nachsehen oder Heim. Faktor F wirkt also auch mit Vorrang kaum auf die Maße. Das ist ein Befund über die Notruf-Wege, nicht über die Kopplung.
-- Achtung Abreise: Mit dem Tank-Modul reisen 9 % ab (Texas-Muster M3: 10–25 %). Das ist ein Validierungsmuster, also nicht nachstellen; im Bericht als Abweichung nennen. `tank_genug_anteil` gehört in Design B.
+- Achtung Abreise: Mit dem Tank-Modul reisen 9 % ab (Texas 2021, Muster M3: 18 %). Das ist ein Validierungsmuster, also nicht nachstellen; im Bericht als Abweichung nennen. `tank_genug_anteil` gehört in Design B.
 
 Zeit: 3,7 s je Lauf auf 1 Kern, 0,89 s mit 8 Prozessen.
