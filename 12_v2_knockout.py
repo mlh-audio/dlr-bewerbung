@@ -168,7 +168,7 @@ def main():
         ax.set_yticklabels(namen)
         ax.set_title(f"Zelle {zelle}")
         ax.set_xlabel("Y1 Knockout − V2 (Prozentpunkte, 95-%-KI)")
-    achsen[0].legend(loc="lower right")
+    achsen[0].legend(loc="center right")
     fig.suptitle("Was jeder neue Baustein beiträgt (Y1: Anteil ≥ 12 h mit ≥ 2 Mängeln)\n"
                  "Simulierte Daten, 20 Läufe je Variante, gepaart")
     fig.tight_layout()
