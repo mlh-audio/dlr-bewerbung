@@ -1148,11 +1148,11 @@
       },
       "tank_modul": {
         "typ": "Annahme",
-        "begruendung": "60 % der Auto-Haushalte haben genug Sprit für die Fahrt zu Verwandten (Spanne 40–80 %); die übrigen müssen erst tanken, bei geschlossener Tankstelle bleiben sie.",
+        "begruendung": "60 % der Auto-Haushalte haben genug Sprit für die Fahrt zu Verwandten (Spanne 40–80 %); die übrigen müssen erst tanken, bei geschlossener Tankstelle bleiben sie. Nachprüfung: 0,6 eher niedrig, 0,75–0,85 plausibel. Der Standard bleibt 0,6, damit er nicht nachträglich in Richtung Texas-Muster M3 verschoben wird. In Design B läuft die Spanne 0,4–0,9; einen Wert innerhalb legt die Präregistrierung fest, sobald eine Quelle zum Tankfüllstand da ist.",
         "quelle": "eigene Annahme (Tankfüllstand-Verteilung zu prüfen)",
         "spanne": [
           0.4,
-          0.8
+          0.9
         ]
       }
     }

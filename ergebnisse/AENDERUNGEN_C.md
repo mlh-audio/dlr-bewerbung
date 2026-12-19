@@ -1316,3 +1316,12 @@ V1 und V2 mit derselben neuen Messung (V1 neu gerechnet, nicht gepaart):
 - Achtung Abreise: Mit dem Tank-Modul reisen 9 % ab (Texas 2021, Muster M3: 18 %). Das ist ein Validierungsmuster, also nicht nachstellen; im Bericht als Abweichung nennen. `tank_genug_anteil` gehört in Design B.
 
 Zeit: 3,7 s je Lauf auf 1 Kern, 0,89 s mit 8 Prozessen.
+
+### 2c, Nachprüfung (20.12.2026)
+- **T1 behoben:** Wer abreisen will, zu wenig Sprit hat und die Tankstelle zu findet, stand bisher in der Schlange mit Ziel `gebiet_verlassen` (R0 bis zu 500 gleichzeitig, 12.354 Personenstunden). Jetzt bleibt er zu Hause (`neu_in_schlange &= ~(ziel == i_abreise)`, nur mit `tank_modul`). V1-Test GRÜN (69 s). Kontrolle mit 6 Seeds: R0 Y1 1,7 %, Y2 20,5 h, Abreise 9 %; K1+S Y1 8,7 %, Y2 26,4 h.
+- Für Bericht und Präregistrierung (keine Codeänderung):
+  - Leitungsfrost 56 % ohne Leitung ist eine Obergrenze.
+  - `tank_genug_anteil`: 0,6 eher niedrig. Der Standard bleibt, Spanne 0,4–0,9 in Design B, nicht an M3 einstellen.
+  - Pflegedienst reagiert auf keinen Faktor; als Grenze berichten.
+  - F bleibt als Nullfaktor in Design A und wird so präregistriert.
+  - Die Interaktion A × K × S wird je Maß präregistriert.

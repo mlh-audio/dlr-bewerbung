@@ -1906,6 +1906,10 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
             will_weg[erst_tanken] = True
             abreise_jetzt = will_abreisen & ~erst_tanken
             neu_in_schlange = neu & ~abreise_jetzt
+            if sz["tank_modul"]:
+                # 2c, Nachprüfung T1: Wer abreisen will, zu wenig Sprit hat und die Tankstelle zu
+                # findet, bleibt zu Hause (keine Schlange „gebiet_verlassen“); er kann es später erneut wollen.
+                neu_in_schlange &= ~(ziel == i_abreise)
             verlauf[f"nachfrage_{ABREISE}"].append(int(will_abreisen.sum()))
         else:
             verlauf[f"nachfrage_{ABREISE}"].append(0)
