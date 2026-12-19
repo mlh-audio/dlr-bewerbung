@@ -1071,3 +1071,76 @@ Alle Daten bleiben simuliert. Alle Änderungen hat Marvin über die Koordination
 - **R0-Text:** Er beschreibt jetzt den Mobilfunk richtig. Nach dem Akkupuffer fällt der Großteil sofort weg (Berlin-Kurve) und kommt dann gestuft zurück.
 - **Interpretation (Hinweis der Karte):** In D1_C3 und D2_C3 ist die Spitzenlast am Leuchtturm *höher* als in C3 (K max ≈ 3,8 bzw. 3,6 statt 2,2). Mit Batterieradio bzw. Netz erfahren mehr Menschen von den Leuchttürmen und gehen hin. Vorsorge und robuster Mobilfunk verhindern das Kippen bei nur einer Kraft also nicht, sie verstärken es eher. Bessere Information erhöht die Nachfrage nach dem Angebot, über das informiert wird. Wer Information verbessert, muss die Anlaufstellen mitplanen.
 - **„Überlastete Orte“:** Das Maß bleibt gesättigt, weil Läden ohne Notstrom fast keine Kapazität haben. Es dient nur noch als Kontext. Besser geeignet ist `wartestunden_ueberlastet_je_ew`.
+
+---
+
+# Paket V2, Unterpaket 2a (18./19.12.2026): Grundlage für Version 2
+
+Alle Daten sind simuliert. Das Modell rechnet in diesem Unterpaket weiter wie Version 1. Neu sind nur Schalter, Ausgaben und Werkzeuge.
+
+## 1 Was gebaut wurde
+
+- **V1-Gleichheitstest** (`tests/test_v1_gleichheit.py`, ca. 80 s; mit `--schnell` 4 s):
+  - Er holt abm.py und szenario.json aus dem Tag v1.0 nach `tests/_v1/` (gitignored).
+  - Beide Fassungen rechnen R0, B1 und D1 auf derselben Bevölkerung, auf dem Gitter und auf der Bevölkerung, mit 1 und mit 8 Prozessen. Verglichen wird mit `DataFrame.equals`.
+  - Warum live: Wird die Bevölkerung neu gebaut, ändern sich auch die V1-Zahlen. Ein Unterschied im Live-Vergleich kann aber nur aus dem Modellcode kommen.
+  - **Ergebnis: grün** (nach jeder Änderung an abm.py gerechnet).
+- **Schalter-Gerüst:**
+  - `STANDARD` bekommt V2-Schalter mit dem V1-Wert als Standard, beschrieben in `V2_SCHALTER`. Bisher gibt es `mast_redundanz`.
+  - Die Schalter der Bevölkerung stehen in `BEVOELKERUNG["lader"]` (merkmale, koordinaten, mast_quelle) und werden über `bevoelkerung_aktivieren(mast_quelle="emf_1km", …)` gesetzt. Jede Einstellung hat ihren eigenen Cache-Eintrag.
+  - Regel: Ein ausgeschalteter Mechanismus zieht keine Zufallszahlen.
+- **Masten aus raum:**
+  - Die Zahl der Masten kommt aus `raum["mast_xy"]`.
+  - `mast_redundanz` (Gewicht = Standorte je Mast): Ein Mast läuft mit p = 1 − (1 − p_netz)^k. Es bleibt bei einem Zug je Mast.
+- **Ausgabe je Gruppe:** `simuliere(..., gruppen_ausgabe=True)` gibt `(df, gruppen_df)` zurück.
+  - Zeilen: Stadt, G1–G4 und Mitte, jeweils für alle und nur für die nicht nach BBK Vorsorgenden.
+  - Maße: Y1–Y5 sowie p50/p90/p99, CVaR10 und Atkinson (ε = 1, auf Y2 + 1).
+  - Es werden nur Daten mitgeschrieben, keine Zufallszahlen gezogen; der Lauf bleibt bitgleich.
+  - Die Gruppen kommen aus den Spalten g1–g4 (merkmale v2), sonst aus `bevoelkerung.lade_gruppen()`, sonst aus einem Ersatz.
+- **Rechenplan `plan_rechnen`:**
+  - P3: ein dauerhafter Fork-Pool für alle Aufgaben.
+  - P4: Je Lauf kommen nur Kennzahlen und Gruppenzeilen zurück, die Stundentabelle nur auf Wunsch.
+  - P2: Ergebnis-Cache `ergebnisse/cache/` mit einem SHA-256 über die Quelltexte (abm.py, bevoelkerung.py, masten.py), param, personen, das vollständige Szenario, Seed, die Bevölkerungs-Schalter und die Bytes der Agentendatei. `ABM_OHNE_CACHE=1` erzwingt Neurechnen.
+  - Getestet: gleiche Ergebnisse wie `monte_carlo`; der zweite Aufruf kommt komplett aus dem Cache.
+- **`11_v1_je_gruppe.py`:** V1-Kernzahlen je Gruppe, Mast-Vergleich und Zeitmessung. Es rechnet 570 Läufe in 234 s.
+
+## 2 Zeitmessung (P1)
+
+- Ein Lauf mit 56.060 Agenten auf einem Kern: **2,5 s**. Mit 8 Prozessen effektiv **0,43 s je Lauf**.
+- Speicher: Hauptprozess ca. 580 MB.
+- Laut cProfile liegen rund 60 % der Zeit in den vektorisierten numpy-Zeilen von `simuliere`. Python-Schleifen spielen kaum eine Rolle: Die größten Einzelposten sind `neu_empfangen` (0,3 s) und `nb_anteil` (0,15 s). Numba (P8) lohnt sich darum derzeit nicht.
+- Das Laden eines Replikats dauert mit dem Nachbarn-Cache der Bevölkerung 0,25 s statt 1,2 s.
+- Für V2 bleibt die Bauvorgabe P7 (dünne Matrizen für Netz und Hilfe) entscheidend.
+
+## 3 V1-Kernzahlen je Gruppe (30 Läufe je Szenario, Replikat 1)
+
+**Y1 schwere Mehrfach-Deprivation** (≥ 12 h am Stück mit ≥ 2 Mängeln gleichzeitig):
+
+| Szenario | Stadt | G1 allein ab 75 | G2 Pflegebedarf | G3 ohne Auto | G4 Kind < 6 | Mitte |
+|---|---|---|---|---|---|---|
+| R0 | 12,9 % | **22,6 %** | 17,3 % | 18,0 % | 8,8 % | 12,2 % |
+| B1 Kälte | 21,4 % | **37,9 %** | 28,5 % | 29,7 % | 14,4 % | 20,3 % |
+| C3 Worst Case | 22,0 % | **38,9 %** | 29,4 % | 31,8 % | 14,8 % | 20,6 % |
+| D1 Vorsorge | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % |
+| X1 keine Warnung | 59,5 % | 71,1 % | 65,6 % | 66,1 % | 53,7 % | 58,8 % |
+
+- G1 − Mitte (gepaart): R0 +10,4 Prozentpunkte, B1 +17,6, C3 +18,3.
+  - G1 ist schon heute etwa doppelt so oft schwer depriviert wie die Mitte, unter Kälte auch.
+  - Treiber ist die Versorgung: Y3 liegt in G1 bei 24,7 h gegen 16,1 h in der Mitte (+8,6 h).
+  - Der Schutzverlust (Y4) unterscheidet sich kaum (+0,4 h), weil V1 Kälte und Gesundheit für alle gleich modelliert. Das ändert sich erst mit V2.
+- G4 (Kinder) liegt unter der Mitte, weil Familien meist ein Auto und größere Vorräte haben.
+- **Wichtige Grenze:** Die Mängel sind fast perfekt mit „ohne Information“ verknüpft. In X1 gilt die ganze Stadt 72 h lang als nicht informiert, darum springt Y1 dort auf 60 %. Die Definition des Mangels „ohne Information“ (bisher: noch keine Warnung empfangen) muss die Präregistrierung festlegen. Vorschlag: „weiß nicht, wo Hilfe ist“ (kennt keine Anlaufstelle und ist nicht gewarnt), sonst misst Y1 in X1 vor allem die Definition.
+- Datenstand: Die Bevölkerung hat die V2-Datei mit Gruppen erst für Replikat 1, darum laufen alle Läufe auf Replikat 1. Mit allen V2-Replikaten wird neu gerechnet; der Cache hält die Kosten klein.
+
+## 4 Mast-Vergleich: 38 schematische gegen 22 Masten aus der EMF-Zählung
+
+Gepaarte Differenz, 30 Läufe, Stadt:
+- **emf_1km ohne Redundanz:** praktisch kein Unterschied. Y1 +0,0 bis +0,1 Prozentpunkte, Y3 +0,02 h (KI schließt 0 ein), Y4 ±0,01 h.
+- **emf_1km mit Redundanz** (dichte Zellen robuster): Y1 −0,3 bis −0,5 Prozentpunkte (KI ohne 0), Y4 −0,02 h, Y3 unverändert.
+- Folgerung: Die echten Standorte ändern die Ergebnisse kaum, weil die Berlin-Kurve den Mobilfunk für alle Masten gleich stark bremst und die Warnung vor allem über Radio und Nachbarn kommt. Hauptlauf V2 mit `emf_1km` und Redundanz, wie geplant; die schematischen Masten laufen als Sensitivität.
+
+## 5 Folgen für andere Threads
+
+- **Validierung und Präregistrierung:** die Definition von „ohne Information“ (Abschnitt 3); die Gruppengrößen in Replikat 1 sind G1 2.825, G2 4.513, G3 9.551, G4 8.622, Mitte 35.514.
+- **Bevölkerung:** V2-Dateien für alle Replikate bauen (dann rechnet `11_v1_je_gruppe.py` mit Replikat-Streuung).
+- **E:** In `.gitignore` gehören `tests/_v1/` und `ergebnisse/cache/` (von mir angehängt, bitte übernehmen). Der Gleichheitstest gehört in `alles_ausfuehren.sh` (`--schnell` für den Rauchtest).

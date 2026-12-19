@@ -1,0 +1,11 @@
+{
+  "s_je_lauf_1_prozess": 2.54,
+  "s_je_lauf_8_prozesse_effektiv": 0.43,
+  "max_speicher_hauptprozess_mb": 577.0,
+  "laeufe_gesamt": 570,
+  "laufzeit_skript_s": 234,
+  "cache": {
+    "treffer": 2,
+    "gerechnet": 584
+  }
+}
