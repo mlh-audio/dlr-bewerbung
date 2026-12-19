@@ -1309,5 +1309,72 @@
         }
       }
     }
+  },
+  "kritis_v2": {
+    "_hinweis": "Paket 2b, Schalter kritis_gesundheit (KRITIS G1, G2, G5). Orte und Fahrzeiten aus st_augustin/daten/kritis.json (Thread F). G3 (ambulant Gepflegte) läuft über die Pflegedienst-Kanten des Netzes, G6 Abwasser ist offen (Merkmal der Bevölkerung fehlt).",
+    "rd_referenz_dauer": {
+      "typ": "Annahme",
+      "begruendung": "Version 1 hat implizit 1 RTW-Stunde je Einsatz angenommen; rettungsdienst_pro_stunde wird damit zu RTW-Stunden je Stunde. Mit Fahrzeit zur Klinik kostet ein Einsatz (2 × Fahrzeit + Übergabe)/60 Stunden.",
+      "quelle": "eigene Annahme",
+      "spanne": [
+        0.75,
+        1.5
+      ]
+    },
+    "rd_uebergabe_min": {
+      "typ": "Annahme",
+      "begruendung": "Versorgung vor Ort, Transport-Vorbereitung und Übergabe in der Notaufnahme.",
+      "quelle": "eigene Annahme",
+      "spanne": [
+        20,
+        45
+      ]
+    },
+    "kinderklinik_nur_kinder": {
+      "typ": "Daten",
+      "begruendung": "Die Asklepios Kinderklinik versorgt nur Kinder und Jugendliche; Erwachsene fahren zur nächsten Notaufnahme (Siegburg, Sankt Josef Bonn-Beuel, Uniklinik Bonn).",
+      "quelle": "st_augustin/daten/kritis.json; schließt Ketten-Prüfung K26"
+    },
+    "heim_vorrat_tage": {
+      "typ": "Annahme",
+      "begruendung": "Pflegeheime halten Lebensmittel, Getränke und Medikamente für mehrere Tage vor; Bewohner gehen nicht selbst einkaufen.",
+      "quelle": "eigene Annahme (Vorratshaltung in Heimen zu prüfen)",
+      "spanne": [
+        3,
+        14
+      ]
+    },
+    "heim_tau_faktor": {
+      "typ": "Annahme",
+      "begruendung": "Große, massive Gebäude kühlen langsamer aus als Wohnungen; ohne Notstrom fällt die Heizung trotzdem aus (notstrom_pflegeheim = nein).",
+      "quelle": "eigene Annahme; kritis.json annahmen.notstrom_pflegeheim",
+      "spanne": [
+        1.0,
+        2.0
+      ]
+    },
+    "dialyse_anteil": {
+      "typ": "Literatur (Größenordnung)",
+      "begruendung": "Rund 95.000 Dialysepatienten in Deutschland auf 83 Mio. Einwohner, also etwa 0,11 %.",
+      "quelle": "Größenordnung zu prüfen (QuaSi-Niere/G-BA-Jahresbericht Dialyse)",
+      "spanne": [
+        0.0008,
+        0.0014
+      ]
+    },
+    "dialyse_intervall": {
+      "typ": "Literatur",
+      "begruendung": "Hämodialyse üblich 3× je Woche, also im Mittel alle 56 h.",
+      "quelle": "Standard der Hämodialyse (zu prüfen)"
+    },
+    "dialyse_toleranz": {
+      "typ": "Literatur (Richtung) + Annahme",
+      "begruendung": "Verpasste Sitzungen führen zu Krankenhausaufnahmen (≥ 3 verpasste Sitzungen nach Katrina/Sandy); im Modell wird eine um 24 h verspätete Sitzung zum schweren Akutfall.",
+      "quelle": "Davis & Kopp 2015, doi:10.2215/CJN.07340715",
+      "spanne": [
+        12,
+        48
+      ]
+    }
   }
 }

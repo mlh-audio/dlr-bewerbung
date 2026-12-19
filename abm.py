@@ -526,6 +526,18 @@ STANDARD_SZENARIO = {
     "feuerwehr_bindung": 0.5,        # Kräfte je Leuchtturm im Einsatz gebunden (Grundlast)
     "feuerwehr_kaelte_bindung": 1.0, # zusätzlich in der Kältewelle (nur mit winter_kopplungen)
     "feuerwehr_mindest_kraefte": 0.5,  # so viel bleibt mindestens am Leuchtturm (Ehrenamt, Verwaltung)
+    # Paket 2b – KRITIS Gesundheit (G1 Kliniken, G2 Pflegeheime, G5 Dialyse; Daten:
+    # st_augustin/daten/kritis.json von F). Alle Werte ANNAHMEN mit Spanne (szenario.json → kritis_v2).
+    "kritis_gesundheit": False,
+    "rd_referenz_dauer": 1.0,        # V1: ein Einsatz bindet einen RTW 1 h; rettungsdienst_pro_stunde
+                                     # wird zu RTW-Stunden je Stunde (0,5 je 2.500 Ew.)
+    "rd_uebergabe_min": 30.0,        # Versorgung vor Ort + Übergabe in der Klinik (Minuten)
+    "kinderklinik_nur_kinder": True, # Asklepios: nur unter 18; Erwachsene zur nächsten Notaufnahme
+    "heim_vorrat_tage": 7.0,         # Pflegeheime halten Lebensmittel, Wasser, Medikamente vor
+    "heim_tau_faktor": 1.5,          # großer Baukörper kühlt langsamer aus (τ × 1,5)
+    "dialyse_anteil": 0.0011,        # Dialysepatienten je Einwohner (ca. 95.000 in D. / 83 Mio.)
+    "dialyse_intervall": 56.0,       # Stunden zwischen zwei Sitzungen (3× je Woche)
+    "dialyse_toleranz": 24.0,        # so lange nach dem Termin, bis aus der verpassten Sitzung ein Akutfall wird
 }
 
 # Beschreibung aller V2-Schalter: Name → (V1-Standard, Bedeutung). Für Doku und Lauf-Manifest.
@@ -539,6 +551,11 @@ V2_SCHALTER = {
                                  "(4) bei Pflegebedarf deutlich mehr, (5) frieren Leitungen in ausgekühlten "
                                  "Wohnungen ein (kein Leitungswasser mehr) und (6) bindet die Feuerwehr mehr "
                                  "Kräfte (nur mit feuerwehr_geteilt). Aus = V1."),
+    "kritis_gesundheit": (False, "KRITIS G1/G2/G5: Rettungsdienst fährt Kinder in die Kinderklinik, Erwachsene in die "
+                                 "nächste Notaufnahme außerhalb (Fahrzeit bindet RTW-Stunden); Pflegeheim-Bewohner "
+                                 "(pflegeart 4) werden vom Heim versorgt, gehen nicht los, ihr Notruf geht über das "
+                                 "Personal, das Heim kühlt ohne Notstrom aus; Dialysepatienten brauchen alle 56 h eine "
+                                 "Sitzung in Siegburg (mit Auto erreichbar, sonst nach 24 h Akutfall). Aus = V1."),
     "feuerwehr_geteilt": (False, "KRITIS G4: Leuchtturm-Kapazität und Wärmestube schrumpfen um die Kräfte, die "
                                  "im Einsatz gebunden sind (Grundlast, mit S zusätzlich in der Kälte). Aus = V1."),
 }
@@ -1169,6 +1186,27 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         warn_wirkung[wer] = np.maximum(warn_wirkung[wer], w)
         return erst
 
+    # --- Paket 2b: KRITIS Gesundheit. Eigener Zufallsstrom (rng_v2), damit der V1-Strom unberührt bleibt
+    kritis = sz["kritis_gesundheit"]
+    rd_dauer = None
+    if kritis:
+        rng_v2 = np.random.default_rng([int(seed or 0), 2026])
+        im_heim = (personen["pflegeart"].to_numpy() == 4) if "pflegeart" in personen else np.zeros(n, bool)
+        # G2 Pflegeheim: Das Heim versorgt (Vorrat, Wasser, Medikamente), das Haus kühlt langsamer aus
+        heim_h = sz["heim_vorrat_tage"] * 24
+        vorrat = np.where(im_heim, np.maximum(vorrat, heim_h), vorrat)
+        wasser = np.where(im_heim, np.maximum(wasser, heim_h), wasser)
+        med_stunden = np.where(im_heim, np.maximum(med_stunden, heim_h), med_stunden)
+        tau = np.where(im_heim, tau * sz["heim_tau_faktor"], tau)
+        # G1: RTW-Stunden je Einsatz = (2 × Fahrzeit + Übergabe) / 60
+        if agenten is not None and "km_id" in agenten:
+            rd_dauer = (2 * klinik_fahrzeit(agenten, sz) + sz["rd_uebergabe_min"]) / 60.0
+        else:
+            rd_dauer = np.full(n, sz["rd_referenz_dauer"])
+        # G5 Dialyse: wer, und wann ist die nächste Sitzung fällig (gleichverteilt im Intervall)
+        dialyse = rng_v2.random(n) < sz["dialyse_anteil"]
+        dialyse_faellig = rng_v2.uniform(0, sz["dialyse_intervall"], n)
+        dialyse_verpasst = 0
     # --- Paket 2b: Winter-Kopplungen (Zustände; ziehen keine Zufallszahlen) ---
     winter = sz["winter_kopplungen"]
     if winter:
@@ -1414,10 +1452,36 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         # B4: Schwerer Fall mit Netz -> 112 von zu Hause (geht laut Annahme über jedes Netz,
         # das am Wohnort läuft; Akku nötig). Ohne Netz muss jemand zum Leuchtturm.
         notruf |= akut_schwer & hat_netz & da
+        if kritis:
+            notruf |= akut_schwer & im_heim & da           # G2: Das Heimpersonal setzt den Notruf ab
+            # G5: fällige Dialyse. Mit Auto (Angehörige/Taxi) erreichbar, Zentrum hat Notstrom;
+            # ohne Auto nach dialyse_toleranz Stunden ein schwerer Akutfall (Krankentransport nötig)
+            faellig = dialyse & da & (h >= dialyse_faellig)
+            erreicht = faellig & (pop["auto"] == 1) & ~akut
+            dialyse_faellig = np.where(erreicht, h + sz["dialyse_intervall"], dialyse_faellig)
+            kritisch = faellig & ~erreicht & (h >= dialyse_faellig + sz["dialyse_toleranz"]) & ~akut
+            if kritisch.any():
+                akut |= kritisch; akut_schwer |= kritisch
+                notruf |= kritisch & (hat_netz | im_heim)
+                dialyse_faellig = np.where(kritisch, h + sz["dialyse_intervall"], dialyse_faellig)
+                dialyse_verpasst += int(kritisch.sum())
         # Rettungsdienst: Kapazität sammelt sich je Stunde an; die ältesten Notrufe zuerst
-        rd_guthaben = min(rd_guthaben + sz["rettungsdienst_pro_stunde"], 5.0 * f_ew)   # Puffer höchstens 5 (je 2.500 Ew.)
         wartend_rd = np.flatnonzero(notruf & akut_schwer)
-        if len(wartend_rd) and rd_guthaben >= 1:
+        if kritis:
+            # G1: Guthaben in RTW-Stunden; jeder Einsatz kostet seine Fahrzeit (Klinik außerhalb)
+            ref = sz["rd_referenz_dauer"]
+            rd_guthaben = min(rd_guthaben + sz["rettungsdienst_pro_stunde"] * ref, 5.0 * f_ew * ref)
+            reihe = rng_v2.permutation(wartend_rd)
+            passt = reihe[np.cumsum(rd_dauer[reihe]) <= rd_guthaben]
+            if len(passt):
+                akut[passt] = False; akut_schwer[passt] = False; notruf[passt] = False
+                rd_guthaben -= float(rd_dauer[passt].sum())
+            rd_einsaetze = len(passt)
+        else:
+            rd_guthaben = min(rd_guthaben + sz["rettungsdienst_pro_stunde"], 5.0 * f_ew)   # Puffer höchstens 5 (je 2.500 Ew.)
+        if kritis:
+            pass                                        # schon oben (G1) erledigt
+        elif len(wartend_rd) and rd_guthaben >= 1:
             k = min(int(rd_guthaben), len(wartend_rd))
             abgeholt = rng.choice(wartend_rd, k, replace=False)
             akut[abgeholt] = False; akut_schwer[abgeholt] = False; notruf[abgeholt] = False
@@ -1471,6 +1535,8 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         p = np.where(akut_los, p_akut, p)
         # In der Wärmestube (B5) geht man nirgends sonst hin
         p = np.where(h < waerme_bis, 0.0, p)
+        if kritis:
+            p = np.where(im_heim, 0.0, p)                  # G2: Heimbewohner gehen nicht selbst los
 
         # 6) Würfeln – nur wer da ist und nicht schon in einer Schlange steht
         neu = da & ~wartet & (rng.random(n) < p)
@@ -1885,6 +1951,50 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
 # auf die Stelle, die die Stadt plant und steuert: die Anlaufstelle (KAT-Leuchtturm).
 KIPP_SERVICES = ["anlaufstelle"]
 KIPP_MIN_STUNDEN = 3
+
+
+# ---------------------------------------------------------------------------------------------
+# Paket V2 (2b): KRITIS-Daten der Karte (st_augustin/daten/kritis.json, Thread F)
+# ---------------------------------------------------------------------------------------------
+_KRITIS = {}
+
+
+def kritis_laden():
+    """Orte aus kritis.json (zwischengespeichert)."""
+    if "d" not in _KRITIS:
+        _KRITIS["d"] = json.loads((ORDNER / "st_augustin" / "daten" / "kritis.json").read_text(encoding="utf-8"))
+    return _KRITIS["d"]
+
+
+def _km_mitte(km_id):
+    """Mittelpunkt (x, y in EPSG:3035) einer 1-km-Zelle aus ihrer ID 'CRS3035RES1000mN<y>E<x>'."""
+    n_teil, e_teil = km_id.split("mN")[1].split("E")
+    return float(e_teil) + 500.0, float(n_teil) + 500.0
+
+
+def klinik_fahrzeit(agenten, sz):
+    """Fahrzeit (Minuten) je Agent zur zuständigen Klinik (KRITIS G1).
+    Erwachsene: nächste Notaufnahme außerhalb (fahrzeit_min_je_km_id der Karte, Minimum über die
+    Randknoten). Kinder unter 18: Asklepios Kinderklinik in der Stadt; Fahrzeit mit denselben
+    Annahmen wie die Karte (Luftlinie × Umwegfaktor, Geschwindigkeit, Zuschlag)."""
+    d = kritis_laden()
+    orte, ann = d["orte"], d["annahmen"]
+    rand = [o for o in orte if o["typ"] == "klinik" and o.get("notaufnahme")]
+    km = agenten["km_id"].to_numpy()
+    zellen = pd.unique(km)
+    erw = {z: min(o["fahrzeit_min_je_km_id"].get(z, o["fahrzeit_min"]) for o in rand) for z in zellen}
+    fz = np.array([erw[z] for z in km], float)
+    kk = [o for o in orte if o["typ"] == "kinderklinik"]
+    if kk and sz["kinderklinik_nur_kinder"]:
+        kx, ky = kk[0]["x"], kk[0]["y"]
+        kind = {}
+        for z in zellen:
+            x, y = _km_mitte(z)
+            km_weg = np.hypot(x - kx, y - ky) / 1000 * ann["umwegfaktor"]["wert"]
+            kind[z] = km_weg / ann["geschwindigkeit_kmh"]["wert"] * 60 + ann["zuschlag_min"]["wert"]
+        ist_kind = agenten["alter"].to_numpy() < 18
+        fz = np.where(ist_kind, np.array([kind[z] for z in km]), fz)
+    return fz
 
 
 # ---------------------------------------------------------------------------------------------
