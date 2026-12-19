@@ -2076,6 +2076,9 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         verlauf["je_anlaufstelle"].append(je_anlauf.mean())   # Anteil Nutzer bisher (Personen)
         verlauf["notruf_wartet"].append(int((notruf & akut_schwer & da).sum()))
         verlauf["rettungsdienst_einsaetze"].append(rd_einsaetze)
+        if kritis:
+            # Paket 2b (Review-Bedingung 3): verpasste Dialysen kumuliert; Spalte nur mit Schalter (V1 unverändert)
+            verlauf.setdefault("dialyse_verpasst", []).append(dialyse_verpasst)
         belegt = int(((h + 1 < waerme_bis) & da).sum())
         verlauf["waermestube_belegt"].append(belegt)
         verlauf["waermestube_abgewiesen"].append(waerme_abgewiesen)
@@ -2483,7 +2486,9 @@ def kennzahlen_eines_laufs(x):
             "abgereist_72h": float(x.anteil_abgereist.iloc[-1]),
             "gewarnt_24h": float(x.loc[x.stunde == 24, "anteil_gewarnt"].mean()),
             "kmax_anlaufstelle": float(x.kritikalitaet_anlaufstelle.max()),
-            "kipp_stunde": np.nan if kh is None else kh}
+            "kipp_stunde": np.nan if kh is None else kh,
+            # nur mit kritis_gesundheit vorhanden (sonst fehlt die Spalte, V1-Format bleibt)
+            **({"dialyse_verpasst": float(x.dialyse_verpasst.iloc[-1])} if "dialyse_verpasst" in x else {})}
 
 
 def lauf_kennzahlen(mc, **merkmale):

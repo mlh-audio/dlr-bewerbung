@@ -1262,3 +1262,15 @@ V1-Gleichheitstest GRÜN (72 s). Knockout 540 Läufe neu (alle 20 Replikate, gep
 - Winter-Kopplungen auch mit 6 °C schwach (Y1 Stadt −0,3, G1 −1,2 pp; Y4 −0,03 h). Nicht als „Compound bleibt sub-additiv auch mit Kopplungen“ berichten; obere Spanne in Design B.
 - Feuerwehr weiterhin exakt 0, weil der Leuchtturm nie der Engpass ist (kmax ≈ 0,75 mit, 0,63 ohne Kopplung). Erst Faktor F Stufe 1 prüft die Kopplung.
 - Offen (P2/P3): Nullmodell des Netzes (gradtreu umverdrahtet), Shapley-Zerlegung, n_alter „abgestuft“ als Sensitivität.
+
+### 2b, Review-Nachprüfung (19.12.2026): alle P1 behoben, Design A logisch freigegeben mit Bedingungen
+1. `hilfe_rate_tag`, `nachsehen_rate_tag`, `n_isoliert` und die Winter-Stärken kommen in Design B und die Präregistrierung.
+2. Faktoren F und S in Design A nicht als „wirkt nicht“ deuten (F: Leuchtturm kein Engpass; S: Kopplungen schwach).
+3. Für Winter/KRITIS Y5 (Akutfälle) und die neue Kennzahl `dialyse_verpasst` (je Lauf, nur mit `kritis_gesundheit`; V2-Basis R0: 6–12 je Lauf) statt Y4.
+4. Die Zahlen vor der Korrektur nicht weiterverwenden.
+Design A startet erst nach Marvins Ok bzw. der Präregistrierung.
+
+P3-Hinweise für den Bericht:
+- Warum „OBERGRUPPE ohne Netz“ (+0,5 pp Stadt) kleiner ist als „ohne Hilfe“ (+1,5): Ohne Netz gilt wieder die V1-Logik, und darin gibt es Ausgleich. Jeder kann abreisen, nicht nur wer Verwandte außerhalb hat (Abreise 22 % statt 14 %), und Abgereiste haben keine Mängel mehr. Dazu kommt der Hinweisreiz der k = 8 räumlichen Nachbarn. Knockouts sind darum nicht additiv.
+- Beim Helfer wird der Abzug bei 0 abgeschnitten (Clipping). Das ist nur möglich, wenn das Budget größer ist als der eigene Vorrat über der Schwelle; selten, nicht gemessen.
+- Ein Haushalt kann zugleich bedürftig (eine Person ohne Wasser) und Helfer sein (andere Person über der Schwelle). Wegen der getrennten Schwellen für Essen und Wasser ist das selten; als bekannte Vereinfachung festgehalten.
