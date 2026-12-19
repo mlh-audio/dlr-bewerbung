@@ -1737,7 +1737,7 @@
     },
     "fw_notstrom_heime": {
       "typ": "Annahme",
-      "begruendung": "Nachprüfung R3: Heime aus st_augustin/daten/kritis.json (Pflegeheime mit notstrom 'nein', heute 4). Bewohner gleichmäßig zufällig auf die Heime verteilt (keine Platzzahlen). Ab Stunde 12 bekommt jedes Heim ein Aggregat, solange der Pool nach Brand/CO je Heim 1 Kraft übrig hat (feste Reihenfolge). Ein Aggregat fällt je Stunde mit 1 % aus und läuft nach 24 h nur mit offener Tankstelle (Diesel). Nur in versorgten Stunden halten Heime die Temperatur.",
+      "begruendung": "Nachprüfung R3: Heime aus st_augustin/daten/kritis.json (Pflegeheime mit notstrom 'nein', heute 4). Bewohner nach den Bewohnerzahlen aus kritis.json verteilt (167/106/261/49, aus der synthetischen Bevölkerung). Ab Stunde 12 bekommt jedes Heim ein Aggregat, solange der Pool nach Brand/CO je Heim 1 Kraft übrig hat (feste Reihenfolge). Ein Aggregat fällt je Stunde mit 1 % aus und braucht nach 24 h Diesel: von einer offenen Tankstelle oder über BOS-Nachschub (fw_diesel_nachschub). Nur in versorgten Stunden halten Heime die Temperatur.",
       "quelle": "Expertenkommission Berlin 2026, S. 6–7 (Heime in 72 h; Klinik mit 1.800 l Diesel rund 20 h)",
       "spanne": {
         "ab_h": [
@@ -1818,6 +1818,22 @@
     "_hinweise_praereg": {
       "R4": "Wartezeiten des RTW-Pools sind auf die Stundenauflösung gestuft: Ein Notruf wartet mindestens bis zum Beginn der nächsten Stunde (Sockel bis zu 1 h). Wartezeiten unter 1 h nicht deuten, Hilfsfrist 8 min nicht messbar.",
       "R6": "Y5c streut stark (MCSE 3–4 je 1.000 bei 20 Seeds). Für Design A mehr Replikate oder Y5c nur als sekundäres Maß; Differenzen unter rund 10 nicht deuten."
+    },
+    "fw_diesel_nachschub": {
+      "typ": "Annahme",
+      "begruendung": "Abschlussprüfung 2d: Öffentliche Tankstellen sind im Ausfall praktisch nie offen. Feuerwehr/THW bringen Diesel aus eigener Reserve zu den Heim-Aggregaten; das bindet 0,5 Kräfte je versorgtem Heim aus dem Pool (nach Brand/CO und Aggregat-Betrieb). In Berlin fehlte eine geplante Treibstofflogistik, darum für Design B auch 'kein Nachschub' (Schalter aus).",
+      "quelle": "Expertenkommission Berlin 2026, S. 6 (Mangel an Diesel, keine Treibstofflogistik)",
+      "spanne": {
+        "kraefte_je_heim": [
+          0.25,
+          1.0
+        ],
+        "nachschub": [
+          true,
+          false
+        ]
+      },
+      "design_b": "Nachschub ja/nein als Faktor"
     }
   }
 }

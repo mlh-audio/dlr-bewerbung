@@ -1388,3 +1388,11 @@ Grundlage: `report/feuerwehr_pflege_modellierung.md`, Bauvorschläge 4.0–4.6 (
   - RTW knapp: Y5c +11,0 in R0 und +12,9 in K1+S (Stadt), G2 +17 bzw. +22, Y2 ≈ 0.
   - Ohne KRITIS-Heime: G2 Y2 +2,5 bzw. +3,6.
   - Pflegedienst v3 gegen 2c ≈ 0, die frühere Differenz war ein R1-Artefakt.
+
+### Abschlussprüfung 2d (20.12.2026)
+- **Diesel-Nachschub (`fw_diesel_nachschub`, Standard an):** Nach 24 h ohne offene Tankstelle bringen BOS Diesel aus eigener Reserve. Das bindet 0,5 Kräfte je Heim (Spanne 0,25–1). Ohne den Schalter entspricht das Verhalten dem bisherigen Stand.
+  - Ergebnis (6 Seeds): Mit Nachschub sind es 182–191 Heim-Stunden, versorgt bis Stunde 71. Ohne Nachschub sind es 85, letzte versorgte Stunde 34.
+  - G2 Y2 ändert sich nicht (22,66 gegen 22,65). Die Wärme im Heim trifft nur wenige der G2-Personen. Y5c-Differenzen liegen im Rauschen (R6).
+  - Für Design B als Faktor „Nachschub ja/nein“ vermerkt (`szenario.json → kraefte_v2.fw_diesel_nachschub`).
+- **Heimbewohner** werden nach den Bewohnerzahlen aus `kritis.json` verteilt (167/106/261/49) statt gleichmäßig.
+- **V1-Gleichheitstest:** GRÜN (70 s).

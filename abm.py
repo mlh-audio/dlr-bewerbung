@@ -599,7 +599,9 @@ STANDARD_SZENARIO = {
     "fw_notstrom_heime_ab_h": 12,    # ab dann versorgt die Feuerwehr Heime ohne Notstrom (Berlin: Heime in 72 h)
     "fw_kraefte_je_heim": 1.0,       # dauernd gebunden (Aggregat, Betanken)
     "fw_aggregat_diesel_h": 24,      # so lange reicht der Diesel eines Aggregats ohne Nachschub (Spanne 12–48)
-    "fw_aggregat_ausfall_h": 0.01,   # Ausfallwahrscheinlichkeit je Aggregat und Stunde (Spanne 0–0,05)
+    "fw_aggregat_ausfall_h": 0.01,
+    "fw_diesel_nachschub": True,     # BOS bringen Diesel zu den Heim-Aggregaten (Tankwagen/Kanister aus eigener Reserve)
+    "fw_diesel_kraefte_je_heim": 0.5,  # dafür dauerhaft gebundene Kräfte je versorgtem Heim (Spanne 0,25–1)   # Ausfallwahrscheinlichkeit je Aggregat und Stunde (Spanne 0–0,05)
     "fw_aufzug_kraefte": 1.0,        # technische Hilfe (Aufzüge) je 2.500 Ew. in den Stunden 1–3
     "pflege_v3": False,              # Pflegedienst mit Personal, Ausfall, Sprit, Mobilfunk, Triage und Folgen
     "pflege_besuche_je_kraft_tag": 10.0,  # Besuche je Pflegekraft und Tag im Normalbetrieb (Spanne 6–14)
@@ -1369,7 +1371,9 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         heime_ohne_ns = [o for o in kritis_laden()["orte"]
                          if o.get("typ") == "pflegeheim" and str(o.get("notstrom", "")).startswith("nein")]
         n_heime = len(heime_ohne_ns) if im_heim.any() else 0
-        heim_nr = np.where(im_heim, rng_d.integers(0, max(n_heime, 1), n), -1)
+        # Abschlussprüfung: Bewohner nach den Platzzahlen aus kritis.json verteilen (167/106/261/49)
+        gew = np.array([float(o.get("bewohner") or 1) for o in heime_ohne_ns] or [1.0])
+        heim_nr = np.where(im_heim, rng_d.choice(len(gew), n, p=gew / gew.sum()), -1)
         aggregat_seit = np.full(max(n_heime, 1), -1)      # Stunde, seit der das Aggregat läuft (−1 = keins)
         aggregat_kaputt = np.zeros(max(n_heime, 1), bool)
         heim_versorgt = np.zeros(n, bool)
@@ -1969,6 +1973,12 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
                     if aggregat_seit[k_h] < 0:
                         aggregat_seit[k_h] = h
                     diesel_ok = (h - aggregat_seit[k_h] < sz["fw_aggregat_diesel_h"]) or tank_offen_fw
+                    if not diesel_ok and sz["fw_diesel_nachschub"]:
+                        # Abschlussprüfung: Diesel-Nachschub über BOS aus eigener Reserve, kostet Kräfte
+                        je_diesel = sz["fw_diesel_kraefte_je_heim"] / f_ew
+                        if rest >= je_diesel:
+                            rest -= je_diesel
+                            diesel_ok = True
                     ok_heim[k_h] = diesel_ok and not aggregat_kaputt[k_h]
                 heime_jetzt = int(ok_heim[:n_heime].sum())
             heim_versorgt = im_heim & ok_heim[np.maximum(heim_nr, 0)]
