@@ -1043,5 +1043,271 @@
       "begruendung": "Für Deutschland gibt es nur eine nicht repräsentative Umfrage: ca. 22 % haben ein Batterie- oder Kurbelradio. In Spanien hörten beim Blackout 2025 49,6 % Radio über batteriebetriebene Geräte. Deshalb 25 % als Basis; 50 % (Spanien) bleibt als Sensitivität (Regler in 09). Von Marvin am 17.12.2026 so entschieden.",
       "quelle": "vergleich.org, Umfrage n = 518, 09.10.2026, https://www.vergleich.org/stromausfall-vorbereitung/ (Repräsentativität unklar); CIS Spanien 2025, Studie 3513 (Original prüfen); kontext/empirie_stromausfaelle.md, Abschnitte 1.5 und 5"
     }
+  },
+  "v2_basis": {
+    "_hinweis": "Paket V2 (2b): Einstellungen, die in ALLEN Zellen von Design A gelten (Modell Version 2). Ohne sie rechnet abm.py wie v1.0.",
+    "abm": {
+      "feuerwehr_geteilt": true,
+      "mast_redundanz": true
+    },
+    "bevoelkerung": {
+      "merkmale": "v2",
+      "koordinaten": "zelle",
+      "mast_quelle": "emf_1km"
+    },
+    "begruendung": {
+      "feuerwehr_geteilt": {
+        "typ": "Literatur + Annahme",
+        "begruendung": "Leuchttürme werden von Feuerwehr und Hilfsorganisationen besetzt, die zugleich Einsätze fahren (geografische Kopplung nach Rinaldi et al. 2001). Ohne die Kopplung wäre das Personal am Leuchtturm unabhängig vom Einsatzgeschehen.",
+        "quelle": "Rinaldi, Peerenboom & Kelly 2001, doi:10.1109/37.969131; report/kritis_karte_compound.md G4"
+      },
+      "mast_redundanz": {
+        "typ": "Daten + Annahme",
+        "begruendung": "Die 22 Masten der EMF-Zählung stehen für 40 Standorte; eine Zelle mit mehreren Standorten fällt erst aus, wenn alle ausfallen. Mit Redundanz ändert sich Y1 um −0,3 bis −0,4 pp (Paket 2a).",
+        "quelle": "BNetzA EMF-Datenbank (Zählung je 1-km-Zelle); ergebnisse/mast_vergleich.csv"
+      },
+      "bevoelkerung": {
+        "typ": "Daten",
+        "begruendung": "merkmale v2: Pflegebedarf nach Pflegestatistik 2025; koordinaten zelle: korrigiert die Rundung der V1-Koordinaten; emf_1km: öffentliche Mastvariante.",
+        "quelle": "bevoelkerung/README.md, bevoelkerung/STAND.md"
+      }
+    }
+  },
+  "faktoren_v2": {
+    "_hinweis": "Faktoren von Design A (report/paket_v2.md 1.6): je Faktor die Stufen als Overrides für abm.simuliere. Stufe 0 = Grundszenario R0 (V2). Werte mit Typ Annahme haben eine Spanne für die Sensitivität. Status 'mit Netz' heißt: Die Stufe wird erst mit dem Netz der Bevölkerung (Paket 2b) wirksam.",
+    "K": {
+      "name": "Kältewelle ab 36 h",
+      "stufen": [
+        {
+          "abm": {},
+          "text": "keine Kältewelle (3 °C tags, 0 °C nachts)"
+        },
+        {
+          "abm": {
+            "kaelte_ab": 36
+          },
+          "text": "−8/−12 °C tags/nachts (wie B1)"
+        },
+        {
+          "abm": {
+            "kaelte_ab": 36,
+            "kaelte_temperatur_aussen": -12.0,
+            "kaelte_temperatur_aussen_nacht": -15.0
+          },
+          "text": "−12/−15 °C"
+        }
+      ],
+      "begruendung": {
+        "typ": "Annahme",
+        "begruendung": "Stufe 1 wie V1 (B1, Frost bis −12 °C wie Spiel und Survey); Stufe 2 ein strengerer Winter als Stresstest.",
+        "quelle": "daten/szenario.json → kaeltewelle"
+      }
+    },
+    "W": {
+      "name": "späte Warnung",
+      "stufen": [
+        {
+          "abm": {},
+          "text": "Warnung nach 3 h"
+        },
+        {
+          "abm": {
+            "warnung_ab": 12
+          },
+          "text": "Warnung erst nach 12 h (wie B2)"
+        }
+      ],
+      "begruendung": {
+        "typ": "Literatur",
+        "begruendung": "Berlin 2026: erste MoWaS-Warnung nach 2 h 45 min; 12 h als verspätete Warnung (Annahmen-Register: Warnung kam in Berlin 2025 erst nach 12 h).",
+        "quelle": "Expertenbericht Resilienz Berlin (PDF-S. 6)"
+      }
+    },
+    "H": {
+      "name": "Herdenverhalten verstärkt",
+      "stufen": [
+        {
+          "abm": {},
+          "text": "Standard"
+        },
+        {
+          "abm": {
+            "sozial_faktor": 2.0
+          },
+          "text": "Koeffizient des Nachbar-Hinweisreizes × 2 (wie B3)"
+        }
+      ],
+      "status": "mit Netz: Stufe 1 wird für die komplexe Ansteckung (≥ 2 Kontakte) neu festgelegt",
+      "begruendung": {
+        "typ": "Annahme",
+        "begruendung": "Verdopplung als Stresstest (Spanne × 1,5 bis × 3).",
+        "quelle": "eigene Annahme"
+      }
+    },
+    "F": {
+      "name": "Feuerwehr gebunden (ersetzt B4)",
+      "stufen": [
+        {
+          "abm": {},
+          "text": "verstärkte Leuchttürme (4 Kräfte, nach der Warnung 8) mit Grundlast 0,5 Kräfte im Einsatz"
+        },
+        {
+          "abm": {
+            "kapazitaet": {
+              "anlaufstelle": 3.25
+            },
+            "aufstockung_ab": null,
+            "feuerwehr_bindung": 1.0
+          },
+          "text": "1 Kraft je Leuchtturm, keine Verstärkung, höhere Grundlast (1 Kraft im Einsatz; es bleibt mindestens eine halbe)"
+        }
+      ],
+      "begruendung": {
+        "typ": "Annahme",
+        "begruendung": "Grundlast 0,5 Kräfte je Leuchtturm (Spanne 0–1), hohe Grundlast 1,0 (Spanne 0,5–2); Mindestbesetzung 0,5 (Ehrenamt, Verwaltung; Spanne 0–1). Keine belegten Zahlen zur Einsatzbindung im Blackout.",
+        "quelle": "eigene Annahme; report/kritis_karte_compound.md G4"
+      }
+    },
+    "N": {
+      "name": "Nachbarschaftshilfe schwach",
+      "stufen": [
+        {
+          "abm": {},
+          "text": "Hilfe-Budget voll"
+        },
+        {
+          "abm": {},
+          "text": "Hilfe-Budget halbiert"
+        }
+      ],
+      "status": "mit Netz: Schlüssel hilfe_budget folgt in 2b",
+      "begruendung": {
+        "typ": "Annahme",
+        "begruendung": "Hilfebereitschaft in Deutschland nicht belegt; Altruismus überwiegt (Rubin & Rogers 2019). Halbierung als Stresstest.",
+        "quelle": "report/plan_v2_profile_netzwerk.md 4.2"
+      }
+    },
+    "M": {
+      "name": "Mobilfunk großflächig",
+      "stufen": [
+        {
+          "abm": {},
+          "text": "Berlin-Kurve mit Aggregaten"
+        },
+        {
+          "abm": {
+            "netz_kurve": [
+              [
+                0,
+                1.0
+              ],
+              [
+                1,
+                0.1
+              ],
+              [
+                12,
+                0.15
+              ],
+              [
+                24,
+                0.2
+              ],
+              [
+                48,
+                0.25
+              ]
+            ]
+          },
+          "text": "ohne Aggregat-Nachschub"
+        }
+      ],
+      "begruendung": {
+        "typ": "Annahme (aus Berlin 2025/2026 abgeleitet)",
+        "begruendung": "Siehe netz.varianten.grossflaechig.",
+        "quelle": "daten/szenario.json → netz"
+      }
+    },
+    "A": {
+      "name": "Wasserausfall",
+      "stufen": [
+        {
+          "abm": {},
+          "text": "wie heute (5 % ab 24 h, 15 % ab 48 h)"
+        },
+        {
+          "abm": {
+            "wasser_kurve": [
+              [
+                0,
+                1.0
+              ],
+              [
+                24,
+                0.5
+              ],
+              [
+                48,
+                0.2
+              ]
+            ]
+          },
+          "text": "50 % ab 24 h, 80 % ab 48 h (Stresstest)"
+        }
+      ],
+      "begruendung": {
+        "typ": "Annahme",
+        "begruendung": "Stresstest für einen Ausfall der Druckerhöhung bzw. Notstrom der Wasserwerke; kein Fall aus Deutschland belegt. Texas 2021 zeigte großflächige Wasserausfälle im Winter-Blackout.",
+        "quelle": "Busby et al. 2021, doi:10.1016/j.erss.2021.102106 (Details prüfen)"
+      }
+    },
+    "S": {
+      "name": "Winter-Kopplungen (Strukturschalter)",
+      "stufen": [
+        {
+          "abm": {},
+          "text": "aus (Kopplungstest)"
+        },
+        {
+          "abm": {
+            "winter_kopplungen": true
+          },
+          "text": "an (Hauptlauf)"
+        }
+      ],
+      "hauptlauf_stufe": 1,
+      "begruendung": {
+        "kaelte_akku_faktor": {
+          "typ": "Annahme",
+          "begruendung": "Lithium-Ionen-Akkus liefern bei niedriger Temperatur weniger Kapazität; im Modell Verbrauch × (1 + 0,5 · Kältegrad der Wohnung). Spanne 1,2–2,0.",
+          "quelle": "Batteriechemie allgemein; Größe unsicher (report/kritis_karte_compound.md 2.4)"
+        },
+        "kaelte_mast_faktor": {
+          "typ": "Annahme",
+          "begruendung": "Mast-USV-Batterien halten bei Frost kürzer; Anteil laufender Masten × 0,8 in der Kältewelle. Spanne 0,6–1,0.",
+          "quelle": "eigene Annahme"
+        },
+        "kaelte_akut_faktor": {
+          "typ": "Literatur (Richtung) + Annahme (Größe)",
+          "begruendung": "Stürze, CO-Vergiftungen durch Öfen und Kerzen nehmen im Winter-Blackout zu; Rate × (1 + 0,5 · Kältegrad). Spanne 1,2–2,0.",
+          "quelle": "Casey et al. 2020, doi:10.1007/s40572-020-00295-0"
+        },
+        "pflege_kaelte_akut_faktor": {
+          "typ": "Literatur (Richtung) + Annahme (Größe)",
+          "begruendung": "Pflegebedürftige sind bei Kälte und Stromausfall besonders gefährdet (Pflegeheime nach Irma: OR 1,25 für 7-Tage-Sterblichkeit); Akutrate zusätzlich × (1 + 2 · Kältegrad). Spanne 2–5.",
+          "quelle": "Skarha et al. 2021, doi:10.1001/jamahealthforum.2021.3900"
+        },
+        "leitung_frost_temperatur": {
+          "typ": "Annahme",
+          "begruendung": "Unter etwa 2 °C Raumtemperatur frieren Leitungen ein; danach kein Leitungswasser mehr (koppelt Kälte an Wasser). Spanne 0–4 °C.",
+          "quelle": "Texas 2021 (Busby et al. 2021, prüfen)"
+        },
+        "feuerwehr_kaelte_bindung": {
+          "typ": "Annahme",
+          "begruendung": "In der Kälte mehr Einsätze (Brände, CO, Tragehilfe); zusätzlich 1 Kraft je Leuchtturm gebunden (nur mit feuerwehr_geteilt). Spanne 0,5–2.",
+          "quelle": "eigene Annahme; Casey et al. 2020 (Richtung)"
+        }
+      }
+    }
   }
 }

@@ -209,6 +209,27 @@ def szenarien_laden(pfad=SZENARIO_DATEI):
             for e in d.get("szenarien", [])}
 
 
+def faktoren_laden(pfad=SZENARIO_DATEI):
+    """Faktoren von Design A (Paket V2) aus szenario.json: ({Faktor: [Overrides je Stufe]}, Basis).
+    Basis = {"abm": Overrides für alle Zellen, "bevoelkerung": Schalter der Bevölkerung}."""
+    d = json.loads(pfad.read_text(encoding="utf-8"))
+    faktoren = {k: [dict(st["abm"]) for st in v["stufen"]]
+                for k, v in d.get("faktoren_v2", {}).items() if not k.startswith("_")}
+    return faktoren, d.get("v2_basis", {"abm": {}, "bevoelkerung": {}})
+
+
+def zelle_szenario(stufen, faktoren=None, basis=None):
+    """Overrides einer Zelle von Design A, z. B. zelle_szenario({"K": 1, "S": 1}).
+    Fehlende Faktoren stehen auf Stufe 0. Verschachtelte dicts (kapazitaet) werden zusammengeführt."""
+    if faktoren is None:
+        faktoren, basis = faktoren_laden()
+    sz = dict((basis or {}).get("abm", {}))
+    for f, stufe_f in stufen.items():
+        for k, v in faktoren[f][stufe_f].items():
+            sz[k] = {**sz.get(k, {}), **v} if isinstance(v, dict) and isinstance(sz.get(k), dict) else v
+    return sz
+
+
 def stufe(kurve, h):
     """Wert einer Stufenfunktion [[ab_stunde, wert], …] in Stunde h (letzte Stufe mit ab ≤ h)."""
     wert = kurve[0][1]
@@ -489,6 +510,22 @@ STANDARD_SZENARIO = {
     # Zufallszahlen ziehen, sonst verschiebt sich der Zufallsstrom und alles danach ändert sich.
     # Übersicht mit Begründung: V2_SCHALTER unten und daten/szenario.json → "schalter".
     "mast_redundanz": False,       # Mast = Zelle mit k Standorten; an, wenn ≥ 1 Standort läuft
+    # Paket 2b – Winter-Kopplungen (Strukturschalter S). Nur wirksam in der Kältewelle; jede
+    # Stärke ist eine ANNAHME mit Spanne (daten/szenario.json → faktoren_v2 → S).
+    "winter_kopplungen": False,
+    "kaelte_akku_faktor": 1.5,       # Handy-Akku: Verbrauch × (1 + 0,5 · Kältegrad) in kalter Wohnung
+    "kaelte_mast_faktor": 0.8,       # Mast-USV/Aggregate: Anteil laufender Masten × 0,8 bei Frost
+    "kaelte_akut_faktor": 1.5,       # Akutfälle (Stürze, CO, Kerzen): Rate × (1 + 0,5 · Kältegrad)
+    "pflege_kaelte_akut_faktor": 3.0,  # Pflegebedürftige: Akutrate zusätzlich × (1 + 2 · Kältegrad)
+    "leitung_frost_temperatur": 2.0,   # Innentemperatur (°C), ab der die Wasserleitung einfriert
+    # Paket 2b – Feuerwehr als geteilte Ressource (KRITIS G4, Faktor F): Die Kräfte am Leuchtturm
+    # sind dieselben, die zu Einsätzen fahren. Gebundene Kräfte fehlen am Leuchtturm und in der
+    # Wärmestube.
+    "feuerwehr_geteilt": False,
+    "kraefte_kapazitaet": 3.25,      # Anliegen je Stunde und Kraft (je 2.500 Ew.; 4 Kräfte = 13)
+    "feuerwehr_bindung": 0.5,        # Kräfte je Leuchtturm im Einsatz gebunden (Grundlast)
+    "feuerwehr_kaelte_bindung": 1.0, # zusätzlich in der Kältewelle (nur mit winter_kopplungen)
+    "feuerwehr_mindest_kraefte": 0.5,  # so viel bleibt mindestens am Leuchtturm (Ehrenamt, Verwaltung)
 }
 
 # Beschreibung aller V2-Schalter: Name → (V1-Standard, Bedeutung). Für Doku und Lauf-Manifest.
@@ -497,6 +534,13 @@ V2_SCHALTER = {
     "mast_redundanz": (False, "Mit raum['mast_gewicht'] = Zahl der Standorte k je Mast: Die Netzkurve gilt je "
                               "Standort, ein Mast läuft mit p = 1 − (1 − p_netz)^k (Redundanz dichter Zellen). "
                               "Aus = V1: ein Zug je Mast mit p_netz."),
+    "winter_kopplungen": (False, "Strukturschalter S: In der Kältewelle (1) leeren sich Handy-Akkus in kalten "
+                                 "Wohnungen schneller, (2) laufen weniger Masten, (3) gibt es mehr Akutfälle, "
+                                 "(4) bei Pflegebedarf deutlich mehr, (5) frieren Leitungen in ausgekühlten "
+                                 "Wohnungen ein (kein Leitungswasser mehr) und (6) bindet die Feuerwehr mehr "
+                                 "Kräfte (nur mit feuerwehr_geteilt). Aus = V1."),
+    "feuerwehr_geteilt": (False, "KRITIS G4: Leuchtturm-Kapazität und Wärmestube schrumpfen um die Kräfte, die "
+                                 "im Einsatz gebunden sind (Grundlast, mit S zusätzlich in der Kälte). Aus = V1."),
 }
 
 # Gemeinsame Szenariowerte (Temperaturen) aus daten/szenario.json übernehmen
@@ -601,8 +645,28 @@ def kapazitaet_effektiv(sz, a, h):
     Mit Tagesrhythmus = None und ohne Warnung ist das wie bis 17.12.2026."""
     if a == "anlaufstelle" and sz.get("anlaufstelle_ab") is not None and h < sz["anlaufstelle_ab"]:
         return 0                  # Leuchtturm noch nicht besetzt (Nachtrag 10)
+    faktor = feuerwehr_faktor(sz, h) if a == "anlaufstelle" else 1.0
     return int(round(sz["kapazitaet"][a] * stromfaktor(sz, a, h) * oeffnungsfaktor(sz, a, h)
-                     * warnkapazitaet_faktor(sz, a, h)))
+                     * warnkapazitaet_faktor(sz, a, h) * faktor))
+
+
+def feuerwehr_faktor(sz, h):
+    """Anteil der Leuchtturm-Kräfte, der in Stunde h wirklich am Leuchtturm ist (KRITIS G4).
+
+    Kräfte am Leuchtturm (Soll) = Kapazität / (Kapazität je Kraft · Einwohnerfaktor) × Aufstockung,
+    z. B. 13 / 3,25 = 4 Kräfte, nach der Warnung 8. Davon sind feuerwehr_bindung Kräfte im Einsatz
+    gebunden, in der Kältewelle (mit winter_kopplungen) zusätzlich feuerwehr_kaelte_bindung.
+    Es bleiben mindestens feuerwehr_mindest_kraefte. Ohne den Schalter: 1,0 (wie V1)."""
+    if not sz["feuerwehr_geteilt"]:
+        return 1.0
+    soll = (sz["kapazitaet"]["anlaufstelle"] / (sz["kraefte_kapazitaet"] * sz["einwohner_faktor"])
+            * warnkapazitaet_faktor(sz, "anlaufstelle", h))
+    if soll <= 0:
+        return 1.0
+    kaelte = sz["kaelte_ab"] is not None and h >= sz["kaelte_ab"]
+    gebunden = sz["feuerwehr_bindung"] + (sz["feuerwehr_kaelte_bindung"] if kaelte and sz["winter_kopplungen"] else 0.0)
+    da = max(soll - gebunden, min(sz["feuerwehr_mindest_kraefte"], soll))
+    return da / soll
 
 
 def ruhezeit(sz, rng, vorrat_stunden):
@@ -1105,6 +1169,13 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         warn_wirkung[wer] = np.maximum(warn_wirkung[wer], w)
         return erst
 
+    # --- Paket 2b: Winter-Kopplungen (Zustände; ziehen keine Zufallszahlen) ---
+    winter = sz["winter_kopplungen"]
+    if winter:
+        pflegebedarf = (personen["pflegebedarf"].to_numpy() == 1 if "pflegebedarf" in personen
+                        else np.zeros(n, bool))           # V1-Dateien haben kein pflegebedarf
+        leitung_gefroren = np.zeros(n, bool)
+        grad_vorher = np.zeros(n)                       # Kältegrad der Vorstunde (für den Akku)
     # --- Paket V2: Ausgabe je Gruppe (nur Buchführung, keine Zufallszahlen) ---
     if gruppen_ausgabe:
         g_namen, g_matrix = gruppen_matrix(agenten, n, bbk, replikat)
@@ -1118,15 +1189,22 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         # Netz je Agent: Mast am Wohnort läuft UND Handy-Akku nicht leer
         p_netz = 0.0 if (sz["netzausfall_ab"] is not None and h >= sz["netzausfall_ab"]) \
             else stufe(sz["netz_kurve"], h)
+        if winter and kaelte:
+            p_netz *= sz["kaelte_mast_faktor"]      # S: Batterien der Mast-USV halten bei Frost kürzer
         mast_an = masten_an(p_netz)[mast]
         # Kettenprüfung B6: Das Auto lädt das Handy nur bei Fahrten (siehe Bedienung), nicht dauerhaft
-        akku = np.maximum(akku - np.where(mast_an, sz["akku_verbrauch"], sz["akku_verbrauch_ohne_netz"]), 0)
+        verbrauch = np.where(mast_an, sz["akku_verbrauch"], sz["akku_verbrauch_ohne_netz"])
+        if winter:   # S: Lithium-Akkus verlieren in kalten Räumen Kapazität (Kältegrad der Vorstunde)
+            verbrauch = verbrauch * (1 + (sz["kaelte_akku_faktor"] - 1) * np.minimum(grad_vorher, 1))
+        akku = np.maximum(akku - verbrauch, 0)
         nachladen = (akku <= 0) & (powerbank > 0)          # Powerbank anstecken
         akku[nachladen] = powerbank[nachladen]; powerbank[nachladen] = 0.0
         hat_netz = mast_an & (akku > 0)
         netz_weg = ~hat_netz                      # je Agent (früher ein Schalter für alle)
         # Leitungswasser je Haushalt
         hat_wasser = wasser_u < stufe(sz["wasser_kurve"], h)
+        if winter:
+            hat_wasser &= ~leitung_gefroren         # S: eingefrorene Leitung bleibt zu
         nacht = ist_nacht(sz, h)
         oeffnung = {a: oeffnungsfaktor(sz, a, h) for a in services}
         # Nachtrag 9: Ein Service, der wegen des Ausfalls gar keine Kapazität mehr hat (kein
@@ -1151,6 +1229,10 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         neu_kalt = (da & (t_innen < sz["warm_schwelle"]) & ~unter_warm) | (da & (t_innen < sz["kalt_schwelle"]) & ~unter_kalt)
         unter_warm |= t_innen < sz["warm_schwelle"]
         unter_kalt |= t_innen < sz["kalt_schwelle"]
+        if winter:
+            grad_vorher = grad
+            # S: Leitung friert in einer ausgekühlten Wohnung ein (dauerhaft bis Stundenende 72)
+            leitung_gefroren |= t_innen < sz["leitung_frost_temperatur"]
         # 0b) Verbrauchen: Vorrat sinkt um eine Stunde (in kalter Wohnung schneller), nicht unter 0
         vorrat = np.maximum(vorrat - (1.0 + (sz["kaelte_verbrauch"] - 1.0) * np.minimum(grad, 1)), 0)
         wasser = np.where(hat_wasser, wasser, np.maximum(wasser - 1.0, 0))   # Wasservorrat nur ohne Leitung
@@ -1320,6 +1402,10 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         luecke = (vorrat <= 0) | ohne_wasser
         # Nachtrag 10: akute Ereignisse. Rate je Stunde aus der Tagesrate; Kinder doppelt.
         rate = sz["akut_rate_pro_tag"] / 24 * np.where(pop["kinder"] == 1, sz["akut_kinder_faktor"], 1.0)
+        if winter:   # S: Kälte macht Stürze, CO, Infekte häufiger; Pflegebedürftige viel häufiger
+            g1 = np.minimum(grad, 1)
+            rate = rate * (1 + (sz["kaelte_akut_faktor"] - 1) * g1) \
+                * np.where(pflegebedarf, 1 + (sz["pflege_kaelte_akut_faktor"] - 1) * g1, 1.0)
         ereignis = da & ~akut & (rng.random(n) < rate)
         zu_hause = ereignis & (pop["vorsorge_hausapotheke"] == 1) & (rng.random(n) < sz["akut_hausapotheke_loest"])
         neu_akut = ereignis & ~zu_hause
@@ -1651,7 +1737,9 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         # B5: Wärmestube ist ein Aufenthalt mit Plätzen. Wer friert und am Leuchtturm bedient
         # wurde, bleibt 4–8 h, solange Plätze frei sind (Anliegen/h und Plätze sind zwei Kapazitäten).
         drin = (h < waerme_bis) & ~weg
-        frei = max(sz["waerme_plaetze"] - int(drin.sum()), 0)
+        plaetze = (sz["waerme_plaetze"] if not sz["feuerwehr_geteilt"]
+                   else int(round(sz["waerme_plaetze"] * feuerwehr_faktor(sz, h))))   # G4: Personal geteilt
+        frei = max(plaetze - int(drin.sum()), 0)
         friert = np.flatnonzero(am_turm & (grad > 0) & ~info_fertig)
         rein = rng.permutation(friert)[:frei]
         waerme_bis[rein] = h + 1 + rng.integers(sz["waerme_dauer_min"], sz["waerme_dauer_max"] + 1, len(rein))
