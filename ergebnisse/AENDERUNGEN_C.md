@@ -1144,3 +1144,19 @@ Gepaarte Differenz, 30 Läufe, Stadt:
 - **Validierung und Präregistrierung:** die Definition von „ohne Information“ (Abschnitt 3); die Gruppengrößen in Replikat 1 sind G1 2.825, G2 4.513, G3 9.551, G4 8.622, Mitte 35.514.
 - **Bevölkerung:** V2-Dateien für alle Replikate bauen (dann rechnet `11_v1_je_gruppe.py` mit Replikat-Streuung).
 - **E:** In `.gitignore` gehören `tests/_v1/` und `ergebnisse/cache/` (von mir angehängt, bitte übernehmen). Der Gleichheitstest gehört in `alles_ausfuehren.sh` (`--schnell` für den Rauchtest).
+
+### 2a, Nachtrag (19.12.2026): Neulauf über alle 20 Replikate
+
+- Die Bevölkerung hat jetzt V2-Dateien mit Gruppen für alle 20 Replikate. Damit laufen in `11_v1_je_gruppe.py` die Seeds 0–29 über alle Replikate.
+- Der Cache war ungültig, weil sich bevoelkerung.py geändert hat. Das ist so gewollt: Der Quelltext gehört zum Cache-Schlüssel.
+- **Y1** (Abschnitt 3 oben, jetzt mit Replikat-Streuung):
+
+| Szenario | G1 | G2 | G3 | G4 | Mitte | G1 − Mitte |
+|---|---|---|---|---|---|---|
+| R0 | 23,1 % | 17,5 % | 18,0 % | 8,5 % | 12,2 % | +10,9 pp |
+| B1 | 38,6 % | 29,0 % | 29,6 % | 14,2 % | 20,3 % | +18,3 pp |
+| C3 | 39,5 % | 29,8 % | 31,6 % | 14,5 % | 20,5 % | +19,0 pp |
+
+- **Versorgungsverlust Y3 in R0:** G1 25,1 h gegen Mitte 16,2 h (+9,0 h). **Schutzverlust Y4:** G1 14,5 h gegen 13,8 h (+0,7 h).
+- **Mast-Vergleich:** Das Bild bleibt gleich. emf_1km ohne Redundanz unterscheidet sich nicht von schematisch (Y1-KI schließt 0 ein). Mit Redundanz sinkt Y1 um 0,3–0,4 Prozentpunkte.
+- **Zeit:** 2,8 s je Lauf auf einem Kern. Der Hauptprozess braucht 2,3 GB, wenn alle 20 Replikate im Speicher sind. Die Fork-Prozesse teilen sich diesen Speicher, solange sie ihn nur lesen.

@@ -11,9 +11,8 @@ Was das Skript zeigt
      G3 ohne Auto                                              G4 Haushalt mit Kind unter 6
      Mitte = in keiner Gruppe
    Die Gruppen kommen aus bevoelkerung.lade_gruppen() (V2-Datei, gleiche Personen wie in V1).
-   Solange es die V2-Datei nur für Replikat 1 gibt, rechnen alle Läufe auf Replikat 1
-   (Seeds 0, 20, 40, …). Die Unsicherheit der Synthese (Replikate) fehlt darum noch in den
-   Intervallen; mit allen 20 V2-Replikaten wird neu gerechnet (der Cache spart die übrigen Läufe).
+   Seeds 0–29 laufen über alle 20 Replikate, die Unsicherheit der Synthese steckt also in den
+   Intervallen. (Erster Lauf am 19.12. nur auf Replikat 1, weil die V2-Dateien noch fehlten.)
 2. Mast-Sensitivität: 38 schematische Masten (V1) gegen 22 Masten aus der EMF-Zählung der
    Bundesnetzagentur je 1-km-Zelle (öffentliche Variante), ohne und mit Redundanz
    (mast_redundanz: Zelle mit k Standorten läuft, wenn mindestens einer läuft).
@@ -49,7 +48,7 @@ import abm
 
 ERG = Path(__file__).parent / "ergebnisse"
 LAEUFE = 30
-SEEDS = [20 * i for i in range(LAEUFE)]          # alle auf Replikat 1 (siehe Kopf)
+SEEDS = list(range(LAEUFE))                      # Seed s → Replikat s mod 20 + 1 (alle 20 Replikate)
 SZENARIEN = ["R0", "B1", "B2", "B3", "B4", "C1", "C2", "C3", "D1", "D2", "D3", "D4", "X1"]
 MAST_SZENARIEN = ["R0", "B1", "C3"]
 GRUPPEN = ["stadt", "G1", "G2", "G3", "G4", "mitte"]
@@ -175,7 +174,7 @@ def main():
     fig.suptitle("Version 1 je Gruppe: G1 alleinlebend ab 75 · G2 Pflegebedarf · G3 ohne Auto · "
                  "G4 Kind unter 6 · Mitte = keine Gruppe")
     fig.text(0.01, 0.01, f"Simulierte Daten · Lern- und Demonstrationsmodell · Modell Version 1 (bitgleich v1.0) · "
-                         f"synthetische Bevölkerung Sankt Augustin, Replikat 1 · {LAEUFE} Läufe je Szenario · "
+                         f"synthetische Bevölkerung Sankt Augustin, 20 Replikate · {LAEUFE} Läufe je Szenario · "
                          f"Intervalle: Bootstrap über Läufe (95 %)", fontsize=7, color="gray")
     fig.tight_layout(rect=(0, 0.03, 1, 0.95))
     fig.savefig(ERG / "24_v1_je_gruppe.png", dpi=150)
