@@ -84,7 +84,16 @@ RAUM_ANNAHMEN = {
     "einwohner_je_agent": 1,       # seit Nachtrag 10: 1 Punkt = 1 Mensch (synthetische Bevölkerung)
     "nachbarn_k": 8,               # so viele nächste Menschen "sieht" man (wie Moore: 8)
     "distanz_skala_m": 1000,       # Gravitationsmodell: exp(-d / 1000 m)
-    "funkzelle_m": 1000,           # ein schematischer Mast je 1-km-Zensuszelle
+    "funkzelle_m": 1000,           # Größe der 1-km-Zensuszellen (V1: ein schematischer Mast je Zelle)
+    # Seit Paket 2a (18.12.2026): Mobilfunkmasten aus bevoelkerung/masten.py, EINE Quelle für ABM
+    # und Karte. "emf_1km" = echte Standorte aus der EMF-Datenbank der Bundesnetzagentur, gezählt
+    # je 1-km-Zelle (22 Modellmasten am Zellmittelpunkt, öffentlich). "schematisch" = V1 (38).
+    # Die Punktliste ("emf_punkte", 40 einzelne Standorte; mit --nur-belegt 31) ist CC BY-ND und
+    # bleibt INTERN: Sie geht nur mit --intern, dann schreibt das Skript *_intern-Dateien, die
+    # gitignored sind (st_augustin/.gitignore) und nie veröffentlicht werden.
+    # Umschalten per Kommandozeile: --masten schematisch | emf_1km | emf_punkte --intern
+    "mast_quelle": "emf_1km",
+    "mast_nur_belegt": False,
     "kapazitaet_bezug": 2500,      # die Kapazitäten in abm.py gelten für 2.500 Einwohner
     # Kapazitäts- und Anziehungsgewicht je Typ (GESETZT, nicht erhoben). Nur apotheke_arzt hat
     # mehrere Typen: Apotheke (Abgabe ohne Termin) 2, Praxis 1, Krankenhaus (Notaufnahme) 6.
@@ -150,12 +159,9 @@ def baue_raum(geo, wege, agenten, aktionen):
         erwartung = np.bincount(zelle, minlength=len(zxy)) @ p_mittel
         wahl[a] = (js, p_fuss, p_auto, erwartung)
 
-    # Masten: je 1-km-Zensuszelle einer, in derselben Nummerierung wie lade_fuer_abm (cat.codes)
-    km = agenten["km_id"].astype("category")
-    mast_xy = [[x - 500, y - 500] for x, y in (zelle_aus_id(k, 1000) for k in km.cat.categories)]
     return {"zelle": zelle, "wahl": wahl, "gewicht": gewicht,
             "service_e": np.array([e["service"] for e in einr]),
-            "art_e": np.array([e["art"] for e in einr]), "mast_xy": mast_xy,
+            "art_e": np.array([e["art"] for e in einr]),
             "zellen_ew": np.bincount(zelle, minlength=len(zxy))}
 
 
@@ -337,6 +343,50 @@ def ohne_nan(d):
     return {k: (None if isinstance(x, float) and np.isnan(x) else x) for k, x in d.items()}
 
 
+def masten_vergleich(param, geo, wege, aktionen, intern=False):
+    """Mast-Sensitivität (Paket 2a): R0 mit 38 schematischen gegen 22 EMF-Masten, je LAEUFE Läufe
+    mit denselben Seeds. Gleiche Bevölkerung, nur die Masten und die Zuordnung unterscheiden sich.
+    -> ergebnisse/masten_vergleich_karte.csv (nur Kennzahlen, keine Standorte)."""
+    # Mit --intern zusätzlich die einzelnen Standorte (40 wahrscheinliche, 31 belegte). Die
+    # Ergebnisse sind nur Kennzahlen, landen aber trotzdem in *_intern.csv (gitignored).
+    varianten = [("schematisch", False), ("emf_1km", False)]
+    if intern:
+        varianten += [("emf_punkte", False), ("emf_punkte", True)]
+    zeilen = []
+    for quelle, belegt in varianten:
+        ag, ra = lade_fuer_abm(RAUM_ANNAHMEN["replikat"], k=RAUM_ANNAHMEN["nachbarn_k"], mast_quelle=quelle,
+                               mast_nur_belegt=belegt)
+        name = quelle + ("_belegt" if belegt else "")
+        raum = baue_raum(geo, wege, ag, aktionen)
+        je_mast = np.bincount(ra["mast"], minlength=ra["mast_anzahl"])
+        for i in range(LAEUFE):
+            erg = lauf(param, ag, ra, raum, SZENARIEN["R0"]["sz"], seed=100 + i)
+            v = erg["verlauf"]
+            zeilen.append({"mast_quelle": name, "masten": ra["mast_anzahl"],
+                           "menschen_je_mast_median": float(np.median(je_mast[je_mast > 0])),
+                           "netz_1h": float(v.anteil_netz.iloc[0]), "netz_24h": float(v.anteil_netz.iloc[23]),
+                           "netz_mittel": float(v.anteil_netz.mean()),
+                           "gewarnt_24h": float(v.anteil_gewarnt.iloc[23]),
+                           **kennzahlen(erg)})
+        print(f"  Masten {name}: fertig")
+    t = pd.DataFrame(zeilen)
+    zus = t.drop(columns="lauf", errors="ignore").groupby("mast_quelle", sort=False).mean(numeric_only=True)
+    # gepaarte Differenz (gleiche Seeds) mit 95-%-Intervall über die Läufe
+    a = t[t.mast_quelle == "schematisch"].reset_index(drop=True)
+    diff = {}
+    for name in t.mast_quelle.unique()[1:]:
+        b = t[t.mast_quelle == name].reset_index(drop=True)
+        for c in ("netz_24h", "netz_mittel", "gewarnt_24h", "versorgungsgrad_mittel", "je_luecke_lang",
+                  "wartestunden_ueberlastet", "abgereist"):
+            d = b[c] - a[c]
+            h = 1.96 * d.std(ddof=1) / np.sqrt(len(d))
+            diff[(name, c)] = f"{d.mean():+.4f} [{d.mean() - h:+.4f}; {d.mean() + h:+.4f}]"
+    endung = "_intern" if intern else ""
+    zus.round(4).to_csv(ERG / f"masten_vergleich_karte{endung}.csv")
+    pd.Series(diff, name="Variante minus schematisch (95-%-KI)").to_csv(ERG / f"masten_vergleich_differenz{endung}.csv")
+    print(zus.round(3).T.to_string()); print(pd.Series(diff).to_string())
+
+
 def main():
     t0 = time.time()
     param = json.loads((PROJEKT / "daten" / "parameter.json").read_text())
@@ -344,11 +394,30 @@ def main():
     services = services_mit_kapazitaet(param)
     geo = json.loads((AUS / "geodaten.json").read_text())
     wege = json.loads((AUS / "wege.json").read_text())
-    agenten, raum_abm = lade_fuer_abm(RAUM_ANNAHMEN["replikat"], k=RAUM_ANNAHMEN["nachbarn_k"])
+    if "--masten" in sys.argv:
+        RAUM_ANNAHMEN["mast_quelle"] = sys.argv[sys.argv.index("--masten") + 1]
+    RAUM_ANNAHMEN["mast_nur_belegt"] = "--nur-belegt" in sys.argv
+    intern = "--intern" in sys.argv
+    if RAUM_ANNAHMEN["mast_quelle"] == "emf_punkte" and not intern:
+        raise SystemExit("emf_punkte (Punktliste, CC BY-ND) nur mit --intern: nie in die öffentliche Karte")
+    endung = "_intern" if intern else ""
+    agenten, raum_abm = lade_fuer_abm(RAUM_ANNAHMEN["replikat"], k=RAUM_ANNAHMEN["nachbarn_k"],
+                                      mast_quelle=RAUM_ANNAHMEN["mast_quelle"],
+                                      mast_nur_belegt=RAUM_ANNAHMEN["mast_nur_belegt"])
     raum = baue_raum(geo, wege, agenten, aktionen)
     n = len(agenten)
+    # Mast je 100-m-Zelle: Die Zuordnung (Voronoi bzw. 1-km-Zelle) richtet sich nach dem
+    # Mittelpunkt der 100-m-Zelle, also haben alle Menschen einer Zelle denselben Mast.
+    # -1 = Zelle ohne Einwohner. Die Karte färbt damit das Versorgungsgebiet jedes Masts.
+    zelle_mast = np.full(len(geo["zellen"]), -1)
+    zelle_mast[raum["zelle"]] = raum_abm["mast"]
     print(f"{n} Menschen (synthetische Bevölkerung, Replikat {RAUM_ANNAHMEN['replikat']}), "
-          f"{len(geo['einrichtungen'])} Einrichtungen, {len(raum['mast_xy'])} Masten")
+          f"{len(geo['einrichtungen'])} Einrichtungen, {raum_abm['mast_anzahl']} Masten "
+          f"({RAUM_ANNAHMEN['mast_quelle']})")
+
+    if "--masten-vergleich" in sys.argv:
+        masten_vergleich(param, geo, wege, aktionen, intern)
+        return
 
     # --- A) Monte Carlo je Szenario ---
     zeilen = []
@@ -360,7 +429,7 @@ def main():
     mc = pd.DataFrame(zeilen)
     zus = mc.drop(columns="lauf").groupby("szenario", sort=False).mean().round(3)
     zus = zus.rename(columns={"kippt": "p_kippt"})
-    zus.to_csv(ERG / "szenarien_monte_carlo.csv")
+    zus.to_csv(ERG / f"szenarien_monte_carlo{endung}.csv")
     print(zus.to_string())
 
     # --- B) Ein Beispiel-Lauf je Szenario für die Karte (gleicher Seed = fairer Vergleich) ---
@@ -389,7 +458,10 @@ def main():
     out = {
         "n_agenten": n,
         "zellen_ew": raum["zellen_ew"].tolist(),     # Menschen je 100-m-Zelle (Reihenfolge wie geo.zellen)
-        "funkzellen_xy": raum["mast_xy"],
+        "mast_xy": np.round(np.asarray(raum_abm["mast_xy"], float), 1).tolist(),   # Mastpunkt (EPSG:3035)
+        "mast_gewicht": np.asarray(raum_abm["mast_gewicht"]).tolist(),  # Standorte hinter dem Modellmast
+        "mast_quelle": RAUM_ANNAHMEN["mast_quelle"],
+        "zelle_mast": zelle_mast.tolist(),
         "kap_e": [round(float(k), 2) for k in kapazitaet_orte(sz0, raum, services)],
         "aktionen": aktionen, "services": services, "code_ort": CODE_ORT,
         "annahmen": RAUM_ANNAHMEN,
@@ -399,8 +471,8 @@ def main():
         "distanz": "Straßennetz (OSM): Fußweg, mit Auto Fahrweg; zum Tanken immer Fahrweg",
         "szenarien": szen_out,
     }
-    (AUS / "simulation.json").write_text(json.dumps(out, ensure_ascii=False, default=float))
-    print(f"Gespeichert: {AUS / 'simulation.json'} ({(AUS / 'simulation.json').stat().st_size / 1e6:.1f} MB), "
+    (AUS / f"simulation{endung}.json").write_text(json.dumps(out, ensure_ascii=False, default=float))
+    print(f"Gespeichert: {AUS / f'simulation{endung}.json'} ({(AUS / f'simulation{endung}.json').stat().st_size / 1e6:.1f} MB), "
           f"{time.time() - t0:.0f} s")
 
 

@@ -1,0 +1,3 @@
+mast_quelle,masten,menschen_je_mast_median,netz_1h,netz_24h,netz_mittel,gewarnt_24h,kippt,kipp_stunde,versorgungsgrad_mittel,versorgungsverlust_h,je_luecke_lang,anlauf_K_max,abgereist,wartestunden_ueberlastet,ortstunden_ueberlastet,orte_ueberlastet,orte_ueberlastet_bedarf,supermaerkte_ueberlastet,leuchttuerme_ueberlastet
+schematisch,38.0,1249.0,0.0693,0.4158,0.3277,0.9459,0.0,,0.7683,16.6829,0.2617,0.5229,0.2154,9.8553,3698.2,63.0,63.0,18.0,0.0
+emf_1km,22.0,2427.0,0.0856,0.4848,0.3807,0.9521,0.0,,0.7685,16.6649,0.2603,0.5298,0.217,9.8429,3698.2,63.0,63.0,18.0,0.0

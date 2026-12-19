@@ -1,0 +1,8 @@
+,emf_1km minus schematisch (95-%-KI)
+netz_24h,+0.0690 [-0.0018; +0.1399]
+netz_mittel,+0.0530 [+0.0115; +0.0945]
+gewarnt_24h,+0.0061 [-0.0000; +0.0123]
+versorgungsgrad_mittel,+0.0002 [-0.0020; +0.0025]
+je_luecke_lang,-0.0014 [-0.0025; -0.0002]
+wartestunden_ueberlastet,-0.0124 [-0.1499; +0.1251]
+abgereist,+0.0016 [-0.0019; +0.0051]

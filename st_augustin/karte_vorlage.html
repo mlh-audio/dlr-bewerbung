@@ -63,7 +63,7 @@
   .ereignis { position: absolute; left: 12px; top: 74px; display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
   .ereignis span { background: #1d2530; color: #fff; font-size: 12px; padding: 3px 8px; border-radius: 5px; width: fit-content; }
   .ereignis span.warn { background: #b45309; } .ereignis span.netz { background: #555; } .ereignis span.kaelte { background: #1d6fa5; }
-  .legende { position: absolute; right: 10px; bottom: 10px; background: rgba(255,255,255,.93); border: 1px solid var(--linie);
+  .legende { position: absolute; right: 10px; bottom: 34px;   /* über der Quellenzeile */ background: rgba(255,255,255,.93); border: 1px solid var(--linie);
              border-radius: 8px; padding: 7px 10px; font-size: 12px; pointer-events: none; }
   .legende div { display: flex; align-items: center; gap: 6px; margin: 1px 0; }
   .pkt { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
@@ -123,7 +123,7 @@
       <h2>Ebenen</h2>
       <label class="chk"><input type="checkbox" id="ebAgenten" checked> Menschen (1 Punkt = 1 Mensch, zufällig in seiner 100-m-Zelle)</label>
       <label class="chk"><input type="checkbox" id="ebDichte"> Bevölkerungsdichte (Zensus 2022)</label>
-      <label class="chk"><input type="checkbox" id="ebFunk" checked> Mobilfunk-Abdeckung (1 Mast je 1-km-Quadrat, schematisch)</label>
+      <label class="chk"><input type="checkbox" id="ebFunk" checked> Mobilfunk: Masten und ihr Versorgungsgebiet</label>
       <label class="chk"><input type="checkbox" id="ebNamen"> Namen der Einrichtungen</label>
       <label class="chk"><input type="checkbox" id="ebAlle" checked> Auch Arztpraxen zeigen</label>
       <div class="zeile"><button id="ansicht">Ganze Gemeinde zeigen</button></div>
@@ -146,7 +146,7 @@
           <li>Verteilung auf die Orte: gleich, bei Apotheke/Arzt nach Typ (Apotheke 2 : Praxis 1 : Krankenhaus 6)</li>
           <li>Welcher Ort: Die Schlangen rechnet <code>abm.py</code> je Service. Danach wird jeder Wartende einem Ort zugeordnet, nähere und größere wahrscheinlicher (P ∝ Gewicht × exp(−Weg/1 km), OSM-Wegenetz), nur Orte mit Strom. Die Last je Ort ist also eine Auswertung, niemand weicht einem vollen Laden aus.</li>
           <li>Notstrom: nur wenige Läden, Tankstellen und Apotheken (mindestens einer je Art), das Krankenhaus und alle Leuchttürme. Diesel reicht 20 h, nur die Leuchttürme werden nachgetankt. Ohne Strom ist eine Tankstelle dunkel (grau gestrichelt).</li>
-          <li>Mobilfunk: ein Mast je 1-km-Zelle, schematisch. Nach 1–2 h fällt etwa die Hälfte aus, nach 8 h laufen nur noch wenige.</li>
+          <li>Mobilfunk: <span id="mastText"></span> Jeder Mensch nutzt den nächstgelegenen Mast (keine Sektoren, keine Masten in Nachbarorten). Wann Masten ausfallen und wieder angehen, folgt der Netzkurve aus <code>daten/szenario.json</code> (Berlin 2025/2026).</li>
           <li>Wer abreist, verlässt das Modell über den nächsten Ortsausgang. Niemand kauft in Nachbarorten ein.</li>
         </ul>
       </details>
@@ -168,9 +168,9 @@
       <div style="margin-top:4px"><span class="sym">■</span>Supermarkt <span class="sym">▲</span>Tankstelle <span class="sym">✚</span>Apotheke/Arzt</div>
       <div><span class="sym" style="color:#6d28d9">◆</span>KAT-Leuchtturm (Anlaufstelle der Stadt)</div>
       <div>Ring um Einrichtung: Auslastung <span class="k" style="background:#4fa36a">&lt;0,8</span><span class="k" style="background:#d99a1e">&lt;1</span><span class="k" style="background:#c0392b">&gt;1</span> · <span style="border:2px dashed #505050;padding:0 5px">&nbsp;</span> ohne Strom zu</div>
-      <div><span style="background:rgba(41,128,185,0.2);border:1px solid rgba(41,128,185,0.6);padding:0 7px">&nbsp;</span> Mobilfunk da &nbsp; <span style="border:1px dashed rgba(192,57,43,0.8);padding:0 7px">&nbsp;</span> Mast ausgefallen</div>
+      <div><svg width="16" height="16" viewBox="-8 -8 16 16"><g stroke="#1f6fa8" fill="none" stroke-width="1.5"><path d="M-3 7 L0 -1 L3 7"/><path d="M3 -5 A4 4 0 0 1 3 1 M-3 -5 A4 4 0 0 0 -3 1"/></g><circle cx="0" cy="-2" r="1.6" fill="#1f6fa8"/></svg> Mast läuft, <span style="background:rgba(41,128,185,0.2);padding:0 7px">&nbsp;</span> sein Gebiet hat Netz &nbsp; <svg width="16" height="16" viewBox="-8 -8 16 16"><path d="M-3 7 L0 -1 L3 7 M3 -5 L7 -1 M7 -5 L3 -1" stroke="#c0392b" fill="none" stroke-width="1.5"/><circle cx="0" cy="-2" r="1.6" fill="#c0392b"/></svg> Mast ausgefallen</div>
     </div>
-    <div class="quelle">Karte: © OpenStreetMap-Mitwirkende (ODbL) · Bevölkerung: Destatis, Zensus 2022</div>
+    <div class="quelle">Karte: © OpenStreetMap-Mitwirkende (ODbL) · Bevölkerung: Destatis, Zensus 2022 · Mobilfunkstandorte: Bundesnetzagentur, EMF-Datenbank (je 1 km gezählt)</div>
     <div id="tipp"></div>
   </section>
 
@@ -418,22 +418,38 @@ function zeichne() {
   const h0 = Math.floor(t), h1 = Math.min(h0 + 1, H), u = fortschritt();
   const hJetzt = stundeJetzt();
 
-  // Mobilfunk-Abdeckung: Jede 1-km-Zelle steht schematisch für einen Mast.
-  //   Mast läuft  -> blaues Quadrat (hier gibt es Netz)
-  //   Mast aus    -> Quadrat verschwindet, nur ein rot gestrichelter Rand bleibt (hier war Netz)
-  // Die Ausfallstunde je Mast kommt aus abm.simuliere (mast_an); ein ausgefallener Mast geht
-  // Seit Nachtrag 11 kann ein Mast wieder angehen (Netz kehrt gestuft zurück): Zustand je Stunde
-  // aus S.mast_an_h ("0"/"1" je Mast); ältere Daten ohne dieses Feld nutzen die Ausfallstunde.
+  // Mobilfunk-Abdeckung (seit Paket 2a): Masten aus bevoelkerung/masten.py.
+  //   Versorgungsgebiet: jede bewohnte 100-m-Zelle gehört zu ihrem nächstgelegenen Mast (Voronoi,
+  //   SIM.zelle_mast). Läuft der Mast, ist das Gebiet hellblau; fällt er aus, verschwindet das Blau.
+  //   Mastpunkt: blaues Dreieck = läuft, rotes Dreieck mit Kreuz = ausgefallen. Größe ~ Zahl der
+  //   Funkstandorte in der 1-km-Zelle (öffentliche Zählung, keine Einzelstandorte, keine Betreiber).
+  // Seit Nachtrag 11 kann ein Mast wieder angehen: Zustand je Stunde aus S.mast_an_h.
   if (document.getElementById("ebFunk").checked) {
-    const fm = SIM.annahmen.funkzelle_m, g = fm * ansicht.m;
-    SIM.funkzellen_xy.forEach(([x, y], z) => {
-      const px = sx(x), py = sy(y + fm);
-      if (mastAn(S, z)) {
-        ctx.fillStyle = "rgba(41,128,185,0.13)"; ctx.fillRect(px, py, g, g);
-        ctx.strokeStyle = "rgba(41,128,185,0.45)"; ctx.lineWidth = 0.8; ctx.strokeRect(px + 0.5, py + 0.5, g - 1, g - 1);
+    const zg = Math.max(1, 100 * ansicht.m);
+    ctx.fillStyle = "rgba(41,128,185,0.16)"; ctx.beginPath();
+    GEO.zellen.forEach(([x, y], z) => {
+      const m = SIM.zelle_mast[z];
+      if (m >= 0 && mastAn(S, m)) ctx.rect(sx(x - 50), sy(y + 50), zg, zg);
+    });
+    ctx.fill();
+    // Mast-Symbol: Antenne (Stab mit Kopf), damit es sich von den Tankstellen-Dreiecken abhebt.
+    // Läuft der Mast: blau mit Funkbögen. Ausgefallen: rot, ohne Bögen, mit Kreuz.
+    SIM.mast_xy.forEach(([x, y], m) => {
+      const px = sx(x), py = sy(y), an = mastAn(S, m), r = 5 + 1.5 * Math.sqrt(SIM.mast_gewicht[m]);
+      const farbe = an ? "#1f6fa8" : "#c0392b";
+      ctx.strokeStyle = farbe; ctx.fillStyle = farbe; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(px - r * 0.45, py + r); ctx.lineTo(px, py - r * 0.35); ctx.lineTo(px + r * 0.45, py + r); ctx.stroke();
+      ctx.beginPath(); ctx.arc(px, py - r * 0.45, r * 0.25, 0, 6.2832); ctx.fill();
+      if (an) {
+        ctx.lineWidth = 1.3;
+        for (const k of [0.6, 0.95]) {
+          ctx.beginPath(); ctx.arc(px, py - r * 0.45, r * k, -0.7, 0.7); ctx.stroke();
+          ctx.beginPath(); ctx.arc(px, py - r * 0.45, r * k, Math.PI - 0.7, Math.PI + 0.7); ctx.stroke();
+        }
       } else {
-        ctx.strokeStyle = "rgba(192,57,43,0.45)"; ctx.lineWidth = 0.8; ctx.setLineDash([4, 4]);
-        ctx.strokeRect(px + 0.5, py + 0.5, g - 1, g - 1); ctx.setLineDash([]);
+        ctx.lineWidth = 1.6; const q = py - r * 0.45, d = r * 0.55;
+        ctx.beginPath(); ctx.moveTo(px + r * 0.5, q - d); ctx.lineTo(px + r * 0.5 + 2 * d, q + d);
+        ctx.moveTo(px + r * 0.5 + 2 * d, q - d); ctx.lineTo(px + r * 0.5, q + d); ctx.stroke();
       }
     });
   }
@@ -566,8 +582,8 @@ function aktualisiereZahlen() {
   const warnAb = "warnung_ab" in e ? e.warnung_ab : sz.warnung_ab;
   liste.push(`<span>⚡ Strom weg seit ${Math.floor(t)} h</span>`);
   if (warnAb != null && t >= warnAb) liste.push(`<span class="warn">📢 offizielle Warnung seit Stunde ${warnAb}</span>`);
-  const aus = S.ausfall_fz.filter((a, z) => !mastAn(S, z)).length;
-  if (aus > 0) liste.push(`<span class="netz">📵 ${aus} von ${S.ausfall_fz.length} Masten ohne Netz</span>`);
+  const aus = SIM.mast_xy.filter((_, z) => !mastAn(S, z)).length;
+  if (aus > 0) liste.push(`<span class="netz">📵 ${aus} von ${SIM.mast_xy.length} Masten ohne Netz</span>`);
   const aufAb = "aufstockung_ab" in e ? e.aufstockung_ab : sz.aufstockung_ab;
   const aufStart = aufAb === "warnung" ? warnAb : aufAb;
   if (aufStart != null && t >= aufStart + sz.warnung_kapazitaet_vorlauf)
@@ -687,6 +703,11 @@ function start() {
   document.getElementById("dgLegende0").innerHTML = VERS_LINIEN.map(([, n, f]) => `<span style="--f:${f}">${n}</span>`).join("");
   document.getElementById("nEw").textContent = zahl(GEO.zellen.reduce((s, z) => s + z[2], 0));
   document.getElementById("nEw2").textContent = zahl(N);
+  document.getElementById("mastText").textContent = SIM.mast_quelle === "emf_1km"
+    ? `${SIM.mast_xy.length} Modellmasten aus den echten Funkstandorten der EMF-Datenbank der Bundesnetzagentur (Abruf 18.12.2026), gezählt je 1-km-Zelle; ein Dreieck steht am Mittelpunkt der Zelle, nicht am echten Standort (größer = mehr Standorte).`
+    : SIM.mast_quelle === "emf_punkte"
+    ? `${SIM.mast_xy.length} einzelne Funkstandorte aus der EMF-Datenbank der Bundesnetzagentur (Abruf 18.12.2026, Lage bis 80 m unscharf). INTERNE Karte: Die Standortliste ist CC BY-ND, diese Datei nie weitergeben oder veröffentlichen.`
+    : `${SIM.mast_xy.length} schematische Masten, einer je 1-km-Zelle (Stand V1).`;
   document.getElementById("quellen").innerHTML = Object.values(GEO.quellen).map(q => `<li>${q}</li>`).join("") +
     `<li>Abgerufen am ${GEO.abgerufen}. Arztpraxen ohne Namen dargestellt.</li>` +
     `<li>Verhaltensparameter: geschätzt aus <b>synthetischen</b> Daten (daten/parameter.json), Annahmen aus abm.py (STANDARD_SZENARIO).</li>`;

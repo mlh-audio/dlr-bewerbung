@@ -10,7 +10,7 @@ Das Modell aus `abm.py` läuft hier nicht auf einem abstrakten 50 × 50-Gitter, 
 
 `st_augustin/sankt_augustin_karte.html` im Browser öffnen (Doppelklick). Die Datei (rund 37 MB) läuft offline, ohne Installation.
 
-1. **R0, Abspielen.** 1 Punkt = 1 Mensch, zufällig in seiner 100-m-Zelle. Blaue Quadrate zeigen, wo ein Mast Netz hat; schon in Stunde 1 fallen die meisten aus und kommen gestuft zurück. Ab Stunde 3 kommt die Warnung, Menschen ziehen los und stauen sich als Spiralen an den wenigen Läden mit Notstrom. Nach 20 h ist der Diesel leer, Tankstellen werden dunkel (grau gestrichelt).
+1. **R0, Abspielen.** 1 Punkt = 1 Mensch, zufällig in seiner 100-m-Zelle. Blaue Dreiecke sind Mobilfunkmasten, die blaue Fläche ihr Versorgungsgebiet; schon in Stunde 1 fallen die meisten aus (rotes Dreieck, Fläche verschwindet) und kommen gestuft zurück. Ab Stunde 3 kommt die Warnung, Menschen ziehen los und stauen sich als Spiralen an den wenigen Läden mit Notstrom. Nach 20 h ist der Diesel leer, Tankstellen werden dunkel (grau gestrichelt).
 2. **Rechts:** Versorgungsgrad, „bisher ≥ 12 h am Stück ohne Essen oder Wasser“, Handynetz und Innentemperatur. Darunter die Auslastung je Service (logarithmisch: Läden bis Faktor 100 überlastet, der Leuchtturm bleibt unter 1).
 3. **D1 (Vorsorge nach BBK):** Fast niemand muss los, der Versorgungsgrad bleibt nahe 100 %.
 4. **B3 (Herdeneffekt) und C3 (Worst Case):** In C3 kippen zusätzlich die schwach besetzten Leuchttürme. Mehr Menschen gehen los, die Versorgung bricht tiefer ein.
@@ -35,6 +35,7 @@ Voraussetzung für `02`: die synthetische Bevölkerung in `bevoelkerung/agenten/
 | Datei | Inhalt |
 |---|---|
 | `01_daten_holen.py` | Gemeindegrenze, Einrichtungen, KAT-Leuchttürme, Straßen/Gewässer/Bahn aus OSM (Overpass API); Zensus-2022-Gitter. Alles in EPSG:3035 (Meter). → `daten/geodaten.json` |
+| `01c_kritis.py` | Paket 2b (M1c): KRITIS-Orte für `abm.py` – Kinderklinik (170 Betten), 4 Pflegeheime (Bewohner aus der synthetischen Bevölkerung, pflegeart 4, dem nächsten Heim zugeordnet), 3 Kliniken außerhalb als Randknoten mit Fahrzeit (Annahme: Luftlinie × 1,34 bei 40 km/h + 3 min, je 1-km-Zelle), Dialyse (in der Stadt keine bekannt → Annahme Siegburg), Kläranlagen (nur Orientierung); Notstrom und Fahrzeiten als Annahmen mit Spanne. → `daten/kritis.json` |
 | `01b_wege_berechnen.py` | Fuß- und Autonetz aus OSM, kürzeste Wege (Dijkstra) von jeder bewohnten Zensus-Zelle zu jeder Einrichtung. → `daten/wege.json` |
 | `02_simulation_raeumlich.py` | Ruft `abm.simuliere()` mit der synthetischen Bevölkerung auf (`raum`, `agenten`, `einwohner_faktor`) und ordnet die Wartenden danach Einrichtungen zu. → `daten/simulation.json`, `ergebnisse/szenarien_monte_carlo.csv` |
 | `03_karte_bauen.py` | Ortsausgänge bestimmen, alles in `karte_vorlage.html` einsetzen. → `sankt_augustin_karte.html` |
@@ -49,7 +50,7 @@ Seit Nachtrag 10 hat die Karte **keine eigene Verhaltenslogik mehr**. Sie ruft `
 |---|---|---|
 | Bevölkerung | 2.500 gezogene Befragte | synthetische Bevölkerung 1:1, 56.060 Menschen (`bevoelkerung/`, IPU an Zensus-Randsummen, Replikat 1) |
 | Nachbarn | 8 Gitternachbarn | die 8 nächsten Menschen (`bevoelkerung.lade_fuer_abm`) |
-| Mobilfunkmasten | 10 × 10 Gitterzellen je Mast | ein Mast je 1-km-Zensuszelle (38 Masten, schematisch) |
+| Mobilfunkmasten | 10 × 10 Gitterzellen je Mast | seit Paket 2a: 22 Modellmasten aus den echten Funkstandorten (EMF-Datenbank der Bundesnetzagentur, je 1-km-Zelle gezählt), jeder Mensch beim nächstgelegenen Mast (`bevoelkerung/masten.py`, `mast_quelle="emf_1km"`); V1: 38 schematische (`--masten schematisch`) |
 | Kapazitäten | je 2.500 Ew. | × `einwohner_faktor` = 56.060 / 2.500 = 22,4 |
 | Einrichtungen | 4 Services | 78 echte Orte: 18 Supermärkte, 10 Tankstellen, 13 Apotheken, 30 Arztpraxen, 1 Krankenhaus, 6 KAT-Leuchttürme |
 
@@ -98,7 +99,25 @@ Die Szenarien kommen 1:1 aus `daten/szenario.json`: Referenz R0, Einzelbelastung
 - **Diesel-Nachschub für den Handel (D3)** halbiert die Abreise (12 % statt 22 %), verbessert die Versorgung aber kaum, weil ohnehin nur wenige Läden Notstrom haben.
 - **Robuster Mobilfunk (D2):** Netz für 91 % statt 42 % nach 24 h, die Versorgung bleibt gleich.
 - **Wo es sich staut:** In jedem Szenario liegen 63–69 der 78 Orte mindestens 3 h am Stück über Kapazität, darunter alle 18 Supermärkte. Grund: Läden ohne Notstrom haben fast keine Kapazität. Die Zahl ist gesättigt und steht nur noch in der CSV; trennscharf ist die Wartezeit (Spalte ⁴).
-- **Masten:** Nach der Netzkurve `berlin_aggregate` laufen in Stunde 1 nur 8 von 38 Masten, danach geht das Netz gestuft wieder an (Stunde 8: 18, Stunde 24: 25, ab Stunde 48: 28). Die Karte zeigt den Zustand je Stunde (blau = Netz, rot gestrichelt = Mast aus).
+- **Masten:** Nach der Netzkurve `berlin_aggregate` fällt in Stunde 1 der Großteil aus, danach geht das Netz gestuft wieder an. Die Karte zeigt den Zustand je Stunde (blaues Dreieck und blaue Fläche = Netz, rotes Dreieck = Mast aus).
+
+### Mast-Sensitivität: 38 schematische gegen 22 echte Masten (Paket 2a)
+
+R0, gleiche Bevölkerung, je 10 Läufe mit denselben Seeds (`02_simulation_raeumlich.py --masten-vergleich` → `ergebnisse/masten_vergleich_karte.csv`, `…_differenz.csv`). Differenz = emf_1km − schematisch mit 95-%-Intervall über die gepaarten Läufe (MCSE-basiert, keine p-Werte).
+
+| | 38 schematisch | 22 EMF (1 km) | Differenz [95-%-KI] |
+|---|---|---|---|
+| Menschen je Mast (Median) | 1.249 | 2.427 | |
+| mit Netz nach 24 h | 42 % | 49 % | +6,9 Pp [−0,2; +14,0] |
+| mit Netz im Mittel über 72 h | 33 % | 38 % | +5,3 Pp [+1,2; +9,5] |
+| gewarnt nach 24 h | 94,6 % | 95,2 % | +0,6 Pp [0,0; +1,2] |
+| Versorgungsgrad Ø | 76,8 % | 76,9 % | +0,0 Pp [−0,2; +0,3] |
+| ≥ 12 h ohne Essen/Wasser | 26,2 % | 26,0 % | −0,1 Pp [−0,3; 0,0] |
+| Warten an überlasteten Orten | 9,9 h | 9,8 h | −0,01 h [−0,15; +0,13] |
+
+Mit weniger, größeren Masten hängt mehr am Zufall einzelner Masten: Läuft ein großer Mast, haben viele Menschen Netz. Im Mittel der 10 Läufe lag die Netzabdeckung etwas höher (bei 10 Läufen und so groben Einheiten mit Vorsicht zu lesen). Auf Warnung und Versorgung wirkt die Wahl der Masten praktisch nicht. Die Mastquelle ist für die Kernergebnisse also unkritisch.
+
+**Einzelne Standorte (nur intern):** Mit `--masten-vergleich --intern` rechnet das Skript zusätzlich mit den einzelnen EMF-Standorten (40 wahrscheinliche bzw. 31 belegte, Voronoi je Standort). Die Punktliste ist CC BY-ND und wird nicht veröffentlicht; deshalb landen diese Läufe nur in gitignorten `*_intern`-Dateien (`st_augustin/.gitignore`). Ergebnis (R0, je 10 gepaarte Läufe gegen schematisch): Netz im Mittel +3 Pp (KI schließt 0 ein), Versorgung, lange Lücken, Warten und Abreise unverändert (alle |Δ| < 0,2 Pp bzw. 0,1 h). Eine interne Karte mit den einzelnen Standorten baut `02_simulation_raeumlich.py --masten emf_punkte --intern` und `03_karte_bauen.py --intern` (→ `sankt_augustin_karte_intern.html`, nie veröffentlichen). Alle Läufe hier mit `mast_redundanz` aus (V1-Standard).
 - **Abreise (geprüft, vor Nachtrag 11):** In der ganzen Stadt reisten bis Stunde 72 rund 26 % ab, auf dem `abm.py`-Gitter mit Befragten rund 21 %. Die Differenz von 5 Punkten kommt aus der **Zusammensetzung der Bevölkerung**, nicht aus dem Raum: 2.500 zufällige synthetische Menschen auf dem Gitter reisen genauso oft ab (25 %), zufällige statt räumlicher Nachbarn oder ein einziger Mast ändern nichts (je 26 %). Treiber ist vor allem das Auto: In der synthetischen Bevölkerung leben 83 % der *Personen* in einem Haushalt mit Auto, bei den Befragten 74 % (Haushalte mit Auto sind größer). Setzt man Auto, Kinder und Heizung auf die Verteilung der Befragten, sinkt die Abreise auf 21 %. Seit Nachtrag 11 entscheidet deshalb der Haushalt (die Haushaltsvertretung wählt, alle fahren mit, ein Auto je Haushalt); R0 liegt jetzt bei 22 %.
 
 ## Grenzen (ehrlich)
@@ -110,13 +129,14 @@ Die Szenarien kommen 1:1 aus `daten/szenario.json`: Referenz R0, Einzelbelastung
 - **Arztpraxen:** In OSM sind auch Fachpraxen (z. B. Kieferorthopädie, Radiologie) als `amenity=doctors` eingetragen. Wir behandeln alle gleich. Namen von Praxen werden in der Karte nicht gezeigt.
 - **Wege:** Weglänge über das OSM-Netz, aber ohne Staus, Geschwindigkeiten, Abbiegeverbote; die Entfernung wirkt nur auf die Wahl des Ortes, nicht auf die Dauer. Die Animation zeichnet die Wege als gerade Linien. **Nächster Schritt:** Fahrzeiten und Verkehrsumlegung (z. B. Abreise-Verkehr auf der A 560, Staus an Tankstellen), etwa mit `osmnx`/`networkx` oder einem Verkehrsmodell wie SUMO.
 - **Abreise:** Wohin Abreisende fahren, ist nicht modelliert; der Ortsausgang ist nur für die Animation. Niemand kauft in Siegburg, Bonn oder Niederkassel ein, niemand von dort in Sankt Augustin (Randeffekt).
-- **Mobilfunk schematisch:** ein Mast je 1-km-Zensuszelle, Ausfall nach der gestuften Netzkurve aus `daten/szenario.json`; keine echten Sendemaststandorte.
+- **Mobilfunk:** 22 Modellmasten am Mittelpunkt der 1-km-Zellen mit echten Standorten (BNetzA-EMF-Datenbank, Positionsunschärfe bis 80 m; die Einzelstandorte sind intern und nicht auf der Karte, keine Betreiber). Zuordnung nach Luftlinie zum nächsten Mast, ohne Sektoren, Reichweite oder Abschattung. Masten in Bonn-Beuel, Siegburg, Troisdorf und Niederkassel fehlen; Randgebiete wirken deshalb schlechter versorgt als real (Grenze L4).
 - **Bevölkerung:** synthetisch (IPU an Zensus-Randsummen, Mikrozensus-Campus-File 2010 als Startwerte). Einstellungen und Vorsorge (PMT-Werte, Vorrat, Warnkanäle) kommen über einen Spender aus den *simulierten* Befragten. Nur Replikat 1 von 20 wird genutzt; die Unsicherheit der Synthese steckt nicht in den Intervallen.
 - **OSM-Vollständigkeit:** Was in OSM fehlt, fehlt im Modell. Stand: Abruf am Tag des Laufs von `01_daten_holen.py`.
 - **Huff-Modell:** Die Idee der Gravitationsmodelle in der Handelsgeographie geht auf Huff (1963/1964) zurück. **Quelle vor Verwendung prüfen.**
 
 ## Quellen und Lizenzen
 
+- **Mobilfunkstandorte:** Bundesnetzagentur, EMF-Datenbank (EMF-Karte), https://www.bundesnetzagentur.de/DE/Vportal/TK/Funktechnik/EMF/start.html, Abruf 18.12.2026; eigene Zählung je 1-km-Zelle des Zensus 2022 (`bevoelkerung/daten/masten_1km.csv`). Die Punktliste selbst wird nicht veröffentlicht.
 - **OpenStreetMap:** © OpenStreetMap-Mitwirkende. Daten unter der Open Database License (ODbL 1.0), https://www.openstreetmap.org/copyright. Abgerufen über die Overpass API (overpass-api.de). Die Karte ist aus diesen Daten selbst gezeichnet (keine Kacheln).
 - **KAT-Leuchttürme:** Stadt Sankt Augustin, „Ausfall der Energieinfrastruktur“, https://www.sankt-augustin.de/bevoelkerungsschutz/ausfall-der-energieinfrastruktur/ (abgerufen 17.12.2026, auf der Seite kein Stand angegeben). Lage der sechs Feuerwehrhäuser aus OSM.
 - **Zensus 2022:** Statistisches Bundesamt (Destatis), Bevölkerungszahl im 100-m-Gitter, Stichtag 15.05.2022, https://www.destatis.de/static/DE/zensus/gitterdaten/Zensus2022_Bevoelkerungszahl.zip. Destatis nennt für seine Geodaten die *Datenlizenz Deutschland – Namensnennung – Version 2.0*. **Ob das ausdrücklich auch für die Gitterdaten gilt, vor einer Veröffentlichung auf der Destatis-Seite prüfen.** Zellen mit wenigen Einwohnern sind aus Datenschutzgründen verändert bzw. geheim gehalten; die Summe (56.060) kann deshalb von der amtlichen Einwohnerzahl abweichen.
