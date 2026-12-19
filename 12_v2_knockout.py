@@ -42,7 +42,7 @@ import abm
 ERG = abm.ORDNER / "ergebnisse"
 SEEDS = list(range(20))
 GRUPPEN = ["stadt", "G1", "G2", "G3", "G4", "mitte"]
-MASSE = ["Y1", "Y1_ohne_info", "Y2", "Y3", "Y4", "Y5b", "kaeltestunden"]
+MASSE = ["Y1", "Y1_ohne_info", "Y2", "Y3", "Y4", "Y5b", "Y5c", "kaeltestunden"]
 
 # Varianten: Name → Overrides, die NACH der V2-Zelle gelten (ein Mechanismus aus)
 VARIANTEN = {
@@ -61,6 +61,11 @@ VARIANTEN = {
     "mit Gerüchten (20 %)": {"geruechte_anteil": 0.2},
     "ohne Notruf-Vorrang am Leuchtturm": {"notruf_vorrang": False},
     "ohne Tank-Modul": {"tank_modul": False},
+    "ohne Notfall-Grundrate (2c: aus Akutrate)": {"einsatz_arten": False},
+    "ohne RTW-Pool (2c: Guthaben)": {"rd_pool": False},
+    "ohne Feuerwehr-Pool (2c: feste Kürzung)": {"fw_pool": False},
+    "ohne Pflegedienst v3 (2c)": {"pflege_v3": False},
+    "RTW knapp (2 tags/2 nachts, keine Verstärkung)": {"rtw_tag": 2, "rtw_nacht": 2, "rtw_verstaerkung": 0},
     "Leitungsfrost alt (6 °C Raumluft)": {"leitung_frost_modus": "innen", "leitung_frost_temperatur": 6.0},
     "ohne Winter-Kopplungen": {"winter_kopplungen": False},
 }
@@ -110,7 +115,8 @@ def main():
         for name, ko in VARIANTEN.items():
             if name in ("ohne Winter-Kopplungen", "Leitungsfrost alt (6 °C Raumluft)") and zelle != "K1+S":
                 continue
-            if zelle == "F1" and name not in ("V2 komplett", "ohne Notruf-Vorrang am Leuchtturm", "ohne Feuerwehr-Kopplung"):
+            if zelle == "F1" and name not in ("V2 komplett", "ohne Notruf-Vorrang am Leuchtturm", "ohne Feuerwehr-Kopplung",
+                                              "ohne Feuerwehr-Pool (2c: feste Kürzung)"):
                 continue      # F1 nur für die Leuchtturm-Bausteine (Vorrang, Feuerwehr)
             for s in SEEDS:
                 # zelle/variante landen als Spalten in den Ergebnissen (plan_rechnen)

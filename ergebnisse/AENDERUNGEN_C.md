@@ -1325,3 +1325,43 @@ Zeit: 3,7 s je Lauf auf 1 Kern, 0,89 s mit 8 Prozessen.
   - Pflegedienst reagiert auf keinen Faktor; als Grenze berichten.
   - F bleibt als Nullfaktor in Design A und wird so präregistriert.
   - Die Interaktion A × K × S wird je Maß präregistriert.
+
+## Paket 2d (20.12.2026): Rettungsdienst, Feuerwehr und Pflegedienst können knapp werden
+
+Grundlage: `report/feuerwehr_pflege_modellierung.md`, Bauvorschläge 4.0–4.6 (4.7 nur als Sprit-Gatter für RTW und Pflege). Alles hinter neuen Schaltern, Standard aus. V1-Gleichheitstest GRÜN (70 s). In `v2_basis` sind die Schalter an; die Annahmen mit Quelle und Spanne stehen in `szenario.json → kraefte_v2`.
+
+**Schnelltest 4.0 (ohne neuen Code, Stand 2c, 6 Seeds, Bevölkerung 56.060):** `rettungsdienst_pro_stunde` 0,5 / 0,2 / 0,1 / 0,05. Bis 0,2 bleibt die Schlange leer (Ø 1–2 wartende Notrufe). Ab 0,1 warten im Mittel 75–138 Notrufe, Y5b steigt um 25–45 %, aber Y1 und Y2 bewegen sich nur um 0,1–0,2 h bzw. Pp. Die Kapazität war also rund 5-mal zu groß, und Warten hatte keine Folge für die Mangelmaße.
+
+**Neu in abm.py**
+- `einsatz_arten`: Schwere Notfälle aus der Grundrate 88,3 je 1.000 und Jahr × Ausfallfaktor 2 (in der Kälte und bei Pflegebedarf erhöht). Ein leerer Akku an einem lebenserhaltenden Gerät (3 % der Gerätenutzer) wird ein Notfall der Klasse RD1. Die V1-Ziehung des Schweregrads bleibt im Zufallsstrom erhalten, der neue Strom heißt `rng_d` (Seed, 2029).
+- `rd_pool`: RTW-Pool mit 4 Fahrzeugen tags und 3 nachts, ab Stunde 6 kommen 2 zur Verstärkung (Annahme; Anlage B.16 des RDBP ist noch nicht gelesen). Die Bindungszeit setzt sich zusammen aus Anfahrt 8 min und Versorgung 20 min, dazu Fahrt zur Klinik, Übergabe und Rückfahrt, alle Fahrzeiten × 1,25. RD1 geht vor, sonst die Ältesten zuerst. Sprit-Gatter: Nach 24 h und ohne offene Tankstelle sind 80 % der Fahrzeuge einsatzbereit.
+- `fw_pool`: 11 Kräfte je 2.500 Ew., davon 20 % selbst betroffen. Die Alarmierung braucht 2 h, ohne Mobilfunk doppelt so lange. Ab 24 h gilt Schichtbetrieb, also nur die Hälfte im Dienst.
+  - Vorrangfolge: zuerst Brand/CO (steigt mit dem Kältegrad), dann Notstrom für Heime ab Stunde 12 (die Heime halten danach die Temperatur), dann der Leuchtturm aus dem Rest.
+  - Der Rest bestimmt Kapazität, Wärmestube und die Notrufannahme am Leuchtturm (eine Zufallsziehung mit dem Faktor).
+  - Faktor F, Stufe 1: 7 Kräfte, 30 % betroffen.
+- `pflege_v3`: Personal je Dienst = Klienten × 1,15 / 10 Besuche.
+  - Verfügbarkeit: 20 % betroffen, ab 24 h fehlen 10 % wegen Kinderbetreuung, ab 48 h Erschöpfung × 0,85.
+  - Sprit: nach 48 h nur mit offener Tankstelle volle Kapazität, sonst 50 %.
+  - Ohne Mobilfunk sinkt die Effizienz auf 80 %. Besuche dauern im Ausfall 25 % länger, dazu Kälte und Fahrzeit.
+  - Triage P1 (Gerät) vor P2 (allein) vor P3; P3 nur alle 48 h.
+  - Ein Besuch bringt 24 h Dauermedikation, tauscht den Geräte-Akku und bringt Ausgekühlte in die Wärmestube.
+- Messgrößen:
+  - `verpasst` je Klient (über 6 h für P1, über 12 h für P2/P3) und `ohne_kontakt_24h`, beide in den Netz-Zählern.
+  - Neues Maß **Y5c**: Stunden mit offenem schwerem Notfall je 1.000 Personen, je Gruppe.
+  - Je Stunde `rd_wartend` und `schwer_ohne_notruf`, je Lauf Wartezeit und Einsätze des RTW, Geräte-Notfälle und der Leuchtturm-Faktor der Feuerwehr.
+
+**Knockout (12_v2_knockout.py, 20 Seeds, 7:36 min)**
+- V2 mit 2d:
+  - R0: Y1 1,8 %, Y2 20,7.
+  - K1+S: Y1 8,9 %, Y2 26,7.
+  - Y5c Stadt: 16 (R0) bzw. 22 (K1+S); G2: 26 bzw. 45.
+- RTW knapp (2/2, ohne Verstärkung): Y5c steigt in der Stadt um 22 (+130 %), in G2 um 47–49, Y2 kaum.
+- Notfälle aus der Akutrate (2c): Y5c +92 bis +124. Die alte Akutrate erzeugte also viel zu viele schwere Fälle.
+- Pflegedienst v3 gegen 2c: In K1+S hat G2 mit v3 12 Stunden mehr Y5c, weil es weniger Besuche gibt und Notfälle später entdeckt werden. Y2 in G2 ändert sich um −0,13 h.
+- Feuerwehr-Pool gegen feste Kürzung: K1+S Y5c −1,8 (Stadt) bzw. −8,4 (G2), weil Heime Notstrom bekommen. Y2 ≈ 0. F1 wirkt weiter kaum: Der Leuchtturm-Faktor fällt auf 0,24, aber schwere Fälle kommen selten dorthin.
+- Die älteren Knockouts bleiben ähnlich wie in 2c, zum Beispiel ohne Netz in R0 Y2 Stadt +1,06 und G2 +4,23.
+
+**Grenzen**
+- Mangelmaße Y1 und Y2 reagieren kaum auf Kräfte. Wirkung zeigt sich in Y5c. Der Tod oder bleibende Schaden durch langes Warten ist nicht modelliert.
+- Technische Hilfe (Aufzüge) ist als Parameter vorhanden, aber noch nicht gebaut. Angehörigenpflege, die in den Dienst wechselt, fehlt. 4.7 ist nur als Sprit-Gatter umgesetzt.
+- Die Zahl der Geräte-Notfälle (rund 40 je Lauf) liegt über Berlin (≈ 15 auf Sankt Augustin umgerechnet). Ich habe das nicht getunt, weil es ein Validierungsmuster ist.

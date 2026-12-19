@@ -570,6 +570,45 @@ STANDARD_SZENARIO = {
     "tank_modul": False,             # Tankfüllstand je Haushalt; Abreise braucht genug Sprit, sonst erst tanken
     "tank_genug_anteil": 0.6,        # Anteil der Auto-Haushalte mit genug Sprit für die Fahrt zu Verwandten
     "festnetz_usv_anteil": 0.0,      # Anteil Haushalte, deren Festnetz ohne Strom geht (Notruf von zu Hause)
+    # Paket 2d (report/feuerwehr_pflege_modellierung.md): Einsatzkräfte knapp machen. Alles ANNAHMEN
+    # mit Spanne (szenario.json → kraefte_v2). Standard aus = Stand 2c.
+    "einsatz_arten": False,          # schwere Notfälle aus der Grundrate des Rettungsdienstes statt aus der Akutrate
+    "notfall_je_1000_jahr": 88.3,    # Notfälle je 1.000 Ew. und Jahr (Bundesschnitt, RDBP Rhein-Sieg 2023)
+    "notfall_ausfall_faktor": 2.0,   # Mehr Notfälle im Ausfall (Berlin 2026 ≈ 4× alle FW-Einsätze; Spanne 1–4)
+    "geraet_einsatz": True,          # mit einsatz_arten: leerer Geräteakku (O2, Beatmung) = Notfall der Klasse RD1
+    "geraet_lebenserhaltend_anteil": 0.03,  # Anteil der Geräte-Nutzer mit lebenserhaltendem Gerät (Berlin 2026: 40 O2-Einsätze
+                                     # je 100.000 Ew. in 104 h ≈ 22 für Sankt Augustin; Spanne 0,01–0,1)
+    "rd_pool": False,                # Rettungsdienst als ganzzahliger RTW-Pool mit Bindungszeit und Vorrang
+    "rtw_tag": 4, "rtw_nacht": 3,    # RTW der Wache Sankt Augustin (Annahme; RDBP Anlage B.16 prüfen; Spanne 2–6)
+    "rtw_verstaerkung": 2,           # zusätzliche RTW (Kreis, Hilfsorganisationen) ab rtw_verstaerkung_ab_h
+    "rtw_verstaerkung_ab_h": 6,
+    "rd_anfahrt_min": 8.0,           # Anfahrt zum Patienten (Hilfsfrist 8 min, RDBP)
+    "rd_versorgung_min": 20.0,       # Versorgung vor Ort
+    "fahrzeit_faktor_ausfall": 1.25, # Ampeln aus, Dunkelheit (Spanne 1,0–1,5)
+    "rtw_sprit_h": 24,               # so lange reicht der Tank ohne Tankstelle; danach rtw_ohne_sprit
+    "rtw_ohne_sprit": 0.8,           # Anteil einsatzbereiter RTW ohne öffentliche Tankstelle (eigene Reserve)
+    "fw_pool": False,                # Feuerwehr als gemeinsamer Personalpool mit Vorrangfolge
+    "fw_kraefte_je_2500": 11.0,      # Einsatzkräfte (BF/FF + Hilfsorganisationen) je 2.500 Ew. (Spanne 7–18)
+    "fw_betroffen": 0.2,             # selbst betroffen/nicht erreichbar (Spanne 0,1–0,3)
+    "fw_alarm_h": 2,                 # bis alle Verfügbaren da sind (ohne Mobilfunk doppelt so lange)
+    "fw_schicht_ab_h": 24,           # ab dann 24/7-Betrieb: nur die Hälfte gleichzeitig im Dienst
+    "fw_brand_je_h_100k": 0.5,       # Brand/CO-Einsätze je Stunde und 100.000 Ew. (steigt mit dem Kältegrad)
+    "fw_kraefte_je_brand": 6.0, "fw_brand_dauer_h": 1.5,
+    "fw_notstrom_heime_ab_h": 12,    # ab dann versorgt die Feuerwehr Heime ohne Notstrom (Berlin: Heime in 72 h)
+    "fw_kraefte_je_heim": 1.0,       # dauernd gebunden (Aggregat, Betanken)
+    "fw_aufzug_kraefte": 1.0,        # technische Hilfe (Aufzüge) je 2.500 Ew. in den Stunden 1–3
+    "pflege_v3": False,              # Pflegedienst mit Personal, Ausfall, Sprit, Mobilfunk, Triage und Folgen
+    "pflege_besuche_je_kraft_tag": 10.0,  # Besuche je Pflegekraft und Tag im Normalbetrieb (Spanne 6–14)
+    "pflege_reserve": 0.15,          # Personal über dem Normalbedarf
+    "pflege_betroffen": 0.2,         # selbst betroffen (Spanne 0,1–0,3)
+    "pflege_kinder_ab_h": 24,        # Kita/Schule zu: Anteil pflege_kinder fehlt
+    "pflege_kinder": 0.1,
+    "pflege_erschoepfung_ab_h": 48, "pflege_erschoepfung": 0.85,
+    "pflege_mehraufwand": 0.25,      # längere Besuche im Ausfall (Treppen, Dunkelheit, kein Wasser; Spanne 0–0,5)
+    "pflege_mehraufwand_kaelte": 0.25,  # zusätzlich × mittlerer Kältegrad der Klienten
+    "pflege_ohne_netz": 0.8,         # Effizienz ohne Mobilfunk (keine Umplanung) bei 0 % Netz
+    "pflege_p3_intervall_h": 48,     # Triage: P3-Besuche dürfen gestreckt werden
+    "pflege_spaet_p1_h": 6, "pflege_spaet_p23_h": 12,  # „verpasst“ je Klient ab so viel Verspätung
 }
 
 # Beschreibung aller V2-Schalter: Name → (V1-Standard, Bedeutung). Für Doku und Lauf-Manifest.
@@ -596,6 +635,14 @@ V2_SCHALTER = {
                               "nicht erst nach der Bedienung. Aus = V1."),
     "tank_modul": (False, "Tankfüllstand je Auto-Haushalt: nur ein Teil hat genug Sprit für die Abreise; die "
                           "übrigen müssen erst tanken (Tankstelle offen und Lager) oder bleiben. Aus = V1."),
+    "einsatz_arten": (False, "Schwere Notfälle aus der Grundrate (88,3/1.000/Jahr × Ausfallfaktor), stromabhängige "
+                             "Geräte mit leerem Akku als eigener Notfall (RD1). Aus = schwere Fälle aus der Akutrate."),
+    "rd_pool": (False, "Rettungsdienst als RTW-Pool (Zahl tags/nachts, Verstärkung, Bindungszeit aus Anfahrt, "
+                       "Versorgung, Fahrt zur Klinik, Übergabe, Rückfahrt; Vorrang RD1; Sprit-Gatter). Braucht kritis_gesundheit."),
+    "fw_pool": (False, "Feuerwehr als Personalpool mit Vorrangfolge: Brand/CO, Notstrom für Heime, Leuchtturm, technische "
+                       "Hilfe. Der Leuchtturm bekommt den Rest; er bestimmt Kapazität und Notrufannahme. Ersetzt feuerwehr_geteilt."),
+    "pflege_v3": (False, "Pflegedienst mit Personal (Ausfall, Kinder, Erschöpfung), Sprit-Gatter, Mobilfunk, Mehraufwand, "
+                         "Triage P1–P3; Besuch bringt Medikamente, Geräte-Akku, Wärmestube; verpasst je Klient. Braucht netz_v2."),
     "kritis_heime": (False, "KRITIS G2: Pflegeheim-Bewohner (pflegeart 4) werden vom Heim versorgt (Heimlager), gehen "
                             "nicht los, Notruf über das Personal, das Heim kühlt ohne Notstrom langsamer aus. Aus = V1."),
     "feuerwehr_geteilt": (False, "KRITIS G4: Leuchtturm-Kapazität und Wärmestube schrumpfen um die Kräfte, die "
@@ -718,6 +765,8 @@ def feuerwehr_faktor(sz, h):
     Dazu bindet jeder offene Einsatz im Modell feuerwehr_je_einsatz Kräfte (Rückkopplung, seit
     Gegencheck 2b; simuliere setzt sz["_offene_einsaetze"] je Stunde).
     Es bleiben mindestens feuerwehr_mindest_kraefte. Ohne den Schalter: 1,0 (wie V1)."""
+    if sz.get("fw_pool"):
+        return sz.get("_lt_faktor", 1.0)        # 2d: Ergebnis des Feuerwehr-Pools dieser Stunde
     if not sz["feuerwehr_geteilt"]:
         return 1.0
     soll = (sz["kapazitaet"]["anlaufstelle"] / (sz["kraefte_kapazitaet"] * sz["einwohner_faktor"])
@@ -1282,8 +1331,33 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         n_dienste = p_csr.shape[1]
         klienten_je_dienst = np.bincount(klient_dienst[klient], minlength=n_dienste)
         besuch_faellig = rng_n.uniform(0, sz["pflegedienst_besuch_h"], n)
+        if sz["pflege_v3"]:
+            # 2d (4.4/4.5): Triage-Klassen, letzter Besuch, verpasst je Klient
+            pfl_klasse = np.where(pop["strom_geraet"] == 1, 0, np.where(nm["groesse"][hh_n] == 1, 1, 2))
+            letzter_besuch = besuch_faellig - sz["pflegedienst_besuch_h"]
+            pfl_verpasst = np.zeros(n, bool)
+            pfl_ohne_kontakt = np.zeros(n, bool)
+            kraefte_dienst = klienten_je_dienst * (1 + sz["pflege_reserve"]) / sz["pflege_besuche_je_kraft_tag"]
+            pflege_v3_zaehler = {"pflege_klienten_verpasst": 0, "pflege_ohne_kontakt_24h": 0,
+                                 "pflege_waermestube": 0, "pflege_medikamente": 0}
         netz_zaehler = {"hilfe": 0, "nachsehen": 0, "nachsehen_notruf": 0, "pflege_besuche": 0,
                         "pflege_verpasst": 0, "geruechte": 0, "warnung_netz": 0}
+        if sz["pflege_v3"]:
+            netz_zaehler.update(pflege_v3_zaehler)
+    # --- Paket 2d: Einsatzkräfte (eigener Zufallsstrom rng_d) ---
+    einsatz = sz["einsatz_arten"]
+    pool_rd = sz["rd_pool"] and kritis
+    pool_fw = sz["fw_pool"]
+    if einsatz or pool_rd or pool_fw:
+        rng_d = np.random.default_rng([int(seed or 0), 2029])
+        rd1 = np.zeros(n, bool)                       # Vorrangklasse RD1 (Gerät, lebensbedrohlich)
+        geraet_gemeldet = np.zeros(n, bool)
+        geraet_lebenswichtig = (pop["strom_geraet"] == 1) & (rng_d.random(n) < sz["geraet_lebenserhaltend_anteil"])
+        notruf_seit = np.full(n, -1.0)                # Stunde, seit der der Notruf wartet
+        skala = n / 56060.0                            # Fahrzeuge sind für ganz Sankt Augustin angegeben
+        rtw_frei_ab = None
+        kz_2d = {"rd_einsaetze": 0, "rd_wartestunden": 0.0, "rd_ueber_1h": 0, "rd1_einsaetze": 0,
+                 "geraet_notfaelle": 0, "fw_brand": 0.0, "fw_lt_faktor_min": 1.0, "fw_heime_versorgt": 0}
     # --- Paket 2c: Tank und Festnetz (eigener Zufallsstrom, nur wenn eingeschaltet) ---
     if sz["tank_modul"] or sz["festnetz_usv_anteil"] > 0:
         rng_c = np.random.default_rng([int(seed or 0), 2028])
@@ -1310,6 +1384,7 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         y1_o = np.zeros(n, bool)                   # dito ohne Info-Mangel (Sensitivität, 2c)
         serie_o = np.zeros(n, np.int32)
         kalt_stunden = np.zeros(n, np.int32)       # Stunden mit Kälte-Mangel (2c)
+        schwer_stunden = np.zeros(n, np.int32)     # Stunden mit offenem SCHWEREM Notfall (2d, Y5c)
         akut_stunden = np.zeros(n, np.int32)       # Y5b: Stunden mit offenem Akutfall
     for h in range(1, sz["stunden"] + 1):
         kaelte = sz["kaelte_ab"] is not None and h >= sz["kaelte_ab"]
@@ -1638,7 +1713,27 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         zu_hause = ereignis & (pop["vorsorge_hausapotheke"] == 1) & (rng.random(n) < sz["akut_hausapotheke_loest"])
         neu_akut = ereignis & ~zu_hause
         akut |= neu_akut
-        akut_schwer |= neu_akut & (rng.random(n) < sz["akut_schwer_anteil"])
+        schwer_v1 = neu_akut & (rng.random(n) < sz["akut_schwer_anteil"])   # V1-Ziehung bleibt (Zufallsstrom)
+        if einsatz:
+            # 2d (4.2): schwere Notfälle aus der Grundrate des Rettungsdienstes × Ausfallfaktor, in der
+            # Kälte (mit S) und bei Pflegebedarf erhöht wie die Akutrate; die Akutrate liefert nur noch
+            # leichte Fälle (Arzt, Apotheke, Hausapotheke).
+            p_n = sz["notfall_je_1000_jahr"] / 1000 / 8760 * sz["notfall_ausfall_faktor"]
+            if winter and kaelte:
+                g1_ = np.minimum(grad, 1)
+                p_n = p_n * (1 + (sz["kaelte_akut_faktor"] - 1) * g1_) * np.where(
+                    pflegebedarf, 1 + (sz["pflege_kaelte_akut_faktor"] - 1) * g1_, 1.0)
+            neu_schwer = da & ~akut_schwer & (rng_d.random(n) < p_n)
+            if sz["geraet_einsatz"]:
+                g_neu = da & geraet_lebenswichtig & (geraet_rest <= 0) & ~geraet_gemeldet & ~akut_schwer
+                geraet_gemeldet |= g_neu
+                rd1 |= g_neu
+                neu_schwer |= g_neu
+                kz_2d["geraet_notfaelle"] += int(g_neu.sum())
+            akut |= neu_schwer
+            akut_schwer |= neu_schwer
+        else:
+            akut_schwer |= schwer_v1
         # B4: Schwerer Fall mit Netz -> 112 von zu Hause (geht laut Annahme über jedes Netz,
         # das am Wohnort läuft; Akku nötig). Ohne Netz muss jemand zum Leuchtturm.
         notruf |= akut_schwer & hat_netz & da
@@ -1669,23 +1764,71 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
             # der Anteil pflegedienst_rest (kein Nachtanken). Besuch: Medikamente, Essen, Notruf.
             nz_faellig = klient & da & (h >= besuch_faellig)
             if nz_faellig.any():
-                nz_fakt = 1.0 if h < sz["pflegedienst_sprit_h"] else sz["pflegedienst_rest"]
-                nz_kap = np.floor(klienten_je_dienst / 12.0 * nz_fakt + rng_n.random(n_dienste)).astype(int)
-                nz_idx = np.flatnonzero(nz_faellig)
-                nz_idx = nz_idx[np.lexsort((rng_n.random(len(nz_idx)), klient_dienst[nz_idx]))]
+                if sz["pflege_v3"]:
+                    # 2d: Kapazität aus Personal. Verfügbar = (1 − betroffen) × Kinderbetreuung × Erschöpfung;
+                    # Gatter Sprit (eigener Tank bis pflegedienst_sprit_h, danach nur mit offener
+                    # Tankstelle) und Mobilfunk (ohne Netz keine Umplanung); Besuche dauern länger.
+                    verf = ((1 - sz["pflege_betroffen"])
+                            * (1 - sz["pflege_kinder"] if h >= sz["pflege_kinder_ab_h"] else 1.0)
+                            * (sz["pflege_erschoepfung"] if h >= sz["pflege_erschoepfung_ab_h"] else 1.0))
+                    tank_offen_p = (not strom_zu["tanken"]) and lager["tanken"] >= 1
+                    if h >= sz["pflegedienst_sprit_h"] and not tank_offen_p:
+                        verf *= sz["pflegedienst_rest"]
+                    kl = klient & da
+                    netz_k = float(hat_netz[kl].mean()) if kl.any() else 1.0
+                    verf *= sz["pflege_ohne_netz"] + (1 - sz["pflege_ohne_netz"]) * netz_k
+                    g_k = float(grad[kl].mean()) if kl.any() else 0.0
+                    mehr = (1 + sz["pflege_mehraufwand"] + sz["pflege_mehraufwand_kaelte"] * g_k) * (
+                        0.7 + 0.3 * sz["fahrzeit_faktor_ausfall"])                 # ~30 % der Zeit ist Fahrt
+                    je_stunde = kraefte_dienst * verf * sz["pflege_besuche_je_kraft_tag"] / 15.0 / mehr
+                    nz_kap = np.floor(je_stunde + rng_n.random(n_dienste)).astype(int)
+                    nz_idx = np.flatnonzero(nz_faellig)
+                    # Triage: je Dienst P1 (Gerät) vor P2 (allein) vor P3, darin die am längsten Fälligen
+                    nz_idx = nz_idx[np.lexsort((rng_n.random(len(nz_idx)), besuch_faellig[nz_idx],
+                                                pfl_klasse[nz_idx], klient_dienst[nz_idx]))]
+                else:
+                    nz_fakt = 1.0 if h < sz["pflegedienst_sprit_h"] else sz["pflegedienst_rest"]
+                    nz_kap = np.floor(klienten_je_dienst / 12.0 * nz_fakt + rng_n.random(n_dienste)).astype(int)
+                    nz_idx = np.flatnonzero(nz_faellig)
+                    nz_idx = nz_idx[np.lexsort((rng_n.random(len(nz_idx)), klient_dienst[nz_idx]))]
                 nz_d_idx = klient_dienst[nz_idx]
                 nz_start = np.searchsorted(nz_d_idx, nz_d_idx, side="left")
                 nz_rang = np.arange(len(nz_idx)) - nz_start
                 nz_ok = nz_idx[nz_rang < nz_kap[nz_d_idx]]
                 nz_besucht = np.zeros(n, bool)
                 nz_besucht[nz_ok] = True
-                besuch_faellig = np.where(nz_besucht, h + sz["pflegedienst_besuch_h"], besuch_faellig)
+                if sz["pflege_v3"]:
+                    # verpasst je Klient: Verspätung über 6 h (P1) bzw. 12 h (P2/P3) seit Fälligkeit
+                    grenze = np.where(pfl_klasse == 0, sz["pflege_spaet_p1_h"], sz["pflege_spaet_p23_h"])
+                    pfl_verpasst |= nz_faellig & ~nz_besucht & (h - besuch_faellig > grenze)
+                    letzter_besuch = np.where(nz_besucht, float(h), letzter_besuch)
+                    intervall = np.where(pfl_klasse == 2, sz["pflege_p3_intervall_h"], sz["pflegedienst_besuch_h"])
+                    besuch_faellig = np.where(nz_besucht, h + intervall, besuch_faellig)
+                    # Folgen eines Besuchs (4.6): Dauermedikation aus dem Dienst, Geräte-Akku über die
+                    # Feuerwehr getauscht, Ausgekühlte in die Wärmestube (soweit Plätze frei)
+                    med_neu = nz_besucht & (pop["medikamente"] == 1) & (med_stunden < 24)
+                    med_stunden = np.where(med_neu, 24.0, med_stunden)
+                    geraet_rest = np.where(nz_besucht & (pop["strom_geraet"] == 1),
+                                           np.maximum(geraet_rest, sz["geraet_akku_stunden"]), geraet_rest)
+                    kalt_k = np.flatnonzero(nz_besucht & (grad >= 1) & (waerme_bis <= h))
+                    platz = max(int(round(sz["waerme_plaetze"] * feuerwehr_faktor(sz, h)))
+                                - int(((h < waerme_bis) & ~weg).sum()), 0)
+                    rein_k = kalt_k[:platz]
+                    waerme_bis[rein_k] = h + 1 + sz["waerme_dauer_max"]
+                    netz_zaehler["pflege_waermestube"] += len(rein_k)
+                    netz_zaehler["pflege_medikamente"] += int(med_neu.sum())
+                else:
+                    besuch_faellig = np.where(nz_besucht, h + sz["pflegedienst_besuch_h"], besuch_faellig)
                 # Gegencheck 2b: Der Dienst bringt keine Vorräte (kein Lager im Modell). Er setzt den
                 # Notruf ab und meldet Bedarf an Essen/Wasser an die Nachbarschaftshilfe.
                 notruf |= nz_besucht & akut_schwer
                 hilfe_dringend |= _hh_maske(nm, nz_besucht & ((vorrat <= 0) | ohne_wasser))
                 netz_zaehler["pflege_besuche"] += len(nz_ok)
                 netz_zaehler["pflege_verpasst"] += int((nz_faellig & ~nz_besucht & (h >= besuch_faellig + 24)).sum())
+            if sz["pflege_v3"]:
+                pfl_ohne_kontakt |= klient & da & (h - letzter_besuch > 24)
+                netz_zaehler["pflege_klienten_verpasst"] = int(pfl_verpasst.sum())
+                netz_zaehler["pflege_ohne_kontakt_24h"] = int(pfl_ohne_kontakt.sum())
         if heime:
             notruf |= akut_schwer & im_heim & da           # G2: Das Heimpersonal setzt den Notruf ab
         if kritis:
@@ -1702,7 +1845,47 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
                 dialyse_verpasst += int(kritisch.sum())
         # Rettungsdienst: Kapazität sammelt sich je Stunde an; die ältesten Notrufe zuerst
         wartend_rd = np.flatnonzero(notruf & akut_schwer)
-        if kritis:
+        if pool_rd:
+            # 2d (4.1): RTW-Pool. Jedes Fahrzeug hat eine Uhrzeit „frei ab“. Wartende Notrufe in der
+            # Reihenfolge RD1 vor RD2, darin die ältesten zuerst; ein Fahrzeug nimmt den Einsatz, wenn es
+            # in dieser Stunde frei wird. Bindung = Anfahrt + Versorgung + (Fahrt zur Klinik + Übergabe
+            # + Rückfahrt, aus rd_dauer) – Fahrzeiten × fahrzeit_faktor_ausfall.
+            nacht_rd = ist_nacht(sz, h)
+            zahl = (sz["rtw_nacht"] if nacht_rd else sz["rtw_tag"]) + (
+                sz["rtw_verstaerkung"] if h >= sz["rtw_verstaerkung_ab_h"] else 0)
+            # Gatter (DISruptionMap-Stil): Sprit = eigener Tank ODER Tankstelle offen
+            tank_offen = (not strom_zu["tanken"]) and lager["tanken"] >= 1
+            if h > sz["rtw_sprit_h"] and not tank_offen:
+                zahl = zahl * sz["rtw_ohne_sprit"]
+            zahl = max(1, int(round(zahl * skala)))
+            if rtw_frei_ab is None or len(rtw_frei_ab) != zahl:
+                alt = [] if rtw_frei_ab is None else sorted(rtw_frei_ab)
+                rtw_frei_ab = np.array((alt + [float(h)] * zahl)[:zahl])   # Fahrzeuge kommen/gehen
+            notruf_seit = np.where(notruf & akut_schwer & (notruf_seit < 0), float(h), notruf_seit)
+            reihe = wartend_rd[np.lexsort((rng_d.random(len(wartend_rd)), notruf_seit[wartend_rd],
+                                           ~rd1[wartend_rd]))]
+            f_aus = sz["fahrzeit_faktor_ausfall"]
+            passt = []
+            for i in reihe:
+                k_rtw = int(np.argmin(rtw_frei_ab))
+                start = max(rtw_frei_ab[k_rtw], float(h))
+                if start >= h + 1:
+                    break
+                dauer = ((sz["rd_anfahrt_min"] * f_aus + sz["rd_versorgung_min"]) / 60.0
+                         + (rd_dauer[i] - sz["rd_uebergabe_min"] / 60.0) * f_aus + sz["rd_uebergabe_min"] / 60.0)
+                rtw_frei_ab[k_rtw] = start + dauer
+                passt.append(i)
+                warte = start - notruf_seit[i]
+                kz_2d["rd_wartestunden"] += warte
+                kz_2d["rd_ueber_1h"] += int(warte > 1.0)
+                kz_2d["rd1_einsaetze"] += int(rd1[i])
+            passt = np.array(passt, int)
+            if len(passt):
+                akut[passt] = False; akut_schwer[passt] = False; notruf[passt] = False
+                notruf_seit[passt] = -1.0; rd1[passt] = False
+            rd_einsaetze = len(passt)
+            kz_2d["rd_einsaetze"] += rd_einsaetze
+        elif kritis:
             # G1: Guthaben in RTW-Stunden; jeder Einsatz kostet seine Fahrzeit (Klinik außerhalb)
             ref = sz["rd_referenz_dauer"]
             rd_guthaben = min(rd_guthaben + sz["rettungsdienst_pro_stunde"] * ref, 5.0 * f_ew * ref)
@@ -1727,6 +1910,36 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         if sz["feuerwehr_geteilt"]:
             # G4-Rückkopplung: wartende schwere Notrufe + Transporte dieser Stunde, je 2.500 Ew.
             sz["_offene_einsaetze"] = (int((notruf & akut_schwer).sum()) + rd_einsaetze) / f_ew
+        if pool_fw:
+            # 2d (4.3): Feuerwehr als gemeinsamer Personalpool (alles je 2.500 Ew.). Verfügbar = Kräfte
+            # × (1 − selbst betroffen) × Alarmierung (Anlauf über fw_alarm_h Stunden; ohne Mobilfunk
+            # doppelt so lange) × Schichtbetrieb (ab fw_schicht_ab_h nur die Hälfte gleichzeitig).
+            netz_anteil = float(hat_netz[da].mean()) if da.any() else 0.0
+            alarm_h = sz["fw_alarm_h"] * (2 if netz_anteil < 0.5 else 1)
+            verf = (sz["fw_kraefte_je_2500"] * (1 - sz["fw_betroffen"]) * min(1.0, h / alarm_h)
+                    * (0.5 if h >= sz["fw_schicht_ab_h"] else 1.0))
+            # Vorrangfolge: 1) Lebensrettung/Brand/CO (steigt mit dem Kältegrad), 2) Notstrom für Heime,
+            # 3) Leuchtturm (Rest), 4) technische Hilfe, 5) Wärmestube (über den Leuchtturm-Faktor)
+            g_mittel = float(grad[da].mean()) if da.any() else 0.0
+            brand_rate = sz["fw_brand_je_h_100k"] * 0.025 * (1 + 2 * g_mittel)     # je 2.500 Ew. und Stunde
+            last1 = brand_rate * sz["fw_kraefte_je_brand"] * sz["fw_brand_dauer_h"]
+            kz_2d["fw_brand"] += brand_rate * f_ew
+            rest = max(verf - last1, 0.0)
+            n_heime = 4 if im_heim.any() else 0
+            heime_jetzt = 0
+            if n_heime and h >= sz["fw_notstrom_heime_ab_h"]:
+                bedarf2 = n_heime * sz["fw_kraefte_je_heim"] / f_ew
+                if rest >= bedarf2:
+                    rest -= bedarf2
+                    heime_jetzt = n_heime
+                    # Folge: Heime mit Aggregat halten die Temperatur (Heizung läuft wieder)
+                    t_halten = np.where(im_heim, np.maximum(t_halten, sz["warm_schwelle"] + 2.0), t_halten)
+            kz_2d["fw_heime_versorgt"] = max(kz_2d["fw_heime_versorgt"], heime_jetzt)
+            soll = (sz["kapazitaet"]["anlaufstelle"] / (sz["kraefte_kapazitaet"] * sz["einwohner_faktor"])
+                    * warnkapazitaet_faktor(sz, "anlaufstelle", h))
+            lt = min(1.0, rest / soll) if soll > 0 else 1.0
+            sz["_lt_faktor"] = lt
+            kz_2d["fw_lt_faktor_min"] = min(kz_2d["fw_lt_faktor_min"], lt)
         # B10: Geräteakku läuft ab (Laden am Leuchtturm setzt ihn zurück, siehe Bedienung)
         geraet_rest = np.where(pop["strom_geraet"] == 1, np.maximum(geraet_rest - 1, 0), geraet_rest)
         # Dauermedikation: Vorrat (Tage laut Survey) läuft ab -> muss zur Apotheke
@@ -1923,7 +2136,11 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         if sz["notruf_vorrang"]:
             # 2c: Vorrang für Notfälle. Wer mit schwerem Akutfall am Leuchtturm ansteht, wird
             # sofort gesehen: Notruf per Funk beim Eintreffen (vorher erst nach der Bedienung).
-            notruf |= wartet & (ziel == i_anlauf) & akut_schwer
+            if pool_fw:
+                # 2d: Notrufannahme braucht Personal – mit Wahrscheinlichkeit = Leuchtturm-Faktor
+                notruf |= wartet & (ziel == i_anlauf) & akut_schwer & (rng_d.random(n) < sz.get("_lt_faktor", 1.0))
+            else:
+                notruf |= wartet & (ziel == i_anlauf) & akut_schwer
         verlauf["neu_in_schlange"].append(int(neu_in_schlange.sum()))
         verlauf["nachfrage_maladaptiv"].append(int((neu_in_schlange & hort_gang).sum()))
         verlauf["info_anlaufstelle"].append(int(info_neu.sum()))
@@ -2059,7 +2276,7 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         # B5: Wärmestube ist ein Aufenthalt mit Plätzen. Wer friert und am Leuchtturm bedient
         # wurde, bleibt 4–8 h, solange Plätze frei sind (Anliegen/h und Plätze sind zwei Kapazitäten).
         drin = (h < waerme_bis) & ~weg
-        plaetze = (sz["waerme_plaetze"] if not sz["feuerwehr_geteilt"]
+        plaetze = (sz["waerme_plaetze"] if not (sz["feuerwehr_geteilt"] or sz["fw_pool"])
                    else int(round(sz["waerme_plaetze"] * feuerwehr_faktor(sz, h))))   # G4: Personal geteilt
         frei = max(plaetze - int(drin.sum()), 0)
         friert = np.flatnonzero(am_turm & (grad > 0) & ~info_fertig)
@@ -2134,6 +2351,14 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         if kritis:
             # Paket 2b (Review-Bedingung 3): verpasste Dialysen kumuliert; Spalte nur mit Schalter (V1 unverändert)
             verlauf.setdefault("dialyse_verpasst", []).append(dialyse_verpasst)
+            # 2d (4.0): wartende schwere Notrufe nach der Disposition, schwere Fälle ohne Notruf
+            verlauf.setdefault("rd_wartend", []).append(int((notruf & akut_schwer).sum()))
+            verlauf.setdefault("schwer_ohne_notruf", []).append(int((akut_schwer & ~notruf & da).sum()))
+        if einsatz or pool_rd or pool_fw:
+            for k_z, v_z in kz_2d.items():
+                verlauf.setdefault(f"kz2d_{k_z}", []).append(v_z)
+            if pool_fw:
+                verlauf.setdefault("fw_lt_faktor", []).append(sz.get("_lt_faktor", 1.0))
         belegt = int(((h + 1 < waerme_bis) & da).sum())
         verlauf["waermestube_belegt"].append(belegt)
         verlauf["waermestube_abgewiesen"].append(waerme_abgewiesen)
@@ -2190,6 +2415,7 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
             serie_o = np.where(mangel_o >= 2, serie_o + 1, 0)
             y1_o |= serie_o >= sz["versorgung_luecke_stunden"]
             kalt_stunden += kalt_m
+            schwer_stunden += akut_schwer & da
             akut_stunden += akut & da
             g_offen.append(offen.astype(np.int32) @ g_matrix)
             g_unges.append(ungeschuetzt.astype(np.int32) @ g_matrix)
@@ -2212,7 +2438,8 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
     df = pd.DataFrame(verlauf)
     if gruppen_ausgabe:
         return df, gruppen_kennzahlen(g_namen, g_matrix, np.array(g_offen), np.array(g_unges), np.array(g_da),
-                                      mangel_summe, y1, akut & da, akut_stunden, y1_o, kalt_stunden)
+                                      mangel_summe, y1, akut & da, akut_stunden, y1_o, kalt_stunden,
+                                      schwer_stunden)
     if zustaende and raum is not None:
         return df, {"zustand": gitter, "ziel": ziele, "mast_an": masten}
     return (df, gitter) if zustaende else df
@@ -2378,7 +2605,7 @@ def gruppen_matrix(agenten, n, bbk, replikat=None):
 
 
 def gruppen_kennzahlen(namen, g_matrix, g_offen, g_unges, g_da, mangel_summe, y1, akut_ende, akut_stunden,
-                       y1_ohne_info=None, kalt_stunden=None):
+                       y1_ohne_info=None, kalt_stunden=None, schwer_stunden=None):
     """Eine Zeile je (Gruppe, Teil) mit den Maßen Y1–Y5 und der Verteilung der Belastung.
 
     Y1  Anteil der Gruppe mit ≥ 12 h am Stück mit mindestens 2 Mängeln gleichzeitig (primär)
@@ -2406,6 +2633,8 @@ def gruppen_kennzahlen(namen, g_matrix, g_offen, g_unges, g_da, mangel_summe, y1
         if y1_ohne_info is not None:
             z["Y1_ohne_info"] = float(y1_ohne_info[m].mean())       # 2c: Sensitivität ohne Info-Mangel
             z["kaeltestunden"] = float(kalt_stunden[m].mean())      # 2c: Stunden mit Kälte-Mangel je Person
+        if schwer_stunden is not None:
+            z["Y5c"] = float(schwer_stunden[m].sum() / k * 1000)    # 2d: Stunden mit schwerem Notfall je 1.000
         z.update({"Y1": float(y1[m].mean()), "Y2": float(last.mean()),
                   "Y3": float((g_offen[:, j] / anw[:, j]).sum()), "Y4": float((g_unges[:, j] / anw[:, j]).sum()),
                   "Y5a": float(akut_ende[m].sum() / k * 1000), "Y5b": float(akut_stunden[m].sum() / k * 1000),
@@ -2560,7 +2789,12 @@ def kennzahlen_eines_laufs(x):
             # nur mit kritis_gesundheit vorhanden (sonst fehlt die Spalte, V1-Format bleibt)
             **({"dialyse_verpasst": float(x.dialyse_verpasst.iloc[-1])} if "dialyse_verpasst" in x else {}),
             # 2c: Netz-Zähler (Summe über 72 h), nur mit netz_v2
-            **{c: float(x[c].iloc[-1]) for c in x.columns if c.startswith("netz_")}}
+            **{c: float(x[c].iloc[-1]) for c in x.columns if c.startswith("netz_")},
+            # 2d: Einsatzkräfte (nur mit den Schaltern); Wartezeit RTW im Mittel
+            **{c[5:]: float(x[c].iloc[-1]) for c in x.columns if c.startswith("kz2d_")},
+            **({"rd_wartezeit_mittel_h": float(x.kz2d_rd_wartestunden.iloc[-1] / max(x.kz2d_rd_einsaetze.iloc[-1], 1))}
+               if "kz2d_rd_einsaetze" in x else {}),
+            **({"rd_wartend_max": float(x.rd_wartend.max())} if "rd_wartend" in x else {})}
 
 
 def lauf_kennzahlen(mc, **merkmale):

@@ -1058,7 +1058,11 @@
       "notruf_vorrang": true,
       "leitung_frost_modus": "frostsumme",
       "leitung_frost_temperatur": 8.0,
-      "tank_modul": true
+      "tank_modul": true,
+      "einsatz_arten": true,
+      "rd_pool": true,
+      "fw_pool": true,
+      "pflege_v3": true
     },
     "bevoelkerung": {
       "merkmale": "v2",
@@ -1154,6 +1158,11 @@
           0.4,
           0.9
         ]
+      },
+      "kraefte_2d": {
+        "typ": "Annahmen mit Quelle",
+        "begruendung": "Paket 2d: Rettungsdienst, Feuerwehr und Pflegedienst können knapp werden (report/feuerwehr_pflege_modellierung.md). Details in kraefte_v2.",
+        "quelle": "report/feuerwehr_pflege_modellierung.md"
       }
     }
   },
@@ -1241,16 +1250,19 @@
               "anlaufstelle": 3.25
             },
             "aufstockung_ab": null,
-            "feuerwehr_bindung": 1.0
+            "feuerwehr_bindung": 1.0,
+            "fw_kraefte_je_2500": 7.0,
+            "fw_betroffen": 0.3
           },
-          "text": "1 Kraft je Leuchtturm, keine Verstärkung, höhere Grundlast (1 Kraft im Einsatz; es bleibt mindestens eine halbe)"
+          "text": "Feuerwehr knapp: 1 Kraft je Leuchtturm ohne Verstärkung, Pool am unteren Ende (7 Kräfte je 2.500 Ew., 30 % betroffen)"
         }
       ],
       "begruendung": {
         "typ": "Annahme",
         "begruendung": "Grundlast 0,5 Kräfte je Leuchtturm (Spanne 0–1), hohe Grundlast 1,0 (Spanne 0,5–2); Mindestbesetzung 0,5 (Ehrenamt, Verwaltung; Spanne 0–1). Keine belegten Zahlen zur Einsatzbindung im Blackout. Seit Gegencheck 2b zusätzlich Rückkopplung: jeder offene Einsatz im Modell (wartender schwerer Notruf, Transport) bindet 0,5 Kräfte je 2.500 Ew. (feuerwehr_je_einsatz, Spanne 0,2–1).",
         "quelle": "eigene Annahme; report/kritis_karte_compound.md G4"
-      }
+      },
+      "status": "Seit 2d wirkt F über den Personalpool (fw_pool). Präregistriert als möglicher Nullfaktor (Notfälle kommen selten zum Leuchtturm)."
     },
     "N": {
       "name": "Nachbarschaftshilfe schwach",
@@ -1606,5 +1618,185 @@
       ]
     },
     "_grenzen_2c": "Kettenprüfung V2: Informationskette zu schnell (99,9 % gewarnt, K3) und Akutrate über Normalbedarf (K8). Beide werden NICHT an Validierungsmustern eingestellt (Projektregel), sondern mit Spanne in Design B gerechnet und als Grenze berichtet: Empfangsraten der Netz-Warnung (netz_haus_rate 0,3–0,9, netz_telefon_rate 0,1–0,6) und akut_rate_pro_tag 0,3–1 %."
+  },
+  "kraefte_v2": {
+    "_hinweis": "Paket 2d. Alle Werte Annahmen mit Spanne für Design B. Berlin-2026-Zahlen sind Muster, keine Parameter.",
+    "notfall_je_1000_jahr": {
+      "typ": "Daten",
+      "begruendung": "Bundesschnitt 88,3 Notfälle je 1.000 Ew. und Jahr; für Sankt Augustin rund 0,56 je Stunde.",
+      "quelle": "Rhein-Sieg-Kreis, Rettungsdienstbedarfsplan 2023, S. 17–18"
+    },
+    "notfall_ausfall_faktor": {
+      "typ": "Annahme",
+      "begruendung": "Mehr Notfälle im Ausfall. Berlin 2026: rund 4 Feuerwehr-Einsätze je Stunde und 100.000 Ew. (alle Arten, etwa 4× Normallast); für schwere medizinische Fälle 2×.",
+      "quelle": "Expertenkommission 'Resilienz in Berlin' 2026; Feuerwehrprotokoll nach Tagesspiegel-Podcast (Sekundärquelle, prüfen)",
+      "spanne": [
+        1,
+        4
+      ]
+    },
+    "geraet_lebenserhaltend_anteil": {
+      "typ": "Annahme",
+      "begruendung": "Anteil der Geräte-Nutzer mit lebenserhaltendem Gerät (O2, Beatmung): leerer Akku wird Notfall RD1. Berlin 2026: 40 O2-Einsätze je 100.000 Ew. in 104 h, für Sankt Augustin in 72 h etwa 15; das Modell gibt rund 40.",
+      "quelle": "Expertenkommission 'Resilienz in Berlin' 2026; Feuerwehrprotokoll nach Tagesspiegel-Podcast (Sekundärquelle, prüfen)",
+      "spanne": [
+        0.01,
+        0.1
+      ]
+    },
+    "rtw_tag": {
+      "typ": "Annahme",
+      "begruendung": "RTW der Wache Sankt Augustin tags (nachts rtw_nacht = 3). Die echte Vorhaltung steht in RDBP Anlage B.16 (S. 201), noch nicht gelesen.",
+      "quelle": "Rhein-Sieg-Kreis, Rettungsdienstbedarfsplan 2023 Anlage B.16 (prüfen)",
+      "spanne": [
+        2,
+        6
+      ]
+    },
+    "rtw_verstaerkung": {
+      "typ": "Annahme",
+      "begruendung": "Zusätzliche RTW von Kreis und Hilfsorganisationen ab Stunde 6.",
+      "quelle": "eigene Annahme",
+      "spanne": [
+        0,
+        6
+      ]
+    },
+    "rd_anfahrt_min": {
+      "typ": "Daten",
+      "begruendung": "Hilfsfrist 8 min (90 %).",
+      "quelle": "Rhein-Sieg-Kreis, Rettungsdienstbedarfsplan 2023"
+    },
+    "rd_versorgung_min": {
+      "typ": "Annahme",
+      "begruendung": "Versorgung vor Ort.",
+      "quelle": "eigene Annahme",
+      "spanne": [
+        10,
+        40
+      ]
+    },
+    "fahrzeit_faktor_ausfall": {
+      "typ": "Annahme",
+      "begruendung": "Ampeln aus, Dunkelheit: Fahrzeiten länger.",
+      "quelle": "eigene Annahme",
+      "spanne": [
+        1.0,
+        1.5
+      ]
+    },
+    "rtw_sprit": {
+      "typ": "Annahme",
+      "begruendung": "RTW fahren 24 h mit eigenem Tank; danach ohne öffentliche Tankstelle 80 % einsatzbereit (Reserve der Wache). Gatter im Stil von DISruptionMap (Schneider et al. 2025, doi:10.1038/s41598-025-89469-0).",
+      "quelle": "eigene Annahme",
+      "spanne": [
+        0.5,
+        1.0
+      ]
+    },
+    "fw_kraefte_je_2500": {
+      "typ": "Annahme",
+      "begruendung": "Einsatzkräfte von Feuerwehr und Hilfsorganisationen je 2.500 Ew. (für die Stadt rund 250). Berlin 2026: über 350 Feuerwehrleute am ersten Tag für rund 100.000 Ew.",
+      "quelle": "Expertenkommission 'Resilienz in Berlin' 2026; Feuerwehrprotokoll nach Tagesspiegel-Podcast (Sekundärquelle, prüfen)",
+      "spanne": [
+        7,
+        18
+      ]
+    },
+    "fw_betroffen": {
+      "typ": "Annahme",
+      "begruendung": "Selbst betroffen oder nicht erreichbar; Pendler kamen in Berlin spät oder gar nicht.",
+      "quelle": "Expertenkommission Berlin 2026, S. 41–42",
+      "spanne": [
+        0.1,
+        0.3
+      ]
+    },
+    "fw_alarm_h": {
+      "typ": "Annahme",
+      "begruendung": "Anlauf der Alarmierung; ohne Mobilfunk doppelt so lange.",
+      "quelle": "eigene Annahme",
+      "spanne": [
+        1,
+        4
+      ]
+    },
+    "fw_schicht_ab_h": {
+      "typ": "Annahme",
+      "begruendung": "Ab Tag 2 24/7-Betrieb: die Hälfte gleichzeitig im Dienst. In Berlin konnten Stäbe zeitweise keinen 24/7-Betrieb halten.",
+      "quelle": "Expertenkommission Berlin 2026, S. 41",
+      "spanne": [
+        12,
+        36
+      ]
+    },
+    "fw_brand_je_h_100k": {
+      "typ": "Annahme",
+      "begruendung": "Brand- und CO-Einsätze (Kerzen, Öfen) je Stunde und 100.000 Ew., × (1 + 2 · mittlerer Kältegrad); je Einsatz 6 Kräfte für 1,5 h.",
+      "quelle": "Casey et al. 2020 (Richtung), doi:10.1007/s40572-020-00295-0",
+      "spanne": [
+        0.2,
+        2.0
+      ]
+    },
+    "fw_notstrom_heime": {
+      "typ": "Annahme",
+      "begruendung": "Ab Stunde 12 versorgt die Feuerwehr Heime ohne Notstrom mit Aggregaten (je Heim 1 Kraft dauerhaft); danach halten die Heime die Temperatur. Berlin: Heime in 72 h.",
+      "quelle": "Expertenkommission Berlin 2026, S. 6–7",
+      "spanne": [
+        {
+          "ab_h": [
+            12,
+            72
+          ]
+        }
+      ]
+    },
+    "fw_vorrang": {
+      "typ": "Annahme",
+      "begruendung": "Vorrangfolge: 1) Lebensrettung/Brand, 2) Notstrom Heime, 3) Leuchtturm (Rest, bestimmt Kapazität und Notrufannahme), 4) technische Hilfe, 5) Wärmestube.",
+      "quelle": "report/feuerwehr_pflege_modellierung.md 4.3"
+    },
+    "pflege_besuche_je_kraft_tag": {
+      "typ": "Annahme",
+      "begruendung": "Besuche je Pflegekraft und Tag; Kräfte je Dienst = Klienten × 1,15 / 10.",
+      "quelle": "eigene Annahme; AUPIK Working Paper 1 (67 Klienten je Dienst)",
+      "spanne": [
+        6,
+        14
+      ]
+    },
+    "pflege_betroffen": {
+      "typ": "Annahme",
+      "begruendung": "Pflegekräfte selbst betroffen; dazu ab 24 h 10 % Kinderbetreuung (Kita/Schule zu) und ab 48 h Erschöpfung × 0,85.",
+      "quelle": "AUPIK Working Paper 1 (28 % Vollzeit, 86 % Frauen); eigene Annahme",
+      "spanne": [
+        0.1,
+        0.3
+      ]
+    },
+    "pflege_mehraufwand": {
+      "typ": "Literatur (Größe) + Annahme",
+      "begruendung": "Besuche dauern im Ausfall länger (Treppen, Dunkelheit, kein Wasser): +25 %, dazu +25 % × Kältegrad; Fahrzeitanteil 30 % × fahrzeit_faktor_ausfall.",
+      "quelle": "Rest & Hirsch 2021, doi:10.1007/s10100-021-00770-5 (bis +50 %)",
+      "spanne": [
+        0.0,
+        0.5
+      ]
+    },
+    "pflege_ohne_netz": {
+      "typ": "Annahme",
+      "begruendung": "Ohne Mobilfunk keine Umplanung und keine Anrufe: Effizienz 80 % bei 0 % Netz.",
+      "quelle": "DRK Köpenick 2019 (Kontakt zu Diensten gestört); eigene Annahme",
+      "spanne": [
+        0.6,
+        1.0
+      ]
+    },
+    "pflege_triage": {
+      "typ": "Annahme",
+      "begruendung": "P1 stromabhängige Geräte, P2 allein lebend, P3 Rest; P3-Besuche alle 48 h. Verpasst je Klient ab 6 h (P1) bzw. 12 h (P2/P3) Verspätung. Besuch bringt Dauermedikation (24 h), tauscht Geräte-Akkus (über die Feuerwehr) und bringt Ausgekühlte in die Wärmestube.",
+      "quelle": "report/feuerwehr_pflege_modellierung.md 4.4–4.6"
+    }
   }
 }
