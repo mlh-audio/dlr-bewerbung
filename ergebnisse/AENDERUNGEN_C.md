@@ -1365,3 +1365,26 @@ Grundlage: `report/feuerwehr_pflege_modellierung.md`, Bauvorschläge 4.0–4.6 (
 - Mangelmaße Y1 und Y2 reagieren kaum auf Kräfte. Wirkung zeigt sich in Y5c. Der Tod oder bleibende Schaden durch langes Warten ist nicht modelliert.
 - Technische Hilfe (Aufzüge) ist als Parameter vorhanden, aber noch nicht gebaut. Angehörigenpflege, die in den Dienst wechselt, fehlt. 4.7 ist nur als Sprit-Gatter umgesetzt.
 - Die Zahl der Geräte-Notfälle (rund 40 je Lauf) liegt über Berlin (≈ 15 auf Sankt Augustin umgerechnet). Ich habe das nicht getunt, weil es ein Validierungsmuster ist.
+
+### Nachprüfung 2d (20.12.2026): R1, R3, R5 behoben, Faktor F neu definiert
+
+- **R1 (Artefakt):** Mit `einsatz_arten` hält jeder Geräte-Akku jetzt gleichverteilt 4–24 h. Die Hälfte der Nutzer hat einen Ersatzakku oder eine O₂-Flasche, dann verdoppelt sich die Laufzeit. Laden am Leuchtturm und Tausch beim Pflegebesuch füllen auf die eigene Kapazität.
+  - Die Zahl der Geräte-Notfälle bleibt bei rund 40 je Lauf, kommt aber verteilt: höchstens 2,7 je Stunde (6 Seeds).
+  - Die Spitze in Stunde 9 ist verschwunden. Wartende Notrufe in R0 liegen bei höchstens rund 2, vorher 18.
+- **R3:** Die Heime kommen aus `kritis.json` (Pflegeheime ohne Notstrom, 4). Bewohner sind zufällig auf die Heime verteilt.
+  - Die Aggregate werden je Heim aus dem Pool-Rest versorgt.
+  - Jedes Aggregat fällt je Stunde mit 1 % aus und braucht nach 24 h Diesel von einer offenen Tankstelle.
+  - Die Wärme hält nur in versorgten Stunden.
+  - Neuer Zähler `fw_heim_stunden`: im Mittel 87–90 Heim-Stunden von höchstens 4 × 60.
+- **R5:** Den alten Zähler `netz_pflege_verpasst` gibt es nur noch ohne `pflege_v3`. `ohne_kontakt_24h` zählt P3 nicht mehr mit und sinkt von rund 730 auf 375.
+- **R4/R6:** Als Hinweise für Präregistrierung und Bericht stehen sie in `szenario.json → kraefte_v2._hinweise_praereg`.
+  - R4: Die Wartezeit hat durch die Stundenauflösung einen Sockel von bis zu 1 h.
+  - R6: Y5c streut, die MCSE liegt bei 3–4 in G2. Differenzen unter rund 10 bitte nicht deuten.
+- **Faktor F (Entscheidung Marvin, Option 1):** F1 senkt nur noch den Personalpool auf das untere Ende: 7 Kräfte je 2.500 Ew., 30 % betroffen, Alarmierung 3 h. Kapazität und Aufstockung bleiben wie bei F0, `feuerwehr_bindung` entfällt.
+  - Präregistrierter erwarteter Nullbefund: Der Engpass ist der Notruf ohne Netz, nicht die Besetzung.
+  - Rauchtest F1 gegen R0 (20 Seeds): Y2 20,70 gegen 20,70; Y5c Stadt 16,2 gegen 16,1.
+- **Tests:** Der V1-Gleichheitstest ist GRÜN (70 s), der Knockout lief neu (7:50 min).
+  - V2 mit 2d: R0 Y1 1,9 %, Y2 20,7, Y5c 16,1 (G2 23,9). K1+S Y1 8,9 %, Y2 26,7, Y5c 20,3 (G2 38,8).
+  - RTW knapp: Y5c +11,0 in R0 und +12,9 in K1+S (Stadt), G2 +17 bzw. +22, Y2 ≈ 0.
+  - Ohne KRITIS-Heime: G2 Y2 +2,5 bzw. +3,6.
+  - Pflegedienst v3 gegen 2c ≈ 0, die frühere Differenz war ein R1-Artefakt.

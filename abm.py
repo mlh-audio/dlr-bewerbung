@@ -576,6 +576,8 @@ STANDARD_SZENARIO = {
     "notfall_je_1000_jahr": 88.3,    # Notfälle je 1.000 Ew. und Jahr (Bundesschnitt, RDBP Rhein-Sieg 2023)
     "notfall_ausfall_faktor": 2.0,   # Mehr Notfälle im Ausfall (Berlin 2026 ≈ 4× alle FW-Einsätze; Spanne 1–4)
     "geraet_einsatz": True,          # mit einsatz_arten: leerer Geräteakku (O2, Beatmung) = Notfall der Klasse RD1
+    "geraet_akku_min_h": 4, "geraet_akku_max_h": 24,  # mit einsatz_arten: Akkulaufzeit je Gerät gleichverteilt
+    "geraet_ersatz_anteil": 0.5,     # Anteil mit Ersatzakku bzw. O2-Flasche (verdoppelt die Laufzeit; Spanne 0,3–0,8)
     "geraet_lebenserhaltend_anteil": 0.03,  # Anteil der Geräte-Nutzer mit lebenserhaltendem Gerät (Berlin 2026: 40 O2-Einsätze
                                      # je 100.000 Ew. in 104 h ≈ 22 für Sankt Augustin; Spanne 0,01–0,1)
     "rd_pool": False,                # Rettungsdienst als ganzzahliger RTW-Pool mit Bindungszeit und Vorrang
@@ -596,6 +598,8 @@ STANDARD_SZENARIO = {
     "fw_kraefte_je_brand": 6.0, "fw_brand_dauer_h": 1.5,
     "fw_notstrom_heime_ab_h": 12,    # ab dann versorgt die Feuerwehr Heime ohne Notstrom (Berlin: Heime in 72 h)
     "fw_kraefte_je_heim": 1.0,       # dauernd gebunden (Aggregat, Betanken)
+    "fw_aggregat_diesel_h": 24,      # so lange reicht der Diesel eines Aggregats ohne Nachschub (Spanne 12–48)
+    "fw_aggregat_ausfall_h": 0.01,   # Ausfallwahrscheinlichkeit je Aggregat und Stunde (Spanne 0–0,05)
     "fw_aufzug_kraefte": 1.0,        # technische Hilfe (Aufzüge) je 2.500 Ew. in den Stunden 1–3
     "pflege_v3": False,              # Pflegedienst mit Personal, Ausfall, Sprit, Mobilfunk, Triage und Folgen
     "pflege_besuche_je_kraft_tag": 10.0,  # Besuche je Pflegekraft und Tag im Normalbetrieb (Spanne 6–14)
@@ -1344,6 +1348,7 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
                         "pflege_verpasst": 0, "geruechte": 0, "warnung_netz": 0}
         if sz["pflege_v3"]:
             netz_zaehler.update(pflege_v3_zaehler)
+            del netz_zaehler["pflege_verpasst"]          # R5: alter Zähler gilt nur ohne pflege_v3
     # --- Paket 2d: Einsatzkräfte (eigener Zufallsstrom rng_d) ---
     einsatz = sz["einsatz_arten"]
     pool_rd = sz["rd_pool"] and kritis
@@ -1353,11 +1358,27 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         rd1 = np.zeros(n, bool)                       # Vorrangklasse RD1 (Gerät, lebensbedrohlich)
         geraet_gemeldet = np.zeros(n, bool)
         geraet_lebenswichtig = (pop["strom_geraet"] == 1) & (rng_d.random(n) < sz["geraet_lebenserhaltend_anteil"])
+        # Nachprüfung R1: Akkulaufzeit je Gerät streuen statt überall genau geraet_akku_stunden
+        # (sonst sind alle Akkus in derselben Stunde leer). Ein Anteil hat Ersatzakku/O2-Flasche.
+        geraet_kap = rng_d.uniform(sz["geraet_akku_min_h"], sz["geraet_akku_max_h"], n)
+        geraet_kap = geraet_kap * np.where(rng_d.random(n) < sz["geraet_ersatz_anteil"], 2.0, 1.0)
+        if einsatz:
+            geraet_rest = np.where(pop["strom_geraet"] == 1, geraet_kap, geraet_rest)
+        # Nachprüfung R3: Heime aus kritis.json (Pflegeheime ohne Notstrom); Bewohner gleichmäßig
+        # zufällig auf die Heime verteilt (Annahme, keine Platzzahlen)
+        heime_ohne_ns = [o for o in kritis_laden()["orte"]
+                         if o.get("typ") == "pflegeheim" and str(o.get("notstrom", "")).startswith("nein")]
+        n_heime = len(heime_ohne_ns) if im_heim.any() else 0
+        heim_nr = np.where(im_heim, rng_d.integers(0, max(n_heime, 1), n), -1)
+        aggregat_seit = np.full(max(n_heime, 1), -1)      # Stunde, seit der das Aggregat läuft (−1 = keins)
+        aggregat_kaputt = np.zeros(max(n_heime, 1), bool)
+        heim_versorgt = np.zeros(n, bool)
         notruf_seit = np.full(n, -1.0)                # Stunde, seit der der Notruf wartet
         skala = n / 56060.0                            # Fahrzeuge sind für ganz Sankt Augustin angegeben
         rtw_frei_ab = None
         kz_2d = {"rd_einsaetze": 0, "rd_wartestunden": 0.0, "rd_ueber_1h": 0, "rd1_einsaetze": 0,
-                 "geraet_notfaelle": 0, "fw_brand": 0.0, "fw_lt_faktor_min": 1.0, "fw_heime_versorgt": 0}
+                 "geraet_notfaelle": 0, "fw_brand": 0.0, "fw_lt_faktor_min": 1.0, "fw_heime_versorgt": 0,
+                 "fw_heim_stunden": 0}
     # --- Paket 2c: Tank und Festnetz (eigener Zufallsstrom, nur wenn eingeschaltet) ---
     if sz["tank_modul"] or sz["festnetz_usv_anteil"] > 0:
         rng_c = np.random.default_rng([int(seed or 0), 2028])
@@ -1424,7 +1445,11 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
 
         # 0a) Auskühlen: Innentemperatur nähert sich der Außentemperatur (Kältewelle: kälter)
         t_aussen = aussentemperatur(sz, h, kaelte)
-        t_innen = np.maximum(t_aussen + (t_innen - t_aussen) * np.exp(-1.0 / tau), np.minimum(t_halten, t_innen))
+        if pool_fw:
+            t_h = np.where(heim_versorgt, np.maximum(t_halten, sz["warm_schwelle"] + 2.0), t_halten)
+            t_innen = np.maximum(t_aussen + (t_innen - t_aussen) * np.exp(-1.0 / tau), np.minimum(t_h, t_innen))
+        else:
+            t_innen = np.maximum(t_aussen + (t_innen - t_aussen) * np.exp(-1.0 / tau), np.minimum(t_halten, t_innen))
         grad = np.clip((sz["warm_schwelle"] - t_innen) / (sz["warm_schwelle"] - sz["kalt_schwelle"]), 0, 2)
         grad = np.where(h < waerme_bis, 0.0, grad)   # B5: in der Wärmestube ist es warm
         grad_kalt = np.clip((sz["kalt_schwelle"] - t_innen) / (sz["warm_schwelle"] - sz["kalt_schwelle"]), 0, 1)
@@ -1809,7 +1834,8 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
                     med_neu = nz_besucht & (pop["medikamente"] == 1) & (med_stunden < 24)
                     med_stunden = np.where(med_neu, 24.0, med_stunden)
                     geraet_rest = np.where(nz_besucht & (pop["strom_geraet"] == 1),
-                                           np.maximum(geraet_rest, sz["geraet_akku_stunden"]), geraet_rest)
+                                           np.maximum(geraet_rest, geraet_kap if einsatz else sz["geraet_akku_stunden"]),
+                                           geraet_rest)
                     kalt_k = np.flatnonzero(nz_besucht & (grad >= 1) & (waerme_bis <= h))
                     platz = max(int(round(sz["waerme_plaetze"] * feuerwehr_faktor(sz, h)))
                                 - int(((h < waerme_bis) & ~weg).sum()), 0)
@@ -1824,9 +1850,11 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
                 notruf |= nz_besucht & akut_schwer
                 hilfe_dringend |= _hh_maske(nm, nz_besucht & ((vorrat <= 0) | ohne_wasser))
                 netz_zaehler["pflege_besuche"] += len(nz_ok)
-                netz_zaehler["pflege_verpasst"] += int((nz_faellig & ~nz_besucht & (h >= besuch_faellig + 24)).sum())
+                if not sz["pflege_v3"]:   # R5: alter Zähler (je Stunde, ab 24 h) nur ohne pflege_v3
+                    netz_zaehler["pflege_verpasst"] += int((nz_faellig & ~nz_besucht & (h >= besuch_faellig + 24)).sum())
             if sz["pflege_v3"]:
-                pfl_ohne_kontakt |= klient & da & (h - letzter_besuch > 24)
+                # R5: P3 wird planmäßig nur alle 48 h besucht und zählt hier nicht mit
+                pfl_ohne_kontakt |= klient & da & (pfl_klasse < 2) & (h - letzter_besuch > 24)
                 netz_zaehler["pflege_klienten_verpasst"] = int(pfl_verpasst.sum())
                 netz_zaehler["pflege_ohne_kontakt_24h"] = int(pfl_ohne_kontakt.sum())
         if heime:
@@ -1925,16 +1953,27 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
             last1 = brand_rate * sz["fw_kraefte_je_brand"] * sz["fw_brand_dauer_h"]
             kz_2d["fw_brand"] += brand_rate * f_ew
             rest = max(verf - last1, 0.0)
-            n_heime = 4 if im_heim.any() else 0
+            # Nachprüfung R3: Heime aus kritis.json, je Heim fw_kraefte_je_heim Kräfte; so viele Heime,
+            # wie der Rest trägt (feste Reihenfolge). Ein Aggregat kann ausfallen (je Stunde
+            # fw_aggregat_ausfall_h) und läuft nach fw_aggregat_diesel_h nur mit offener Tankstelle.
             heime_jetzt = 0
+            ok_heim = np.zeros(max(n_heime, 1), bool)
             if n_heime and h >= sz["fw_notstrom_heime_ab_h"]:
-                bedarf2 = n_heime * sz["fw_kraefte_je_heim"] / f_ew
-                if rest >= bedarf2:
-                    rest -= bedarf2
-                    heime_jetzt = n_heime
-                    # Folge: Heime mit Aggregat halten die Temperatur (Heizung läuft wieder)
-                    t_halten = np.where(im_heim, np.maximum(t_halten, sz["warm_schwelle"] + 2.0), t_halten)
+                je_heim = sz["fw_kraefte_je_heim"] / f_ew
+                tank_offen_fw = (not strom_zu["tanken"]) and lager["tanken"] >= 1
+                aggregat_kaputt |= (aggregat_seit >= 0) & (rng_d.random(len(aggregat_kaputt)) < sz["fw_aggregat_ausfall_h"])
+                for k_h in range(n_heime):
+                    if rest < je_heim:
+                        break
+                    rest -= je_heim
+                    if aggregat_seit[k_h] < 0:
+                        aggregat_seit[k_h] = h
+                    diesel_ok = (h - aggregat_seit[k_h] < sz["fw_aggregat_diesel_h"]) or tank_offen_fw
+                    ok_heim[k_h] = diesel_ok and not aggregat_kaputt[k_h]
+                heime_jetzt = int(ok_heim[:n_heime].sum())
+            heim_versorgt = im_heim & ok_heim[np.maximum(heim_nr, 0)]
             kz_2d["fw_heime_versorgt"] = max(kz_2d["fw_heime_versorgt"], heime_jetzt)
+            kz_2d["fw_heim_stunden"] = kz_2d["fw_heim_stunden"] + heime_jetzt   # Aggregat-Stunden
             soll = (sz["kapazitaet"]["anlaufstelle"] / (sz["kraefte_kapazitaet"] * sz["einwohner_faktor"])
                     * warnkapazitaet_faktor(sz, "anlaufstelle", h))
             lt = min(1.0, rest / soll) if soll > 0 else 1.0
@@ -2257,7 +2296,11 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         gefahren = (bedient_jetzt | abreise_jetzt) & hat_auto
         akku[gefahren] = np.minimum(akku[gefahren] + sz["auto_laden_pro_fahrt"], 1.0)
         # B10: Gerät am Leuchtturm geladen
-        geraet_rest[am_turm & (pop["strom_geraet"] == 1)] = sz["geraet_akku_stunden"]
+        if einsatz:
+            m_lade = am_turm & (pop["strom_geraet"] == 1)
+            geraet_rest[m_lade] = geraet_kap[m_lade]           # R1: eigene Kapazität
+        else:
+            geraet_rest[am_turm & (pop["strom_geraet"] == 1)] = sz["geraet_akku_stunden"]
         i_apo = aktionen.index("apotheke_arzt")
         an_apo = bedient_jetzt & (ziel == i_apo) & ~ohne_geld_jetzt
         # Leichter Akutfall: beim Arzt/in der Apotheke gelöst (kostet nichts, B3)

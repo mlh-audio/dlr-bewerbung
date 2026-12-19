@@ -1238,31 +1238,27 @@
       }
     },
     "F": {
-      "name": "Feuerwehr gebunden (ersetzt B4)",
+      "name": "Feuerwehr knapp (Personalpool)",
       "stufen": [
         {
           "abm": {},
-          "text": "verstärkte Leuchttürme (4 Kräfte, nach der Warnung 8) mit Grundlast 0,5 Kräfte im Einsatz"
+          "text": "Personalpool in der Basis: 11 Kräfte je 2.500 Ew., 20 % betroffen, Alarmierung 2 h; Leuchtturm-Kapazität und Aufstockung wie V2-Basis"
         },
         {
           "abm": {
-            "kapazitaet": {
-              "anlaufstelle": 3.25
-            },
-            "aufstockung_ab": null,
-            "feuerwehr_bindung": 1.0,
             "fw_kraefte_je_2500": 7.0,
-            "fw_betroffen": 0.3
+            "fw_betroffen": 0.3,
+            "fw_alarm_h": 3
           },
-          "text": "Feuerwehr knapp: 1 Kraft je Leuchtturm ohne Verstärkung, Pool am unteren Ende (7 Kräfte je 2.500 Ew., 30 % betroffen)"
+          "text": "Feuerwehr knapp: nur der Personalpool am unteren Ende (7 Kräfte je 2.500 Ew., 30 % betroffen, Alarmierung 3 h). Kapazität und Aufstockung wie F0."
         }
       ],
       "begruendung": {
         "typ": "Annahme",
-        "begruendung": "Grundlast 0,5 Kräfte je Leuchtturm (Spanne 0–1), hohe Grundlast 1,0 (Spanne 0,5–2); Mindestbesetzung 0,5 (Ehrenamt, Verwaltung; Spanne 0–1). Keine belegten Zahlen zur Einsatzbindung im Blackout. Seit Gegencheck 2b zusätzlich Rückkopplung: jeder offene Einsatz im Modell (wartender schwerer Notruf, Transport) bindet 0,5 Kräfte je 2.500 Ew. (feuerwehr_je_einsatz, Spanne 0,2–1).",
-        "quelle": "eigene Annahme; report/kritis_karte_compound.md G4"
+        "begruendung": "Neu definiert nach Review 2d (Entscheidung Marvin, 19.12.2026, Option 1): F wirkt nur über den Pool (fw_pool). Untere Enden der Spannen aus kraefte_v2: Kräfte 7–18, betroffen 0,1–0,3, Alarmierung 1–4 h. Die frühere Stufe (Kapazität 3,25, keine Aufstockung, feuerwehr_bindung 1,0) entfällt; feuerwehr_bindung wirkt mit fw_pool nicht.",
+        "quelle": "kraefte_v2; Expertenkommission Berlin 2026, S. 41–42 (Pendler, 24/7-Betrieb)"
       },
-      "status": "Seit 2d wirkt F über den Personalpool (fw_pool). Präregistriert als möglicher Nullfaktor (Notfälle kommen selten zum Leuchtturm)."
+      "status": "Präregistrierter erwarteter Nullbefund: Der Engpass ist der Notruf ohne Netz, nicht die Besetzung der Leuchttürme. Aussage: mehr Feuerwehr am Leuchtturm hilft wenig, Notruf-Wege helfen mehr."
     },
     "N": {
       "name": "Nachbarschaftshilfe schwach",
@@ -1741,16 +1737,22 @@
     },
     "fw_notstrom_heime": {
       "typ": "Annahme",
-      "begruendung": "Ab Stunde 12 versorgt die Feuerwehr Heime ohne Notstrom mit Aggregaten (je Heim 1 Kraft dauerhaft); danach halten die Heime die Temperatur. Berlin: Heime in 72 h.",
-      "quelle": "Expertenkommission Berlin 2026, S. 6–7",
-      "spanne": [
-        {
-          "ab_h": [
-            12,
-            72
-          ]
-        }
-      ]
+      "begruendung": "Nachprüfung R3: Heime aus st_augustin/daten/kritis.json (Pflegeheime mit notstrom 'nein', heute 4). Bewohner gleichmäßig zufällig auf die Heime verteilt (keine Platzzahlen). Ab Stunde 12 bekommt jedes Heim ein Aggregat, solange der Pool nach Brand/CO je Heim 1 Kraft übrig hat (feste Reihenfolge). Ein Aggregat fällt je Stunde mit 1 % aus und läuft nach 24 h nur mit offener Tankstelle (Diesel). Nur in versorgten Stunden halten Heime die Temperatur.",
+      "quelle": "Expertenkommission Berlin 2026, S. 6–7 (Heime in 72 h; Klinik mit 1.800 l Diesel rund 20 h)",
+      "spanne": {
+        "ab_h": [
+          12,
+          72
+        ],
+        "diesel_h": [
+          12,
+          48
+        ],
+        "ausfall_je_h": [
+          0,
+          0.05
+        ]
+      }
     },
     "fw_vorrang": {
       "typ": "Annahme",
@@ -1797,6 +1799,25 @@
       "typ": "Annahme",
       "begruendung": "P1 stromabhängige Geräte, P2 allein lebend, P3 Rest; P3-Besuche alle 48 h. Verpasst je Klient ab 6 h (P1) bzw. 12 h (P2/P3) Verspätung. Besuch bringt Dauermedikation (24 h), tauscht Geräte-Akkus (über die Feuerwehr) und bringt Ausgekühlte in die Wärmestube.",
       "quelle": "report/feuerwehr_pflege_modellierung.md 4.4–4.6"
+    },
+    "geraet_akku": {
+      "typ": "Annahme",
+      "begruendung": "Nachprüfung R1 (Artefaktkorrektur, kein Tuning): Akkulaufzeit je Gerät gleichverteilt 4–24 h statt überall 8 h; 50 % haben Ersatzakku bzw. O2-Flasche (Laufzeit × 2). Ladung am Leuchtturm und Akkutausch beim Pflegebesuch füllen auf die eigene Kapazität. Bandbreite nach Herstellerangaben zu mobilen O2-Konzentratoren und Heimbeatmung, nicht einzeln geprüft.",
+      "quelle": "eigene Annahme (zu prüfen); DRK Köpenick 2019 (Akkus als Engpass)",
+      "spanne": {
+        "laufzeit_h": [
+          4,
+          24
+        ],
+        "ersatz_anteil": [
+          0.3,
+          0.8
+        ]
+      }
+    },
+    "_hinweise_praereg": {
+      "R4": "Wartezeiten des RTW-Pools sind auf die Stundenauflösung gestuft: Ein Notruf wartet mindestens bis zum Beginn der nächsten Stunde (Sockel bis zu 1 h). Wartezeiten unter 1 h nicht deuten, Hilfsfrist 8 min nicht messbar.",
+      "R6": "Y5c streut stark (MCSE 3–4 je 1.000 bei 20 Seeds). Für Design A mehr Replikate oder Y5c nur als sekundäres Maß; Differenzen unter rund 10 nicht deuten."
     }
   }
 }
