@@ -561,6 +561,15 @@ STANDARD_SZENARIO = {
     "pflegedienst_besuch_h": 24,     # ambulant Gepflegte brauchen einen Besuch je so viele Stunden
     "pflegedienst_sprit_h": 48,      # bis dahin fahren die Dienste voll, danach reicht der Sprit nur teilweise
     "pflegedienst_rest": 0.5,        # Anteil der Touren ohne Nachtanken
+    # Paket 2c (Kettenprüfung V2): Maße, Vorrang, Leitungsfrost, Tank, Festnetz. Standard = V1/2b.
+    "y1_kaelte_grad": 1.0,           # Mangel „ausgekühlt“ ab Kältegrad (1 = unter 12 °C wie 2a; 2 = unter 8 °C)
+    "y1_info": "empfangen",          # Mangel „ohne Information“: "empfangen" (2a) | "und_anlauf" (nicht gewarnt UND kennt keine Anlaufstelle)
+    "notruf_vorrang": False,         # schwerer Fall am Leuchtturm: Notruf beim Eintreffen, nicht erst nach Bedienung
+    "leitung_frost_modus": "innen",  # "innen" (2b: nur Raumtemperatur) | "frostsumme" (Raum UND Frost-Gradstunden außen)
+    "leitung_frost_gradstunden": 200.0,  # Summe der Kelvin-Stunden unter 0 °C außen, ab der Leitungen frieren können
+    "tank_modul": False,             # Tankfüllstand je Haushalt; Abreise braucht genug Sprit, sonst erst tanken
+    "tank_genug_anteil": 0.6,        # Anteil der Auto-Haushalte mit genug Sprit für die Fahrt zu Verwandten
+    "festnetz_usv_anteil": 0.0,      # Anteil Haushalte, deren Festnetz ohne Strom geht (Notruf von zu Hause)
 }
 
 # Beschreibung aller V2-Schalter: Name → (V1-Standard, Bedeutung). Für Doku und Lauf-Manifest.
@@ -583,6 +592,10 @@ V2_SCHALTER = {
                                  "nächste Notaufnahme außerhalb (Fahrzeit bindet RTW-Stunden); Dialysepatienten "
                                  "brauchen alle 56 h eine Sitzung in Siegburg (mit Auto erreichbar, sonst nach 24 h "
                                  "Akutfall). Aus = V1."),
+    "notruf_vorrang": (False, "Schwerer Akutfall in der Schlange am Leuchtturm: Notruf sofort per Funk (Vorrang), "
+                              "nicht erst nach der Bedienung. Aus = V1."),
+    "tank_modul": (False, "Tankfüllstand je Auto-Haushalt: nur ein Teil hat genug Sprit für die Abreise; die "
+                          "übrigen müssen erst tanken (Tankstelle offen und Lager) oder bleiben. Aus = V1."),
     "kritis_heime": (False, "KRITIS G2: Pflegeheim-Bewohner (pflegeart 4) werden vom Heim versorgt (Heimlager), gehen "
                             "nicht los, Notruf über das Personal, das Heim kühlt ohne Notstrom langsamer aus. Aus = V1."),
     "feuerwehr_geteilt": (False, "KRITIS G4: Leuchtturm-Kapazität und Wärmestube schrumpfen um die Kräfte, die "
@@ -1271,12 +1284,21 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         besuch_faellig = rng_n.uniform(0, sz["pflegedienst_besuch_h"], n)
         netz_zaehler = {"hilfe": 0, "nachsehen": 0, "nachsehen_notruf": 0, "pflege_besuche": 0,
                         "pflege_verpasst": 0, "geruechte": 0, "warnung_netz": 0}
+    # --- Paket 2c: Tank und Festnetz (eigener Zufallsstrom, nur wenn eingeschaltet) ---
+    if sz["tank_modul"] or sz["festnetz_usv_anteil"] > 0:
+        rng_c = np.random.default_rng([int(seed or 0), 2028])
+        # je Haushalt gleich (ein Auto, ein Anschluss): Zufallszahl je Haushalt, dann auf Personen
+        hh_c = hh if hh is not None else np.arange(n)
+        u_hh = rng_c.random(int(hh_c.max()) + 1)
+        tank_genug = u_hh[hh_c] < sz["tank_genug_anteil"]
+        festnetz = rng_c.random(int(hh_c.max()) + 1)[hh_c] < sz["festnetz_usv_anteil"]
     # --- Paket 2b: Winter-Kopplungen (Zustände; ziehen keine Zufallszahlen) ---
     winter = sz["winter_kopplungen"]
     if winter:
         pflegebedarf = (personen["pflegebedarf"].to_numpy() == 1 if "pflegebedarf" in personen
                         else np.zeros(n, bool))           # V1-Dateien haben kein pflegebedarf
         leitung_gefroren = np.zeros(n, bool)
+        frost_summe = 0.0
         grad_vorher = np.zeros(n)                       # Kältegrad der Vorstunde (für den Akku)
     # --- Paket V2: Ausgabe je Gruppe (nur Buchführung, keine Zufallszahlen) ---
     if gruppen_ausgabe:
@@ -1285,6 +1307,9 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         mangel_summe = np.zeros(n, np.int32)       # Y2: Summe der gleichzeitigen Mängel über Stunden
         mangel_serie = np.zeros(n, np.int32)       # Stunden am Stück mit ≥ 2 Mängeln
         y1 = np.zeros(n, bool)                     # Y1: schon einmal ≥ 12 h am Stück mit ≥ 2 Mängeln
+        y1_o = np.zeros(n, bool)                   # dito ohne Info-Mangel (Sensitivität, 2c)
+        serie_o = np.zeros(n, np.int32)
+        kalt_stunden = np.zeros(n, np.int32)       # Stunden mit Kälte-Mangel (2c)
         akut_stunden = np.zeros(n, np.int32)       # Y5b: Stunden mit offenem Akutfall
     for h in range(1, sz["stunden"] + 1):
         kaelte = sz["kaelte_ab"] is not None and h >= sz["kaelte_ab"]
@@ -1334,7 +1359,14 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         if winter:
             grad_vorher = grad
             # S: Leitung friert in einer ausgekühlten Wohnung ein (dauerhaft bis Stundenende 72)
-            leitung_gefroren |= t_innen < sz["leitung_frost_temperatur"]
+            if sz["leitung_frost_modus"] == "frostsumme":
+                # 2c: Leitungen in Außenwänden/Kellern frieren erst, wenn es draußen lange genug
+                # gefroren hat (Kelvin-Stunden unter 0 °C) UND die Wohnung ausgekühlt ist
+                frost_summe += max(0.0, -t_aussen)
+                if frost_summe >= sz["leitung_frost_gradstunden"]:
+                    leitung_gefroren |= t_innen < sz["leitung_frost_temperatur"]
+            else:
+                leitung_gefroren |= t_innen < sz["leitung_frost_temperatur"]
         # 0b) Verbrauchen: Vorrat sinkt um eine Stunde (in kalter Wohnung schneller), nicht unter 0
         vorrat = np.maximum(vorrat - (1.0 + (sz["kaelte_verbrauch"] - 1.0) * np.minimum(grad, 1)), 0)
         wasser = np.where(hat_wasser, wasser, np.maximum(wasser - 1.0, 0))   # Wasservorrat nur ohne Leitung
@@ -1610,6 +1642,8 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         # B4: Schwerer Fall mit Netz -> 112 von zu Hause (geht laut Annahme über jedes Netz,
         # das am Wohnort läuft; Akku nötig). Ohne Netz muss jemand zum Leuchtturm.
         notruf |= akut_schwer & hat_netz & da
+        if sz["festnetz_usv_anteil"] > 0:
+            notruf |= akut_schwer & festnetz & da       # 2c: Festnetz mit Batterie/USV
         if mit_netz and not nacht:
             # Paket 2b: Nachsehen bei Älteren, die allein leben. Kontakte in Haus, Nachbarschaft
             # und Familie, die selbst da sind und vom Ausfall wissen, schauen vorbei (Tagesrate je
@@ -1859,6 +1893,15 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
             will_abreisen = neu & (ziel == i_abreise)
             erst_tanken = (will_abreisen & hat_auto & (oeffnung["tanken"] > 0) & (not strom_zu["tanken"])
                            & (rng.random(n) < sz["abreise_tanken_anteil"]))
+            if sz["tank_modul"]:
+                # 2c: Wer nicht genug Sprit hat, MUSS erst tanken; ist die Tankstelle zu, bleibt er
+                tank_fehlt = will_abreisen & hat_auto & ~tank_genug
+                kann_tanken = bool(oeffnung["tanken"] > 0) and not strom_zu["tanken"]   # Python-bool (kein ~ darauf!)
+                if kann_tanken:
+                    erst_tanken = erst_tanken | tank_fehlt
+                else:
+                    erst_tanken = np.zeros(n, bool)
+                    will_abreisen = will_abreisen & ~tank_fehlt
             ziel[erst_tanken] = i_tanken
             will_weg[erst_tanken] = True
             abreise_jetzt = will_abreisen & ~erst_tanken
@@ -1873,6 +1916,10 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         neu_in_schlange |= info_neu
         wartet |= neu_in_schlange
         wartezeit[neu_in_schlange] = 0
+        if sz["notruf_vorrang"]:
+            # 2c: Vorrang für Notfälle. Wer mit schwerem Akutfall am Leuchtturm ansteht, wird
+            # sofort gesehen: Notruf per Funk beim Eintreffen (vorher erst nach der Bedienung).
+            notruf |= wartet & (ziel == i_anlauf) & akut_schwer
         verlauf["neu_in_schlange"].append(int(neu_in_schlange.sum()))
         verlauf["nachfrage_maladaptiv"].append(int((neu_in_schlange & hort_gang).sum()))
         verlauf["info_anlaufstelle"].append(int(info_neu.sum()))
@@ -2076,6 +2123,10 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         verlauf["je_anlaufstelle"].append(je_anlauf.mean())   # Anteil Nutzer bisher (Personen)
         verlauf["notruf_wartet"].append(int((notruf & akut_schwer & da).sum()))
         verlauf["rettungsdienst_einsaetze"].append(rd_einsaetze)
+        if mit_netz:
+            # 2c: Zähler der Netz-Mechanismen (kumuliert), damit man sieht, wie viel Hilfe floss
+            for k_z, v_z in netz_zaehler.items():
+                verlauf.setdefault(f"netz_{k_z}", []).append(v_z)
         if kritis:
             # Paket 2b (Review-Bedingung 3): verpasste Dialysen kumuliert; Spalte nur mit Schalter (V1 unverändert)
             verlauf.setdefault("dialyse_verpasst", []).append(dialyse_verpasst)
@@ -2120,10 +2171,21 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
             #   3 Gesundheit: Medikation leer oder Akutfall offen – wie im Schutzgrad
             #   4 ohne Information: noch keine Warnung empfangen (ANNAHME für 2a; die endgültige
             #     Definition legt die Präregistrierung fest)
-            mangel = (offen.astype(np.int32) + kalt_jetzt + ((akut | med_leer) & da) + (~empfangen & da))
+            # 2c (Kettenprüfung V2): Kälte-Mangel ab y1_kaelte_grad (2 = unter 8 °C, gegen die
+            # Sättigung), Info-Mangel wahlweise "nicht gewarnt UND kennt keine Anlaufstelle"
+            kalt_m = (grad >= sz["y1_kaelte_grad"]) & da
+            ohne_info = ~empfangen & da
+            if sz["y1_info"] == "und_anlauf":
+                ohne_info = ohne_info & ~kennt_anlauf
+            mangel_o = offen.astype(np.int32) + kalt_m + ((akut | med_leer) & da)   # ohne Info-Mangel
+            mangel = mangel_o + ohne_info
             mangel_summe += mangel
             mangel_serie = np.where(mangel >= 2, mangel_serie + 1, 0)
             y1 |= mangel_serie >= sz["versorgung_luecke_stunden"]
+            # Sensitivität (vorab festgelegt): Y1 ohne den Info-Mangel
+            serie_o = np.where(mangel_o >= 2, serie_o + 1, 0)
+            y1_o |= serie_o >= sz["versorgung_luecke_stunden"]
+            kalt_stunden += kalt_m
             akut_stunden += akut & da
             g_offen.append(offen.astype(np.int32) @ g_matrix)
             g_unges.append(ungeschuetzt.astype(np.int32) @ g_matrix)
@@ -2146,7 +2208,7 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
     df = pd.DataFrame(verlauf)
     if gruppen_ausgabe:
         return df, gruppen_kennzahlen(g_namen, g_matrix, np.array(g_offen), np.array(g_unges), np.array(g_da),
-                                      mangel_summe, y1, akut & da, akut_stunden)
+                                      mangel_summe, y1, akut & da, akut_stunden, y1_o, kalt_stunden)
     if zustaende and raum is not None:
         return df, {"zustand": gitter, "ziel": ziele, "mast_an": masten}
     return (df, gitter) if zustaende else df
@@ -2311,7 +2373,8 @@ def gruppen_matrix(agenten, n, bbk, replikat=None):
     return namen, np.column_stack(spalten).astype(np.int32)
 
 
-def gruppen_kennzahlen(namen, g_matrix, g_offen, g_unges, g_da, mangel_summe, y1, akut_ende, akut_stunden):
+def gruppen_kennzahlen(namen, g_matrix, g_offen, g_unges, g_da, mangel_summe, y1, akut_ende, akut_stunden,
+                       y1_ohne_info=None, kalt_stunden=None):
     """Eine Zeile je (Gruppe, Teil) mit den Maßen Y1–Y5 und der Verteilung der Belastung.
 
     Y1  Anteil der Gruppe mit ≥ 12 h am Stück mit mindestens 2 Mängeln gleichzeitig (primär)
@@ -2336,6 +2399,9 @@ def gruppen_kennzahlen(namen, g_matrix, g_offen, g_unges, g_da, mangel_summe, y1
         last = mangel_summe[m].astype(float)
         sortiert = np.sort(last)
         x1 = last + 1
+        if y1_ohne_info is not None:
+            z["Y1_ohne_info"] = float(y1_ohne_info[m].mean())       # 2c: Sensitivität ohne Info-Mangel
+            z["kaeltestunden"] = float(kalt_stunden[m].mean())      # 2c: Stunden mit Kälte-Mangel je Person
         z.update({"Y1": float(y1[m].mean()), "Y2": float(last.mean()),
                   "Y3": float((g_offen[:, j] / anw[:, j]).sum()), "Y4": float((g_unges[:, j] / anw[:, j]).sum()),
                   "Y5a": float(akut_ende[m].sum() / k * 1000), "Y5b": float(akut_stunden[m].sum() / k * 1000),
@@ -2488,7 +2554,9 @@ def kennzahlen_eines_laufs(x):
             "kmax_anlaufstelle": float(x.kritikalitaet_anlaufstelle.max()),
             "kipp_stunde": np.nan if kh is None else kh,
             # nur mit kritis_gesundheit vorhanden (sonst fehlt die Spalte, V1-Format bleibt)
-            **({"dialyse_verpasst": float(x.dialyse_verpasst.iloc[-1])} if "dialyse_verpasst" in x else {})}
+            **({"dialyse_verpasst": float(x.dialyse_verpasst.iloc[-1])} if "dialyse_verpasst" in x else {}),
+            # 2c: Netz-Zähler (Summe über 72 h), nur mit netz_v2
+            **{c: float(x[c].iloc[-1]) for c in x.columns if c.startswith("netz_")}}
 
 
 def lauf_kennzahlen(mc, **merkmale):

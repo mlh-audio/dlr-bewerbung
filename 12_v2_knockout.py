@@ -42,7 +42,7 @@ import abm
 ERG = abm.ORDNER / "ergebnisse"
 SEEDS = list(range(20))
 GRUPPEN = ["stadt", "G1", "G2", "G3", "G4", "mitte"]
-MASSE = ["Y1", "Y3", "Y4", "Y5b"]
+MASSE = ["Y1", "Y1_ohne_info", "Y2", "Y3", "Y4", "Y5b", "kaeltestunden"]
 
 # Varianten: Name → Overrides, die NACH der V2-Zelle gelten (ein Mechanismus aus)
 VARIANTEN = {
@@ -59,10 +59,13 @@ VARIANTEN = {
     "ohne Feuerwehr-Kopplung": {"feuerwehr_geteilt": False},
     "ohne Mast-Redundanz": {"mast_redundanz": False},
     "mit Gerüchten (20 %)": {"geruechte_anteil": 0.2},
+    "ohne Notruf-Vorrang am Leuchtturm": {"notruf_vorrang": False},
+    "ohne Tank-Modul": {"tank_modul": False},
+    "Leitungsfrost alt (6 °C Raumluft)": {"leitung_frost_modus": "innen", "leitung_frost_temperatur": 6.0},
     "ohne Winter-Kopplungen": {"winter_kopplungen": False},
 }
-ZELLEN = {"R0": {}, "K1+S": {"K": 1, "S": 1}}
-V1_PARTNER = {"R0": "R0", "K1+S": "B1"}
+ZELLEN = {"R0": {}, "K1+S": {"K": 1, "S": 1}, "F1": {"F": 1}}
+V1_PARTNER = {"R0": "R0", "K1+S": "B1", "F1": "B4"}
 
 
 def ki(x, b=2000):
@@ -105,8 +108,10 @@ def main():
     for zelle, stufen in ZELLEN.items():
         grund = abm.zelle_szenario(stufen, faktoren, basis)
         for name, ko in VARIANTEN.items():
-            if name == "ohne Winter-Kopplungen" and zelle == "R0":
+            if name in ("ohne Winter-Kopplungen", "Leitungsfrost alt (6 °C Raumluft)") and zelle != "K1+S":
                 continue
+            if zelle == "F1" and name not in ("V2 komplett", "ohne Notruf-Vorrang am Leuchtturm", "ohne Feuerwehr-Kopplung"):
+                continue      # F1 nur für die Leuchtturm-Bausteine (Vorrang, Feuerwehr)
             for s in SEEDS:
                 # zelle/variante landen als Spalten in den Ergebnissen (plan_rechnen)
                 aufgaben.append({"seed": s, "szenario": {**grund, **ko}, "zelle": zelle, "variante": name})
@@ -132,20 +137,26 @@ def main():
     ko.to_csv(ERG / "v2_knockout.csv", index=False, float_format="%.5f")
 
     # --- 2 V2 gegen V1 --------------------------------------------------------------------
-    v1 = pd.read_csv(ERG / "v1_gruppen_kennzahlen.csv")
+    # V1 mit DERSELBEN Messung neu rechnen (seit 2c: Kälte-Mangel unter 8 °C, Info-Mangel enger).
+    # Die Mess-Schalter ändern die Dynamik nicht, nur die Zählung; das Modell bleibt V1 (V1-Bevölkerung,
+    # alle V2-Schalter aus). Nicht gepaart mit V2 (andere Bevölkerungs-Schalter).
+    mess = {k: v for k, v in basis["abm"].items() if k in ("y1_kaelte_grad", "y1_info")}
+    v1_szen = abm.szenarien_laden()
+    abm.bevoelkerung_aktivieren(**abm.LADER_V1)
+    _, gr1, _ = abm.plan_rechnen(param, personen, [
+        {"seed": s, "szenario": {**v1_szen[V1_PARTNER[z]]["abm"], **mess}, "zelle": z}
+        for z in ZELLEN for s in SEEDS])
+    gr1 = gr1[gr1.teil == "alle"]
     zeilen = []
     for zelle in ZELLEN:
         d = alle[(alle.zelle == zelle) & (alle.variante == "V2 komplett")]
+        d1 = gr1[gr1.zelle == zelle]
         for g in GRUPPEN:
-            r1 = v1[(v1.szenario == V1_PARTNER[zelle]) & (v1.gruppe == g) & (v1.teil == "alle")]
             for y in MASSE:
                 m, lo, hi = ki(d[d.gruppe == g][y])
-                zeile = {"zelle": zelle, "v1_szenario": V1_PARTNER[zelle], "gruppe": g, "mass": y,
-                         "v2": m, "v2_lo": lo, "v2_hi": hi}
-                if len(r1) and y in r1:
-                    zeile.update({"v1": float(r1[y].iloc[0]), "v1_lo": float(r1[f"{y}_lo"].iloc[0]),
-                                  "v1_hi": float(r1[f"{y}_hi"].iloc[0])})
-                zeilen.append(zeile)
+                m1, lo1, hi1 = ki(d1[d1.gruppe == g][y])
+                zeilen.append({"zelle": zelle, "v1_szenario": V1_PARTNER[zelle], "gruppe": g, "mass": y,
+                               "v2": m, "v2_lo": lo, "v2_hi": hi, "v1": m1, "v1_lo": lo1, "v1_hi": hi1})
     vv = pd.DataFrame(zeilen)
     vv.to_csv(ERG / "v2_gegen_v1.csv", index=False, float_format="%.5f")
 
@@ -155,12 +166,13 @@ def main():
     (ERG / "zeitmessung_2b.json").write_text(json.dumps(zeit, indent=2), encoding="utf-8")
 
     # --- Abbildung: Differenz je Variante, Stadt und G1; oben Y1, unten Y4 ----------------
-    # Y1 = Anteil ≥ 12 h am Stück mit ≥ 2 gleichzeitigen Mängeln (Prozentpunkte),
-    # Y4 = Schutzverlust in Stunden (das passende Maß für Winter-Kopplungen und KRITIS).
+    # Y1 = Anteil ≥ 12 h am Stück mit ≥ 2 gleichzeitigen Mängeln (Prozentpunkte; seit 2c Kälte ab
+    # unter 8 °C, Info = nicht gewarnt und kennt keine Anlaufstelle), Y2 = Mangel-Personenstunden je
+    # Person (ko-primär). F1 steht nur in der CSV.
     # "OBERGRUPPE ohne Netz" enthält Hilfe, Nachsehen und Pflegedienst: nicht aufaddieren.
     fig, achsen = plt.subplots(2, 2, figsize=(14, 11), sharey="row")
-    for zeile, (mass, faktor, einheit) in enumerate([("Y1", 100, "Prozentpunkte"), ("Y4", 1, "Stunden")]):
-        for ax, zelle in zip(achsen[zeile], ZELLEN):
+    for zeile, (mass, faktor, einheit) in enumerate([("Y1", 100, "Prozentpunkte"), ("Y2", 1, "Mangel-Stunden je Person")]):
+        for ax, zelle in zip(achsen[zeile], ["R0", "K1+S"]):
             d = ko[(ko.zelle == zelle) & (ko.mass == mass)]
             namen = [v for v in VARIANTEN if v != "V2 komplett" and v in set(d.variante)]
             y = np.arange(len(namen))
@@ -176,7 +188,7 @@ def main():
             ax.set_xlabel(f"{mass} Knockout − V2 ({einheit}, 95-%-KI)")
     achsen[0, 1].legend(loc="center right")
     fig.suptitle("Was jeder neue Baustein beiträgt (positiv = ohne den Baustein schlechter)\n"
-                 "Y1: Anteil ≥ 12 h mit ≥ 2 Mängeln · Y4: Schutzverlust (h) · Simulierte Daten, 20 Läufe, gepaart")
+                 "Y1: Anteil ≥ 12 h mit ≥ 2 Mängeln · Y2: Mangel-Stunden je Person · Simulierte Daten, 20 Läufe, gepaart")
     fig.tight_layout()
     fig.savefig(ERG / "25_v2_knockout.png", dpi=150)
 
@@ -184,9 +196,9 @@ def main():
     with pd.option_context("display.width", 200):
         print(ko[(ko.mass == "Y1") & ko.gruppe.isin(["stadt", "G1"])]
               .pivot_table(index="variante", columns=["zelle", "gruppe"], values="diff").mul(100).round(2))
-        print(ko[(ko.mass == "Y4") & ko.gruppe.isin(["stadt", "G1"])]
+        print(ko[(ko.mass == "Y2") & ko.gruppe.isin(["stadt", "G1"])]
               .pivot_table(index="variante", columns=["zelle", "gruppe"], values="diff").round(3))
-        print(vv[vv.mass.isin(["Y1", "Y3"])].pivot_table(index="gruppe", columns=["zelle", "mass"],
+        print(vv[vv.mass.isin(["Y1", "Y2"])].pivot_table(index="gruppe", columns=["zelle", "mass"],
                                                          values=["v1", "v2"]).round(3))
 
 

@@ -1,7 +1,7 @@
 {
-  "s_je_lauf_1_prozess": 3.39,
-  "s_je_lauf_8_prozesse": 0.85,
-  "mb_hauptprozess_max": 2896,
-  "laeufe": 540,
-  "gesamt_min": 4.4
+  "s_je_lauf_1_prozess": 3.66,
+  "s_je_lauf_8_prozesse": 0.89,
+  "mb_hauptprozess_max": 2915,
+  "laeufe": 700,
+  "gesamt_min": 6.0
 }

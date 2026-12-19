@@ -1052,7 +1052,13 @@
       "netz_v2": true,
       "komplexe_ansteckung": true,
       "kritis_gesundheit": true,
-      "kritis_heime": true
+      "kritis_heime": true,
+      "y1_kaelte_grad": 2.0,
+      "y1_info": "und_anlauf",
+      "notruf_vorrang": true,
+      "leitung_frost_modus": "frostsumme",
+      "leitung_frost_temperatur": 8.0,
+      "tank_modul": true
     },
     "bevoelkerung": {
       "merkmale": "v2",
@@ -1104,6 +1110,49 @@
         "spanne": [
           0.0,
           0.5
+        ]
+      },
+      "y1_kaelte_grad": {
+        "typ": "Messentscheidung",
+        "begruendung": "Kettenprüfung V2 K11: Ab 12 °C war der Kälte-Mangel schon in Kältestufe 1 bei 83 % erreicht (Sättigung, Stufe 2 änderte Y1 nicht). Ab Kältegrad 2 (unter 8 °C) trennt Y1 die Kältestufen. Ko-primär: Y2 und Kältestunden je Person.",
+        "quelle": "report/ketten_pruefung_v2.md 5.1"
+      },
+      "y1_info": {
+        "typ": "Messentscheidung",
+        "begruendung": "Kettenprüfung V2 K19: 'ohne Information' = nicht gewarnt UND kennt keine Anlaufstelle. Vorab festgelegte Sensitivität: Y1_ohne_info (Y1 ganz ohne Info-Mangel).",
+        "quelle": "report/ketten_pruefung_v2.md 5.1"
+      },
+      "notruf_vorrang": {
+        "typ": "Annahme",
+        "begruendung": "Am Leuchtturm wird ein schwerer Notfall sofort gesehen und per Funk gemeldet, er wartet nicht in der Schlange der Infosuchenden und Handy-Lader. Macht Faktor F prüfbar (K9).",
+        "quelle": "report/ketten_pruefung_v2.md K9; Leuchtturm-Konzept (Notruf-Meldestelle)"
+      },
+      "leitung_frost": {
+        "typ": "Annahme",
+        "begruendung": "Kettenprüfung V2 K12: Leitungen frieren in Außenwänden und Kellern erst nach längerem Frost. Modell: erst wenn die Frost-Gradstunden außen (Summe der Kelvin unter 0 °C) 200 erreichen UND die Wohnung unter 8 °C ist. Ersetzt die Schwelle 6 °C Raumluft.",
+        "quelle": "eigene Annahme; Texas 2021 (Busby et al. 2021, prüfen)",
+        "spanne": [
+          {
+            "gradstunden": [
+              100,
+              400
+            ]
+          },
+          {
+            "innen_c": [
+              4,
+              10
+            ]
+          }
+        ]
+      },
+      "tank_modul": {
+        "typ": "Annahme",
+        "begruendung": "60 % der Auto-Haushalte haben genug Sprit für die Fahrt zu Verwandten (Spanne 40–80 %); die übrigen müssen erst tanken, bei geschlossener Tankstelle bleiben sie.",
+        "quelle": "eigene Annahme (Tankfüllstand-Verteilung zu prüfen)",
+        "spanne": [
+          0.4,
+          0.8
         ]
       }
     }
@@ -1546,6 +1595,16 @@
         0.1,
         0.9
       ]
-    }
+    },
+    "festnetz_usv_anteil": {
+      "typ": "Annahme",
+      "begruendung": "Festnetz läuft heute fast nur über IP-Router mit Netzteil; ohne Strom fällt es aus. Nur Anschlüsse mit Batterie/USV gehen. Standard 0.",
+      "quelle": "eigene Annahme (Anteil zu prüfen)",
+      "spanne": [
+        0.0,
+        0.1
+      ]
+    },
+    "_grenzen_2c": "Kettenprüfung V2: Informationskette zu schnell (99,9 % gewarnt, K3) und Akutrate über Normalbedarf (K8). Beide werden NICHT an Validierungsmustern eingestellt (Projektregel), sondern mit Spanne in Design B gerechnet und als Grenze berichtet: Empfangsraten der Netz-Warnung (netz_haus_rate 0,3–0,9, netz_telefon_rate 0,1–0,6) und akut_rate_pro_tag 0,3–1 %."
   }
 }

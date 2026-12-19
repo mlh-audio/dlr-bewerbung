@@ -1274,3 +1274,45 @@ P3-Hinweise für den Bericht:
 - Warum „OBERGRUPPE ohne Netz“ (+0,5 pp Stadt) kleiner ist als „ohne Hilfe“ (+1,5): Ohne Netz gilt wieder die V1-Logik, und darin gibt es Ausgleich. Jeder kann abreisen, nicht nur wer Verwandte außerhalb hat (Abreise 22 % statt 14 %), und Abgereiste haben keine Mängel mehr. Dazu kommt der Hinweisreiz der k = 8 räumlichen Nachbarn. Knockouts sind darum nicht additiv.
 - Beim Helfer wird der Abzug bei 0 abgeschnitten (Clipping). Das ist nur möglich, wenn das Budget größer ist als der eigene Vorrat über der Schwelle; selten, nicht gemessen.
 - Ein Haushalt kann zugleich bedürftig (eine Person ohne Wasser) und Helfer sein (andere Person über der Schwelle). Wegen der getrennten Schwellen für Essen und Wasser ist das selten; als bekannte Vereinfachung festgehalten.
+
+---
+
+## Paket 2c (19./20.12.2026): Kettenprüfung V2 umgesetzt, schlanke Module
+
+Grundlage: `report/ketten_pruefung_v2.md`, Auftrag von Marvin über den Koordinator („ja“ zum Vorschlag).
+Alles hinter Schaltern mit Standard = Stand 2b, V1-Gleichheitstest GRÜN (74 s). V2-Basis in `szenario.json → v2_basis`.
+
+**Messung (nur die Zählung, nicht die Dynamik)**
+- `y1_kaelte_grad` 2: Kälte-Mangel erst unter 8 °C (vorher 12 °C, Sättigung K11).
+- `y1_info` "und_anlauf": Info-Mangel = nicht gewarnt UND kennt keine Anlaufstelle.
+- Neu je Gruppe: `Y1_ohne_info` (vorab festgelegte Sensitivität) und `kaeltestunden`. Y2 ist ko-primär.
+- Netz-Zähler je Lauf: `netz_hilfe`, `netz_nachsehen`, `netz_nachsehen_notruf`, `netz_pflege_besuche`, `netz_pflege_verpasst`, `netz_warnung_netz`, `netz_geruechte` (nur mit netz_v2).
+
+**Modell**
+- `notruf_vorrang`: Schwerer Fall in der Schlange am Leuchtturm setzt den Notruf beim Eintreffen ab.
+- `leitung_frost_modus` "frostsumme": Leitungen frieren erst nach 200 Kelvin-Stunden Frost außen UND unter 8 °C in der Wohnung (Spannen 100–400 bzw. 4–10 °C).
+- `tank_modul`: 60 % der Auto-Haushalte haben genug Sprit (Spanne 40–80 %); die übrigen müssen erst tanken, bei geschlossener Tankstelle bleiben sie.
+- `festnetz_usv_anteil` (Standard 0, Spanne 0–0,1): Notruf von zu Hause übers Festnetz mit Batterie.
+- Bargeld, Kartenzahlung, Apotheke, Tankstelle und ÖPNV gab es seit V1; hier nichts Neues.
+- Nicht verändert (Projektregel: kein Tuning an Validierungsmustern): Tempo der Informationskette (K3) und Akutrate (K8). Beide gehen mit Spanne in Design B und als Grenze in den Bericht (`netz_v2._grenzen_2c`).
+
+**Ergebnisse** (12_v2_knockout.py, 700 + 60 Läufe, 20 je Variante, gepaart, 6 min)
+
+V1 und V2 mit derselben neuen Messung (V1 neu gerechnet, nicht gepaart):
+
+| | V1 R0 | V2 R0 | V1 B1 | V2 K1+S |
+|---|---|---|---|---|
+| Y1 Stadt | 2,1 % | 1,8 % | 8,3 % | 8,8 % |
+| Y1 G1 | 4,6 % | 3,3 % | 16,1 % | 12,2 % |
+| Y2 Stadt (h je Person) | 21,1 | 20,6 | 26,0 | 26,6 |
+| Y2 G1 | 32,3 | 26,0 | 38,4 | 33,0 |
+
+- Y1 ist mit der neuen Kälteschwelle vor allem ein Maß für Kälte (R0 nur 1,8 %). Kältestufe 1 und 2 trennen jetzt (8,7 % gegen 10,7 %, Rauchtest mit 6 Seeds). Für Warnung, Netz und Versorgung trägt Y2.
+- Y1 und Y1_ohne_info liegen nahe beieinander (R0 1,8 gegen 1,7 %). Der Info-Mangel dominiert nicht mehr.
+- Knockout Y2 (R0, Stadt / G1): ohne Netz +1,1 / +7,4; ohne Nachsehen +0,1 / +2,7; ohne Hilfe +1,0 / +1,6; ohne Warnung im Haus +0,9 / +1,3; ohne Tank-Modul −0,9 (Sprit-Grenze hält Leute in der Stadt, Abreise 15 → 9 %).
+- Winter-Kopplungen: Y1 K1+S Stadt −0,4, G1 −1,1 pp; Akutfälle Y5b Stadt −105, G1 −219 je 1.000. Die Kopplung wirkt jetzt sichtbar über die Gesundheit.
+- Leitungsfrost alt gegen neu: kaum Unterschied in Y1 (−0,1 pp).
+- F1 (1 Kraft je Leuchtturm, K ≈ 8,6): ohne Vorrang und ohne Feuerwehr-Kopplung je praktisch 0. Schwere Fälle kommen selten bis zum Leuchtturm; der Notruf läuft fast immer über Mobilfunk, Nachsehen oder Heim. Faktor F wirkt also auch mit Vorrang kaum auf die Maße. Das ist ein Befund über die Notruf-Wege, nicht über die Kopplung.
+- Achtung Abreise: Mit dem Tank-Modul reisen 9 % ab (Texas-Muster M3: 10–25 %). Das ist ein Validierungsmuster, also nicht nachstellen; im Bericht als Abweichung nennen. `tank_genug_anteil` gehört in Design B.
+
+Zeit: 3,7 s je Lauf auf 1 Kern, 0,89 s mit 8 Prozessen.
