@@ -1,0 +1,5 @@
+variante,masten,standorte_summe,masten_ohne_agenten,agenten_je_mast_min,agenten_je_mast_median,agenten_je_mast_max,anteil_groesster_mast,abstand_m_median,abstand_m_p90,abstand_m_max
+schematisch (V1),38,38,0,4,1249.0,7343,0.131,381.0,570.0,636.0
+emf_1km (Hauptlauf),22,40,0,42,2427.0,7343,0.131,453.0,738.0,1210.0
+"emf_punkte, wahrscheinlich (intern)",40,40,1,0,1259.0,4474,0.0798,349.0,648.0,1162.0
+"emf_punkte, belegt (intern)",31,31,1,0,1471.0,6869,0.1225,420.0,795.0,1264.0

@@ -36,8 +36,18 @@ Ausgabe
   daten/validierung_paare.csv    Zusatz ohne Zensusvergleich: Altersabstand in Paaren u. a.
   ergebnisse/validierung_srmse.png, ergebnisse/validierung_anteile.png
 
-Aufruf:  .venv/bin/python bevoelkerung/04_validierung.py
+Paket 2a (V2, ab 19.12.2026) – weitere Teile, unten im Code:
+  daten/validierung_pflege.csv, ergebnisse/validierung_pflege.png   Pflegequote vs. Destatis 2025
+  daten/gruppen_groessen*.csv                                          Gruppen G1–G4, Mitte
+  daten/masten_abm_vergleich.csv, daten/masten_abm_gruppen.csv         38 vs. 22 Masten im ABM
+  daten/laufzeit_profil.csv                                            Lade-/Laufzeit je Schritt
+
+Aufruf:  .venv/bin/python bevoelkerung/04_validierung.py                 # alles
+         .venv/bin/python bevoelkerung/04_validierung.py --teil zensus   # nur der Zensusvergleich
+         .venv/bin/python bevoelkerung/04_validierung.py --teil v2       # nur die V2-Teile
+         (einzeln: --teil pflege | gruppen | masten | laufzeit; --laeufe N je Mast-Variante)
 """
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -328,5 +338,292 @@ def abbildungen(v, anteile):
     print(f"Abbildungen: {ERG / 'validierung_srmse.png'}, {ERG / 'validierung_anteile.png'}")
 
 
+# ===========================================================================
+# Paket 2a (V2): Pflegequote, Gruppengrößen, Mast-Vergleich, Laufzeit-Profil
+# ===========================================================================
+# Diese Teile kamen am 19.12.2026 dazu.  Sie lesen die V2-Dateien (agenten/v2/, erzeugt von
+# 06_merkmale_v2.py).  Aufruf einzeln mit --teil, damit nicht jedes Mal der ganze Zensusvergleich
+# (oben, unverändert) neu läuft:
+#   --teil zensus | pflege | gruppen | masten | laufzeit | v2 (= pflege, gruppen, masten, laufzeit) | alle
+FARBE_PFLEGE = {"Destatis": "#8c8c8c", "Synthese": "#257de0"}
+ALTERS_NAMEN = [f"{a}–{a + 4}" for a in range(0, 95, 5)] + ["95+"]
+
+
+def _v2_dateien(seed="standard"):
+    vor = "" if seed == "standard" else "ersatz_"
+    d = sorted((AGENTEN / "v2").glob(f"{vor}bevoelkerung_r*.csv.gz"))
+    return [x for x in d if seed != "standard" or not x.name.startswith("ersatz_")]
+
+
+def pflege_soll(stat, ag, g, gu):
+    """Zielwert der Zuweisung (Methode in 06_merkmale_v2.py) für eine Zelle Alter × Geschlecht × Wohnform:
+    Privathaushalt p_privat; GU ab 65 die Annahme anteil_gu_ab65 (0,95); GU unter 65 wie privat."""
+    import json
+    a = json.loads((ORDNER / "merkmale_annahmen.json").read_text())["v2_pflegebedarf"]
+    zeile = stat[(stat.geschlecht == {1: "m", 2: "w"}[g]) & (stat.alter_von == ag)].iloc[0]
+    if gu == 1 and ag >= 65:
+        return a["anteil_gu_ab65"]
+    return min(1.0, zeile.p_privat * a["nrw_faktor"])
+
+
+def teil_pflege(seeds=("standard", "ersatz")):
+    """Pflegequote Synthese vs. Destatis 2025 je Alter (5er) × Geschlecht × Wohnform.
+
+    Zwei Vergleiche:
+      * Wohnform privat bzw. gu gegen den ZIELWERT der Zuweisung (Prüfung der Umsetzung).
+        SE = Binomial-Standardfehler des Mittels über R Replikate: sqrt(p(1 − p) / n̄) / sqrt(R).
+        Plan: |Abweichung| ≤ max(2 Pp, 3 SE).  Bei rund 150 Zellen je Lauf schlägt 3 SE aber schon
+        durch Zufall gelegentlich an (P(|z| > 3) = 0,27 % je Zelle).  Darum zusätzlich die
+        Bonferroni-Grenze z* = Φ⁻¹(1 − 0,025 / K) für K geprüfte Zellen (K ≈ 153 → z* ≈ 3,6):
+        pruefen.py verlangt max(2 Pp, z* · SE) und listet Zellen zwischen 3 SE und z* · SE nur auf.
+      * Wohnform „alle“ gegen die Pflegequote der Statistik (gesamt / Bevölkerung).  Das ist der
+        eigentliche Außenvergleich: Er hängt zusätzlich davon ab, ob der GU-Anteil der Synthese
+        zum Heimanteil passt.  Kein Prüfpunkt, nur berichtet.
+    Ausgabe: daten/validierung_pflege.csv, ergebnisse/validierung_pflege.png"""
+    import pflegestatistik
+    stat = pflegestatistik.lade()
+    zeilen = []
+    for seed in seeds:
+        dateien = _v2_dateien(seed)
+        if not dateien:
+            print(f"  Pflege: keine V2-Dateien für {seed} – übersprungen")
+            continue
+        for datei in dateien:
+            r = int(datei.name.split("_r")[-1][:2])
+            p = pd.read_csv(datei, usecols=["alter", "geschlecht", "gu", "pflegebedarf"])
+            p["ag"] = np.minimum(p.alter // 5 * 5, 95)
+            p["wohnform"] = np.where(p.gu == 1, "gu", "privat")
+            for wf, teil in [("privat", p[p.gu == 0]), ("gu", p[p.gu == 1]), ("alle", p)]:
+                agg = teil.groupby(["ag", "geschlecht"]).pflegebedarf.agg(["size", "mean"]).reset_index()
+                for z in agg.itertuples():
+                    zeilen.append(dict(seed=seed, replikat=r, wohnform=wf, alter_von=int(z.ag),
+                                       geschlecht=int(z.geschlecht), n=int(z.size), quote=float(z.mean)))
+    roh = pd.DataFrame(zeilen)
+    if roh.empty:
+        return None
+    # Mittel und Spanne über die Replikate (fehlt eine Zelle in einem Replikat, zählt sie dort als n = 0)
+    tab = (roh.groupby(["seed", "wohnform", "alter_von", "geschlecht"])
+           .agg(replikate=("replikat", "nunique"), n_mittel=("n", "mean"), quote_mittel=("quote", "mean"),
+                quote_min=("quote", "min"), quote_max=("quote", "max")).reset_index())
+    soll, destatis = [], []
+    for z in tab.itertuples():
+        s = stat[(stat.geschlecht == {1: "m", 2: "w"}[z.geschlecht]) & (stat.alter_von == z.alter_von)].iloc[0]
+        destatis.append(s.quote_prozent / 100)
+        soll.append(np.nan if z.wohnform == "alle" else pflege_soll(stat, z.alter_von, z.geschlecht,
+                                                                      int(z.wohnform == "gu")))
+    tab["destatis_pflegequote"] = destatis
+    tab["soll"] = soll
+    ref = tab.soll.where(tab.wohnform != "alle", tab.destatis_pflegequote)
+    tab["abweichung_pp"] = (tab.quote_mittel - ref) * 100
+    tab["se_pp"] = np.sqrt(ref * (1 - ref) / tab.n_mittel.clip(lower=1)) / np.sqrt(tab.replikate) * 100
+    from scipy.stats import norm
+    k_zellen = int((tab.wohnform != "alle").sum())
+    z_stern = float(norm.ppf(1 - 0.025 / k_zellen))           # Bonferroni, zweiseitig, α = 5 %
+    tab["toleranz_pp"] = np.maximum(2.0, 3 * tab.se_pp)
+    tab["toleranz_bonferroni_pp"] = np.maximum(2.0, z_stern * tab.se_pp)
+    tab["im_rahmen"] = (tab.abweichung_pp.abs() <= tab.toleranz_pp) | (tab.wohnform == "alle")
+    tab["im_rahmen_bonferroni"] = (tab.abweichung_pp.abs() <= tab.toleranz_bonferroni_pp) | (tab.wohnform == "alle")
+    tab["alter"] = [ALTERS_NAMEN[a // 5] for a in tab.alter_von]
+    tab = tab.round({"n_mittel": 1, "quote_mittel": 4, "quote_min": 4, "quote_max": 4, "destatis_pflegequote": 4,
+                     "soll": 4, "abweichung_pp": 2, "se_pp": 2, "toleranz_pp": 2, "toleranz_bonferroni_pp": 2})
+    tab.to_csv(DATEN / "validierung_pflege.csv", index=False)
+    # Stadt gesamt: Synthese vs. Destatis, auf die Altersstruktur der Synthese standardisiert
+    # (Destatis-Quote je Alter × Geschlecht mit den Personenzahlen der Synthese gewichtet)
+    alle = tab[tab.wohnform == "alle"]
+    for seed, t in alle.groupby("seed"):
+        q_s = (t.quote_mittel * t.n_mittel).sum() / t.n_mittel.sum()
+        q_d = (t.destatis_pflegequote * t.n_mittel).sum() / t.n_mittel.sum()
+        print(f"  Pflege {seed}: Synthese {q_s:.2%} vs. Destatis-Quoten auf St.-Augustin-Altersstruktur {q_d:.2%}")
+    kurz = tab[(tab.seed == "standard") & (tab.alter_von >= 60)]
+    pd.set_option("display.width", 200)
+    print(kurz.pivot_table(index=["alter", "alter_von"], columns=["wohnform", "geschlecht"], values="quote_mittel")
+          .sort_index(level=1).droplevel(1).round(3))
+    print(f"  Prüfpunkt (privat/gu, beide Seeds, K = {k_zellen}): {int((~tab.im_rahmen).sum())} Zellen außerhalb "
+          f"max(2 Pp, 3 SE), {int((~tab.im_rahmen_bonferroni).sum())} außerhalb max(2 Pp, {z_stern:.2f} SE)")
+    if (~tab.im_rahmen).any():
+        print(tab[~tab.im_rahmen][["seed", "wohnform", "alter", "geschlecht", "n_mittel", "quote_mittel", "soll",
+                                   "abweichung_pp", "se_pp"]].to_string(index=False))
+    abbildung_pflege(tab[tab.seed == "standard"])
+    return tab
+
+
+def abbildung_pflege(tab):
+    fig, achsen = plt.subplots(1, 2, figsize=(11, 4.4), sharey=True)
+    for ax, (g, name) in zip(achsen, [(1, "Männer"), (2, "Frauen")]):
+        x = np.arange(20)
+        for wf, stil, beschr in [("alle", "-", "alle Wohnformen"), ("privat", "--", "Privathaushalte")]:
+            t = tab[(tab.wohnform == wf) & (tab.geschlecht == g)].set_index("alter_von").reindex(range(0, 100, 5))
+            ziel = t.destatis_pflegequote if wf == "alle" else t.soll
+            ax.plot(x, ziel * 100, stil, color=FARBE_PFLEGE["Destatis"], lw=1.6,
+                    label=f"Destatis 2025: {'Pflegequote' if wf == 'alle' else 'Zielwert zu Hause'} ({beschr})")
+            ax.fill_between(x, t.quote_min * 100, t.quote_max * 100, color=FARBE_PFLEGE["Synthese"],
+                            alpha=0.18 if wf == "alle" else 0.10, lw=0)
+            ax.plot(x, t.quote_mittel * 100, stil, color=FARBE_PFLEGE["Synthese"], lw=2,
+                    label=f"Synthese, Mittel und Spanne ({beschr})")
+        ax.set_xticks(x[::2])
+        ax.set_xticklabels(ALTERS_NAMEN[::2], fontsize=8, color=TEXT2, rotation=0)
+        ax.set_title(name, loc="left", color=TEXT, fontsize=10)
+        ax.set_xlabel("Altersgruppe", color=TEXT2, fontsize=9)
+        _achsen(ax)
+        ax.grid(axis="y", color="#eeeeee", lw=0.8)
+    achsen[0].set_ylabel("Anteil mit Pflegebedarf (%)", color=TEXT2, fontsize=9)
+    achsen[0].legend(frameon=False, fontsize=7.5, loc="upper left")
+    fig.suptitle("Pflegebedarf: synthetische Bevölkerung vs. Pflegestatistik 2025", x=0.01, ha="left",
+                 color=TEXT, fontsize=11)
+    fig.text(0.01, 0.01, "Simulierte Bevölkerung (Campus-File-Seed, 20 Replikate). Quelle: Destatis, "
+             "Pflegestatistik 2025, Tabelle 22421-b02 (dl-de/by-2-0); Bundeswerte.", color=TEXT2, fontsize=7.5)
+    fig.tight_layout(rect=(0, 0.04, 1, 0.95))
+    fig.savefig(ERG / "validierung_pflege.png", dpi=200)
+    plt.close(fig)
+    print(f"  Abbildung: {ERG / 'validierung_pflege.png'}")
+
+
+def teil_gruppen(seeds=("standard", "ersatz")):
+    """Gruppengrößen G1–G4 und Mitte je Replikat (bevoelkerung.gruppen) → daten/gruppen_groessen.csv
+    (je Replikat) und daten/gruppen_groessen_tabelle.csv (Mittel, Min, Max über die Replikate)."""
+    from bevoelkerung import gruppen
+    zeilen = []
+    for seed in seeds:
+        for datei in _v2_dateien(seed):
+            r = int(datei.name.split("_r")[-1][:2])
+            p = pd.read_csv(datei, usecols=["haushalt_id", "alter", "hh_groesse", "gu", "pflegebedarf", "auto"])
+            g = gruppen(p)
+            z = {"seed": seed, "replikat": r, "personen": len(p)}
+            z.update({k: int(v) for k, v in g.sum().items()})
+            z["g1_und_g2"] = int((g.g1 & g.g2).sum())
+            z["g1_inkl_gu_und_g2"] = int((g.g1_inkl_gu & g.g2).sum())
+            zeilen.append(z)
+    roh = pd.DataFrame(zeilen)
+    if roh.empty:
+        return None
+    roh.to_csv(DATEN / "gruppen_groessen.csv", index=False)
+    spalten = [c for c in roh.columns if c not in ("seed", "replikat")]
+    tab = roh.groupby("seed")[spalten].agg(["mean", "min", "max"]).T.unstack(1)
+    tab.columns = [f"{s}_{m}" for s, m in tab.columns]
+    for s in seeds:
+        if f"{s}_mean" in tab:
+            tab[f"{s}_anteil_prozent"] = (tab[f"{s}_mean"] / roh[roh.seed == s].personen.mean() * 100).round(2)
+    tab = tab.round(1)
+    tab.index.name = "gruppe"
+    tab.to_csv(DATEN / "gruppen_groessen_tabelle.csv")
+    print("  Gruppengrößen (Personen; Mittel [Min; Max] über Replikate):")
+    print(tab.round(1).to_string())
+    return tab
+
+
+def teil_masten(laeufe=5):
+    """Mast-Sensitivität: 38 schematische Masten (V1) vs. 22 EMF-1-km-Masten, sonst alles V1-Standard.
+
+    Je Variante `laeufe` ABM-Läufe mit dem UNVERÄNDERTEN abm.py, Szenario R0 aus daten/szenario.json:
+    Lauf i nimmt Replikat i und seed = i (gepaart: dieselbe Bevölkerung und derselbe Zufallsstart in
+    beiden Varianten; nur raum["mast"] und die Mastzahl unterscheiden sich).  Dritte Variante:
+    emf_1km mit mast_redundanz = True (ein Modellmast fällt erst aus, wenn alle seine k Standorte
+    ausfallen; Gewicht k aus masten.py).  Gruppen G1–G4 aus der V2-Datei (gepaart, lade_gruppen).
+    Ausgabe: daten/masten_abm_vergleich.csv (je Lauf), daten/masten_abm_gruppen.csv (Y1/Y3 je Gruppe).
+    Hinweis: nur ein Sensitivitätsvergleich mit wenigen Läufen, keine Aussage über die echte Stadt."""
+    import time
+    sys.path.insert(0, str(ORDNER.parent))
+    import abm
+    from bevoelkerung import lade_fuer_abm, lade_gruppen
+    param, _ = abm.lade()
+    r0 = abm.szenarien_laden()["R0"]["abm"]
+    varianten = [("schematisch (V1, 38)", "schematisch", False), ("emf_1km (22)", "emf_1km", False),
+                 ("emf_1km (22) + Redundanz", "emf_1km", True)]
+    laeufe_tab, gruppen_tab = [], []
+    for i in range(1, laeufe + 1):
+        gr = lade_gruppen(i)
+        for name, quelle, redundanz in varianten:
+            agenten, raum = lade_fuer_abm(i, mast_quelle=quelle)
+            for c in ["g1", "g2", "g3", "g4"]:
+                agenten[c] = gr[c].to_numpy()
+            sz = {**r0, "einwohner_faktor": len(agenten) / 2500, "mast_redundanz": redundanz}
+            t = time.time()
+            df, gdf = abm.simuliere(param, None, szenario=sz, seed=i, raum=raum, agenten=agenten,
+                                    gruppen_ausgabe=True)
+            k = abm.kennzahlen_eines_laufs(df)
+            k.update(variante=name, replikat=i, seed=i, masten=raum["mast_anzahl"],
+                     laufzeit_s=round(time.time() - t, 2))
+            laeufe_tab.append(k)
+            gdf = gdf[gdf.teil == "alle"][["gruppe", "n", "Y1", "Y3", "Y4"]].assign(variante=name, replikat=i)
+            gruppen_tab.append(gdf)
+            print(f"  {name:26s} r{i:02d}: Versorgungsverlust {k['versorgungsverlust_h']:.1f} h, "
+                  f"Schutzverlust {k['schutzverlust_h']:.1f} h, ≥12 h unversorgt {k['anteil_luecke_lang']:.1%} "
+                  f"({k['laufzeit_s']} s)", flush=True)
+    lt = pd.DataFrame(laeufe_tab)
+    lt.to_csv(DATEN / "masten_abm_vergleich.csv", index=False)
+    gt = pd.concat(gruppen_tab)
+    gt.to_csv(DATEN / "masten_abm_gruppen.csv", index=False)
+    # gepaarte Differenz zur V1-Variante (gleiches Replikat, gleicher Seed)
+    ref = lt[lt.variante == varianten[0][0]].set_index("replikat")
+    maße = ["versorgungsverlust_h", "schutzverlust_h", "anteil_luecke_lang", "gewarnt_24h", "abgereist_72h"]
+    print("\n  Mittel über Läufe und gepaarte Differenz zu V1 (Min; Max):")
+    for name, t in lt.groupby("variante", sort=False):
+        d = t.set_index("replikat")[maße] - ref[maße]
+        print(f"  {name:26s} " + "  ".join(f"{m} {t[m].mean():.3f} (Δ {d[m].mean():+.3f} [{d[m].min():+.3f}; "
+                                            f"{d[m].max():+.3f}])" for m in maße[:3]))
+    print(gt.groupby(["variante", "gruppe"], sort=False)[["Y1", "Y3"]].mean().unstack(0).round(3).to_string())
+    return lt
+
+
+def teil_laufzeit(replikate=(1, 2, 3)):
+    """Lade-/Laufzeit-Profil der Bevölkerungsschritte → daten/laufzeit_profil.csv.
+
+    Je Replikat: CSV lesen (V1/V2), gruppen(), Masten zuordnen, Nachbarn neu berechnen (ohne Cache)
+    und lade_fuer_abm komplett (V1-Standard; V2-Hauptlauf-Schalter) ohne und mit Cache.
+    „mit Cache“ = Nachbarn-Datei liegt schon in daten/cache/ (zweiter Aufruf).
+    Die Zeiten für 03 (IPU) und 06 (Merkmale V2) stehen in deren Protokollen bzw. STAND.md."""
+    import time
+    import masten
+    from bevoelkerung import (lade_bevoelkerung, lade_fuer_abm, gruppen, nachbarn_berechnen,
+                              koordinaten_zelle)
+    zeilen = []
+
+    def miss(r, schritt, f):
+        t = time.perf_counter()
+        f()
+        zeilen.append({"replikat": r, "schritt": schritt, "sekunden": round(time.perf_counter() - t, 3)})
+
+    for r in replikate:
+        p1 = lade_bevoelkerung(r)
+        miss(r, "CSV lesen V1", lambda: lade_bevoelkerung(r))
+        miss(r, "CSV lesen V2", lambda: lade_bevoelkerung(r, merkmale="v2"))
+        p2 = lade_bevoelkerung(r, merkmale="v2")
+        miss(r, "gruppen()", lambda: gruppen(p2))
+        miss(r, "Masten schematisch", lambda: masten.zuordnen(p1, "schematisch"))
+        miss(r, "Masten emf_1km (Voronoi)", lambda: masten.zuordnen(p1, "emf_1km"))
+        miss(r, "Nachbarn neu (k = 8, V1-Koordinaten)",
+             lambda: nachbarn_berechnen(p1.x.to_numpy(), p1.y.to_numpy(), p1.haushalt_id.to_numpy(), 8))
+        x, y = koordinaten_zelle(p1, r)
+        miss(r, "Nachbarn neu (k = 8, Zell-Koordinaten)",
+             lambda: nachbarn_berechnen(x, y, p1.haushalt_id.to_numpy(), 8))
+        for name, kw in [("V1-Standard", {}),
+                         ("V2-Hauptlauf", dict(merkmale="v2", koordinaten="zelle", mast_quelle="emf_1km"))]:
+            miss(r, f"lade_fuer_abm {name} ohne Cache", lambda: lade_fuer_abm(r, cache=False, **kw))
+            lade_fuer_abm(r, cache=True, **kw)                  # Cache sicher füllen
+            miss(r, f"lade_fuer_abm {name} mit Cache", lambda: lade_fuer_abm(r, cache=True, **kw))
+    z = pd.DataFrame(zeilen)
+    z.to_csv(DATEN / "laufzeit_profil.csv", index=False)
+    tab = z.groupby("schritt", sort=False).sekunden.agg(["mean", "min", "max"]).round(2)
+    print("  Laufzeit je Replikat (s; Mittel, Min, Max):")
+    print(tab.to_string())
+    return tab
+
+
 if __name__ == "__main__":
-    main()
+    import argparse
+    sys.path.insert(0, str(ORDNER))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--teil", default="alle",
+                    choices=["alle", "zensus", "v2", "pflege", "gruppen", "masten", "laufzeit"])
+    ap.add_argument("--laeufe", type=int, default=5, help="ABM-Läufe je Mast-Variante")
+    a = ap.parse_args()
+    if a.teil in ("alle", "zensus"):
+        main()
+    if a.teil in ("alle", "v2", "pflege"):
+        teil_pflege()
+    if a.teil in ("alle", "v2", "gruppen"):
+        teil_gruppen()
+    if a.teil in ("alle", "v2", "laufzeit"):
+        teil_laufzeit()
+    if a.teil in ("alle", "v2", "masten"):
+        teil_masten(a.laeufe)

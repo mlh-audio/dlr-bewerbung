@@ -1,0 +1,34 @@
+replikat,schritt,sekunden
+1,CSV lesen V1,0.189
+1,CSV lesen V2,0.221
+1,gruppen(),0.003
+1,Masten schematisch,0.003
+1,Masten emf_1km (Voronoi),0.102
+1,"Nachbarn neu (k = 8, V1-Koordinaten)",0.906
+1,"Nachbarn neu (k = 8, Zell-Koordinaten)",0.11
+1,lade_fuer_abm V1-Standard ohne Cache,1.182
+1,lade_fuer_abm V1-Standard mit Cache,0.294
+1,lade_fuer_abm V2-Hauptlauf ohne Cache,0.434
+1,lade_fuer_abm V2-Hauptlauf mit Cache,0.34
+2,CSV lesen V1,0.257
+2,CSV lesen V2,0.272
+2,gruppen(),0.003
+2,Masten schematisch,0.002
+2,Masten emf_1km (Voronoi),0.006
+2,"Nachbarn neu (k = 8, V1-Koordinaten)",0.906
+2,"Nachbarn neu (k = 8, Zell-Koordinaten)",0.107
+2,lade_fuer_abm V1-Standard ohne Cache,1.214
+2,lade_fuer_abm V1-Standard mit Cache,0.281
+2,lade_fuer_abm V2-Hauptlauf ohne Cache,0.44
+2,lade_fuer_abm V2-Hauptlauf mit Cache,0.316
+3,CSV lesen V1,0.267
+3,CSV lesen V2,0.247
+3,gruppen(),0.004
+3,Masten schematisch,0.004
+3,Masten emf_1km (Voronoi),0.008
+3,"Nachbarn neu (k = 8, V1-Koordinaten)",0.933
+3,"Nachbarn neu (k = 8, Zell-Koordinaten)",0.111
+3,lade_fuer_abm V1-Standard ohne Cache,1.228
+3,lade_fuer_abm V1-Standard mit Cache,0.323
+3,lade_fuer_abm V2-Hauptlauf ohne Cache,0.487
+3,lade_fuer_abm V2-Hauptlauf mit Cache,0.394

@@ -1,0 +1,139 @@
+{
+  "hinweis": "Annahmen des sozialen Mehrschichtennetzes (Paket 2b, bevoelkerung/netzwerk.py). Alle Größen sind ANNAHMEN mit Spanne für die Sensitivität, solange keine geprüfte Quelle genannt ist. Quellen ohne geprüfte DOI stehen als 'zu prüfen'.",
+  "version": 1,
+  "zufall": "numpy default_rng([20261219, replikat, seed_nr]), seed_nr 1 = Campus-File, 2 = Ersatz",
+  "hausgemeinschaft": {
+    "regel": "Privathaushalte mit stockwerk >= 1 derselben 100-m-Zelle werden zufällig in Pseudo-Gebäude zu je wohnungen_je_gebaeude Wohnungen gruppiert; innerhalb eines Gebäudes sind alle verbunden. stockwerk 0 = Ein-/Zweifamilienhaus, keine Hausgemeinschaft. Bewohner von Gemeinschaftsunterkünften (GU) derselben Zelle bilden Wohngruppen zu je gu_wohngruppe Personen.",
+    "wohnungen_je_gebaeude": 6,
+    "wohnungen_je_gebaeude_spanne": [
+      3,
+      12
+    ],
+    "gu_wohngruppe": 12,
+    "gu_wohngruppe_spanne": [
+      8,
+      20
+    ],
+    "gewicht": 1.0,
+    "quelle": "Annahme. Die vorliegenden Zensus-Gittertabellen enthalten keinen Gebäudetyp; Gebäude nach Zahl der Wohnungen im Gitter: Verfügbarkeit zu prüfen."
+  },
+  "nachbarschaft": {
+    "regel": "Jeder Haushalt schlägt Poisson(vorschlaege_mittel) Kontakte vor. Ziel: zufälliger Haushalt der eigenen 100-m-Zelle (Gewicht 1) oder einer der 8 Nachbarzellen (Gewicht je gewicht_nachbarzelle); leere Zelle -> eigene Zelle. Danach symmetrisch, also Grad im Mittel ~ 2 x vorschlaege_mittel.",
+    "vorschlaege_mittel": 2.0,
+    "grad_ziel": 4,
+    "grad_ziel_spanne": [
+      2,
+      8
+    ],
+    "gewicht_nachbarzelle": 0.5,
+    "gewicht": 0.5,
+    "quelle": "Annahme (report/plan_v2_profile_netzwerk.md 4.1: Größe unbelegt)"
+  },
+  "familie": {
+    "regel": "Bezugsperson (Haushaltsvertretung) mit Alter a: Poisson(lambda_eltern) Kanten zu Haushalten, deren Bezugsperson 20-40 Jahre älter ist (Eltern), und Poisson(lambda_geschwister) Kanten zu Haushalten mit Bezugsperson +/- 8 Jahre (Geschwister); Ziel gleichverteilt in der Stadt. Höchstens max_kanten je Haushalt (überzählige zufällig gestrichen). Nur Bezugspersonen ab 18.",
+    "lambda_eltern": 0.4,
+    "lambda_eltern_spanne": [
+      0.2,
+      0.8
+    ],
+    "lambda_geschwister": 0.3,
+    "lambda_geschwister_spanne": [
+      0.1,
+      0.6
+    ],
+    "max_kanten": 3,
+    "gewicht": 1.0,
+    "verwandte_ausserhalb": 0.7,
+    "verwandte_ausserhalb_spanne": [
+      0.5,
+      0.9
+    ],
+    "verwandte_ausserhalb_isoliert": 0.3,
+    "quelle": "Annahme. Wohnentfernung Eltern-Kinder: Hank (2007), SHARE – zu prüfen."
+  },
+  "bekannte": {
+    "regel": "Jeder Haushalt schlägt Poisson(vorschlaege_mittel) Kontakte vor. Je Vorschlag werden kandidaten zufällige Haushalte der Stadt gezogen und einer mit Gewicht homophilie(Altersgruppe) x (abstand + 100 m)^-alpha gewählt (Importance Resampling).",
+    "vorschlaege_mittel": 1.5,
+    "grad_ziel": 3,
+    "grad_ziel_spanne": [
+      1,
+      6
+    ],
+    "alpha": 1.0,
+    "alpha_spanne": [
+      0.5,
+      2.0
+    ],
+    "homophilie": {
+      "gleiche_10er_gruppe": 1.0,
+      "benachbarte_gruppe": 0.5,
+      "sonst": 0.15
+    },
+    "kandidaten": 40,
+    "gewicht": 0.5,
+    "quelle": "Annahme. Homophilie: McPherson, Smith-Lovin & Cook (2001); Distanzabfall: Lambiotte et al. (2008), Backstrom, Sun & Marlow (2010); Netzgröße nach Alter: DEAS – zu prüfen (siehe README Quellen)."
+  },
+  "isolation": {
+    "regel": "Vor dem Bauen gezogen: isolierte Haushalte bekommen keine F- und B-Kanten (N bleibt: man wohnt trotzdem neben jemandem).",
+    "p_allein_ab75": 0.15,
+    "p_allein_unter75": 0.08,
+    "p_sonst": 0.05,
+    "faktor_spanne": [
+      0.5,
+      2.0
+    ],
+    "quelle": "Annahme. Anker DEAS-Auswertungen zu sozialer Isolation: zu prüfen.",
+    "n_isoliert": {
+      "regel": "Schalter lade_fuer_abm(..., n_isoliert): Faktor auf die Gewichte aller N-/N_haus-Kanten, die einen isolierten Haushalt berühren; Gewicht 0 = Kante entfällt. Standard in lade_fuer_abm 1,0 (Stand wie gebaut), bis C wählt.",
+      "vorschlag": 0.25,
+      "spanne": [
+        0.0,
+        0.5
+      ],
+      "begruendung": "Soziale Isolation im Alter heißt gerade wenige und seltene Kontakte, auch zu Nachbarn: Cornwell & Waite (2009) fassen soziale Isolation Älterer als Unverbundenheit (u. a. kleines Netz, seltene Teilnahme an sozialen Aktivitäten; laut Abstract) (https://doi.org/10.1177/002214650905000103); Cornwell, Laumann & Schumm (2008) finden bei Älteren im Mittel eher MEHR Kontakt mit Nachbarn (laut Abstract) – das gilt für Ältere allgemein, nicht für Isolierte; darum bleibt ein Rest (https://doi.org/10.1177/000312240807300201). Eine Zahl für den Anteil erhaltener Nachbarschaftskontakte bei Isolierten liefern beide nicht – 0,25 ist eine Annahme ('isoliert' soll im Modell etwas bedeuten, ein Rest Nachbarschaft bleibt, weil man nebeneinander wohnt). DEAS/SHARE-Werte zu Nachbarschaftskontakt bei Isolierten: zu prüfen."
+    }
+  },
+  "vorrang": "Ein Haushaltspaar steht in genau einer Schicht: F vor N vor B.",
+  "kanal_zu_fuss_bis_m": 1000,
+  "pflegedienste": {
+    "regel": "Haushalte mit mindestens einer Person pflegeart 2 (mit ambulantem Dienst) sind Klienten. K = ceil(Klienten-Personen / klienten_je_dienst) Dienste; Dienst = räumliches Cluster der Klienten (k-Means auf den Haushaltskoordinaten), Standort = Schwerpunkt. Jeder Klienten-Haushalt gehört zu genau einem Dienst.",
+    "klienten_je_dienst": 50,
+    "klienten_je_dienst_spanne": [
+      30,
+      100
+    ],
+    "quelle": "Annahme; Zahl der Klienten je ambulantem Dienst aus der Pflegestatistik (Destatis) zu prüfen. Standorte unbekannt (nicht die echten Dienste)."
+  },
+  "digitale_gruppen": {
+    "regel": "Eine Gruppe je Synthesezone (23). Mitglied: Haushalt mit mindestens einer Person mit kanal_app oder kanal_social, mit Wahrscheinlichkeit p_mitglied.",
+    "p_mitglied": 0.2,
+    "p_mitglied_spanne": [
+      0.05,
+      0.4
+    ],
+    "quelle": "Annahme, keine geprüfte Quelle."
+  },
+  "n_alter": {
+    "regel": "Schalter lade_fuer_abm(..., n_alter='abgestuft'): Nachbarschaftskanten außerhalb der Hausgemeinschaft bleiben mit min(f_i, f_j) erhalten; f nach Alter der Haushaltsvertretung. Standard 'flach' (Netz wie gebaut).",
+    "ab_alter": [
+      75,
+      85
+    ],
+    "faktoren": [
+      0.75,
+      0.5
+    ],
+    "faktoren_spanne": [
+      [
+        0.5,
+        1.0
+      ],
+      [
+        0.25,
+        1.0
+      ]
+    ],
+    "status": "NUR SENSITIVITÄT, Werte Annahme / zu prüfen (DEAS: Netzgröße und Kontakt zu Nachbarn nach Alter).",
+    "gegenbeleg": "Cornwell, Laumann & Schumm (2008), NSHAP, USA, 57–85 Jahre, https://doi.org/10.1177/000312240807300201: Alter hängt negativ mit Netzgröße zusammen, aber POSITIV mit der Häufigkeit geselligen Kontakts mit Nachbarn (laut Abstract). Ein pauschal sinkender Nachbarschaftsgrad im Alter ist damit nicht gedeckt; der Altersgradient steckt bei uns in B (Homophilie, Netzgröße) und in der Isolation (n_isoliert)."
+  }
+}

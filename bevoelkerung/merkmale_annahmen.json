@@ -1,6 +1,6 @@
 {
   "_hinweis": "Quoten und Regeln für die Merkmale, die NICHT im Zensus-Gitter stehen. Gelesen von merkmale.py. Jede Angabe hat 'quelle'. 'eigene Annahme' heißt: nicht belegt, im Modell als Annahme zu behandeln. 'zu prüfen' heißt: Quelle genannt, aber das Original wurde in diesem Thread nicht gelesen. Alle erzeugten Werte sind SIMULIERT.",
-  "stand": "2026-12-17",
+  "stand": "2026-12-17 | V2-Merkmale 18.12.2026",
   "auto": {
     "ziel_anteil_haushalte": 0.78,
     "grund_anteil_nach_typ": {
@@ -129,5 +129,86 @@
   "haushalt_wasser_liter": {
     "regel": "haushalt = Haushaltsgröße der Synthese; wasser_liter = wasser_tage · 2 · haushalt",
     "quelle": "Formel wie 01_survey_simulieren.py (VO01); 2 l je Person und Tag = Annahme des Projekts"
+  },
+  "v2_pflegebedarf": {
+    "regel": "Privathaushalt (gu 0): P(pflegebedarf) = p_privat je 5-Jahres-Altersgruppe x Geschlecht aus daten/pflegestatistik_2025.csv (= zu Hause versorgt / (Bevölkerung - vollstationär)). Gemeinschaftsunterkunft (gu 1) ab 65: anteil_gu_ab65 (Heimbewohner). gu 1 unter 65: wie Privathaushalt.",
+    "quelle": "Destatis, Pflegestatistik 2025, Tabelle 22421-b02 (Datenlizenz Deutschland 2.0), Abruf 18.12.2026; Bundeswerte",
+    "anteil_gu_ab65": 0.95,
+    "anteil_gu_ab65_spanne": [
+      0.85,
+      1.0
+    ],
+    "anteil_gu_ab65_quelle": "Annahme: Gemeinschaftsunterkünfte ab 65 sind im Campus-File-Seed fast nur Pflegeheime; der GU-Anteil der Synthese je Altersgruppe liegt nahe am Heimanteil der Pflegestatistik (pruefung_pflege.md)",
+    "nrw_faktor": 1.0,
+    "nrw_faktor_sensitivitaet": 1.1429,
+    "nrw_faktor_quelle": "IT.NRW Pressemitteilung 340/26 (Pflegequote NRW 8,8 % vs. Bund 7,7 %); Standard 1,0 = Bundeswerte, NRW nur als Sensitivität"
+  },
+  "v2_pflegeart": {
+    "kodierung": {
+      "0": "kein Pflegebedarf",
+      "1": "zu Hause, allein durch Angehörige",
+      "2": "zu Hause mit ambulantem Pflegedienst",
+      "3": "zu Hause, Pflegegrad 1 ohne/nur landesrechtliche Leistungen oder teilstationär",
+      "4": "vollstationär (nur gu 1)"
+    },
+    "regel": "Privathaushalt mit Pflegebedarf: Art 1/2/3 nach den Anteilen der zu Hause Versorgten je Alter x Geschlecht (Destatis 22421-b02). gu 1 mit Pflegebedarf: 4.",
+    "quelle": "Destatis 22421-b02; Zuordnung gu 1 = vollstationär ist Annahme"
+  },
+  "v2_pflege_fix": {
+    "regel": "pflege = Pflegeverantwortung (Item MA11), nicht Pflegebedarf. In Privathaushalten mit pflegebedürftiger Person bekommt mit Wahrscheinlichkeit p_hauptpflege EIN anderes erwachsenes Mitglied ohne eigenen Pflegebedarf pflege = 1 (Vorrang: Partner/in, also die andere der Rollen 1/2; sonst Rolle 1; sonst zufällig). Alle übrigen Erwachsenen ohne Pflegebedarf: Grundquote, so kalibriert, dass der Anteil pflege = 1 unter allen Erwachsenen gleich dem V1-Anteil desselben Replikats bleibt. Unter 18 und Personen mit Pflegebedarf: 0.",
+    "p_hauptpflege": 0.8,
+    "p_hauptpflege_spanne": [
+      0.6,
+      1.0
+    ],
+    "quelle": "Annahme. Hintergrund: Pflegestatistik 2025: 57 % aller Pflegebedürftigen werden allein durch Angehörige versorgt (22421-b02, Insgesamt 3.668.988 von 6.428.824); Hauptpflegeperson meist Partner/in oder Kind (Literatur zu prüfen). V1-Fehler: ab 80 immer 0 (dünne Spenderschicht)."
+  },
+  "v2_abhaengige_merkmale": {
+    "regel": "Nur bei pflegebedarf = 1 neu gezogen (sonst Wert aus V1): mobil_eingeschraenkt, medikamente, strom_geraet mit den Anteilen unten. medikamente_vorrat und medikamente_kuehl nur neu, wenn sich medikamente ändert (Regeln wie medikamente_vorrat / medikamente_kuehl).",
+    "mobil_eingeschraenkt": 0.8,
+    "mobil_eingeschraenkt_spanne": [
+      0.6,
+      0.95
+    ],
+    "medikamente": 0.9,
+    "medikamente_spanne": [
+      0.8,
+      0.98
+    ],
+    "strom_geraet": 0.1,
+    "strom_geraet_spanne": [
+      0.05,
+      0.2
+    ],
+    "quelle": "Annahme (Spanne für Sensitivität); Belege zu prüfen"
+  },
+  "v2_auto": {
+    "regel": "Allein lebende Pflegebedürftige im Privathaushalt mit Auto: Auto bleibt mit Wahrscheinlichkeit faktor_allein_pflege. Ebenso viele Privathaushalte ohne Auto und ohne pflegebedürftige Person bekommen zufällig ein Auto, damit der Anteil der Privathaushalte mit Auto exakt dem V1-Wert des Replikats (≈ 78 %) entspricht. kanal_autoradio folgt: Auto weg -> 0, Auto neu -> Bernoulli(kanal_autoradio.anteil_mit_auto). Der Hot-Deck-Spender wird NICHT neu gezogen (Paarung V1/V2 bleibt; Abweichung vom Plan, siehe README).",
+    "faktor_allein_pflege": 0.5,
+    "faktor_allein_pflege_spanne": [
+      0.3,
+      0.8
+    ],
+    "quelle": "Annahme; Kalibrierziel 78 % der Haushalte wie V1"
+  },
+  "v2_zufall": {
+    "regel": "Eigener Zufallsstrom je Replikat: numpy default_rng([20261217, replikat, 1_000_000 + seed_nr]), seed_nr 1 = Campus-File-Seed, 2 = Ersatz-Seed. Die V1-Dateien bleiben unverändert."
+  },
+  "v2_gruppen": {
+    "regel": "bevoelkerung.gruppen(): g1 = allein lebend (hh_groesse 1) ab 75 im Privathaushalt (gu 0); g1_inkl_gu = dasselbe mit Gemeinschaftsunterkünften (nur Sensitivität); g2 = pflegebedarf 1; g3 = Haushalt ohne Auto; g4 = Haushalt mit Mitglied unter 6; mitte = in keiner von g1–g4. Gruppen überlappen.",
+    "entscheidung": "Marvin, 17.12.2026: G1 ohne GU, weil GU-Bewohner ab 75 fast alle pflegebedürftig sind und damit fachlich zu G2 gehören (Überlappung).",
+    "groessen_campus_20_replikate": {
+      "g1": 2800,
+      "g1_inkl_gu": 3326,
+      "g2": 4468,
+      "g3": 9582,
+      "g4": 8564,
+      "mitte": 35610
+    },
+    "quelle": "daten/gruppen_groessen_tabelle.csv (04_validierung.py --teil gruppen)"
+  },
+  "v2_pruefung_pflegequote": {
+    "regel": "Mittel über 20 Replikate je Alter (5 J.) x Geschlecht x Wohnform; Abweichung vom Zielwert höchstens max(2 Pp, z* SE), SE = sqrt(p(1-p)/n)/sqrt(20), z* = Bonferroni-Grenze für alle geprüften Zellen (153 Zellen: 3,59). Zellen über 3 SE werden gemeldet.",
+    "abweichung_vom_plan": "Plan: 3 SE. Bei 153 Zellen schlägt 3 SE durch Zufall an (erwartet ≈ 0,4 Zellen); darum Bonferroni als Abbruchgrenze, 3 SE nur als Hinweis."
   }
 }

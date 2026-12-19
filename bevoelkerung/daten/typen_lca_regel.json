@@ -1,0 +1,16 @@
+{
+ "k_bereich": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "min_klasse": 0.03,
+ "min_entropie": 0.7,
+ "starts": 6,
+ "regel": "kleinster BIC unter den K mit kleinster Klasse >= min_klasse und Entropie >= min_entropie; Replikate 2-20 mit den Parametern von Replikat 1 klassifiziert"
+}

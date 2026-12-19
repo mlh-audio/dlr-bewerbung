@@ -6,3 +6,14 @@ rohdaten/
 daten/seed_*.csv
 daten/campusfile_variablen.txt
 agenten/
+daten/cache/
+daten/intern/
+ergebnisse/_log_*.txt
+
+# Öffentlich trotz Muster bevoelkerung/**/netz_* im Haupt-.gitignore: Skript-Doku und Aggregate
+# (die Netzdateien selbst liegen in agenten/ und bleiben ignoriert)
+!netz_annahmen.json
+!netz_schnittstelle.md
+!daten/netz_kennzahlen.csv
+!daten/netz_kennzahlen_gruppen.csv
+!daten/netz_kennzahlen_n_isoliert.csv
