@@ -1051,13 +1051,15 @@
       "mast_redundanz": true,
       "netz_v2": true,
       "komplexe_ansteckung": true,
-      "kritis_gesundheit": true
+      "kritis_gesundheit": true,
+      "kritis_heime": true
     },
     "bevoelkerung": {
       "merkmale": "v2",
       "koordinaten": "zelle",
       "mast_quelle": "emf_1km",
-      "netz": true
+      "netz": true,
+      "n_isoliert": 0.25
     },
     "begruendung": {
       "feuerwehr_geteilt": {
@@ -1089,6 +1091,20 @@
         "typ": "Daten (Karte) + Annahmen",
         "begruendung": "Siehe kritis_v2.",
         "quelle": "st_augustin/daten/kritis.json"
+      },
+      "kritis_heime": {
+        "typ": "Annahme",
+        "begruendung": "Seit Gegencheck 2b getrennt von kritis_gesundheit: Heimbewohner werden aus dem Heimlager versorgt; das ist eine Definitionsänderung (sie fallen aus den Mängeln), darum eigener Schalter und eigener Knockout.",
+        "quelle": "kritis.json; report/gegencheck_2b.md 4"
+      },
+      "n_isoliert": {
+        "typ": "Annahme",
+        "begruendung": "Isolierte Haushalte haben auch zu Nachbarn kaum Kontakt: Gewicht der Haus- und Nachbarschaftskanten × 0,25 (Review-Punkt P1-b). n_alter bleibt 'flach', weil Ältere eher mehr Nachbarkontakt haben (Cornwell et al. 2008); 'abgestuft' nur als Sensitivität.",
+        "quelle": "Cornwell & Waite 2009 (DEAS/SHARE zu prüfen); bevoelkerung/netz_annahmen.json",
+        "spanne": [
+          0.0,
+          0.5
+        ]
       }
     }
   },
@@ -1183,7 +1199,7 @@
       ],
       "begruendung": {
         "typ": "Annahme",
-        "begruendung": "Grundlast 0,5 Kräfte je Leuchtturm (Spanne 0–1), hohe Grundlast 1,0 (Spanne 0,5–2); Mindestbesetzung 0,5 (Ehrenamt, Verwaltung; Spanne 0–1). Keine belegten Zahlen zur Einsatzbindung im Blackout.",
+        "begruendung": "Grundlast 0,5 Kräfte je Leuchtturm (Spanne 0–1), hohe Grundlast 1,0 (Spanne 0,5–2); Mindestbesetzung 0,5 (Ehrenamt, Verwaltung; Spanne 0–1). Keine belegten Zahlen zur Einsatzbindung im Blackout. Seit Gegencheck 2b zusätzlich Rückkopplung: jeder offene Einsatz im Modell (wartender schwerer Notruf, Transport) bindet 0,5 Kräfte je 2.500 Ew. (feuerwehr_je_einsatz, Spanne 0,2–1).",
         "quelle": "eigene Annahme; report/kritis_karte_compound.md G4"
       }
     },
@@ -1319,8 +1335,12 @@
         },
         "leitung_frost_temperatur": {
           "typ": "Annahme",
-          "begruendung": "Unter etwa 2 °C Raumtemperatur frieren Leitungen ein; danach kein Leitungswasser mehr (koppelt Kälte an Wasser). Spanne 0–4 °C.",
-          "quelle": "Texas 2021 (Busby et al. 2021, prüfen)"
+          "begruendung": "Seit Gegencheck 2b 6 °C statt 2 °C: Leitungen in Außenwänden, Kellern und unbeheizten Räumen erreichen 0 °C, wenn die Wohnung im Mittel noch etwa 6 °C hat. Danach kein Leitungswasser mehr.",
+          "quelle": "Texas 2021 (Busby et al. 2021, prüfen); eigene Annahme",
+          "spanne": [
+            2,
+            8
+          ]
         },
         "feuerwehr_kaelte_bindung": {
           "typ": "Annahme",
@@ -1357,7 +1377,7 @@
     },
     "heim_vorrat_tage": {
       "typ": "Annahme",
-      "begruendung": "Pflegeheime halten Lebensmittel, Getränke und Medikamente für mehrere Tage vor; Bewohner gehen nicht selbst einkaufen.",
+      "begruendung": "Pflegeheime halten Lebensmittel, Getränke und Medikamente für mehrere Tage vor; Bewohner gehen nicht selbst einkaufen. Seit Gegencheck 2b unter Schalter kritis_heime.",
       "quelle": "eigene Annahme (Vorratshaltung in Heimen zu prüfen)",
       "spanne": [
         3,
@@ -1435,15 +1455,6 @@
         0.3
       ]
     },
-    "hilfe_rate": {
-      "typ": "Annahme",
-      "begruendung": "Je helfendem Kontakt (Haus, Nachbarschaft, Familie in der Stadt) und Tagstunde. Hilfebereitschaft in Katastrophen ist hoch (Altruismus überwiegt), Größe in Deutschland nicht belegt.",
-      "quelle": "Rubin & Rogers 2019 (DOI prüfen); report/plan_v2_profile_netzwerk.md 4.2",
-      "spanne": [
-        0.05,
-        0.3
-      ]
-    },
     "hilfe_schwelle_tage": {
       "typ": "Annahme",
       "begruendung": "Abgeben kann, wer selbst noch mehr als 2 Tage Vorrat hat.",
@@ -1464,20 +1475,11 @@
     },
     "hilfe_budget_h": {
       "typ": "Annahme",
-      "begruendung": "Ein Haushalt gibt insgesamt höchstens 48 Personenstunden ab (zwei Tagesrationen); Faktor N halbiert.",
+      "begruendung": "Ein Haushalt gibt insgesamt höchstens 48 Personenstunden Essen und Wasser ab; das Budget bindet je Helfer (mehrere Bedürftige teilen es). Faktor N halbiert.",
       "quelle": "eigene Annahme",
       "spanne": [
         24,
         96
-      ]
-    },
-    "nachsehen_rate": {
-      "typ": "Annahme",
-      "begruendung": "Kontakte, die vom Ausfall wissen, schauen bei Älteren (ab 75, allein) vorbei; je Kontakt und Tagstunde.",
-      "quelle": "eigene Annahme",
-      "spanne": [
-        0.03,
-        0.3
       ]
     },
     "nachsehen_abstand_h": {
@@ -1491,7 +1493,7 @@
     },
     "pflegedienst_besuch_h": {
       "typ": "Annahme",
-      "begruendung": "Ambulant Gepflegte (pflegeart 2) brauchen mindestens einen Besuch je Tag.",
+      "begruendung": "Ambulant Gepflegte (pflegeart 2) brauchen mindestens einen Besuch je Tag. Der Dienst bringt keine Vorräte, er setzt Notrufe ab und meldet Bedarf an die Nachbarschaftshilfe.",
       "quelle": "eigene Annahme",
       "spanne": [
         12,
@@ -1521,6 +1523,29 @@
       "begruendung": "Abreisen kann nur, wer Verwandte außerhalb hat (verwandte_ausserhalb, p = 0,7 je Haushalt).",
       "quelle": "bevoelkerung/netz_annahmen.json"
     },
-    "_entscheidung_hilfe": "Marvin 19.12.2026: hilfe_rate und hilfe_budget_h kommen in die Sensitivitätsanalyse (Design B) und in die Präregistrierung; der Bericht zeigt V2 mit und ohne Nachbarschaftshilfe. Messung über das Survey-Modul 'Soziale Unterstützung' (Methodik); Spanne später an Literatur bzw. Berlin-Hindcast kalibrieren (nur Kalibriermuster)."
+    "_entscheidung_hilfe": "Marvin 19.12.2026: Hilfe-Rate (seit Gegencheck hilfe_rate_tag) und hilfe_budget_h kommen in die Sensitivitätsanalyse (Design B) und in die Präregistrierung; der Bericht zeigt V2 mit und ohne Nachbarschaftshilfe. Messung über das Survey-Modul 'Soziale Unterstützung' (Methodik); Spanne später an Literatur bzw. Berlin-Hindcast kalibrieren (nur Kalibriermuster).",
+    "hilfe_rate_tag": {
+      "typ": "Annahme",
+      "begruendung": "Seit Gegencheck 2b je BEDÜRFTIGEM Haushalt mit mindestens einem möglichen Helfer: Wahrscheinlichkeit, an einem Tag Hilfe von Haus, Nachbarn oder Familie zu bekommen (auf 14 Tagstunden verteilt, × Helfergewicht ≤ 1). Messbar als 'Anteil, der in 72 h Hilfe von Nachbarn bekam' (Survey-Modul Soziale Unterstützung). Ein Helfer je Hilfe; Essen und Wasser werden beim Helfer abgezogen (Wasser nur ohne Leitung).",
+      "quelle": "eigene Annahme; Messung geplant",
+      "spanne": [
+        0.0,
+        0.8
+      ]
+    },
+    "hilfe_stunden_tag": {
+      "typ": "Annahme",
+      "begruendung": "Hilfe nur tagsüber.",
+      "quelle": "eigene Annahme"
+    },
+    "nachsehen_rate_tag": {
+      "typ": "Annahme",
+      "begruendung": "Seit Gegencheck 2b je älterem Haushalt (ab 75, allein) mit mindestens einem Kontakt, der vom Ausfall weiß: Wahrscheinlichkeit für einen Besuch je Tag (× Kontaktgewicht ≤ 1). Wirkung: Notruf und Meldung des Bedarfs an die Nachbarschaftshilfe.",
+      "quelle": "eigene Annahme; Messung über Survey-Modul geplant",
+      "spanne": [
+        0.1,
+        0.9
+      ]
+    }
   }
 }

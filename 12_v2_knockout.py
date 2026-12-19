@@ -47,13 +47,15 @@ MASSE = ["Y1", "Y3", "Y4", "Y5b"]
 # Varianten: Name → Overrides, die NACH der V2-Zelle gelten (ein Mechanismus aus)
 VARIANTEN = {
     "V2 komplett": {},
-    "ohne Netz (k = 8 Nachbarn wie V1)": {"netz_v2": False},
+    "OBERGRUPPE ohne Netz (enthält Hilfe, Nachsehen, Pflegedienst)": {"netz_v2": False},
     "ohne komplexe Ansteckung": {"komplexe_ansteckung": False},
-    "ohne Nachbarschaftshilfe": {"hilfe_rate": 0.0},
-    "ohne Nachsehen bei Älteren": {"nachsehen_rate": 0.0},
+    "ohne Nachbarschaftshilfe": {"hilfe_rate_tag": 0.0},
+    "ohne Nachsehen bei Älteren": {"nachsehen_rate_tag": 0.0},
     "ohne Pflegedienst-Besuche": {"pflegedienst_besuch_h": 10 ** 6},
+    "ohne Warnung im Haus": {"netz_haus_rate": 0.0},
     "ohne Telefon/Gruppen-Warnung": {"netz_telefon_rate": 0.0, "netz_gruppe_rate": 0.0},
-    "ohne KRITIS Gesundheit": {"kritis_gesundheit": False},
+    "ohne KRITIS Kliniken/RTW/Dialyse": {"kritis_gesundheit": False},
+    "ohne KRITIS Heime": {"kritis_heime": False},
     "ohne Feuerwehr-Kopplung": {"feuerwehr_geteilt": False},
     "ohne Mast-Redundanz": {"mast_redundanz": False},
     "mit Gerüchten (20 %)": {"geruechte_anteil": 0.2},
@@ -152,25 +154,29 @@ def main():
             "gesamt_min": round((time.time() - t_start) / 60, 1)}
     (ERG / "zeitmessung_2b.json").write_text(json.dumps(zeit, indent=2), encoding="utf-8")
 
-    # --- Abbildung: Y1-Differenz je Variante, Stadt und G1 ---------------------------------
-    fig, achsen = plt.subplots(1, 2, figsize=(13, 6), sharey=True)
-    for ax, zelle in zip(achsen, ZELLEN):
-        d = ko[(ko.zelle == zelle) & (ko.mass == "Y1")]
-        namen = [v for v in VARIANTEN if v != "V2 komplett" and v in set(d.variante)]
-        y = np.arange(len(namen))
-        for k, (g, farbe) in enumerate([("stadt", "#4a6fa5"), ("G1", "#c0504d")]):
-            dd = d[d.gruppe == g].set_index("variante").loc[namen]
-            ax.errorbar(dd["diff"] * 100, y + (k - 0.5) * 0.25,
-                        xerr=[(dd["diff"] - dd["ki_unten"]) * 100, (dd["ki_oben"] - dd["diff"]) * 100],
-                        fmt="o", color=farbe, label="Stadt" if g == "stadt" else "G1 allein ab 75")
-        ax.axvline(0, color="grey", lw=0.8)
-        ax.set_yticks(y)
-        ax.set_yticklabels(namen)
-        ax.set_title(f"Zelle {zelle}")
-        ax.set_xlabel("Y1 Knockout − V2 (Prozentpunkte, 95-%-KI)")
-    achsen[0].legend(loc="center right")
-    fig.suptitle("Was jeder neue Baustein beiträgt (Y1: Anteil ≥ 12 h mit ≥ 2 Mängeln)\n"
-                 "Simulierte Daten, 20 Läufe je Variante, gepaart")
+    # --- Abbildung: Differenz je Variante, Stadt und G1; oben Y1, unten Y4 ----------------
+    # Y1 = Anteil ≥ 12 h am Stück mit ≥ 2 gleichzeitigen Mängeln (Prozentpunkte),
+    # Y4 = Schutzverlust in Stunden (das passende Maß für Winter-Kopplungen und KRITIS).
+    # "OBERGRUPPE ohne Netz" enthält Hilfe, Nachsehen und Pflegedienst: nicht aufaddieren.
+    fig, achsen = plt.subplots(2, 2, figsize=(14, 11), sharey="row")
+    for zeile, (mass, faktor, einheit) in enumerate([("Y1", 100, "Prozentpunkte"), ("Y4", 1, "Stunden")]):
+        for ax, zelle in zip(achsen[zeile], ZELLEN):
+            d = ko[(ko.zelle == zelle) & (ko.mass == mass)]
+            namen = [v for v in VARIANTEN if v != "V2 komplett" and v in set(d.variante)]
+            y = np.arange(len(namen))
+            for k, (g, farbe) in enumerate([("stadt", "#4a6fa5"), ("G1", "#c0504d")]):
+                dd = d[d.gruppe == g].set_index("variante").loc[namen]
+                ax.errorbar(dd["diff"] * faktor, y + (k - 0.5) * 0.25,
+                            xerr=[(dd["diff"] - dd["ki_unten"]) * faktor, (dd["ki_oben"] - dd["diff"]) * faktor],
+                            fmt="o", color=farbe, label="Stadt" if g == "stadt" else "G1 allein ab 75")
+            ax.axvline(0, color="grey", lw=0.8)
+            ax.set_yticks(y)
+            ax.set_yticklabels(namen, fontsize=8)
+            ax.set_title(f"{mass}, Zelle {zelle}")
+            ax.set_xlabel(f"{mass} Knockout − V2 ({einheit}, 95-%-KI)")
+    achsen[0, 1].legend(loc="center right")
+    fig.suptitle("Was jeder neue Baustein beiträgt (positiv = ohne den Baustein schlechter)\n"
+                 "Y1: Anteil ≥ 12 h mit ≥ 2 Mängeln · Y4: Schutzverlust (h) · Simulierte Daten, 20 Läufe, gepaart")
     fig.tight_layout()
     fig.savefig(ERG / "25_v2_knockout.png", dpi=150)
 
@@ -178,6 +184,8 @@ def main():
     with pd.option_context("display.width", 200):
         print(ko[(ko.mass == "Y1") & ko.gruppe.isin(["stadt", "G1"])]
               .pivot_table(index="variante", columns=["zelle", "gruppe"], values="diff").mul(100).round(2))
+        print(ko[(ko.mass == "Y4") & ko.gruppe.isin(["stadt", "G1"])]
+              .pivot_table(index="variante", columns=["zelle", "gruppe"], values="diff").round(3))
         print(vv[vv.mass.isin(["Y1", "Y3"])].pivot_table(index="gruppe", columns=["zelle", "mass"],
                                                          values=["v1", "v2"]).round(3))
 

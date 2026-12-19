@@ -1224,3 +1224,41 @@ Design A (3 × 2⁷ = 384 Zellen) × 20 Läufe ≈ 7.700 Läufe ≈ 2 h; × 40 L
 - Annahmen-Register (Thread E) braucht die neuen Einträge aus szenario.json.
 
 **Entscheidung Marvin (19.12.2026):** Hilfe-Rate und Budget kommen in Design B und in die Präregistrierung; der Bericht zeigt V2 mit und ohne Nachbarschaftshilfe (`hilfe_rate` 0). Messung über ein Survey-Modul „Soziale Unterstützung“ (Methodik), Kalibrierung der Spanne später an Literatur bzw. Berlin-Hindcast.
+
+### 2b, Korrektur nach Gegencheck (report/gegencheck_2b.md), 19.12.2026
+
+Die Knockout- und V2-gegen-V1-Zahlen oben sind **überholt** (Baufehler); gültig ist dieser Abschnitt.
+
+**Behoben**
+- P1-a Massenerhaltung: Hilfe gibt Essen und Wasser getrennt; genau ein Helfer je Hilfe; Essen wird beim Helfer abgezogen, Wasser auch (wenn er keine Leitung hat); helfen kann nur, wer selbst über der Schwelle Essen UND Wasser (oder Leitung) hat. Nachsehen und Pflegedienst geben keinen Vorrat mehr, sie setzen den Notruf ab und melden den Bedarf an die Nachbarschaftshilfe (`hilfe_dringend`: in der nächsten Tagstunde sicher, wenn ein Helfer da ist).
+- P1-b Isolation: Bevölkerung liefert `n_isoliert` (Faktor auf Haus-/Nachbarschaftskanten isolierter Haushalte); V2-Basis 0,25 (Spanne 0–0,5). Hilfe, Nachsehen und Haus-Warnung nutzen jetzt die Kantengewichte statt 0/1.
+- P1-c Rate: `hilfe_rate_tag` (0,3; Spanne 0–0,8) und `nachsehen_rate_tag` (0,5; Spanne 0,1–0,9) je bedürftigem bzw. älterem Haushalt und Tag, × Helfergewicht ≤ 1. Budget bindet je Helfer (Nachfrage mehrerer Bedürftiger wird anteilig gekürzt).
+- P2 Feuerwehr: Rückkopplung `feuerwehr_je_einsatz` (0,5 Kräfte je offenem Einsatz je 2.500 Ew.; wartende schwere Notrufe + Transporte der Stunde).
+- P2 Winter: Leitungsfrost ab 6 °C Raumtemperatur (Spanne 2–8).
+- P2 KRITIS: Schalter geteilt in `kritis_gesundheit` (Kliniken/RTW/Dialyse) und `kritis_heime`.
+- P3: Netz im Knockout als OBERGRUPPE (nicht aufaddieren), Abbildung mit Y1 und Y4, neue Variante „ohne Warnung im Haus“.
+
+V1-Gleichheitstest GRÜN (72 s). Knockout 540 Läufe neu (alle 20 Replikate, gepaart), 4,4 min.
+
+**Knockout neu (Y1, Prozentpunkte; KI in v2_knockout.csv)**
+| Variante | R0 Stadt | R0 G1 | K1+S Stadt | K1+S G1 |
+|---|---|---|---|---|
+| OBERGRUPPE ohne Netz | +0,5 | +7,2 | +0,6 | +10,9 |
+| ohne Nachsehen bei Älteren | +0,2 | +3,3 | +0,2 | +5,0 |
+| ohne Nachbarschaftshilfe | +1,5 | +2,0 | +2,5 | +2,6 |
+| ohne Pflegedienst-Besuche | +0,1 | +0,9 | +0,1 | +0,6 |
+| ohne Warnung im Haus | +0,2 | +0,6 | +0,3 | 0,0 |
+| ohne KRITIS Heime | +0,1 | +0,2 | +0,3 | −0,2 |
+| ohne Mast-Redundanz | +0,2 | +0,2 | +0,3 | −0,2 |
+| ohne Winter-Kopplungen | – | – | −0,3 | −1,2 |
+| ohne Feuerwehr-Kopplung | 0 | 0 | 0 | 0 |
+| übrige (komplexe Ansteckung, Telefon/Gruppe, Kliniken, Gerüchte) | < 0,4 | < 0,4 | < 0,4 | < 0,4 |
+
+**V2 gegen V1 (Y1, R0):** Stadt 12,9 % → 12,0 %, G1 23,1 % → 17,2 %, Mitte 12,2 % → 11,7 %; G1 − Mitte +10,9 → +5,5 pp. Kälte (B1 ↔ K1+S): Stadt 21,4 → 20,6 %, G1 38,6 → 29,8 %.
+
+**Lesart**
+- Die Nachbarschaftshilfe dominiert nicht mehr (Stadt +1,5 pp statt +8,2). Der Netz-Effekt konzentriert sich auf G1 und läuft vor allem über das Nachsehen (Notruf für Ältere ohne eigenes Netz), danach Hilfe und Pflegedienst. Alle drei Raten sind Annahmen → Design B.
+- Y4 (Schutzverlust) reagiert auf fast keinen Baustein (|Δ| < 0,2 h). Größter Wert: „ohne Heime“ +0,18 h (Definitionseffekt: Heimbewohner gelten mit Schalter als geschützt). Y4 ist für Winter und KRITIS kein trennscharfes Maß; Y5 (Akutfälle) und eine Kennzahl „verpasste Dialysen“ sind dafür besser.
+- Winter-Kopplungen auch mit 6 °C schwach (Y1 Stadt −0,3, G1 −1,2 pp; Y4 −0,03 h). Nicht als „Compound bleibt sub-additiv auch mit Kopplungen“ berichten; obere Spanne in Design B.
+- Feuerwehr weiterhin exakt 0, weil der Leuchtturm nie der Engpass ist (kmax ≈ 0,75 mit, 0,63 ohne Kopplung). Erst Faktor F Stufe 1 prüft die Kopplung.
+- Offen (P2/P3): Nullmodell des Netzes (gradtreu umverdrahtet), Shapley-Zerlegung, n_alter „abgestuft“ als Sensitivität.

@@ -517,7 +517,7 @@ STANDARD_SZENARIO = {
     "kaelte_mast_faktor": 0.8,       # Mast-USV/Aggregate: Anteil laufender Masten × 0,8 bei Frost
     "kaelte_akut_faktor": 1.5,       # Akutfälle (Stürze, CO, Kerzen): Rate × (1 + 0,5 · Kältegrad)
     "pflege_kaelte_akut_faktor": 3.0,  # Pflegebedürftige: Akutrate zusätzlich × (1 + 2 · Kältegrad)
-    "leitung_frost_temperatur": 2.0,   # Innentemperatur (°C), ab der die Wasserleitung einfriert
+    "leitung_frost_temperatur": 6.0,   # Innentemperatur (°C), ab der die Wasserleitung einfriert
     # Paket 2b – Feuerwehr als geteilte Ressource (KRITIS G4, Faktor F): Die Kräfte am Leuchtturm
     # sind dieselben, die zu Einsätzen fahren. Gebundene Kräfte fehlen am Leuchtturm und in der
     # Wärmestube.
@@ -526,6 +526,7 @@ STANDARD_SZENARIO = {
     "feuerwehr_bindung": 0.5,        # Kräfte je Leuchtturm im Einsatz gebunden (Grundlast)
     "feuerwehr_kaelte_bindung": 1.0, # zusätzlich in der Kältewelle (nur mit winter_kopplungen)
     "feuerwehr_mindest_kraefte": 0.5,  # so viel bleibt mindestens am Leuchtturm (Ehrenamt, Verwaltung)
+    "feuerwehr_je_einsatz": 0.5,     # Gegencheck 2b: Kräfte je offenem Einsatz (je 2.500 Ew.) in dieser Stunde
     # Paket 2b – KRITIS Gesundheit (G1 Kliniken, G2 Pflegeheime, G5 Dialyse; Daten:
     # st_augustin/daten/kritis.json von F). Alle Werte ANNAHMEN mit Spanne (szenario.json → kritis_v2).
     "kritis_gesundheit": False,
@@ -533,6 +534,7 @@ STANDARD_SZENARIO = {
                                      # wird zu RTW-Stunden je Stunde (0,5 je 2.500 Ew.)
     "rd_uebergabe_min": 30.0,        # Versorgung vor Ort + Übergabe in der Klinik (Minuten)
     "kinderklinik_nur_kinder": True, # Asklepios: nur unter 18; Erwachsene zur nächsten Notaufnahme
+    "kritis_heime": False,           # G2 Pflegeheime (seit Gegencheck 2b eigener Schalter)
     "heim_vorrat_tage": 7.0,         # Pflegeheime halten Lebensmittel, Wasser, Medikamente vor
     "heim_tau_faktor": 1.5,          # großer Baukörper kühlt langsamer aus (τ × 1,5)
     "dialyse_anteil": 0.0011,        # Dialysepatienten je Einwohner (ca. 95.000 in D. / 83 Mio.)
@@ -547,12 +549,13 @@ STANDARD_SZENARIO = {
     "netz_telefon_rate": 0.3,        # Familie/Bekannte weiter als 1 km: Anruf/Nachricht (nur mit Netz beidseitig)
     "netz_gruppe_rate": 0.3,         # digitale Nachbarschaftsgruppe (nur mit Netz und Akku)
     "geruechte_anteil": 0.0,         # Anteil der Netz-Warnungen mit falschem Inhalt (nur Sensitivität)
-    "hilfe_rate": 0.15,              # je helfendem Kontakt und Stunde (tags) Wahrscheinlichkeit für Hilfe
+    "hilfe_rate_tag": 0.3,           # Gegencheck 2b: je BEDÜRFTIGEM Haushalt mit Helfer, Wahrscheinlichkeit für Hilfe je Tag
+    "hilfe_stunden_tag": 14,         # auf so viele Tagstunden verteilt
     "hilfe_schwelle_tage": 2.0,      # helfen kann, wer selbst noch mehr als so viel Vorrat hat
     "hilfe_menge_h": 24.0,           # eine Hilfe deckt so viele Stunden Vorrat/Wasser einer Person
-    "hilfe_budget_h": 48.0,          # so viele Personenstunden gibt ein Haushalt insgesamt ab
+    "hilfe_budget_h": 48.0,          # so viele Personenstunden (Essen + Wasser) gibt ein Haushalt insgesamt ab
     "hilfe_budget_faktor": 1.0,      # Faktor N: 0,5 = halbiertes Budget
-    "nachsehen_rate": 0.1,           # je Kontakt (Haus, Nachbarn, Familie) und Stunde: Besuch bei Älteren allein
+    "nachsehen_rate_tag": 0.5,       # Gegencheck 2b: je älterem Haushalt mit Kontakt, Wahrscheinlichkeit für einen Besuch je Tag
     "nachsehen_alter": 75,
     "nachsehen_abstand_h": 24,       # nach einem Besuch wieder frühestens nach so vielen Stunden
     "pflegedienst_besuch_h": 24,     # ambulant Gepflegte brauchen einen Besuch je so viele Stunden
@@ -576,11 +579,12 @@ V2_SCHALTER = {
                         "Budget, Nachsehen bei Älteren, Pflegedienst mit Kapazität, Abreise nur mit Ziel. Aus = V1."),
     "komplexe_ansteckung": (False, "Hinweisreiz Nachbarn zählt erst ab 2 Kontakten, die losgegangen sind "
                                    "(Centola & Macy 2007). Nur mit netz_v2."),
-    "kritis_gesundheit": (False, "KRITIS G1/G2/G5: Rettungsdienst fährt Kinder in die Kinderklinik, Erwachsene in die "
-                                 "nächste Notaufnahme außerhalb (Fahrzeit bindet RTW-Stunden); Pflegeheim-Bewohner "
-                                 "(pflegeart 4) werden vom Heim versorgt, gehen nicht los, ihr Notruf geht über das "
-                                 "Personal, das Heim kühlt ohne Notstrom aus; Dialysepatienten brauchen alle 56 h eine "
-                                 "Sitzung in Siegburg (mit Auto erreichbar, sonst nach 24 h Akutfall). Aus = V1."),
+    "kritis_gesundheit": (False, "KRITIS G1/G5: Rettungsdienst fährt Kinder in die Kinderklinik, Erwachsene in die "
+                                 "nächste Notaufnahme außerhalb (Fahrzeit bindet RTW-Stunden); Dialysepatienten "
+                                 "brauchen alle 56 h eine Sitzung in Siegburg (mit Auto erreichbar, sonst nach 24 h "
+                                 "Akutfall). Aus = V1."),
+    "kritis_heime": (False, "KRITIS G2: Pflegeheim-Bewohner (pflegeart 4) werden vom Heim versorgt (Heimlager), gehen "
+                            "nicht los, Notruf über das Personal, das Heim kühlt ohne Notstrom langsamer aus. Aus = V1."),
     "feuerwehr_geteilt": (False, "KRITIS G4: Leuchtturm-Kapazität und Wärmestube schrumpfen um die Kräfte, die "
                                  "im Einsatz gebunden sind (Grundlast, mit S zusätzlich in der Kälte). Aus = V1."),
 }
@@ -698,6 +702,8 @@ def feuerwehr_faktor(sz, h):
     Kräfte am Leuchtturm (Soll) = Kapazität / (Kapazität je Kraft · Einwohnerfaktor) × Aufstockung,
     z. B. 13 / 3,25 = 4 Kräfte, nach der Warnung 8. Davon sind feuerwehr_bindung Kräfte im Einsatz
     gebunden, in der Kältewelle (mit winter_kopplungen) zusätzlich feuerwehr_kaelte_bindung.
+    Dazu bindet jeder offene Einsatz im Modell feuerwehr_je_einsatz Kräfte (Rückkopplung, seit
+    Gegencheck 2b; simuliere setzt sz["_offene_einsaetze"] je Stunde).
     Es bleiben mindestens feuerwehr_mindest_kraefte. Ohne den Schalter: 1,0 (wie V1)."""
     if not sz["feuerwehr_geteilt"]:
         return 1.0
@@ -707,6 +713,9 @@ def feuerwehr_faktor(sz, h):
         return 1.0
     kaelte = sz["kaelte_ab"] is not None and h >= sz["kaelte_ab"]
     gebunden = sz["feuerwehr_bindung"] + (sz["feuerwehr_kaelte_bindung"] if kaelte and sz["winter_kopplungen"] else 0.0)
+    # Gegencheck 2b: echte Rückkopplung. Offene Einsätze im Modell (wartende Notrufe + Transporte
+    # dieser Stunde, je 2.500 Ew.) binden zusätzlich Kräfte, die dann am Leuchtturm fehlen.
+    gebunden += sz["feuerwehr_je_einsatz"] * sz.get("_offene_einsaetze", 0.0)
     da = max(soll - gebunden, min(sz["feuerwehr_mindest_kraefte"], soll))
     return da / soll
 
@@ -1213,16 +1222,20 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
 
     # --- Paket 2b: KRITIS Gesundheit. Eigener Zufallsstrom (rng_v2), damit der V1-Strom unberührt bleibt
     kritis = sz["kritis_gesundheit"]
+    heime = sz["kritis_heime"]
     rd_dauer = None
-    if kritis:
-        rng_v2 = np.random.default_rng([int(seed or 0), 2026])
-        im_heim = (personen["pflegeart"].to_numpy() == 4) if "pflegeart" in personen else np.zeros(n, bool)
-        # G2 Pflegeheim: Das Heim versorgt (Vorrat, Wasser, Medikamente), das Haus kühlt langsamer aus
+    im_heim = np.zeros(n, bool)
+    if heime and "pflegeart" in personen:
+        im_heim = personen["pflegeart"].to_numpy() == 4
+        # G2 Pflegeheim: Das Heim versorgt aus seinem Lager (Vorrat, Wasser, Medikamente für
+        # heim_vorrat_tage), das Haus kühlt langsamer aus (ohne Notstrom fällt die Heizung trotzdem aus)
         heim_h = sz["heim_vorrat_tage"] * 24
         vorrat = np.where(im_heim, np.maximum(vorrat, heim_h), vorrat)
         wasser = np.where(im_heim, np.maximum(wasser, heim_h), wasser)
         med_stunden = np.where(im_heim, np.maximum(med_stunden, heim_h), med_stunden)
         tau = np.where(im_heim, tau * sz["heim_tau_faktor"], tau)
+    if kritis:
+        rng_v2 = np.random.default_rng([int(seed or 0), 2026])
         # G1: RTW-Stunden je Einsatz = (2 × Fahrzeit + Übergabe) / 60
         if agenten is not None and "km_id" in agenten:
             rd_dauer = (2 * klinik_fahrzeit(agenten, sz) + sz["rd_uebergabe_min"]) / 60.0
@@ -1240,9 +1253,8 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         nm = netz_vorbereiten(raum["netz"], agenten)
         rng_n = np.random.default_rng([int(seed or 0), 2027])
         hh_n = nm["hh"]
-        if not kritis:
-            im_heim = np.zeros(n, bool)
         hilfe_budget = np.full(nm["H"], sz["hilfe_budget_h"] * sz["hilfe_budget_faktor"])
+        hilfe_dringend = np.zeros(nm["H"], bool)    # von Nachsehen/Pflegedienst gemeldet
         alter_p = agenten["alter"].to_numpy() if "alter" in agenten else np.zeros(n)
         allein = nm["groesse"][hh_n] == 1
         nachsehen_ziel = allein & (alter_p >= sz["nachsehen_alter"]) & ~im_heim
@@ -1328,29 +1340,57 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         wasser = np.where(hat_wasser, wasser, np.maximum(wasser - 1.0, 0))   # Wasservorrat nur ohne Leitung
         ohne_wasser = ~hat_wasser & (wasser <= 0)                            # weder Leitung noch Vorrat
         if mit_netz and not ist_nacht(sz, h):
-            # Paket 2b: Nachbarschaftshilfe mit Budget. Bedürftig ist ein Haushalt, in dem jemand
-            # ohne Vorrat oder Wasser ist. Helfen können Haushalte in Haus, Nachbarschaft, Familie
-            # mit eigenem Vorrat über der Schwelle und Restbudget. Je Helfer Rate hilfe_rate.
-            nz_not_p = da & ((vorrat <= 0) | ohne_wasser) & ~im_heim
-            if nz_not_p.any():
-                nz_bed = _hh_maske(nm, nz_not_p)
-                nz_kann_h = (_hh_maske(nm, da & (vorrat > sz["hilfe_schwelle_tage"] * 24))
-                          & (hilfe_budget > 0))
-                nz_k_helfer = nm["hilfe01"] @ nz_kann_h.astype(float)
-                nz_p_h = 1 - (1 - sz["hilfe_rate"]) ** nz_k_helfer
-                nz_geholfen = nz_bed & (rng_n.random(nm["H"]) < nz_p_h)
+            # Paket 2b, überarbeitet nach dem Gegencheck: Nachbarschaftshilfe MIT Massenerhaltung.
+            # - Bedürftig: Haushalt, in dem jemand ohne Essen oder ohne Wasser ist.
+            # - Ereignis je BEDÜRFTIGEM Haushalt (nicht je Kontakt): Wahrscheinlichkeit hilfe_rate_tag
+            #   je Tag, auf hilfe_stunden_tag Tagstunden verteilt, × Helfergewicht (höchstens 1).
+            #   Dringend (gemeldet durch Nachsehen/Pflegedienst): in dieser Stunde sicher, wenn ein Helfer da ist.
+            # - Helfer: Kontakte in Haus/Nachbarschaft/Familie (gewichtet), die selbst mehr als
+            #   hilfe_schwelle_tage Essen bzw. Wasser (oder Leitungswasser) und Restbudget haben.
+            # - Genau EIN Helfer je Hilfe (zufällig, nach Gewicht); was er gibt, fehlt ihm danach.
+            nz_essen = da & (vorrat <= 0) & ~im_heim
+            nz_wasser = da & ohne_wasser & ~im_heim
+            if (nz_essen | nz_wasser).any():
+                H = nm["H"]
+                schwelle = sz["hilfe_schwelle_tage"] * 24
+                nz_bed = _hh_maske(nm, nz_essen | nz_wasser)
+                hh_leitung = _hh_maske(nm, da & hat_wasser)
+                nz_kann = (_hh_maske(nm, da & (vorrat > schwelle))
+                           & (hh_leitung | _hh_maske(nm, da & (wasser > schwelle)))
+                           & (hilfe_budget > 0))
+                nz_k = nm["hilfe"] @ nz_kann.astype(float)
+                p_std = 1 - (1 - sz["hilfe_rate_tag"]) ** (1.0 / sz["hilfe_stunden_tag"])
+                nz_p = np.where(hilfe_dringend, 1.0, p_std * np.minimum(nz_k, 1.0))
+                nz_geholfen = nz_bed & (nz_k > 0) & (rng_n.random(H) < nz_p)
+                hilfe_dringend[:] = False
                 if nz_geholfen.any():
-                    nz_g_p = nz_geholfen[hh_n] & nz_not_p
-                    vorrat = np.where(nz_g_p, vorrat + sz["hilfe_menge_h"], vorrat)
-                    wasser = np.where(nz_g_p & ~hat_wasser, wasser + sz["hilfe_menge_h"], wasser)
-                    # Kosten (Personenstunden) gleichmäßig auf die Helfer verteilen
-                    nz_kosten = np.bincount(hh_n, weights=nz_g_p * sz["hilfe_menge_h"], minlength=nm["H"])
-                    nz_je_helfer = nm["hilfe01"].T @ np.divide(nz_kosten, nz_k_helfer, out=np.zeros(nm["H"]),
-                                                             where=nz_k_helfer > 0)
-                    nz_je_helfer = nz_je_helfer * nz_kann_h
-                    hilfe_budget = np.maximum(hilfe_budget - nz_je_helfer, 0)
-                    vorrat = np.maximum(vorrat - (nz_je_helfer / nm["groesse"])[hh_n], 0)
-                    netz_zaehler["hilfe"] += int(nz_g_p.sum())
+                    zeilen = np.flatnonzero(nz_geholfen)
+                    # einen Helfer je Haushalt ziehen: Kantengewicht × Zufallszahl, Maximum je Zeile
+                    m = nm["hilfe"][zeilen].multiply(nz_kann[None, :].astype(float)).tocsr()
+                    m.data = m.data * rng_n.random(len(m.data))
+                    helfer = np.asarray(m.argmax(axis=1)).ravel()
+                    # Bedarf in Personenstunden (Essen und Wasser getrennt)
+                    bedarf_e = np.bincount(hh_n, weights=nz_essen * sz["hilfe_menge_h"], minlength=H)[zeilen]
+                    bedarf_w = np.bincount(hh_n, weights=nz_wasser * sz["hilfe_menge_h"], minlength=H)[zeilen]
+                    # Budget bindet je Helfer (mehrere Bedürftige können denselben Helfer ziehen)
+                    nachfrage = np.bincount(helfer, weights=bedarf_e + bedarf_w, minlength=H)
+                    quote = np.divide(hilfe_budget, nachfrage, out=np.ones(H), where=nachfrage > 0)
+                    quote = np.minimum(quote, 1.0)[helfer]
+                    gabe_e, gabe_w = bedarf_e * quote, bedarf_w * quote
+                    # Empfänger: gleichmäßig auf die bedürftigen Personen des Haushalts
+                    n_e = np.bincount(hh_n, weights=nz_essen, minlength=H)
+                    n_w = np.bincount(hh_n, weights=nz_wasser, minlength=H)
+                    an_e = np.zeros(H); an_e[zeilen] = gabe_e
+                    an_w = np.zeros(H); an_w[zeilen] = gabe_w
+                    vorrat = vorrat + nz_essen * np.divide(an_e, n_e, out=np.zeros(H), where=n_e > 0)[hh_n]
+                    wasser = wasser + nz_wasser * np.divide(an_w, n_w, out=np.zeros(H), where=n_w > 0)[hh_n]
+                    # Geber: Essen immer vom Vorrat; Wasser nur dann vom Vorrat, wenn keine Leitung läuft
+                    ab_e = np.bincount(helfer, weights=gabe_e, minlength=H)
+                    ab_w = np.bincount(helfer, weights=gabe_w, minlength=H) * ~hh_leitung
+                    hilfe_budget = np.maximum(hilfe_budget - ab_e - np.bincount(helfer, weights=gabe_w, minlength=H), 0)
+                    vorrat = np.maximum(vorrat - (ab_e / nm["groesse"])[hh_n], 0)
+                    wasser = np.maximum(wasser - (ab_w / nm["groesse"])[hh_n], 0)
+                    netz_zaehler["hilfe"] += len(zeilen)
                     ohne_wasser = ~hat_wasser & (wasser <= 0)
 
         # 1) Hinweisreize
@@ -1428,7 +1468,8 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
                 nz_x_h = _hh_maske(nm, empfangen & da)
                 nz_x_netz = _hh_maske(nm, empfangen & da & hat_netz)
                 nz_offen = da & ~empfangen
-                nz_w_haus = nz_offen & ((nm["haus"] @ nz_x_h.astype(float)) > 0)[hh_n] & (rng_n.random(n) < sz["netz_haus_rate"])
+                nz_w_haus = nz_offen & (rng_n.random(n) < sz["netz_haus_rate"]
+                                        * np.minimum(nm["haus"] @ nz_x_h.astype(float), 1.0)[hh_n])
                 nz_w_pers = (nz_offen & (pop["kanal_nachbarn"] == 1)
                           & (nz_u < ep["nachbarn"] * _netz_anteil(nm["persoenlich"], nz_x_h)[hh_n]))
                 nz_w_tel = (nz_offen & hat_netz
@@ -1571,18 +1612,22 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         notruf |= akut_schwer & hat_netz & da
         if mit_netz and not nacht:
             # Paket 2b: Nachsehen bei Älteren, die allein leben. Kontakte in Haus, Nachbarschaft
-            # und Familie, die selbst da sind und vom Ausfall wissen, schauen vorbei (je Kontakt
-            # nachsehen_rate). Wirkung: Notruf für einen schweren Akutfall (zu Fuß zum Leuchtturm
+            # und Familie, die selbst da sind und vom Ausfall wissen, schauen vorbei (Tagesrate je
+            # älterem Haushalt, nachsehen_rate_tag). Wirkung: Notruf für einen schweren Akutfall (zu Fuß zum Leuchtturm
             # oder per Telefon) und Hilfe mit Vorrat, wenn nötig.
             nz_ziel = nachsehen_ziel & da & (h >= nachsehen_wieder)
             if nz_ziel.any():
                 nz_kann_h = _hh_maske(nm, da & empfangen & ~nachsehen_ziel)
-                nz_k = (nm["hilfe01"] @ nz_kann_h.astype(float))[hh_n]
-                nz_besucht = nz_ziel & (rng_n.random(n) < 1 - (1 - sz["nachsehen_rate"]) ** nz_k)
+                nz_k = (nm["hilfe"] @ nz_kann_h.astype(float))[hh_n]
+                # je Haushalt normiert (wie die Hilfe): Tagesrate auf hilfe_stunden_tag verteilt × Gewicht ≤ 1
+                nz_p = (1 - (1 - sz["nachsehen_rate_tag"]) ** (1.0 / sz["hilfe_stunden_tag"])) * np.minimum(nz_k, 1.0)
+                nz_besucht = nz_ziel & (rng_n.random(n) < nz_p)
                 nachsehen_wieder = np.where(nz_besucht, h + sz["nachsehen_abstand_h"], nachsehen_wieder)
                 nz_neu_not = nz_besucht & akut_schwer & ~notruf
                 notruf |= nz_neu_not
-                vorrat = np.where(nz_besucht & (vorrat <= 0), sz["hilfe_menge_h"], vorrat)
+                # Gegencheck 2b: kein Vorrat aus dem Nichts. Der Besuch meldet den Bedarf; geholfen
+                # wird in der nächsten Tagstunde über die Nachbarschaftshilfe (mit Budget und Geber).
+                hilfe_dringend |= _hh_maske(nm, nz_besucht & ((vorrat <= 0) | ohne_wasser))
                 netz_zaehler["nachsehen"] += int(nz_besucht.sum())
                 netz_zaehler["nachsehen_notruf"] += int(nz_neu_not.sum())
             # Pflegedienst (bipartit P): Klienten (pflegeart 2) brauchen alle 24 h einen Besuch.
@@ -1601,13 +1646,15 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
                 nz_besucht = np.zeros(n, bool)
                 nz_besucht[nz_ok] = True
                 besuch_faellig = np.where(nz_besucht, h + sz["pflegedienst_besuch_h"], besuch_faellig)
-                med_stunden = np.where(nz_besucht, np.maximum(med_stunden, sz["pflegedienst_besuch_h"]), med_stunden)
-                vorrat = np.where(nz_besucht, np.maximum(vorrat, sz["pflegedienst_besuch_h"]), vorrat)
+                # Gegencheck 2b: Der Dienst bringt keine Vorräte (kein Lager im Modell). Er setzt den
+                # Notruf ab und meldet Bedarf an Essen/Wasser an die Nachbarschaftshilfe.
                 notruf |= nz_besucht & akut_schwer
+                hilfe_dringend |= _hh_maske(nm, nz_besucht & ((vorrat <= 0) | ohne_wasser))
                 netz_zaehler["pflege_besuche"] += len(nz_ok)
                 netz_zaehler["pflege_verpasst"] += int((nz_faellig & ~nz_besucht & (h >= besuch_faellig + 24)).sum())
-        if kritis:
+        if heime:
             notruf |= akut_schwer & im_heim & da           # G2: Das Heimpersonal setzt den Notruf ab
+        if kritis:
             # G5: fällige Dialyse. Mit Auto (Angehörige/Taxi) erreichbar, Zentrum hat Notstrom;
             # ohne Auto nach dialyse_toleranz Stunden ein schwerer Akutfall (Krankentransport nötig)
             faellig = dialyse & da & (h >= dialyse_faellig)
@@ -1643,6 +1690,9 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
             rd_einsaetze = k
         else:
             rd_einsaetze = 0
+        if sz["feuerwehr_geteilt"]:
+            # G4-Rückkopplung: wartende schwere Notrufe + Transporte dieser Stunde, je 2.500 Ew.
+            sz["_offene_einsaetze"] = (int((notruf & akut_schwer).sum()) + rd_einsaetze) / f_ew
         # B10: Geräteakku läuft ab (Laden am Leuchtturm setzt ihn zurück, siehe Bedienung)
         geraet_rest = np.where(pop["strom_geraet"] == 1, np.maximum(geraet_rest - 1, 0), geraet_rest)
         # Dauermedikation: Vorrat (Tage laut Survey) läuft ab -> muss zur Apotheke
@@ -1689,7 +1739,7 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         p = np.where(akut_los, p_akut, p)
         # In der Wärmestube (B5) geht man nirgends sonst hin
         p = np.where(h < waerme_bis, 0.0, p)
-        if kritis:
+        if heime:
             p = np.where(im_heim, 0.0, p)                  # G2: Heimbewohner gehen nicht selbst los
 
         # 6) Würfeln – nur wer da ist und nicht schon in einer Schlange steht
@@ -2151,10 +2201,12 @@ def netz_vorbereiten(netz, agenten):
     m = {"hh": hh, "H": H,
          "sozial": (N + F + B).tocsr(),                  # Hinweisreiz: wer sieht/hört, dass andere losgehen
          "sozial01": binaer(N + F + B),
-         "haus": binaer(netz["N_haus"]),
+         "haus": netz["N_haus"].tocsr(),                  # gewichtet (isolierte Haushalte × n_isoliert)
          "persoenlich": (N + F_nah + B_nah).tocsr(),     # Mundpropaganda ohne Telefon
          "fern": ((F - F_nah) + (B - B_nah)).tocsr(),     # nur per Telefon/Nachricht
          "hilfe01": binaer(N + F),                        # wer hilft: Nachbarn, Haus, Familie in der Stadt
+         # gewichtet (Haus/Familie 1,0, Nachbarn 0,5; isolierte Haushalte mit n_isoliert < 1 schwächer)
+         "hilfe": (N + F).tocsr(),
          "D": binaer(netz["D"]), "P": binaer(netz["P"]),
          "groesse": np.bincount(hh, minlength=H).astype(float),
          "verwandte_ausserhalb": np.asarray(netz["verwandte_ausserhalb"], bool)}
@@ -2342,7 +2394,8 @@ BEVOELKERUNG = {"aktiv": os.environ.get("ABM_BEVOELKERUNG", "0") == "1",
                 #   koordinaten  "v1" | "zelle" (zelle: korrigiert die %.4g-Rundung → echte Nachbarn)
                 #   mast_quelle  "schematisch" (38) | "emf_1km" (22, öffentlich) | "emf_punkte" (intern)
                 # Für V2-Hauptläufe: merkmale="v2", koordinaten="zelle", mast_quelle="emf_1km".
-                "lader": {"merkmale": "v1", "koordinaten": "v1", "mast_quelle": "schematisch", "netz": False}}
+                "lader": {"merkmale": "v1", "koordinaten": "v1", "mast_quelle": "schematisch", "netz": False,
+                           "n_isoliert": 1.0, "n_alter": "flach"}}
 LADER_V1 = dict(BEVOELKERUNG["lader"])
 
 
