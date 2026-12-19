@@ -1048,12 +1048,16 @@
     "_hinweis": "Paket V2 (2b): Einstellungen, die in ALLEN Zellen von Design A gelten (Modell Version 2). Ohne sie rechnet abm.py wie v1.0.",
     "abm": {
       "feuerwehr_geteilt": true,
-      "mast_redundanz": true
+      "mast_redundanz": true,
+      "netz_v2": true,
+      "komplexe_ansteckung": true,
+      "kritis_gesundheit": true
     },
     "bevoelkerung": {
       "merkmale": "v2",
       "koordinaten": "zelle",
-      "mast_quelle": "emf_1km"
+      "mast_quelle": "emf_1km",
+      "netz": true
     },
     "begruendung": {
       "feuerwehr_geteilt": {
@@ -1070,6 +1074,21 @@
         "typ": "Daten",
         "begruendung": "merkmale v2: Pflegebedarf nach Pflegestatistik 2025; koordinaten zelle: korrigiert die Rundung der V1-Koordinaten; emf_1km: öffentliche Mastvariante.",
         "quelle": "bevoelkerung/README.md, bevoelkerung/STAND.md"
+      },
+      "netz_v2": {
+        "typ": "Daten (Netz der Bevölkerung) + Annahmen",
+        "begruendung": "Soziales Mehrschichtennetz statt k = 8 räumlicher Nachbarn; Raten in netz_v2.",
+        "quelle": "bevoelkerung/netz_schnittstelle.md"
+      },
+      "komplexe_ansteckung": {
+        "typ": "Literatur",
+        "begruendung": "Verhalten, das Kosten oder Risiko hat, verbreitet sich oft erst bei mehreren Kontakten (komplexe Ansteckung).",
+        "quelle": "Centola & Macy 2007, doi:10.1086/521848"
+      },
+      "kritis_gesundheit": {
+        "typ": "Daten (Karte) + Annahmen",
+        "begruendung": "Siehe kritis_v2.",
+        "quelle": "st_augustin/daten/kritis.json"
       }
     }
   },
@@ -1137,7 +1156,7 @@
           "text": "Koeffizient des Nachbar-Hinweisreizes × 2 (wie B3)"
         }
       ],
-      "status": "mit Netz: Stufe 1 wird für die komplexe Ansteckung (≥ 2 Kontakte) neu festgelegt",
+      "status": "wirkt in V2 auf den Netz-Hinweisreiz (komplexe Ansteckung ab 2 Kontakten); sozial_faktor × 2 bleibt der Stresstest",
       "begruendung": {
         "typ": "Annahme",
         "begruendung": "Verdopplung als Stresstest (Spanne × 1,5 bis × 3).",
@@ -1176,11 +1195,12 @@
           "text": "Hilfe-Budget voll"
         },
         {
-          "abm": {},
+          "abm": {
+            "hilfe_budget_faktor": 0.5
+          },
           "text": "Hilfe-Budget halbiert"
         }
       ],
-      "status": "mit Netz: Schlüssel hilfe_budget folgt in 2b",
       "begruendung": {
         "typ": "Annahme",
         "begruendung": "Hilfebereitschaft in Deutschland nicht belegt; Altruismus überwiegt (Rubin & Rogers 2019). Halbierung als Stresstest.",
@@ -1375,6 +1395,131 @@
         12,
         48
       ]
+    }
+  },
+  "netz_v2": {
+    "_hinweis": "Paket 2b, Schalter netz_v2. Alle Raten sind Annahmen; die Spannen sind für die Sensitivität (Design B).",
+    "netz_haus_rate": {
+      "typ": "Annahme",
+      "begruendung": "Im selben Haus erfährt man es fast sofort (Treppenhaus, Klopfen).",
+      "quelle": "eigene Annahme",
+      "spanne": [
+        0.3,
+        0.9
+      ]
+    },
+    "netz_telefon_rate": {
+      "typ": "Annahme",
+      "begruendung": "Familie und Bekannte weiter als 1 km rufen an oder schreiben, wenn beide Netz haben.",
+      "quelle": "eigene Annahme",
+      "spanne": [
+        0.1,
+        0.6
+      ]
+    },
+    "netz_gruppe_rate": {
+      "typ": "Annahme",
+      "begruendung": "Digitale Nachbarschaftsgruppen (Messenger) leiten Warnungen weiter; nur mit Netz und Akku.",
+      "quelle": "eigene Annahme",
+      "spanne": [
+        0.1,
+        0.6
+      ]
+    },
+    "geruechte_anteil": {
+      "typ": "Annahme (Sensitivität, Standard 0)",
+      "begruendung": "Ein Teil der Warnungen über das Netz ist falsch oder unvollständig; man hält sich für informiert, kennt aber den Leuchtturm nicht.",
+      "quelle": "eigene Annahme",
+      "spanne": [
+        0.0,
+        0.3
+      ]
+    },
+    "hilfe_rate": {
+      "typ": "Annahme",
+      "begruendung": "Je helfendem Kontakt (Haus, Nachbarschaft, Familie in der Stadt) und Tagstunde. Hilfebereitschaft in Katastrophen ist hoch (Altruismus überwiegt), Größe in Deutschland nicht belegt.",
+      "quelle": "Rubin & Rogers 2019 (DOI prüfen); report/plan_v2_profile_netzwerk.md 4.2",
+      "spanne": [
+        0.05,
+        0.3
+      ]
+    },
+    "hilfe_schwelle_tage": {
+      "typ": "Annahme",
+      "begruendung": "Abgeben kann, wer selbst noch mehr als 2 Tage Vorrat hat.",
+      "quelle": "eigene Annahme",
+      "spanne": [
+        1,
+        4
+      ]
+    },
+    "hilfe_menge_h": {
+      "typ": "Annahme",
+      "begruendung": "Eine Hilfe deckt einen Tag Essen und Trinken einer Person.",
+      "quelle": "eigene Annahme",
+      "spanne": [
+        12,
+        48
+      ]
+    },
+    "hilfe_budget_h": {
+      "typ": "Annahme",
+      "begruendung": "Ein Haushalt gibt insgesamt höchstens 48 Personenstunden ab (zwei Tagesrationen); Faktor N halbiert.",
+      "quelle": "eigene Annahme",
+      "spanne": [
+        24,
+        96
+      ]
+    },
+    "nachsehen_rate": {
+      "typ": "Annahme",
+      "begruendung": "Kontakte, die vom Ausfall wissen, schauen bei Älteren (ab 75, allein) vorbei; je Kontakt und Tagstunde.",
+      "quelle": "eigene Annahme",
+      "spanne": [
+        0.03,
+        0.3
+      ]
+    },
+    "nachsehen_abstand_h": {
+      "typ": "Annahme",
+      "begruendung": "Danach wieder frühestens nach einem Tag.",
+      "quelle": "eigene Annahme",
+      "spanne": [
+        12,
+        48
+      ]
+    },
+    "pflegedienst_besuch_h": {
+      "typ": "Annahme",
+      "begruendung": "Ambulant Gepflegte (pflegeart 2) brauchen mindestens einen Besuch je Tag.",
+      "quelle": "eigene Annahme",
+      "spanne": [
+        12,
+        48
+      ]
+    },
+    "pflegedienst_sprit_h": {
+      "typ": "Annahme",
+      "begruendung": "Die Dienste fahren zwei Tage mit vollem Tank, danach ohne Tankstelle nur noch die Hälfte der Touren.",
+      "quelle": "eigene Annahme; Diesel-Kaskade im Modell",
+      "spanne": [
+        24,
+        72
+      ]
+    },
+    "pflegedienst_rest": {
+      "typ": "Annahme",
+      "begruendung": "Anteil der Touren ohne Nachtanken.",
+      "quelle": "eigene Annahme",
+      "spanne": [
+        0.2,
+        0.8
+      ]
+    },
+    "abreise_mit_ziel": {
+      "typ": "Daten (Netz) + Annahme",
+      "begruendung": "Abreisen kann nur, wer Verwandte außerhalb hat (verwandte_ausserhalb, p = 0,7 je Haushalt).",
+      "quelle": "bevoelkerung/netz_annahmen.json"
     }
   }
 }

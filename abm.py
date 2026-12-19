@@ -538,6 +538,26 @@ STANDARD_SZENARIO = {
     "dialyse_anteil": 0.0011,        # Dialysepatienten je Einwohner (ca. 95.000 in D. / 83 Mio.)
     "dialyse_intervall": 56.0,       # Stunden zwischen zwei Sitzungen (3× je Woche)
     "dialyse_toleranz": 24.0,        # so lange nach dem Termin, bis aus der verpassten Sitzung ein Akutfall wird
+    # Paket 2b – soziales Netz (raum["netz"] der Bevölkerung, lade_fuer_abm(netz=True)).
+    # Alle Raten sind ANNAHMEN mit Spanne (szenario.json → netz_v2).
+    "netz_v2": False,                # Hauptschalter: Netz statt k = 8 räumlicher Nachbarn
+    "komplexe_ansteckung": False,    # Hinweisreiz Nachbarn erst ab ansteckung_min_kontakte Kontakten
+    "ansteckung_min_kontakte": 2,
+    "netz_haus_rate": 0.5,           # Warnung im selben Haus: je Stunde, wenn jemand im Haus gewarnt ist
+    "netz_telefon_rate": 0.3,        # Familie/Bekannte weiter als 1 km: Anruf/Nachricht (nur mit Netz beidseitig)
+    "netz_gruppe_rate": 0.3,         # digitale Nachbarschaftsgruppe (nur mit Netz und Akku)
+    "geruechte_anteil": 0.0,         # Anteil der Netz-Warnungen mit falschem Inhalt (nur Sensitivität)
+    "hilfe_rate": 0.15,              # je helfendem Kontakt und Stunde (tags) Wahrscheinlichkeit für Hilfe
+    "hilfe_schwelle_tage": 2.0,      # helfen kann, wer selbst noch mehr als so viel Vorrat hat
+    "hilfe_menge_h": 24.0,           # eine Hilfe deckt so viele Stunden Vorrat/Wasser einer Person
+    "hilfe_budget_h": 48.0,          # so viele Personenstunden gibt ein Haushalt insgesamt ab
+    "hilfe_budget_faktor": 1.0,      # Faktor N: 0,5 = halbiertes Budget
+    "nachsehen_rate": 0.1,           # je Kontakt (Haus, Nachbarn, Familie) und Stunde: Besuch bei Älteren allein
+    "nachsehen_alter": 75,
+    "nachsehen_abstand_h": 24,       # nach einem Besuch wieder frühestens nach so vielen Stunden
+    "pflegedienst_besuch_h": 24,     # ambulant Gepflegte brauchen einen Besuch je so viele Stunden
+    "pflegedienst_sprit_h": 48,      # bis dahin fahren die Dienste voll, danach reicht der Sprit nur teilweise
+    "pflegedienst_rest": 0.5,        # Anteil der Touren ohne Nachtanken
 }
 
 # Beschreibung aller V2-Schalter: Name → (V1-Standard, Bedeutung). Für Doku und Lauf-Manifest.
@@ -551,6 +571,11 @@ V2_SCHALTER = {
                                  "(4) bei Pflegebedarf deutlich mehr, (5) frieren Leitungen in ausgekühlten "
                                  "Wohnungen ein (kein Leitungswasser mehr) und (6) bindet die Feuerwehr mehr "
                                  "Kräfte (nur mit feuerwehr_geteilt). Aus = V1."),
+    "netz_v2": (False, "Soziales Netz der Bevölkerung (Schichten Haus, Nachbarn, Familie, Bekannte, "
+                        "Pflegedienste, digitale Gruppen): Warnung über das Netz, Nachbarschaftshilfe mit "
+                        "Budget, Nachsehen bei Älteren, Pflegedienst mit Kapazität, Abreise nur mit Ziel. Aus = V1."),
+    "komplexe_ansteckung": (False, "Hinweisreiz Nachbarn zählt erst ab 2 Kontakten, die losgegangen sind "
+                                   "(Centola & Macy 2007). Nur mit netz_v2."),
     "kritis_gesundheit": (False, "KRITIS G1/G2/G5: Rettungsdienst fährt Kinder in die Kinderklinik, Erwachsene in die "
                                  "nächste Notaufnahme außerhalb (Fahrzeit bindet RTW-Stunden); Pflegeheim-Bewohner "
                                  "(pflegeart 4) werden vom Heim versorgt, gehen nicht los, ihr Notruf geht über das "
@@ -1207,6 +1232,33 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         dialyse = rng_v2.random(n) < sz["dialyse_anteil"]
         dialyse_faellig = rng_v2.uniform(0, sz["dialyse_intervall"], n)
         dialyse_verpasst = 0
+    # --- Paket 2b: soziales Netz (eigener Zufallsstrom rng_n; V1-Strom bleibt, wo möglich, ausgerichtet)
+    mit_netz = sz["netz_v2"]
+    if mit_netz:
+        if raum is None or "netz" not in raum:
+            raise ValueError("netz_v2 braucht die Bevölkerung mit Netz: bevoelkerung_aktivieren(netz=True)")
+        nm = netz_vorbereiten(raum["netz"], agenten)
+        rng_n = np.random.default_rng([int(seed or 0), 2027])
+        hh_n = nm["hh"]
+        if not kritis:
+            im_heim = np.zeros(n, bool)
+        hilfe_budget = np.full(nm["H"], sz["hilfe_budget_h"] * sz["hilfe_budget_faktor"])
+        alter_p = agenten["alter"].to_numpy() if "alter" in agenten else np.zeros(n)
+        allein = nm["groesse"][hh_n] == 1
+        nachsehen_ziel = allein & (alter_p >= sz["nachsehen_alter"]) & ~im_heim
+        nachsehen_wieder = np.zeros(n)          # frühestens dann der nächste Besuch
+        # Pflegedienst: ein Dienst je Klient (Spalte von P), Besuch fällig
+        p_csr = nm["P"]
+        hat_dienst_hh = np.asarray(p_csr.sum(1)).ravel() > 0
+        dienst_hh = np.where(hat_dienst_hh, np.asarray(p_csr.argmax(1)).ravel(), -1)
+        pfl_amb = (agenten["pflegeart"].to_numpy() == 2) if "pflegeart" in agenten else np.zeros(n, bool)
+        klient = pfl_amb & (dienst_hh[hh_n] >= 0)
+        klient_dienst = dienst_hh[hh_n]
+        n_dienste = p_csr.shape[1]
+        klienten_je_dienst = np.bincount(klient_dienst[klient], minlength=n_dienste)
+        besuch_faellig = rng_n.uniform(0, sz["pflegedienst_besuch_h"], n)
+        netz_zaehler = {"hilfe": 0, "nachsehen": 0, "nachsehen_notruf": 0, "pflege_besuche": 0,
+                        "pflege_verpasst": 0, "geruechte": 0, "warnung_netz": 0}
     # --- Paket 2b: Winter-Kopplungen (Zustände; ziehen keine Zufallszahlen) ---
     winter = sz["winter_kopplungen"]
     if winter:
@@ -1275,12 +1327,45 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         vorrat = np.maximum(vorrat - (1.0 + (sz["kaelte_verbrauch"] - 1.0) * np.minimum(grad, 1)), 0)
         wasser = np.where(hat_wasser, wasser, np.maximum(wasser - 1.0, 0))   # Wasservorrat nur ohne Leitung
         ohne_wasser = ~hat_wasser & (wasser <= 0)                            # weder Leitung noch Vorrat
+        if mit_netz and not ist_nacht(sz, h):
+            # Paket 2b: Nachbarschaftshilfe mit Budget. Bedürftig ist ein Haushalt, in dem jemand
+            # ohne Vorrat oder Wasser ist. Helfen können Haushalte in Haus, Nachbarschaft, Familie
+            # mit eigenem Vorrat über der Schwelle und Restbudget. Je Helfer Rate hilfe_rate.
+            nz_not_p = da & ((vorrat <= 0) | ohne_wasser) & ~im_heim
+            if nz_not_p.any():
+                nz_bed = _hh_maske(nm, nz_not_p)
+                nz_kann_h = (_hh_maske(nm, da & (vorrat > sz["hilfe_schwelle_tage"] * 24))
+                          & (hilfe_budget > 0))
+                nz_k_helfer = nm["hilfe01"] @ nz_kann_h.astype(float)
+                nz_p_h = 1 - (1 - sz["hilfe_rate"]) ** nz_k_helfer
+                nz_geholfen = nz_bed & (rng_n.random(nm["H"]) < nz_p_h)
+                if nz_geholfen.any():
+                    nz_g_p = nz_geholfen[hh_n] & nz_not_p
+                    vorrat = np.where(nz_g_p, vorrat + sz["hilfe_menge_h"], vorrat)
+                    wasser = np.where(nz_g_p & ~hat_wasser, wasser + sz["hilfe_menge_h"], wasser)
+                    # Kosten (Personenstunden) gleichmäßig auf die Helfer verteilen
+                    nz_kosten = np.bincount(hh_n, weights=nz_g_p * sz["hilfe_menge_h"], minlength=nm["H"])
+                    nz_je_helfer = nm["hilfe01"].T @ np.divide(nz_kosten, nz_k_helfer, out=np.zeros(nm["H"]),
+                                                             where=nz_k_helfer > 0)
+                    nz_je_helfer = nz_je_helfer * nz_kann_h
+                    hilfe_budget = np.maximum(hilfe_budget - nz_je_helfer, 0)
+                    vorrat = np.maximum(vorrat - (nz_je_helfer / nm["groesse"])[hh_n], 0)
+                    netz_zaehler["hilfe"] += int(nz_g_p.sum())
+                    ohne_wasser = ~hat_wasser & (wasser <= 0)
 
         # 1) Hinweisreize
         #    a) Nachbarn. Standard (seit Review 2, wie die Vignette): kumulativer Anteil der
         #       Nachbarn, die seit Beginn schon losgegangen oder abgereist sind, gekappt bei
         #       nachbarn_max. Alt ("sichtbar"): wer in den letzten sichtbar_stunden draußen war.
-        if sz["nachbarn_modus"] == "kumulativ":
+        if mit_netz and sz["nachbarn_modus"] == "kumulativ":
+            # Paket 2b: Anteil der Kontakte (Haus, Nachbarn, Familie, Bekannte), aus deren Haushalt
+            # jemand losgegangen/abgereist ist. Komplexe Ansteckung: nz_erst ab ≥ 2 solchen Kontakten.
+            nz_x_h = _hh_maske(nm, je_los | weg)
+            nz_nb_h = _netz_anteil(nm["sozial"], nz_x_h)
+            if sz["komplexe_ansteckung"]:
+                nz_nb_h = np.where(nm["sozial01"] @ nz_x_h.astype(float) >= sz["ansteckung_min_kontakte"], nz_nb_h, 0.0)
+            nb = np.minimum(nz_nb_h[hh_n], sz["nachbarn_max"])
+        elif sz["nachbarn_modus"] == "kumulativ":
             nb = np.minimum(nb_anteil(je_los | weg), sz["nachbarn_max"])
         else:
             sichtbar = (h - zuletzt_draussen) <= sz["sichtbar_stunden"]
@@ -1334,10 +1419,38 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
                 erster_kanal[erst] = [KANAELE.index(namen[j]) for j in los[:, erst].argmax(0)]
             # Mundpropaganda: wer Nachbarn hat, die informieren würden, erfährt es mit
             # Wahrscheinlichkeit p × Anteil der Nachbarn, die es schon wissen
-            nb_gewarnt = nb_anteil(empfangen & da)
-            wer = ((pop["kanal_nachbarn"] == 1) & da & ~empfangen
-                   & (rng.random(n) < ep["nachbarn"] * nb_gewarnt))
-            erst_gewarnt |= neu_empfangen(wer, "nachbarn")
+            if mit_netz:
+                # Paket 2b: Warnung über das Netz. (1) im selben Haus sofort, (2) persönlich bei
+                # Nachbarn, Familie und Bekannten bis 1 km (Kanal Nachbarn, Rate wie V1),
+                # (3) Familie/Bekannte weiter weg per Telefon (beide brauchen Netz), (4) digitale
+                # Gruppe (Netz + Akku). Der V1-Zufallswert wird für (2) weiterverwendet.
+                nz_u = rng.random(n)
+                nz_x_h = _hh_maske(nm, empfangen & da)
+                nz_x_netz = _hh_maske(nm, empfangen & da & hat_netz)
+                nz_offen = da & ~empfangen
+                nz_w_haus = nz_offen & ((nm["haus"] @ nz_x_h.astype(float)) > 0)[hh_n] & (rng_n.random(n) < sz["netz_haus_rate"])
+                nz_w_pers = (nz_offen & (pop["kanal_nachbarn"] == 1)
+                          & (nz_u < ep["nachbarn"] * _netz_anteil(nm["persoenlich"], nz_x_h)[hh_n]))
+                nz_w_tel = (nz_offen & hat_netz
+                         & (rng_n.random(n) < sz["netz_telefon_rate"] * _netz_anteil(nm["fern"], nz_x_netz)[hh_n]))
+                nz_in_gruppe = (nm["D"] @ ((nm["D"].T @ nz_x_netz.astype(float)) > 0).astype(float)) > 0
+                nz_w_grp = nz_offen & hat_netz & nz_in_gruppe[hh_n] & (rng_n.random(n) < sz["netz_gruppe_rate"])
+                nz_wer = nz_w_haus | nz_w_pers | nz_w_tel | nz_w_grp
+                nz_erst = neu_empfangen(nz_wer, "nachbarn")
+                erst_gewarnt |= nz_erst
+                netz_zaehler["warnung_netz"] += int(nz_erst.sum())
+                if sz["geruechte_anteil"] > 0:
+                    # Gerüchte (nur Sensitivität): ein Teil der Netz-Warnungen ist nz_falsch – man hält
+                    # sich für informiert, kennt aber den Leuchtturm nicht und hat nichts verstanden.
+                    nz_falsch = nz_erst & (rng_n.random(n) < sz["geruechte_anteil"])
+                    verstanden[nz_falsch] = False
+                    kennt_anlauf[nz_falsch] = False
+                    netz_zaehler["geruechte"] += int(nz_falsch.sum())
+            else:
+                nb_gewarnt = nb_anteil(empfangen & da)
+                wer = ((pop["kanal_nachbarn"] == 1) & da & ~empfangen
+                       & (rng.random(n) < ep["nachbarn"] * nb_gewarnt))
+                erst_gewarnt |= neu_empfangen(wer, "nachbarn")
             # Lautsprecherwagen und Aushänge (Nachtrag 10): erreichen jeden, der zu Hause ist,
             # ohne Gerät, aber nur langsam (Fahrzeuge kommen nicht überall hin) und nur tags.
             # Berlin 2026: Hauptweg, erreichte aber nur einen Teil.
@@ -1355,7 +1468,11 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
             q = info_quelle
             hilft |= (q == "radio") & ((pop["kanal_batterieradio"] == 1) | hat_auto)
             hilft |= (q == "internet") & hat_netz
-            hilft |= (q == "nachbarn") & (nb_anteil(empfangen & da) > 0)
+            if mit_netz:
+                nz_x_h = _hh_maske(nm, empfangen & da).astype(float)
+                hilft |= (q == "nachbarn") & (((nm["persoenlich"] + nm["haus"]) @ nz_x_h) > 0)[hh_n]
+            else:
+                hilft |= (q == "nachbarn") & (nb_anteil(empfangen & da) > 0)
             hilft |= (q == "aushang")
             erst_gewarnt |= neu_empfangen(fertig & hilft, "info")
 
@@ -1452,6 +1569,43 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         # B4: Schwerer Fall mit Netz -> 112 von zu Hause (geht laut Annahme über jedes Netz,
         # das am Wohnort läuft; Akku nötig). Ohne Netz muss jemand zum Leuchtturm.
         notruf |= akut_schwer & hat_netz & da
+        if mit_netz and not nacht:
+            # Paket 2b: Nachsehen bei Älteren, die allein leben. Kontakte in Haus, Nachbarschaft
+            # und Familie, die selbst da sind und vom Ausfall wissen, schauen vorbei (je Kontakt
+            # nachsehen_rate). Wirkung: Notruf für einen schweren Akutfall (zu Fuß zum Leuchtturm
+            # oder per Telefon) und Hilfe mit Vorrat, wenn nötig.
+            nz_ziel = nachsehen_ziel & da & (h >= nachsehen_wieder)
+            if nz_ziel.any():
+                nz_kann_h = _hh_maske(nm, da & empfangen & ~nachsehen_ziel)
+                nz_k = (nm["hilfe01"] @ nz_kann_h.astype(float))[hh_n]
+                nz_besucht = nz_ziel & (rng_n.random(n) < 1 - (1 - sz["nachsehen_rate"]) ** nz_k)
+                nachsehen_wieder = np.where(nz_besucht, h + sz["nachsehen_abstand_h"], nachsehen_wieder)
+                nz_neu_not = nz_besucht & akut_schwer & ~notruf
+                notruf |= nz_neu_not
+                vorrat = np.where(nz_besucht & (vorrat <= 0), sz["hilfe_menge_h"], vorrat)
+                netz_zaehler["nachsehen"] += int(nz_besucht.sum())
+                netz_zaehler["nachsehen_notruf"] += int(nz_neu_not.sum())
+            # Pflegedienst (bipartit P): Klienten (pflegeart 2) brauchen alle 24 h einen Besuch.
+            # Kapazität je Dienst und Tagstunde = Klienten / 12; nach pflegedienst_sprit_h nur noch
+            # der Anteil pflegedienst_rest (kein Nachtanken). Besuch: Medikamente, Essen, Notruf.
+            nz_faellig = klient & da & (h >= besuch_faellig)
+            if nz_faellig.any():
+                nz_fakt = 1.0 if h < sz["pflegedienst_sprit_h"] else sz["pflegedienst_rest"]
+                nz_kap = np.floor(klienten_je_dienst / 12.0 * nz_fakt + rng_n.random(n_dienste)).astype(int)
+                nz_idx = np.flatnonzero(nz_faellig)
+                nz_idx = nz_idx[np.lexsort((rng_n.random(len(nz_idx)), klient_dienst[nz_idx]))]
+                nz_d_idx = klient_dienst[nz_idx]
+                nz_start = np.searchsorted(nz_d_idx, nz_d_idx, side="left")
+                nz_rang = np.arange(len(nz_idx)) - nz_start
+                nz_ok = nz_idx[nz_rang < nz_kap[nz_d_idx]]
+                nz_besucht = np.zeros(n, bool)
+                nz_besucht[nz_ok] = True
+                besuch_faellig = np.where(nz_besucht, h + sz["pflegedienst_besuch_h"], besuch_faellig)
+                med_stunden = np.where(nz_besucht, np.maximum(med_stunden, sz["pflegedienst_besuch_h"]), med_stunden)
+                vorrat = np.where(nz_besucht, np.maximum(vorrat, sz["pflegedienst_besuch_h"]), vorrat)
+                notruf |= nz_besucht & akut_schwer
+                netz_zaehler["pflege_besuche"] += len(nz_ok)
+                netz_zaehler["pflege_verpasst"] += int((nz_faellig & ~nz_besucht & (h >= besuch_faellig + 24)).sum())
         if kritis:
             notruf |= akut_schwer & im_heim & da           # G2: Das Heimpersonal setzt den Notruf ab
             # G5: fällige Dialyse. Mit Auto (Angehörige/Taxi) erreichbar, Zentrum hat Notstrom;
@@ -1611,7 +1765,8 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
                     # Ampeln aus); Bahnen gar nicht. Sonst nur mit eigenem Auto.
                     bus_faehrt = sz["bus_shuttle_ab"] is not None and h >= sz["bus_shuttle_ab"]
                     kann = (((pop["auto"] == 1) | ((pop["bus"] == 1) & bus_faehrt)) & (pop["pflege"] == 0)
-                            & darf_abreisen)[neu]
+                            & darf_abreisen
+                            & (nm["verwandte_ausserhalb"][hh_n] if mit_netz else True))[neu]
                     u_a = np.where(kann, u_a, -np.inf)
                 nutzen.append(u_a)
             # Referenz "einkaufen": Malus/Sperre wie bei den anderen Services
@@ -1972,6 +2127,54 @@ def _km_mitte(km_id):
     return float(e_teil) + 500.0, float(n_teil) + 500.0
 
 
+def netz_vorbereiten(netz, agenten):
+    """Matrizen für die Netz-Mechanismen (Paket 2b), aus raum["netz"] der Bevölkerung.
+    Alle H × H (Haushalte), CSR. Gewichte: Haus 1,0, Nachbarn 0,5, Familie 1,0, Bekannte 0,5."""
+    import scipy.sparse as sp
+
+    def binaer(a):
+        a = a.copy().tocsr()
+        a.data[:] = 1
+        return a
+
+    def nah(a, abstand, grenze=1000.0):
+        # Kanten von F bzw. B, die zu Fuß erreichbar sind (≤ 1 km; Annahme der Bevölkerung)
+        a = a.copy().tocsr()
+        a.data = np.where(abstand.tocsr().data <= grenze, a.data, 0)
+        a.eliminate_zeros()
+        return a
+
+    N, F, B = netz["N"].tocsr(), netz["F"].tocsr(), netz["B"].tocsr()
+    F_nah, B_nah = nah(F, netz["abstand_F"]), nah(B, netz["abstand_B"])
+    hh = netz["hh"]
+    H = len(netz["isoliert"])
+    m = {"hh": hh, "H": H,
+         "sozial": (N + F + B).tocsr(),                  # Hinweisreiz: wer sieht/hört, dass andere losgehen
+         "sozial01": binaer(N + F + B),
+         "haus": binaer(netz["N_haus"]),
+         "persoenlich": (N + F_nah + B_nah).tocsr(),     # Mundpropaganda ohne Telefon
+         "fern": ((F - F_nah) + (B - B_nah)).tocsr(),     # nur per Telefon/Nachricht
+         "hilfe01": binaer(N + F),                        # wer hilft: Nachbarn, Haus, Familie in der Stadt
+         "D": binaer(netz["D"]), "P": binaer(netz["P"]),
+         "groesse": np.bincount(hh, minlength=H).astype(float),
+         "verwandte_ausserhalb": np.asarray(netz["verwandte_ausserhalb"], bool)}
+    for k in ("fern",):
+        m[k].eliminate_zeros()
+    return m
+
+
+def _hh_maske(m, x):
+    """True je Haushalt, wenn mindestens eine Person x erfüllt."""
+    return np.bincount(m["hh"], weights=x.astype(float), minlength=m["H"]) > 0
+
+
+def _netz_anteil(a, x_h):
+    """Gewichteter Anteil der Kontakte (Zeilen von a), deren Haushalt x_h erfüllt; 0 ohne Kontakte."""
+    z = a @ x_h.astype(float)
+    nn = np.asarray(a.sum(1)).ravel()
+    return np.divide(z, nn, out=np.zeros_like(z), where=nn > 0)
+
+
 def klinik_fahrzeit(agenten, sz):
     """Fahrzeit (Minuten) je Agent zur zuständigen Klinik (KRITIS G1).
     Erwachsene: nächste Notaufnahme außerhalb (fahrzeit_min_je_km_id der Karte, Minimum über die
@@ -2139,7 +2342,7 @@ BEVOELKERUNG = {"aktiv": os.environ.get("ABM_BEVOELKERUNG", "0") == "1",
                 #   koordinaten  "v1" | "zelle" (zelle: korrigiert die %.4g-Rundung → echte Nachbarn)
                 #   mast_quelle  "schematisch" (38) | "emf_1km" (22, öffentlich) | "emf_punkte" (intern)
                 # Für V2-Hauptläufe: merkmale="v2", koordinaten="zelle", mast_quelle="emf_1km".
-                "lader": {"merkmale": "v1", "koordinaten": "v1", "mast_quelle": "schematisch"}}
+                "lader": {"merkmale": "v1", "koordinaten": "v1", "mast_quelle": "schematisch", "netz": False}}
 LADER_V1 = dict(BEVOELKERUNG["lader"])
 
 
