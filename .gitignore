@@ -50,3 +50,12 @@ bevoelkerung/rohdaten/
 bevoelkerung/daten/seed_*.csv
 *.dta
 validierung/*_rauchtest*
+
+# V1-Gleichheitstest: aus dem Tag v1.0 geholte Kopie (wird bei jedem Testlauf neu geschrieben)
+tests/_v1/
+
+# Ergebnis-Cache des Rechenplans (abm.plan_rechnen); jederzeit löschbar, wird neu gerechnet
+ergebnisse/cache/
+
+# OSF-Token (privat, nie committen)
+validierung/.osf_token
