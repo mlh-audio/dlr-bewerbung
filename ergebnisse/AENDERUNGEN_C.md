@@ -1160,3 +1160,65 @@ Gepaarte Differenz, 30 Läufe, Stadt:
 - **Versorgungsverlust Y3 in R0:** G1 25,1 h gegen Mitte 16,2 h (+9,0 h). **Schutzverlust Y4:** G1 14,5 h gegen 13,8 h (+0,7 h).
 - **Mast-Vergleich:** Das Bild bleibt gleich. emf_1km ohne Redundanz unterscheidet sich nicht von schematisch (Y1-KI schließt 0 ein). Mit Redundanz sinkt Y1 um 0,3–0,4 Prozentpunkte.
 - **Zeit:** 2,8 s je Lauf auf einem Kern. Der Hauptprozess braucht 2,3 GB, wenn alle 20 Replikate im Speicher sind. Die Fork-Prozesse teilen sich diesen Speicher, solange sie ihn nur lesen.
+
+---
+
+## Paket V2, Unterpaket 2b (19.12.2026): Netz, KRITIS, Winter-Kopplungen
+
+Alles hinter Schaltern mit V1-Standard. `tests/test_v1_gleichheit.py` nach jedem Schritt GRÜN
+(voll 72–75 s: Gitter, Bevölkerung mit 1 und 8 Prozessen). Commits bbc59e3, 0318893, 5898742.
+
+### Neue Schalter in abm.py (alle Standard aus)
+| Schalter | Inhalt |
+|---|---|
+| `winter_kopplungen` (S) | Kälte: Akku × 1,5, Masten × 0,8, Akutrate × (1+0,5·Kältegrad), Pflegebedürftige zusätzlich × (1+2·Kältegrad), Leitungen frieren unter 2 °C Raumtemperatur ein (kein Leitungswasser mehr) |
+| `feuerwehr_geteilt` (G4) | Leuchtturm-Personal = Kräfte − Grundlast im Einsatz (0,5; Kälte +1), mindestens 0,5; skaliert Anlaufstelle und Wärmestube |
+| `kritis_gesundheit` (G1, G2, G5) | RTW-Guthaben in Stunden, Einsatz kostet (2 × Fahrzeit + 30 min)/60 h; Kinder → Asklepios, Erwachsene → nächste Notaufnahme außerhalb (Fahrzeiten aus `st_augustin/daten/kritis.json`); Heimbewohner (pflegeart 4) versorgt, gehen nicht los, Notruf übers Personal, Haus kühlt langsamer aus (τ × 1,5, ohne Notstrom); Dialyse 0,11 %, alle 56 h, ohne Auto nach 24 h schwerer Akutfall. Eigener Zufallsstrom |
+| `netz_v2` | Netz der Bevölkerung (`lade_fuer_abm(netz=True)`): Hinweisreiz über N+F+B; Warnung im Haus, persönlich (N, F/B ≤ 1 km, V1-Rate), Telefon (F/B fern, beide Netz), digitale Gruppe (D); Nachbarschaftshilfe mit Budget; Nachsehen bei Älteren allein ab 75; Pflegedienst (P) mit Kapazität und Sprit-Grenze; Abreise nur mit `verwandte_ausserhalb`; Gerüchte (Standard 0) |
+| `komplexe_ansteckung` | Hinweisreiz erst ab 2 Kontakten (Centola & Macy 2007) |
+
+Alle Werte mit Typ, Quelle und Spanne in `daten/szenario.json` → `v2_basis`, `faktoren_v2`, `kritis_v2`, `netz_v2`.
+Neue Funktionen: `faktoren_laden`, `zelle_szenario` (Overrides einer Zelle von Design A), `netz_vorbereiten`, `klinik_fahrzeit`, `feuerwehr_faktor`. Lader-Schalter `netz`.
+
+### Knockout (12_v2_knockout.py, 20 Läufe je Variante, gepaart, alle 20 Replikate)
+Y1-Differenz Knockout − V2 in Prozentpunkten (positiv = ohne den Baustein schlechter):
+
+| Variante | R0 Stadt | R0 G1 | K1+S Stadt | K1+S G1 |
+|---|---|---|---|---|
+| ohne Netz (k = 8 wie V1) | +7,8 | +18,7 | +12,7 | +30,9 |
+| ohne Nachbarschaftshilfe | +8,2 | +4,7 | +13,8 | +8,0 |
+| ohne Nachsehen bei Älteren | +0,1 | +1,2 | +0,2 | +2,6 |
+| ohne Pflegedienst-Besuche | +0,1 | +0,3 | +0,2 | +0,7 |
+| ohne KRITIS Gesundheit | +0,2 | 0,0 | +0,4 | +0,3 |
+| ohne Mast-Redundanz | +0,2 | +0,1 | +0,3 | +0,3 |
+| ohne komplexe Ansteckung | −0,1 | −0,3 | 0,0 | +0,3 |
+| ohne Telefon/Gruppen-Warnung | 0,0 | −0,1 | 0,0 | +0,1 |
+| ohne Feuerwehr-Kopplung | 0,0 | 0,0 | 0,0 | 0,0 |
+| ohne Winter-Kopplungen | – | – | −0,3 | −0,5 |
+| mit Gerüchten 20 % | −0,1 | −0,1 | 0,0 | +0,3 |
+
+Intervalle und MCSE: `ergebnisse/v2_knockout.csv`, Abbildung `25_v2_knockout.png`.
+Feuerwehr-Kopplung exakt 0: Die Leuchttürme sind in V2 nicht der Engpass (kmax ≈ 0,64–0,73 < 1), weniger Personal ändert dort nichts. Wirkung erst in Faktor F Stufe 1 (1 Kraft).
+
+### V2 gegen V1 je Gruppe (Y1, nicht gepaart; V1 aus Paket 2a)
+| | V1 R0 | V2 R0 | V1 B1 | V2 K1+S |
+|---|---|---|---|---|
+| Stadt | 12,9 % | 4,8 % | 21,4 % | 8,5 % |
+| G1 | 23,1 % | 5,7 % | 38,6 % | 9,9 % |
+| Mitte | 12,2 % | 4,7 % | 20,3 % | 8,3 % |
+
+**Wichtig:** Fast der ganze Rückgang kommt von der Nachbarschaftshilfe, und deren Größe ist reine Annahme.
+Sensitivität R0, Y1 Stadt: V2 4,8 %, hilfe_rate 0,05 → 6,5 %, Budget 24 h → 7,1 %, beides → 8,2 %, ohne Hilfe 12,9 %.
+Der G1-Abstand zur Mitte schrumpft von +10,9 auf +1,0 pp, weil Nachsehen und Hilfe gezielt Älteren zugutekommen.
+Das ist ein Modellbefund unter Annahmen, kein empirischer Befund. Vorschlag: Hilfe-Rate und Budget gehören in Design B
+(Sensitivität) und vor Design A in die Präregistrierung; ohne Kalibriermuster zur Nachbarschaftshilfe sollte der Bericht
+V2 mit und ohne Hilfe nebeneinander zeigen.
+
+### Zeittest
+V2 mit Netz: 3,4 s je Lauf auf 1 Kern, 0,9 s effektiv mit 8 Prozessen (V1: 0,43 s), Hauptprozess bis 3,0 GB mit 20 Replikaten und Netz.
+Design A (3 × 2⁷ = 384 Zellen) × 20 Läufe ≈ 7.700 Läufe ≈ 2 h; × 40 Läufe ≈ 4 h.
+
+### Offen
+- G6 Abwasser: braucht Stockwerk/Keller-Merkmal (Vorschlag F an Bevölkerung).
+- G3 Gerätepflege (Strom für Heimbeatmung, Sauerstoff) ist über `strom_geraet` aus V1 abgedeckt, nicht neu.
+- Annahmen-Register (Thread E) braucht die neuen Einträge aus szenario.json.

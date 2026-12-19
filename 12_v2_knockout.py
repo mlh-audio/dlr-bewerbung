@@ -1,0 +1,186 @@
+"""Paket V2, Unterpaket 2b: Knockout-Tabelle der neuen Mechanismen, V2 gegen V1 je Gruppe, Zeittest.
+
+ALLE DATEN SIND SIMULIERT. Das Modell ist ein Lern- und Demonstrationsmodell.
+
+Was das Skript zeigt
+--------------------
+1. Knockout: Modell Version 2 (alle 2b-Mechanismen an, siehe daten/szenario.json → v2_basis)
+   gegen dieselbe Zelle mit genau EINEM Mechanismus aus. So sieht man, was jeder Baustein zum
+   Ergebnis beiträgt, und ob er in die erwartete Richtung wirkt (Plausibilitätsprüfung).
+   Zwei Grundzellen: R0 (keine Kälte) und K1+S (Kältewelle ab 36 h mit Winter-Kopplungen).
+   Ausnahmen: "mit Gerüchten" schaltet etwas EIN (Sensitivität, Standard aus);
+   "ohne Winter-Kopplungen" gibt es nur in der Kältezelle.
+2. V2 gegen V1 je Gruppe: Mittelwerte V2 (diese Läufe) neben den V1-Werten aus Paket 2a
+   (ergebnisse/v1_gruppen_kennzahlen.csv; R0 ↔ R0, K1+S ↔ B1). Das ist KEIN gepaarter Vergleich
+   (andere Bevölkerungs-Schalter, andere Seeds), darum nur Mittel mit Intervall nebeneinander.
+3. Zeittest: Sekunden je Lauf (1 Prozess, 8 Prozesse) und Speicher des Hauptprozesses mit Netz.
+
+Gepaart: gleicher Seed = gleiches Replikat und gleiche Zufallszahlen (Common Random Numbers).
+Differenz Knockout − V2 mit 95-%-Bootstrap-Intervall und MCSE. Keine p-Werte.
+Seeds 0–19: jedes der 20 Replikate genau einmal.
+
+Ausgaben (ergebnisse/):
+  v2_knockout_laeufe.csv   Einzelläufe (Zelle × Variante × Seed × Gruppe × Teil)
+  v2_knockout.csv          gepaarte Differenzen je Zelle × Variante × Gruppe × Maß
+  v2_gegen_v1.csv          V2- und V1-Mittel je Zelle × Gruppe × Maß
+  zeitmessung_2b.json      s je Lauf, MB
+  25_v2_knockout.png       Abbildung (Y1 je Gruppe)
+"""
+import json
+import resource
+import sys
+import time
+
+import numpy as np
+import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+import abm
+
+ERG = abm.ORDNER / "ergebnisse"
+SEEDS = list(range(20))
+GRUPPEN = ["stadt", "G1", "G2", "G3", "G4", "mitte"]
+MASSE = ["Y1", "Y3", "Y4", "Y5b"]
+
+# Varianten: Name → Overrides, die NACH der V2-Zelle gelten (ein Mechanismus aus)
+VARIANTEN = {
+    "V2 komplett": {},
+    "ohne Netz (k = 8 Nachbarn wie V1)": {"netz_v2": False},
+    "ohne komplexe Ansteckung": {"komplexe_ansteckung": False},
+    "ohne Nachbarschaftshilfe": {"hilfe_rate": 0.0},
+    "ohne Nachsehen bei Älteren": {"nachsehen_rate": 0.0},
+    "ohne Pflegedienst-Besuche": {"pflegedienst_besuch_h": 10 ** 6},
+    "ohne Telefon/Gruppen-Warnung": {"netz_telefon_rate": 0.0, "netz_gruppe_rate": 0.0},
+    "ohne KRITIS Gesundheit": {"kritis_gesundheit": False},
+    "ohne Feuerwehr-Kopplung": {"feuerwehr_geteilt": False},
+    "ohne Mast-Redundanz": {"mast_redundanz": False},
+    "mit Gerüchten (20 %)": {"geruechte_anteil": 0.2},
+    "ohne Winter-Kopplungen": {"winter_kopplungen": False},
+}
+ZELLEN = {"R0": {}, "K1+S": {"K": 1, "S": 1}}
+V1_PARTNER = {"R0": "R0", "K1+S": "B1"}
+
+
+def ki(x, b=2000):
+    """Mittel und 95-%-Bootstrap-Intervall (Perzentil)."""
+    x = np.asarray(x, float)
+    r = np.random.default_rng(1)
+    m = r.choice(x, (b, len(x))).mean(1)
+    return x.mean(), np.percentile(m, 2.5), np.percentile(m, 97.5)
+
+
+def gepaart(a, b):
+    """Gepaarte Differenz a − b (gleiche Seeds): Mittel, 95-%-KI, MCSE."""
+    d = np.asarray(a, float) - np.asarray(b, float)
+    m, lo, hi = ki(d)
+    return {"diff": m, "ki_unten": lo, "ki_oben": hi, "mcse": d.std(ddof=1) / np.sqrt(len(d))}
+
+
+def main():
+    t_start = time.time()
+    faktoren, basis = abm.faktoren_laden()
+    abm.bevoelkerung_aktivieren(**basis["bevoelkerung"])
+    param, personen = abm.lade()
+    if abm.bevoelkerung_laden(1) is None:
+        sys.exit("Keine synthetische Bevölkerung – dieses Skript braucht sie (kein Gitter für Zahlen).")
+
+    # --- 3 Zeittest (ohne Cache) ---------------------------------------------------------
+    abm.CACHE["aus"] = True
+    sz_v2 = abm.zelle_szenario({}, faktoren, basis)
+    t = time.time()
+    for s in SEEDS[:3]:
+        abm.simuliere(param, personen, sz_v2, seed=s, gruppen_ausgabe=True)
+    s_ein = (time.time() - t) / 3
+    t = time.time()
+    abm.plan_rechnen(param, personen, [{"seed": s, "szenario": sz_v2} for s in SEEDS[:16]], fortschritt=False)
+    s_acht = (time.time() - t) / 16
+    abm.CACHE["aus"] = False
+
+    # --- 1 Knockout -----------------------------------------------------------------------
+    aufgaben = []
+    for zelle, stufen in ZELLEN.items():
+        grund = abm.zelle_szenario(stufen, faktoren, basis)
+        for name, ko in VARIANTEN.items():
+            if name == "ohne Winter-Kopplungen" and zelle == "R0":
+                continue
+            for s in SEEDS:
+                # zelle/variante landen als Spalten in den Ergebnissen (plan_rechnen)
+                aufgaben.append({"seed": s, "szenario": {**grund, **ko}, "zelle": zelle, "variante": name})
+    kz, gr, _ = abm.plan_rechnen(param, personen, aufgaben)
+    laeufe = gr
+    laeufe.to_csv(ERG / "v2_knockout_laeufe.csv", index=False)
+    mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6   # macOS: Bytes
+
+    zeilen = []
+    alle = laeufe[laeufe.teil == "alle"]
+    for (zelle, name), d in alle.groupby(["zelle", "variante"]):
+        if name == "V2 komplett":
+            continue
+        ref = alle[(alle.zelle == zelle) & (alle.variante == "V2 komplett")]
+        for g in GRUPPEN:
+            a = d[d.gruppe == g].sort_values("seed")
+            b = ref[ref.gruppe == g].sort_values("seed")
+            for y in MASSE:
+                zeilen.append({"zelle": zelle, "variante": name, "gruppe": g, "mass": y,
+                               "v2": b[y].mean(), "variante_mittel": a[y].mean(),
+                               **gepaart(a[y].to_numpy(), b[y].to_numpy())})
+    ko = pd.DataFrame(zeilen)
+    ko.to_csv(ERG / "v2_knockout.csv", index=False, float_format="%.5f")
+
+    # --- 2 V2 gegen V1 --------------------------------------------------------------------
+    v1 = pd.read_csv(ERG / "v1_gruppen_kennzahlen.csv")
+    zeilen = []
+    for zelle in ZELLEN:
+        d = alle[(alle.zelle == zelle) & (alle.variante == "V2 komplett")]
+        for g in GRUPPEN:
+            r1 = v1[(v1.szenario == V1_PARTNER[zelle]) & (v1.gruppe == g) & (v1.teil == "alle")]
+            for y in MASSE:
+                m, lo, hi = ki(d[d.gruppe == g][y])
+                zeile = {"zelle": zelle, "v1_szenario": V1_PARTNER[zelle], "gruppe": g, "mass": y,
+                         "v2": m, "v2_lo": lo, "v2_hi": hi}
+                if len(r1) and y in r1:
+                    zeile.update({"v1": float(r1[y].iloc[0]), "v1_lo": float(r1[f"{y}_lo"].iloc[0]),
+                                  "v1_hi": float(r1[f"{y}_hi"].iloc[0])})
+                zeilen.append(zeile)
+    vv = pd.DataFrame(zeilen)
+    vv.to_csv(ERG / "v2_gegen_v1.csv", index=False, float_format="%.5f")
+
+    zeit = {"s_je_lauf_1_prozess": round(s_ein, 2), "s_je_lauf_8_prozesse": round(s_acht, 2),
+            "mb_hauptprozess_max": round(mb), "laeufe": len(aufgaben),
+            "gesamt_min": round((time.time() - t_start) / 60, 1)}
+    (ERG / "zeitmessung_2b.json").write_text(json.dumps(zeit, indent=2), encoding="utf-8")
+
+    # --- Abbildung: Y1-Differenz je Variante, Stadt und G1 ---------------------------------
+    fig, achsen = plt.subplots(1, 2, figsize=(13, 6), sharey=True)
+    for ax, zelle in zip(achsen, ZELLEN):
+        d = ko[(ko.zelle == zelle) & (ko.mass == "Y1")]
+        namen = [v for v in VARIANTEN if v != "V2 komplett" and v in set(d.variante)]
+        y = np.arange(len(namen))
+        for k, (g, farbe) in enumerate([("stadt", "#4a6fa5"), ("G1", "#c0504d")]):
+            dd = d[d.gruppe == g].set_index("variante").loc[namen]
+            ax.errorbar(dd["diff"] * 100, y + (k - 0.5) * 0.25,
+                        xerr=[(dd["diff"] - dd["ki_unten"]) * 100, (dd["ki_oben"] - dd["diff"]) * 100],
+                        fmt="o", color=farbe, label="Stadt" if g == "stadt" else "G1 allein ab 75")
+        ax.axvline(0, color="grey", lw=0.8)
+        ax.set_yticks(y)
+        ax.set_yticklabels(namen)
+        ax.set_title(f"Zelle {zelle}")
+        ax.set_xlabel("Y1 Knockout − V2 (Prozentpunkte, 95-%-KI)")
+    achsen[0].legend(loc="lower right")
+    fig.suptitle("Was jeder neue Baustein beiträgt (Y1: Anteil ≥ 12 h mit ≥ 2 Mängeln)\n"
+                 "Simulierte Daten, 20 Läufe je Variante, gepaart")
+    fig.tight_layout()
+    fig.savefig(ERG / "25_v2_knockout.png", dpi=150)
+
+    print(json.dumps(zeit))
+    with pd.option_context("display.width", 200):
+        print(ko[(ko.mass == "Y1") & ko.gruppe.isin(["stadt", "G1"])]
+              .pivot_table(index="variante", columns=["zelle", "gruppe"], values="diff").mul(100).round(2))
+        print(vv[vv.mass.isin(["Y1", "Y3"])].pivot_table(index="gruppe", columns=["zelle", "mass"],
+                                                         values=["v1", "v2"]).round(3))
+
+
+if __name__ == "__main__":
+    main()
