@@ -1,0 +1,736 @@
+{
+ "hinweis": "Simulierte Daten · V2-Basis · synthetische Bevölkerung Sankt Augustin (56.060) · erkundend, nicht präregistriert",
+ "seeds": 20,
+ "sozial_raster": [
+  0.0,
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.25,
+  1.5,
+  1.75,
+  2.0,
+  2.25,
+  2.5,
+  2.75,
+  3.0
+ ],
+ "laufzeit_s": 1479,
+ "kipp_haupt": [
+  {
+   "lage": "R0",
+   "ort": "Leuchtturm",
+   "dauer_h": 3,
+   "grenze_K": 1.0,
+   "p_kipp_bei_0": 0.0,
+   "p_kipp_bei_1": 0.0,
+   "p_kipp_bei_3": 0.0,
+   "k50": null,
+   "k50_ki_unten": null,
+   "k50_ki_oben": null,
+   "befund": "nie gekippt"
+  },
+  {
+   "lage": "R0",
+   "ort": "Läden/Tank/Apotheke",
+   "dauer_h": 3,
+   "grenze_K": 1.0,
+   "p_kipp_bei_0": 1.0,
+   "p_kipp_bei_1": 1.0,
+   "p_kipp_bei_3": 1.0,
+   "k50": null,
+   "k50_ki_unten": null,
+   "k50_ki_oben": null,
+   "befund": "immer gekippt"
+  },
+  {
+   "lage": "alle an",
+   "ort": "Leuchtturm",
+   "dauer_h": 3,
+   "grenze_K": 1.0,
+   "p_kipp_bei_0": 0.0,
+   "p_kipp_bei_1": 0.0,
+   "p_kipp_bei_3": 0.0,
+   "k50": null,
+   "k50_ki_unten": null,
+   "k50_ki_oben": null,
+   "befund": "nie gekippt"
+  },
+  {
+   "lage": "alle an",
+   "ort": "Läden/Tank/Apotheke",
+   "dauer_h": 3,
+   "grenze_K": 1.0,
+   "p_kipp_bei_0": 1.0,
+   "p_kipp_bei_1": 1.0,
+   "p_kipp_bei_3": 1.0,
+   "k50": null,
+   "k50_ki_unten": null,
+   "k50_ki_oben": null,
+   "befund": "immer gekippt"
+  }
+ ],
+ "multiversum_befunde": [
+  {
+   "lage": "R0",
+   "ort": "Leuchtturm",
+   "immer gekippt": 0,
+   "keine Schwelle im Bereich": 0,
+   "nie gekippt": 9
+  },
+  {
+   "lage": "R0",
+   "ort": "Läden/Tank/Apotheke",
+   "immer gekippt": 9,
+   "keine Schwelle im Bereich": 0,
+   "nie gekippt": 0
+  },
+  {
+   "lage": "alle an",
+   "ort": "Leuchtturm",
+   "immer gekippt": 0,
+   "keine Schwelle im Bereich": 2,
+   "nie gekippt": 7
+  },
+  {
+   "lage": "alle an",
+   "ort": "Läden/Tank/Apotheke",
+   "immer gekippt": 9,
+   "keine Schwelle im Bereich": 0,
+   "nie gekippt": 0
+  }
+ ],
+ "knick": [
+  {
+   "lage": "R0",
+   "mass": "Y2_stadt",
+   "wert_bei_0": 16.8008455226543,
+   "wert_bei_1": 20.700947199429184,
+   "wert_bei_3": 28.511029254370317,
+   "psi": 2.4,
+   "psi_ki_unten": 2.4,
+   "psi_ki_oben": 2.4,
+   "steigung_vor": 4.387865401507797,
+   "steigungsaenderung": -1.8489108426932868,
+   "aenderung_ki_unten": -1.9014557584046572,
+   "aenderung_ki_oben": -1.7937718669539817,
+   "art": "etwa linear",
+   "nichtlinear_nach_kriterium": false
+  },
+  {
+   "lage": "R0",
+   "mass": "Y2_G1",
+   "wert_bei_0": 22.82213867570163,
+   "wert_bei_1": 26.142873460084502,
+   "wert_bei_3": 33.55316656581404,
+   "psi": 2.45,
+   "psi_ki_unten": 0.3,
+   "psi_ki_oben": 2.6,
+   "steigung_vor": 3.940876291364755,
+   "steigungsaenderung": -1.1369519574226472,
+   "aenderung_ki_unten": -1.5665340463982194,
+   "aenderung_ki_oben": 1.9834288074131121,
+   "art": "etwa linear",
+   "nichtlinear_nach_kriterium": false
+  },
+  {
+   "lage": "R0",
+   "mass": "Y1_stadt",
+   "wert_bei_0": 0.01724759186585801,
+   "wert_bei_1": 0.018431145201569746,
+   "wert_bei_3": 0.019364966107741705,
+   "psi": 1.35,
+   "psi_ki_unten": 0.85,
+   "psi_ki_oben": 2.4,
+   "steigung_vor": 0.00119213620764753,
+   "steigungsaenderung": -0.0008365744293089157,
+   "aenderung_ki_unten": -0.0014058003276655228,
+   "aenderung_ki_oben": -0.000681614782884852,
+   "art": "etwa linear",
+   "nichtlinear_nach_kriterium": false
+  },
+  {
+   "lage": "R0",
+   "mass": "Y1_G1",
+   "wert_bei_0": 0.03134205321996046,
+   "wert_bei_1": 0.03351594066402544,
+   "wert_bei_3": 0.03506352764217689,
+   "psi": 2.2,
+   "psi_ki_unten": 1.05,
+   "psi_ki_oben": 2.75,
+   "steigung_vor": 0.002261094487282461,
+   "steigungsaenderung": -0.002938675769408279,
+   "aenderung_ki_unten": -0.010677046245734505,
+   "aenderung_ki_oben": -0.0014077490995299707,
+   "art": "etwa linear",
+   "nichtlinear_nach_kriterium": false
+  },
+  {
+   "lage": "alle an",
+   "mass": "Y2_stadt",
+   "wert_bei_0": 32.702574027827325,
+   "wert_bei_1": 35.40396539422048,
+   "wert_bei_3": 40.61086336068498,
+   "psi": 2.15,
+   "psi_ki_unten": 2.1,
+   "psi_ki_oben": 2.15,
+   "steigung_vor": 2.949394189629844,
+   "steigungsaenderung": -0.8680905686228241,
+   "aenderung_ki_unten": -0.9205361536264783,
+   "aenderung_ki_oben": -0.8023556413485124,
+   "art": "etwa linear",
+   "nichtlinear_nach_kriterium": false
+  },
+  {
+   "lage": "alle an",
+   "mass": "Y2_G1",
+   "wert_bei_0": 41.160099940134046,
+   "wert_bei_1": 43.460522686920925,
+   "wert_bei_3": 48.52990132868925,
+   "psi": 2.3,
+   "psi_ki_unten": 0.25,
+   "psi_ki_oben": 2.7,
+   "steigung_vor": 2.6334113301528825,
+   "steigungsaenderung": -0.42939383437197504,
+   "aenderung_ki_unten": -1.2213265901140766,
+   "aenderung_ki_oben": 1.4706914437560017,
+   "art": "etwa linear",
+   "nichtlinear_nach_kriterium": false
+  },
+  {
+   "lage": "alle an",
+   "mass": "Y1_stadt",
+   "wert_bei_0": 0.10923028897609703,
+   "wert_bei_1": 0.11177845165893685,
+   "wert_bei_3": 0.11393239386371745,
+   "psi": 1.2,
+   "psi_ki_unten": 0.6,
+   "psi_ki_oben": 1.4,
+   "steigung_vor": 0.002483459242970865,
+   "steigungsaenderung": -0.001833924240544688,
+   "aenderung_ki_unten": -0.003460968602770072,
+   "aenderung_ki_oben": -0.0014701542659500725,
+   "art": "etwa linear",
+   "nichtlinear_nach_kriterium": false
+  },
+  {
+   "lage": "alle an",
+   "mass": "Y1_G1",
+   "wert_bei_0": 0.14626542110835922,
+   "wert_bei_1": 0.15109056049251418,
+   "wert_bei_3": 0.1576103200103834,
+   "psi": 0.5,
+   "psi_ki_unten": 0.25,
+   "psi_ki_oben": 2.75,
+   "steigung_vor": 0.0068032800792751785,
+   "steigungsaenderung": -0.004103941245218754,
+   "aenderung_ki_unten": -0.011485329312536428,
+   "aenderung_ki_oben": 0.016894991392125233,
+   "art": "etwa linear",
+   "nichtlinear_nach_kriterium": false
+  }
+ ],
+ "rtw": [
+  {
+   "lage": "R0",
+   "rtw": 1,
+   "wartezeit_h": 17.098620089989247,
+   "ueber_1h": 45.2,
+   "wartend_max": 53.8,
+   "Y5c_stadt": 56.0176596503746,
+   "Y5c_G2": 89.58203813993985,
+   "Y2_stadt": 20.740121298608635,
+   "transporte_offen": 54.5
+  },
+  {
+   "lage": "R0",
+   "rtw": 2,
+   "wartezeit_h": 7.827903275710423,
+   "ueber_1h": 72.1,
+   "wartend_max": 20.7,
+   "Y5c_stadt": 29.164288262575816,
+   "Y5c_G2": 43.16542311106417,
+   "Y2_stadt": 20.72370585087406,
+   "transporte_offen": 48.3
+  },
+  {
+   "lage": "R0",
+   "rtw": 3,
+   "wartezeit_h": 3.982411608654676,
+   "ueber_1h": 60.4,
+   "wartend_max": 13.15,
+   "Y5c_stadt": 21.935426328933286,
+   "Y5c_G2": 32.655257186742496,
+   "Y2_stadt": 20.697536567962896,
+   "transporte_offen": 40.8
+  },
+  {
+   "lage": "R0",
+   "rtw": 4,
+   "wartezeit_h": 0.9560816554864273,
+   "ueber_1h": 30.3,
+   "wartend_max": 6.75,
+   "Y5c_stadt": 16.59561184445237,
+   "Y5c_G2": 25.27799542884394,
+   "Y2_stadt": 20.706291473421334,
+   "transporte_offen": 9.75
+  },
+  {
+   "lage": "R0",
+   "rtw": 5,
+   "wartezeit_h": 0.42163229714745365,
+   "ueber_1h": 13.1,
+   "wartend_max": 4.65,
+   "Y5c_stadt": 15.991794505886551,
+   "Y5c_G2": 26.212968765734992,
+   "Y2_stadt": 20.71695415626115,
+   "transporte_offen": 0.2
+  },
+  {
+   "lage": "R0",
+   "rtw": 6,
+   "wartezeit_h": 0.1561371345089241,
+   "ueber_1h": 4.0,
+   "wartend_max": 3.6,
+   "Y5c_stadt": 15.81252229753835,
+   "Y5c_G2": 24.97251857817527,
+   "Y2_stadt": 20.684495183731716,
+   "transporte_offen": 0.0
+  },
+  {
+   "lage": "alle an",
+   "rtw": 1,
+   "wartezeit_h": 14.649962445535234,
+   "ueber_1h": 42.45,
+   "wartend_max": 37.25,
+   "Y5c_stadt": 62.584730645736705,
+   "Y5c_G2": 116.35779847216118,
+   "Y2_stadt": 38.44139047449162,
+   "transporte_offen": 50.75
+  },
+  {
+   "lage": "alle an",
+   "rtw": 2,
+   "wartezeit_h": 3.372551314177533,
+   "ueber_1h": 50.55,
+   "wartend_max": 11.65,
+   "Y5c_stadt": 41.43952907599001,
+   "Y5c_G2": 75.75433187097974,
+   "Y2_stadt": 38.41470121298609,
+   "transporte_offen": 38.55
+  },
+  {
+   "lage": "alle an",
+   "rtw": 3,
+   "wartezeit_h": 1.7813972960314763,
+   "ueber_1h": 41.2,
+   "wartend_max": 7.65,
+   "Y5c_stadt": 37.64716375312166,
+   "Y5c_G2": 67.84631030270643,
+   "Y2_stadt": 38.41694166963967,
+   "transporte_offen": 28.8
+  },
+  {
+   "lage": "alle an",
+   "rtw": 4,
+   "wartezeit_h": 0.5927950695452826,
+   "ueber_1h": 15.4,
+   "wartend_max": 4.95,
+   "Y5c_stadt": 36.739207991437745,
+   "Y5c_G2": 73.43786630068453,
+   "Y2_stadt": 38.4156493043168,
+   "transporte_offen": 2.75
+  },
+  {
+   "lage": "alle an",
+   "rtw": 5,
+   "wartezeit_h": 0.18055032659096618,
+   "ueber_1h": 2.75,
+   "wartend_max": 3.45,
+   "Y5c_stadt": 36.64912593649661,
+   "Y5c_G2": 73.69271069673245,
+   "Y2_stadt": 38.39700767035319,
+   "transporte_offen": 0.2
+  },
+  {
+   "lage": "alle an",
+   "rtw": 6,
+   "wartezeit_h": 0.07079199986208681,
+   "ueber_1h": 0.8,
+   "wartend_max": 3.35,
+   "Y5c_stadt": 36.78826257581163,
+   "Y5c_G2": 75.03670616196328,
+   "Y2_stadt": 38.425871387798786,
+   "transporte_offen": 0.0
+  }
+ ],
+ "rtw_schwelle": {
+  "R0": {
+   "rtw_noetig": 4.0,
+   "ki": [
+    4.0,
+    5.0
+   ]
+  },
+  "alle an": {
+   "rtw_noetig": 4.0,
+   "ki": [
+    4.0,
+    4.0
+   ]
+  }
+ },
+ "leuchtturm_kapazitaet": [
+  {
+   "lage": "R0, sozial 1",
+   "kap": 0.25,
+   "p_kipp": 1.0,
+   "kmax": 3.7284246575342466,
+   "Y2_stadt": 20.744818052087048,
+   "Y2_G1": 26.1232862820324,
+   "Y1_stadt": 0.018584552265429898
+  },
+  {
+   "lage": "R0, sozial 1",
+   "kap": 0.3,
+   "p_kipp": 1.0,
+   "kmax": 2.967528735632184,
+   "Y2_stadt": 20.736754370317517,
+   "Y2_G1": 26.024705081614872,
+   "Y1_stadt": 0.018571173742418838
+  },
+  {
+   "lage": "R0, sozial 1",
+   "kap": 0.35,
+   "p_kipp": 1.0,
+   "kmax": 2.38406862745098,
+   "Y2_stadt": 20.742363539065288,
+   "Y2_G1": 26.140235077524956,
+   "Y1_stadt": 0.018454334641455582
+  },
+  {
+   "lage": "R0, sozial 1",
+   "kap": 0.4,
+   "p_kipp": 1.0,
+   "kmax": 1.9502136752136754,
+   "Y2_stadt": 20.732116482340352,
+   "Y2_G1": 26.053570983625242,
+   "Y1_stadt": 0.01847663217980735
+  },
+  {
+   "lage": "R0, sozial 1",
+   "kap": 0.45,
+   "p_kipp": 0.2,
+   "kmax": 1.6349236641221374,
+   "Y2_stadt": 20.726155904388158,
+   "Y2_G1": 26.042239398161655,
+   "Y1_stadt": 0.01845255083838744
+  },
+  {
+   "lage": "R0, sozial 1",
+   "kap": 0.5,
+   "p_kipp": 0.0,
+   "kmax": 1.3678082191780823,
+   "Y2_stadt": 20.717689083125222,
+   "Y2_G1": 26.073451397131674,
+   "Y1_stadt": 0.018467713164466642
+  },
+  {
+   "lage": "R0, sozial 1",
+   "kap": 0.6,
+   "p_kipp": 0.0,
+   "kmax": 1.056642857142857,
+   "Y2_stadt": 20.697433107384946,
+   "Y2_G1": 26.07862643475832,
+   "Y1_stadt": 0.018473064573671066
+  },
+  {
+   "lage": "R0, sozial 1",
+   "kap": 0.75,
+   "p_kipp": 0.0,
+   "kmax": 0.8411529680365296,
+   "Y2_stadt": 20.700947199429184,
+   "Y2_G1": 26.142873460084502,
+   "Y1_stadt": 0.018431145201569746
+  },
+  {
+   "lage": "R0, sozial 1",
+   "kap": 1.0,
+   "p_kipp": 0.0,
+   "kmax": 0.6308647260273973,
+   "Y2_stadt": 20.700947199429184,
+   "Y2_G1": 26.142873460084502,
+   "Y1_stadt": 0.018431145201569746
+  },
+  {
+   "lage": "alle an, sozial 1",
+   "kap": 0.25,
+   "p_kipp": 1.0,
+   "kmax": 2.79777397260274,
+   "Y2_stadt": 35.421752586514444,
+   "Y2_G1": 43.445785178651946,
+   "Y1_stadt": 0.1114216910453086
+  },
+  {
+   "lage": "alle an, sozial 1",
+   "kap": 0.3,
+   "p_kipp": 1.0,
+   "kmax": 2.208477011494253,
+   "Y2_stadt": 35.42600963253657,
+   "Y2_G1": 43.46706887418666,
+   "Y1_stadt": 0.1120139136639315
+  },
+  {
+   "lage": "alle an, sozial 1",
+   "kap": 0.35,
+   "p_kipp": 0.45,
+   "kmax": 1.8589460784313725,
+   "Y2_stadt": 35.39849090260435,
+   "Y2_G1": 43.41366747058555,
+   "Y1_stadt": 0.11159917945058866
+  },
+  {
+   "lage": "alle an, sozial 1",
+   "kap": 0.4,
+   "p_kipp": 0.0,
+   "kmax": 1.6206196581196584,
+   "Y2_stadt": 35.393271494826976,
+   "Y2_G1": 43.39955658966229,
+   "Y1_stadt": 0.11162950410274705
+  },
+  {
+   "lage": "alle an, sozial 1",
+   "kap": 0.45,
+   "p_kipp": 0.0,
+   "kmax": 1.4474236641221374,
+   "Y2_stadt": 35.39576525151624,
+   "Y2_G1": 43.46182143572214,
+   "Y1_stadt": 0.11167766678558685
+  },
+  {
+   "lage": "alle an, sozial 1",
+   "kap": 0.5,
+   "p_kipp": 0.0,
+   "kmax": 1.2987157534246576,
+   "Y2_stadt": 35.385794684266855,
+   "Y2_G1": 43.40901080680409,
+   "Y1_stadt": 0.11166428826257582
+  },
+  {
+   "lage": "alle an, sozial 1",
+   "kap": 0.6,
+   "p_kipp": 0.0,
+   "kmax": 1.105948275862069,
+   "Y2_stadt": 35.41715483410631,
+   "Y2_G1": 43.432980133048375,
+   "Y1_stadt": 0.11185069568319657
+  },
+  {
+   "lage": "alle an, sozial 1",
+   "kap": 0.75,
+   "p_kipp": 0.0,
+   "kmax": 1.0650862068965519,
+   "Y2_stadt": 35.39721815911523,
+   "Y2_G1": 43.4611058661483,
+   "Y1_stadt": 0.11161969318587228
+  },
+  {
+   "lage": "alle an, sozial 1",
+   "kap": 1.0,
+   "p_kipp": 0.0,
+   "kmax": 1.0650862068965519,
+   "Y2_stadt": 35.40396539422048,
+   "Y2_G1": 43.460522686920925,
+   "Y1_stadt": 0.11177845165893685
+  },
+  {
+   "lage": "alle an, sozial 3",
+   "kap": 0.25,
+   "p_kipp": 1.0,
+   "kmax": 2.241780821917808,
+   "Y2_stadt": 40.62273992151266,
+   "Y2_G1": 48.43997474138449,
+   "Y1_stadt": 0.11382982518729931
+  },
+  {
+   "lage": "alle an, sozial 3",
+   "kap": 0.3,
+   "p_kipp": 0.0,
+   "kmax": 1.8810344827586207,
+   "Y2_stadt": 40.626621476988944,
+   "Y2_G1": 48.33679733112462,
+   "Y1_stadt": 0.11381287905815199
+  },
+  {
+   "lage": "alle an, sozial 3",
+   "kap": 0.35,
+   "p_kipp": 0.0,
+   "kmax": 1.6044117647058822,
+   "Y2_stadt": 40.61272565108812,
+   "Y2_G1": 48.49232160582869,
+   "Y1_stadt": 0.11399928647877275
+  },
+  {
+   "lage": "alle an, sozial 3",
+   "kap": 0.4,
+   "p_kipp": 0.0,
+   "kmax": 1.3987179487179486,
+   "Y2_stadt": 40.601458259008204,
+   "Y2_G1": 48.37487301176998,
+   "Y1_stadt": 0.11362914734213343
+  },
+  {
+   "lage": "alle an, sozial 3",
+   "kap": 0.45,
+   "p_kipp": 0.0,
+   "kmax": 1.249236641221374,
+   "Y2_stadt": 40.62308865501249,
+   "Y2_G1": 48.47303871163142,
+   "Y1_stadt": 0.113623795932929
+  },
+  {
+   "lage": "alle an, sozial 3",
+   "kap": 0.5,
+   "p_kipp": 0.0,
+   "kmax": 1.120890410958904,
+   "Y2_stadt": 40.62870763467713,
+   "Y2_G1": 48.45033792145813,
+   "Y1_stadt": 0.11349803781662504
+  },
+  {
+   "lage": "alle an, sozial 3",
+   "kap": 0.6,
+   "p_kipp": 0.0,
+   "kmax": 0.935142857142857,
+   "Y2_stadt": 40.60860060649304,
+   "Y2_G1": 48.4522445799817,
+   "Y1_stadt": 0.11376382447377809
+  },
+  {
+   "lage": "alle an, sozial 3",
+   "kap": 0.75,
+   "p_kipp": 0.0,
+   "kmax": 0.7472602739726028,
+   "Y2_stadt": 40.60205315733143,
+   "Y2_G1": 48.47618421797164,
+   "Y1_stadt": 0.1138155547627542
+  },
+  {
+   "lage": "alle an, sozial 3",
+   "kap": 1.0,
+   "p_kipp": 0.0,
+   "kmax": 0.560445205479452,
+   "Y2_stadt": 40.61086336068498,
+   "Y2_G1": 48.52990132868925,
+   "Y1_stadt": 0.11393239386371745
+  }
+ ],
+ "leuchtturm_k50": {
+  "R0, sozial 1": {
+   "kapazitaet_k50": 0.44784426625231377,
+   "ki": [
+    0.44556278357854745,
+    0.4493734036930511
+   ],
+   "kippt_bis_kapazitaet": 0.4,
+   "haelt_ab_kapazitaet": 0.45
+  },
+  "alle an, sozial 1": {
+   "kapazitaet_k50": 0.34967193805191066,
+   "ki": [
+    0.3483540116323271,
+    0.3509571103031144
+   ],
+   "kippt_bis_kapazitaet": 0.3,
+   "haelt_ab_kapazitaet": 0.35
+  },
+  "alle an, sozial 3": {
+   "kapazitaet_k50": null,
+   "ki": null,
+   "kippt_bis_kapazitaet": 0.25,
+   "haelt_ab_kapazitaet": 0.3
+  }
+ },
+ "puls": [],
+ "resilienz": [
+  {
+   "lage": "R0",
+   "mass": "versorgungsgrad",
+   "tiefe": 0.5500763872532243,
+   "dauer_h": 61.25,
+   "flaeche_h": 16.606378173417546,
+   "tiefe_ki_unten": 0.5447857990098629,
+   "dauer_h_ki_unten": 61.0,
+   "flaeche_h_ki_unten": 16.467827011611195,
+   "tiefe_ki_oben": 0.5535708401244445,
+   "dauer_h_ki_oben": 62.0,
+   "flaeche_h_ki_oben": 16.762530176357117
+  },
+  {
+   "lage": "R0",
+   "mass": "schutzgrad",
+   "tiefe": 0.6669853429432372,
+   "dauer_h": 37.0,
+   "flaeche_h": 14.03905061810713,
+   "tiefe_ki_unten": 0.6632624168144368,
+   "dauer_h_ki_unten": 37.0,
+   "flaeche_h_ki_unten": 13.928618014654889,
+   "tiefe_ki_oben": 0.6708278130696838,
+   "dauer_h_ki_oben": 37.0,
+   "flaeche_h_ki_oben": 14.135954856753523
+  },
+  {
+   "lage": "R0",
+   "mass": "servicegrad",
+   "tiefe": 0.9947805924149374,
+   "dauer_h": 70.25,
+   "flaeche_h": 62.9829419574646,
+   "tiefe_ki_unten": 0.9943289078667088,
+   "dauer_h_ki_unten": 69.475,
+   "flaeche_h_ki_unten": 62.68310371855694,
+   "tiefe_ki_oben": 0.9953826363584707,
+   "dauer_h_ki_oben": 71.0,
+   "flaeche_h_ki_oben": 63.293579659245054
+  },
+  {
+   "lage": "alle an",
+   "mass": "versorgungsgrad",
+   "tiefe": 0.598185809866473,
+   "dauer_h": 54.0,
+   "flaeche_h": 18.281859833903546,
+   "tiefe_ki_unten": 0.5949703207891441,
+   "dauer_h_ki_unten": 54.0,
+   "flaeche_h_ki_unten": 18.097973896003957,
+   "tiefe_ki_oben": 0.6022670136388807,
+   "dauer_h_ki_oben": 54.0,
+   "flaeche_h_ki_oben": 18.44107959067035
+  },
+  {
+   "lage": "alle an",
+   "mass": "schutzgrad",
+   "tiefe": 0.8334506573893732,
+   "dauer_h": 37.0,
+   "flaeche_h": 22.07932469453552,
+   "tiefe_ki_unten": 0.8295386822181755,
+   "dauer_h_ki_unten": 37.0,
+   "flaeche_h_ki_unten": 21.98592221526897,
+   "tiefe_ki_oben": 0.838841897627965,
+   "dauer_h_ki_oben": 37.0,
+   "flaeche_h_ki_oben": 22.16943275159671
+  },
+  {
+   "lage": "alle an",
+   "mass": "servicegrad",
+   "tiefe": 0.9955957068723655,
+   "dauer_h": 70.3,
+   "flaeche_h": 59.86278219048311,
+   "tiefe_ki_unten": 0.9952326805333542,
+   "dauer_h_ki_unten": 70.0,
+   "flaeche_h_ki_unten": 59.46427602351241,
+   "tiefe_ki_oben": 0.9960247236731632,
+   "dauer_h_ki_oben": 71.0,
+   "flaeche_h_ki_oben": 60.19183473508021
+  }
+ ]
+}

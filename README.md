@@ -86,11 +86,23 @@ der übrigen Haushalte nach BBK-Ratgeber 0–100 % in 21 Stufen, 183 Zellen × 3
 3. Vorsorge ist ein Gemeingut: Vorräte entlasten Läden und Ausgabestellen und schützen so auch
    die, die selbst nicht vorsorgen können.
 
+**Kipppunkte und Schwellen** (erkundend, nicht präregistriert; `13_v2_kipppunkte.py`, 20 Läufe je Stufe):
+- Kein Kipppunkt: Dreht man den sozialen Einfluss vom 0- bis zum 3-Fachen, steigen die
+  Mangelstunden fast linear (Stadt 16,8 → 28,5 h), ohne Sprung.
+- Der Rettungsdienst hat eine harte Überlastschwelle: Ohne Verstärkung reicht die Wartezeit ab
+  4 Wagen unter 1 h (0,96 h), mit 3 Wagen sind es 4,0 h, mit 2 Wagen 7,8 h. Das Grundszenario
+  (tags 4, nachts 3, ab Stunde 6 zwei zur Verstärkung) liegt über der Schwelle.
+- Der Leuchtturm hat Reserve: überlastet erst unter etwa 45 % seiner Kapazität (alle Stressoren: 35 %).
+- Keine volle Erholung in 72 h: Mit allen Stressoren sinkt der Anteil mit Schutz (Wärme,
+  Medikamente, Notfallhilfe) bis Stunde 72 auf 17 %.
+
 **Validierung an realen Ausfällen** (Muster aus Berlin 2025/2026, Köpenick 2019, Texas 2021,
 Spanien 2025, Münsterland 2005; vorab registriert, nicht kalibriert): 4 Muster grün (2 davon
 schwache Tests), 4 gelb, 2 rot. Rot: Abreise bei Frost zu niedrig (4,9 % statt 18 %) und Warnung
 verbreitet sich zu schnell (93 % statt 50 % nach 5 h). Ergebnisse, die von Warn- und
 Abreiseverhalten abhängen, sind deshalb eher als Untergrenze der Belastung zu lesen.
+Die Ursache für M10 ist das soziale Netz (`14_v2_warnung.py`): Ohne Weitergabe an andere
+Haushalte im selben Haus wären es 80 %, ohne alle Netz-Wege 62 % (grün). Nachgestellt wurde nichts.
 
 Alle Zahlen: [Validierungsbericht](projekt/report/validierung.md), [Bericht, Abschnitt 10](projekt/report/report.md).
 Dokumentation nach Standards: [ODD+D mit TRACE](projekt/report/odd.md),
@@ -302,7 +314,7 @@ Alle Pfade beziehen sich auf den Ordner [`projekt/`](projekt/); die Projektseite
 | `01_survey_simulieren.py`, `02_auswertung.py`, `skalen.py`, `hazard_modell.py` | simulierte Befragte und Spiel-Logs; CFA, Omega, Messinvarianz, Hazardmodell, Ziel- und Reaktions-Logit, PADM-Kette, Parameter Recovery |
 | `bevoelkerung/` | synthetische Bevölkerung: Zensus holen, Seed, IPU, Validierung gegen den Zensus, Pflegebedarf, soziales Netz, Masten |
 | `abm.py` | das Modell |
-| `03_` bis `12_…py` | Begleitanalysen: Nachfrage und Kapazität, Abhängigkeiten und Resilienzkurve, Warnung und Reaktion, Lagebild per Bayes-Update, Bayes-Netz, Power-Analyse für die echte Studie, Gruppenvergleich, Knockouts |
+| `03_` bis `14_…py` | Begleitanalysen: Power-Analyse für die echte Studie, Bayes-Netz, Gruppenvergleich, Knockouts (`12_`), Kipppunkte und Resilienzkurve (`13_`), Warnkette (`14_`); `03_`, `05_`, `07_`–`09_` sind Analysen von Version 1 (`--mit-v1`) |
 | `validierung/` | Präregistrierungen (Markdown, PDF, Prüfsummen), Vorprüfung, Hauptlauf Design A, Modul B, Auswertung, Muster-Validierung, Sensitivität; versiegelte Rohläufe (`*.csv.gz`) |
 | `st_augustin/` | Geodaten (OpenStreetMap, Straßennetz, KRITIS), räumliche Simulation, Karte, Web-Export der Live-Karte |
 | `daten/` | `szenario.json` (alle Annahmen mit Quelle), `parameter.json` (geschätzte Gewichte), simulierte Befragungs- und Spieldaten |

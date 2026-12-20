@@ -90,11 +90,25 @@ outage × water outage × winter couplings = 192 cells × 30 paired runs = 5,760
 3. Preparedness is a common good: supplies relieve shops and distribution points and so also
    protect those who cannot prepare themselves.
 
+**Tipping points and thresholds** (exploratory, not preregistered; `13_v2_kipppunkte.py`, 20 runs per step):
+- No tipping point: varying the social influence from 0 to 3 times its estimate raises the
+  deprivation hours almost linearly (city 16.8 → 28.5 h), without a jump.
+- The ambulance service has a hard overload threshold: without reinforcement the mean waiting time
+  falls below 1 h from 4 ambulances (0.96 h); with 3 it is 4.0 h, with 2 it is 7.8 h. The baseline
+  (4 by day, 3 at night, 2 more from hour 6) lies above the threshold.
+- The emergency contact point has reserve: overloaded only below about 45 % of its capacity
+  (all stressors: 35 %).
+- No full recovery within 72 h: with all stressors the share protected (warmth, medication,
+  emergency help) falls to 17 % by hour 72.
+
 **Validation against real outages** (patterns from Berlin 2025/2026, Köpenick 2019, Texas 2021,
 Spain 2025, Münsterland 2005; registered in advance, not calibrated): 4 patterns green (2 of them
 weak tests), 4 yellow, 2 red. Red: departures during frost too low (4.9 % instead of 18 %) and
 the warning spreads too fast (93 % instead of 50 % after 5 h). Results that depend on warning and
 departure behaviour should therefore be read as a lower bound of the burden.
+The cause of M10 is the social network (`14_v2_warnung.py`): without passing the warning on to
+other households in the same building it would be 80 %, without all network paths 62 % (green).
+Nothing was tuned.
 
 All numbers (German): [validation report](projekt/report/validierung.md), [report, section 10](projekt/report/report.md).
 Documentation following standards: [ODD+D with TRACE](projekt/report/odd.md),
@@ -270,7 +284,7 @@ All paths are relative to [`projekt/`](projekt/); the project page is in [`docs/
 | `01_survey_simulieren.py`, `02_auswertung.py`, `skalen.py`, `hazard_modell.py` | simulated respondents and game logs; CFA, omega, measurement invariance, hazard model, destination and response logit, PADM chain, parameter recovery |
 | `bevoelkerung/` | synthetic population: fetching the census, seed, IPU, validation against the census, need for care, social network, masts |
 | `abm.py` | the model |
-| `03_` to `12_…py` | supporting analyses: demand and capacity, dependencies and resilience curve, warning and response, situational picture by Bayesian updating, Bayesian network, power analysis for the real study, group comparison, knockouts |
+| `03_` to `14_…py` | supporting analyses: power analysis for the real study, Bayesian network, group comparison, knockouts (`12_`), tipping points and resilience curve (`13_`), warning chain (`14_`); `03_`, `05_`, `07_`–`09_` are version 1 analyses (`--mit-v1`) |
 | `validierung/` | preregistrations (Markdown, PDF, checksums), pre-check, Design A main run, Module B, analysis, pattern validation, sensitivity; sealed raw runs (`*.csv.gz`) |
 | `st_augustin/` | geodata (OpenStreetMap, road network, critical infrastructure), spatial simulation, map, web export of the live map |
 | `daten/` | `szenario.json` (all assumptions with source), `parameter.json` (estimated weights), simulated survey and game data |

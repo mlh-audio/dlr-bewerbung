@@ -67,6 +67,15 @@ Ergänzt [annahmen_register.md](annahmen_register.md) (Version 1). Ampel: 🟢 D
 | `fw_diesel_nachschub` | True | {"kraefte_je_heim": [0.25, 1.0], "nachschub": [true, false]} | 🔴 Annahme | Abschlussprüfung 2d: Öffentliche Tankstellen sind im Ausfall praktisch nie offen. Feuerwehr/THW bringen Diesel aus eigener Reserve zu den Heim-Aggregaten; das … | Expertenkommission Berlin 2026, S. 6 (Mangel an Diesel, keine Treibstofflogistik) |
 | `rd_transporte` | – | {"je_h_100k": [0.5, 2.6], "dauer_h": [1.0, 2.5]} | 🔴 Annahme mit Anker | Abschlussprüfung V2: Verlegungen und Krankentransporte als Grundlast im RTW-Pool, damit der RTW nicht nur an Notrufen hängt. Berlin 2026: 136 Transporte bis 8.… | Abgeordnetenhaus Berlin, Schriftliche Anfrage 19/25204 (2.3.2026) |
 
+## Prüfbedürftig nach den Ergebnissen
+
+Diese Annahmen erklären einen Befund, der nicht zu den Validierungsmustern passt. Sie wurden **nicht** nachgestellt, weil an Validierungsmustern nicht kalibriert wird.
+
+| Schlüssel | Standard | Spanne | Typ | Warum verdächtig | Was zu prüfen ist | Ergebnis |
+|---|---|---|---|---|---|---|
+| `sirene.reichweite` | 0.6 | – (nicht unter den Faktoren der Sensitivität) | 🔴 Annahme | Erklärt mit M10 (rot): In der Münsterland-Variante sind in Stunde 1 schon 24 % über die Sirene gewarnt. Der Wert gilt dort wie heute; für 2005 ist er vermutlich zu hoch. | Sirenenbestand und Hörbereich im Münsterland 2005 und in Sankt Augustin heute; ob 2005 überhaupt Sirenen ausgelöst wurden. Quelle: Kreis bzw. Stadt (zu prüfen). | `ergebnisse/v2_warnung.json` (`kanaele_stunde_5`), Abb. 27 |
+| `netz_haus_rate` | 0.5 | [0.3, 0.9] | 🔴 Annahme | Erklärt mit M10: Die Weitergabe im Haus wirkt ab Stunde 1 mit 0,5 je Stunde, also praktisch sofort. Ohne sie sinkt der Anteil Gewarnter nach 5 h von 93 % auf 80 % (−12,7 Pp); über die Spanne 0,3–0,9 bleibt er bei 91–94 %. | Wie schnell erfahren Nachbarn im selben Haus von einer Warnung? Survey-Netzmodul (Block H) und Befunde zu Mundpropaganda bei Warnungen (zu prüfen). | `ergebnisse/v2_warnung_knockout.csv`, `v2_warnung_spannen.csv`, Abb. 27 |
+
 ## Schalter der V2-Basis (`v2_basis.begruendung`)
 
 | Schalter | Typ | Begründung | Quelle |

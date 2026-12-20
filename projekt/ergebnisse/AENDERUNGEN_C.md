@@ -1459,3 +1459,24 @@ Wege-Knockouts bei 90 % (Y2 der nicht vorsorgenden G1):
 Lesart: Der Schutz läuft vor allem über Kapazität. Ein Rest von rund −2,4 h bleibt auch mit allen drei Wegen aus. Er läuft also über weitere Kanäle, zum Beispiel Abreise, Schlangen als Signal oder Nachsehen. Das ist im Bericht als „Restweg“ zu nennen und keine Zerlegungslücke der Shapley-Rechnung über die drei Wege.
 
 **Offen:** Wunsch an die Bevölkerung, die Spalte `eigentuemer` in die Agentendatei aufzunehmen. Sie entsteht in `merkmale.py`, wird aber nicht exportiert.
+
+## Kipppunkte und Warnkette auf V2 (20.12.2026)
+- Neu: `13_v2_kipppunkte.py` (05 bleibt für V1). Es hat folgende Teile:
+  - **Teil A:** sozialer Einfluss 0–3 (13 Stufen) in den Lagen R0 und „alle an“, je 20 Seeds. Ausgewertet werden Leuchtturm und Läden je Lauf, ein Multiversum aus 3 Dauern × 3 Grenzen, eine Logistik mit Cluster-Bootstrap und eine Knick-Regression für Y1 und Y2.
+  - **Teil B:** Rettungswagen 1–6.
+  - **Teil B2:** Leuchtturm-Kapazität 25–100 %.
+  - **Teil D:** Resilienzkurven.
+  - **Puls-Test:** nur mit `--puls`. Die Validierung rechnet ihn auf V2.
+  - **Laufzeit:** 1.479 s mit 4 Prozessen.
+- Ergebnisse von 13:
+  - **Sozialer Einfluss:** Es gibt keinen Kipppunkt und keine Schwelle im Bereich. Der Leuchtturm ist nie überlastet, die Läden sind es immer. Y2 steigt etwa linear (R0 Stadt 16,8 → 28,5 h); das Nichtlinearitäts-Kriterium ist nirgends erfüllt.
+  - **Rettungsdienst:** Die Überlastschwelle liegt bei 4 Rettungswagen, mit Wartezeit 0,96 h (R0) bzw. 0,59 h („alle an“). Mit 3 Wagen steigt die Wartezeit auf 4,0 h bzw. 1,8 h. Y5c steigt mit 2 Wagen auf 29 und mit 1 Wagen auf 56 (R0).
+  - **Leuchtturm-Kapazität:** K50 liegt bei 0,45 der Kapazität (R0) bzw. 0,35 („alle an“). Y2 bleibt dabei unverändert.
+  - **Resilienz:** Der Versorgungsgrad hat seinen Tiefpunkt bei 0,45 bzw. 0,40. Der Schutzgrad fällt bei „alle an“ bis h72 auf 0,17.
+- Neu: `14_v2_warnung.py` analysiert M10. Kalibriert wird nichts. Es läuft über die Münsterland-Variante auf V2 mit Knockouts und Spannen; Laufzeit 287 s.
+- Ergebnisse von 14:
+  - **Gewarnt nach 5 h:** Im Basislauf sind es 93 %. Ohne Warnung im Haus sind es 80 %, ohne Netz-Schicht (wie V1) 75 %, ohne alle Netz-Wege 62 % (grün).
+  - **Stunde 1:** Nach der ersten Stunde sind bereits 57 % gewarnt (Sirene 24 %, Netz 25 %).
+  - **Spannen:** Über alle Spannen von Design S bleibt der Wert bei ≥ 80 %.
+- Website-Text: `ergebnisse/v2_website_kipppunkte_warnung.md`.
+- abm.py ist unverändert; ein V1-Test ist deshalb nicht nötig.

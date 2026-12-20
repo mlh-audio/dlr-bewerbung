@@ -2,7 +2,7 @@
 # =============================================================================
 # Gesamtlauf Version 2: Fragebogen -> Daten -> Auswertung -> synthetische Bevölkerung
 #   -> Design A und Modul B (aus den versiegelten Hauptläufen ausgewertet) -> Knockouts
-#   -> Kipppunkte, Puls-Test, Resilienzkurve -> Bayes-Netz -> Muster M1–M11 -> Sensitivität
+#   -> Kipppunkte, Resilienzkurve, Warnkette -> Bayes-Netz -> Muster M1–M11 -> Sensitivität
 #   (Morris, Sobol) -> Power -> Karte -> Doku -> Zahlen der Projektseite
 #
 #   ./alles_ausfuehren.sh                 Version 2 komplett (ohne die versiegelten Hauptläufe)
@@ -149,7 +149,8 @@ schritt "B  Auswertung Modul B (Herdenschutz, H-B1–B5) $RAUCH"; "$PY" validier
 # --- Version 2: Mechanismen, Kipppunkte, Lagebild ----------------------------------------------
 schritt "11 Vergleichsbasis: Kennzahlen von Version 1 je Gruppe"; "$PY" 11_v1_je_gruppe.py
 schritt "12 Knockouts der V2-Mechanismen, V2 gegen V1";      "$PY" 12_v2_knockout.py
-falls_da "13 Kipppunkte, Überlastschwellen, Resilienzkurve (V2) $SCHNELL" 13_v2_kipppunkte.py $SCHNELL
+schritt "13 Kipppunkte, Überlastschwellen, Resilienzkurve (V2) $SCHNELL"; "$PY" 13_v2_kipppunkte.py $SCHNELL
+schritt "14 Warnkette: warum M10 rot ist (V2) $SCHNELL";  "$PY" 14_v2_warnung.py $SCHNELL
 schritt "10 Bayes-Netz für das Lagebild $SCHNELL";           "$PY" 10_bayes_netz.py $SCHNELL
 
 # --- Version 2: Validierung (Muster M1–M11, Puls-Test, Sensitivität) ---------------------------

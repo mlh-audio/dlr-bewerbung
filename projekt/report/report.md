@@ -633,6 +633,40 @@ Leuchtturm **monostabil**. Es gibt eine **Überlastschwelle**, aber keinen Kippp
 Bifurkation mit Hysterese. Die Kipppunkte der früheren Fassung hingen an der kalibrierten
 Kapazität und sind überholt.
 
+**Version 2: Schwellen statt Kipppunkte** (`13_v2_kipppunkte.py`, 20.12.2026; erkundend, nicht
+präregistriert). Dieselbe Frage auf der V2-Basis mit Netz, Kräfte-Pools und Gruppenmaßen:
+sozialer Einfluss 0 bis 3 in 13 Stufen, je 20 Läufe, in R0 und mit allen sechs Stressoren aus
+Design A („alle an“). Dazu kommen die Zahl der Rettungswagen und die Kapazität des Leuchtturms.
+
+![Kipppunkte Version 2](../ergebnisse/26_v2_kipppunkte.png)
+
+*Abbildung 16b.* Version 2. A: Anteil der Läufe mit mindestens 3 h Überlast und Mangelstunden
+(Y2) über den sozialen Einfluss. B: mittlere Wartezeit auf einen Rettungswagen und Stunden mit
+offenem schwerem Notfall (Y5c) über die Zahl der Wagen. D: Resilienzkurven. Simuliert.
+
+- **Auch in Version 2 gibt es keinen Kipppunkt.** Der Leuchtturm ist in keinem Lauf überlastet,
+  Läden, Tankstellen und Apotheken sind es in jedem. Das gilt für alle neun Varianten aus Dauer
+  und Grenze der Überlast-Definition; nur bei „alle an“ zeigen zwei davon am Leuchtturm keine klare
+  Schwelle. Die Mangelstunden steigen mit dem sozialen Einfluss fast linear, im Stadtmittel von
+  16,8 auf 28,5 h (R0) und für Alleinlebende ab 75 von 22,8 auf 33,6 h. Das vorab gewählte
+  Kriterium für einen nichtlinearen Verlauf ist nirgends erfüllt.
+- **Der Rettungsdienst hat eine harte Überlastschwelle.** Ab 4 Wagen für die Stadt liegt die
+  mittlere Wartezeit unter 1 h (R0 0,96 h). Mit 3 Wagen sind es 4,0 h, mit 2 Wagen 7,8 h, und die
+  Stunden mit offenem schwerem Notfall steigen von 17 auf 29 je 1.000 Einwohner (mit 1 Wagen 56).
+  Gerechnet wurde dabei ohne Verstärkung. Die V2-Basis hat tags 4 und nachts 3 Wagen, dazu ab
+  Stunde 6 zwei zur Verstärkung. Sie liegt damit über der Schwelle, und darum wird der
+  Rettungsdienst in Design A nie knapp (10.6).
+- **Der Leuchtturm hat Reserve.** Überlastet ist er erst unter etwa 45 % seiner geplanten Kapazität
+  (alle an: 35 %). Selbst dann ändern sich die Mangelstunden um weniger als 0,1 h.
+- **Das System erholt sich innerhalb von 72 h nicht vollständig.** Der Anteil Versorgter fällt im
+  Tiefpunkt auf 45 % (alle an: 40 %). Der Anteil mit Schutz (Wärme, Medikamente, Notfallhilfe)
+  sinkt bei allen Stressoren bis Stunde 72 auf 17 % und erholt sich im Szenario nicht.
+
+Das Ergebnis von Version 1 bleibt also: Es gibt **Überlastschwellen** (Läden, Rettungsdienst,
+Leuchtturm bei weniger als der Hälfte der Kapazität), aber keine Kaskade, in der das System in
+einen zweiten Zustand kippt. Der Puls-Test auf Version 2 rechnet die Validierung; sein Ergebnis
+kommt dazu, sobald es da ist.
+
 ### 7.3 Compound Events: verstärken sich die Stressoren? (`05_kipppunkte.py`, Teil F)
 
 Ein **2⁴-Design** kreuzt die vier Stressoren B1–B4 vollständig (16 Zellen, je 20 Läufe mit
@@ -1056,13 +1090,23 @@ Quelle aller Zahlen: Validierungsbericht Teil 5 ([validierung.md](validierung.md
 - Alle Aussagen gelten **unter den Modellannahmen**. Gruppen unterscheiden sich im Modell nur über
   benannte Mechanismen (Auskühlung, Auto, Radio, Netz, Mobilität, Pflege). Ein fehlender
   Compound-Effekt kann auch heißen, dass das Modell einen realen Verstärkungsweg nicht enthält.
-- Die Informationskette ist zu schnell (Muster M8–M10 gelb). Die Faktoren späte Warnung und
-  Mobilfunk unterschätzen den Informationsmangel deshalb eher.
+- Die Informationskette ist zu schnell. In der Muster-Validierung auf Version 2 ist M10
+  (Münsterland 2005) **rot**: Nach 5 h sind im Modell 93 % gewarnt statt etwa der Hälfte
+  (`14_v2_warnung.py`, Abbildung 33b). Treiber ist das soziale Netz: Ohne die Weitergabe im Haus
+  sind es 80 %, ohne die ganze Netz-Schicht wie in Version 1 75 %, ohne alle Netz-Wege 62 %. Auch am
+  unteren Rand der Spannen bleibt der Wert über 80 %; das Problem liegt also in der Struktur.
+  Prüfbedürftig sind die Sirenen-Abdeckung (24 % in Stunde 1 mit dem Wert von heute) und die
+  praktisch sofortige Weitergabe im Haus (Annahmen-Register V2, Abschnitt „Prüfbedürftig“).
+  Nachgestellt wurde nichts. Die Faktoren späte Warnung und Mobilfunk unterschätzen den
+  Informationsmangel deshalb eher.
 - Leitungsfrost ist eine Obergrenze (56 % ohne Leitungswasser in Kälte mit Winter-Kopplungen).
-- Abreise rund 9 % statt 18 % wie in Texas 2021 (Muster M3), weil Tankstellen ohne Notstrom
-  angenommen sind. Das wurde bewusst nicht nachgestellt, weil M3 ein Validierungsmuster ist.
+- Abreise bei Frost 4,9 % statt 18 % wie in Texas 2021 (Muster M3 auf Version 2 **rot**, in
+  Version 1 11,3 %). Ursachen: Tankstellen ohne Notstrom und die Abreise je Haushalt mit
+  Tank-Modul. Bewusst nicht nachgestellt, weil M3 ein Validierungsmuster ist. Mehr Menschen bleiben
+  dadurch in der Stadt; die Last vor Ort ist eher überschätzt.
 - Der Rettungsdienst wird in den Szenarien von Design A nie knapp (Wartezeit unter 0,3 h), der
-  Leuchtturm kippt nie. Engpässe der Kräfte zeigen erst deutlich kleinere Pools (Design S).
+  Leuchtturm kippt nie. Ohne Verstärkung und mit 3 statt 4 Wagen läge die Wartezeit aber bei
+  4 h (7.2).
 - Geräte-Notfälle rund 40 je Lauf, etwa 2,6-mal so viele wie nach dem Berlin-Muster (M11).
 - Der Horizont ist 72 h. Berlin 2026 dauerte rund 104 h, und Ketten wie Pflege, Diesel und
   Leitungsfrost greifen erst nach 24–48 h.
@@ -1071,8 +1115,14 @@ Quelle aller Zahlen: Validierungsbericht Teil 5 ([validierung.md](validierung.md
 - Der Herdenschutz aus Modul B hängt vor allem an der Annahme, dass Vorsorgende Läden,
   Ausgabestellen und Leuchttürme entlasten. Gemessen ist diese Entlastung nicht.
 - Tod und bleibende Schäden sind nicht modelliert. Y5c misst Stunden mit offenem Notfall.
-- Design S (Spannen der Annahmen), Design C (Scenario Discovery) und die Muster-Validierung auf V2
-  sind geplant, aber noch nicht gerechnet.
+- Design S (Spannen der Annahmen) und Design C (Scenario Discovery) sind geplant, aber noch nicht
+  gerechnet. Die Muster-Validierung auf Version 2 ist gerechnet (Validierungsbericht Teil 6): 4 Muster
+  grün (2 davon schwache Tests), 4 gelb, 2 rot (M3 Abreise, M10 Warnung).
+
+![Warnkette Version 2](../ergebnisse/27_v2_warnung.png)
+
+*Abbildung 33b.* Warum warnt das Modell schneller als das Münsterland 2005? A: erster Kanal je
+Stunde, B: Knockouts, C: Spannen der Netz-Raten; grünes Band = Ampel grün für M10. Simuliert.
 
 ## 11 Grenzen
 

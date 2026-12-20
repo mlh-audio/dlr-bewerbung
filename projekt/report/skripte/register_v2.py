@@ -20,6 +20,30 @@ BLOECKE = [("netz_v2", "Soziales Netz, Hilfe, Nachsehen, Pflegedienst (Paket 2b/
            ("kraefte_v2", "Rettungsdienst, Feuerwehr, Pflegedienst als Kräfte-Pools (Paket 2d)")]
 
 
+# Prüfbedürftige Annahmen: von Hand gepflegt, weil sie aus Ergebnissen folgen, nicht aus der
+# Szenariodatei. Jede Zeile nennt, welches Ergebnis die Annahme verdächtig macht und was zu prüfen ist.
+# Die Werte (Standard, Spanne) werden trotzdem live aus szenario.json bzw. abm gelesen.
+PRUEFBEDUERFTIG = [
+    {"schluessel": "sirene.reichweite",
+     "standard": lambda: str(SZ["sirene"]["reichweite"]),
+     "spanne": "– (nicht unter den Faktoren der Sensitivität)",
+     "befund": "Erklärt mit M10 (rot): In der Münsterland-Variante sind in Stunde 1 schon 24 % über die "
+               "Sirene gewarnt. Der Wert gilt dort wie heute; für 2005 ist er vermutlich zu hoch.",
+     "pruefen": "Sirenenbestand und Hörbereich im Münsterland 2005 und in Sankt Augustin heute; ob "
+                "2005 überhaupt Sirenen ausgelöst wurden. Quelle: Kreis bzw. Stadt (zu prüfen).",
+     "ergebnis": "`ergebnisse/v2_warnung.json` (`kanaele_stunde_5`), Abb. 27"},
+    {"schluessel": "netz_haus_rate",
+     "standard": lambda: wert("netz_haus_rate"),
+     "spanne": json.dumps(SZ["netz_v2"].get("netz_haus_rate", {}).get("spanne", "–")),
+     "befund": "Erklärt mit M10: Die Weitergabe im Haus wirkt ab Stunde 1 mit 0,5 je Stunde, also "
+               "praktisch sofort. Ohne sie sinkt der Anteil Gewarnter nach 5 h von 93 % auf 80 % "
+               "(−12,7 Pp); über die Spanne 0,3–0,9 bleibt er bei 91–94 %.",
+     "pruefen": "Wie schnell erfahren Nachbarn im selben Haus von einer Warnung? Survey-Netzmodul "
+                "(Block H) und Befunde zu Mundpropaganda bei Warnungen (zu prüfen).",
+     "ergebnis": "`ergebnisse/v2_warnung_knockout.csv`, `v2_warnung_spannen.csv`, Abb. 27"},
+]
+
+
 def ampel(typ):
     """Grobe Ampel wie im V1-Register: Daten grün, Literatur gelb, Annahme rot."""
     t = typ.lower()
@@ -60,6 +84,15 @@ def main():
             z.append(f"| `{k}` | {zelle(wert(k), 60)} | {zelle(sp, 70)} | {ampel(typ)} {zelle(typ, 40)} | "
                      f"{zelle(e.get('begruendung', ''))} | {zelle(e.get('quelle', ''), 90)} |")
         z.append("")
+    z += ["## Prüfbedürftig nach den Ergebnissen", "",
+          "Diese Annahmen erklären einen Befund, der nicht zu den Validierungsmustern passt. Sie wurden "
+          "**nicht** nachgestellt, weil an Validierungsmustern nicht kalibriert wird.", "",
+          "| Schlüssel | Standard | Spanne | Typ | Warum verdächtig | Was zu prüfen ist | Ergebnis |",
+          "|---|---|---|---|---|---|---|"]
+    for e in PRUEFBEDUERFTIG:
+        z.append(f"| `{e['schluessel']}` | {e['standard']()} | {e['spanne']} | 🔴 Annahme | {e['befund']} | "
+                 f"{e['pruefen']} | {e['ergebnis']} |")
+    z.append("")
     z += ["## Schalter der V2-Basis (`v2_basis.begruendung`)", "",
           "| Schalter | Typ | Begründung | Quelle |", "|---|---|---|---|"]
     for k, e in SZ["v2_basis"]["begruendung"].items():

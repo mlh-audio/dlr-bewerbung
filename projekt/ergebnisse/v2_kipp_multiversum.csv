@@ -1,0 +1,37 @@
+lage,ort,dauer_h,grenze_K,p_kipp_bei_0,p_kipp_bei_1,p_kipp_bei_3,k50,k50_ki_unten,k50_ki_oben,befund
+R0,Leuchtturm,1,1.0,0.0,0.0,0.0,,,,nie gekippt
+R0,Leuchtturm,1,1.2,0.0,0.0,0.0,,,,nie gekippt
+R0,Leuchtturm,1,1.5,0.0,0.0,0.0,,,,nie gekippt
+R0,Leuchtturm,3,1.0,0.0,0.0,0.0,,,,nie gekippt
+R0,Leuchtturm,3,1.2,0.0,0.0,0.0,,,,nie gekippt
+R0,Leuchtturm,3,1.5,0.0,0.0,0.0,,,,nie gekippt
+R0,Leuchtturm,6,1.0,0.0,0.0,0.0,,,,nie gekippt
+R0,Leuchtturm,6,1.2,0.0,0.0,0.0,,,,nie gekippt
+R0,Leuchtturm,6,1.5,0.0,0.0,0.0,,,,nie gekippt
+R0,Läden/Tank/Apotheke,1,1.0,1.0,1.0,1.0,,,,immer gekippt
+R0,Läden/Tank/Apotheke,1,1.2,1.0,1.0,1.0,,,,immer gekippt
+R0,Läden/Tank/Apotheke,1,1.5,1.0,1.0,1.0,,,,immer gekippt
+R0,Läden/Tank/Apotheke,3,1.0,1.0,1.0,1.0,,,,immer gekippt
+R0,Läden/Tank/Apotheke,3,1.2,1.0,1.0,1.0,,,,immer gekippt
+R0,Läden/Tank/Apotheke,3,1.5,1.0,1.0,1.0,,,,immer gekippt
+R0,Läden/Tank/Apotheke,6,1.0,1.0,1.0,1.0,,,,immer gekippt
+R0,Läden/Tank/Apotheke,6,1.2,1.0,1.0,1.0,,,,immer gekippt
+R0,Läden/Tank/Apotheke,6,1.5,1.0,1.0,1.0,,,,immer gekippt
+alle an,Leuchtturm,1,1.0,1.0,0.95,0.0,,,,keine Schwelle im Bereich
+alle an,Leuchtturm,1,1.2,1.0,0.0,0.0,,,,keine Schwelle im Bereich
+alle an,Leuchtturm,1,1.5,0.0,0.0,0.0,,,,nie gekippt
+alle an,Leuchtturm,3,1.0,0.0,0.0,0.0,,,,nie gekippt
+alle an,Leuchtturm,3,1.2,0.0,0.0,0.0,,,,nie gekippt
+alle an,Leuchtturm,3,1.5,0.0,0.0,0.0,,,,nie gekippt
+alle an,Leuchtturm,6,1.0,0.0,0.0,0.0,,,,nie gekippt
+alle an,Leuchtturm,6,1.2,0.0,0.0,0.0,,,,nie gekippt
+alle an,Leuchtturm,6,1.5,0.0,0.0,0.0,,,,nie gekippt
+alle an,Läden/Tank/Apotheke,1,1.0,1.0,1.0,1.0,,,,immer gekippt
+alle an,Läden/Tank/Apotheke,1,1.2,1.0,1.0,1.0,,,,immer gekippt
+alle an,Läden/Tank/Apotheke,1,1.5,1.0,1.0,1.0,,,,immer gekippt
+alle an,Läden/Tank/Apotheke,3,1.0,1.0,1.0,1.0,,,,immer gekippt
+alle an,Läden/Tank/Apotheke,3,1.2,1.0,1.0,1.0,,,,immer gekippt
+alle an,Läden/Tank/Apotheke,3,1.5,1.0,1.0,1.0,,,,immer gekippt
+alle an,Läden/Tank/Apotheke,6,1.0,1.0,1.0,1.0,,,,immer gekippt
+alle an,Läden/Tank/Apotheke,6,1.2,1.0,1.0,1.0,,,,immer gekippt
+alle an,Läden/Tank/Apotheke,6,1.5,1.0,1.0,1.0,,,,immer gekippt
