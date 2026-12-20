@@ -24,6 +24,13 @@ und Bootstrap-Intervalle (über Trajektorien) für μ*.
 Ausgabe: validierung/morris_laeufe.csv, morris_ergebnisse.csv, V2_morris.png
 Aufruf:  .venv/bin/python validierung/02_morris.py               (r = 20, 360 + 20 Läufe)
          .venv/bin/python validierung/02_morris.py --gitter --schnell   (Rauchtest)
+
+Version 2 (Design S, Plan in validierung/praeregistrierung_v2.md Abschnitt 8):
+         .venv/bin/python validierung/02_morris.py --v2 --lage R0        (24 Faktoren, r = 20)
+         .venv/bin/python validierung/02_morris.py --v2 --lage alle_an
+  Faktoren: faktoren.FAKTOREN_V2 (Spannen aus daten/szenario.json); Maße Y1, Y2, Y5c für Stadt
+  und G1 (Gruppentabelle je Lauf). Grundpunkt = Modellwerte der Lage (faktoren.basis_v2).
+  Ausgabe mit Endung _v2_<lage>, damit die V1-Ergebnisse unverändert bleiben.
 """
 import time
 
@@ -31,8 +38,9 @@ import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
 
-from gemeinsam import VAL, argumente, modus_setzen, viele_laeufe, fussnote
-from faktoren import FAKTOREN, ZIELE, ZIEL_TEXT, wert, einstellungen
+from gemeinsam import VAL, argumente, modus_setzen, viele_laeufe, rechne_v2, fussnote
+from faktoren import (FAKTOREN, ZIELE, ZIEL_TEXT, wert, einstellungen,
+                      FAKTOREN_V2, ZIEL_TEXT_V2, wert_v2, basis_v2)
 
 STUFEN = 4                       # Werte je Faktor: 0, 1/3, 2/3, 1
 DELTA = STUFEN / (2 * (STUFEN - 1))   # = 2/3 (Standardwahl nach Morris)
@@ -61,44 +69,57 @@ def main():
     args = ap.parse_args()
     text = modus_setzen(args)
     r = 4 if args.schnell else args.r
-    k = len(FAKTOREN)
+    # Version 1 oder Version 2 (Design S): Faktorliste, Zielgrößen und Grundpunkt wählen
+    if args.v2:
+        fak, ziel_text, wert_fn = FAKTOREN_V2, ZIEL_TEXT_V2, wert_v2
+        grund = basis_v2(args.lage)
+        basiswerte = [grund[f["schluessel"]] for f in fak]
+    else:
+        fak, ziel_text, wert_fn = FAKTOREN, ZIEL_TEXT, wert
+        basiswerte = [f["basis"] for f in fak]
+    ziele = list(ziel_text)
+    k = len(fak)
     rng = np.random.default_rng(6923)
     trajs = trajektorien(r, k, rng)
 
     aufgaben = []
     for t, (punkte, _) in enumerate(trajs):
         for j, u in enumerate(punkte):
-            sz, mk = einstellungen([wert(f, ui) for f, ui in zip(FAKTOREN, u)])
+            sz, mk = einstellungen([wert_fn(f, ui) for f, ui in zip(fak, u)], fak)
             aufgaben.append((sz, mk, 1000 + t, ("traj", t, j)))
     # Rauschen: Grundpunkt (alle Faktoren auf Basiswert) mit verschiedenen Seeds
     n_rausch = 4 if args.schnell else 20
-    sz0, mk0 = einstellungen([f["basis"] for f in FAKTOREN])
+    sz0, mk0 = einstellungen(basiswerte, fak)
     for s in range(n_rausch):
         aufgaben.append((sz0, mk0, 5000 + s, ("basis", s, 0)))
 
     t0 = time.time()
     print(f"{len(aufgaben)} Läufe ({text}) …")
-    ergebnisse = viele_laeufe(aufgaben)
+    if args.v2:
+        werte = [w for _, w in rechne_v2(aufgaben, args.lage)]
+    else:
+        werte = [{ziel: fn(df) for ziel, fn in ZIELE.items()} for _, df, _ in viele_laeufe(aufgaben)]
     print(f"fertig nach {time.time() - t0:.0f} s")
 
     zeilen = []
-    for (kennung, df, n), a in zip(ergebnisse, aufgaben):
+    for w, a in zip(werte, aufgaben):
+        kennung = a[3]
         art, t, j = kennung
         z = {"art": art, "trajektorie": t, "punkt": j, "seed": a[2]}
         if art == "traj":
             u = trajs[t][0][j]
             z.update({f"u_{i}": u[i] for i in range(k)})
-        z.update({ziel: fn(df) for ziel, fn in ZIELE.items()})
+        z.update(w)
         zeilen.append(z)
     laeufe = pd.DataFrame(zeilen)
-    endung = "_rauchtest" if (args.schnell or args.gitter) else ""
+    endung = (f"_v2_{args.lage}" if args.v2 else "") + ("_rauchtest" if (args.schnell or args.gitter) else "")
     laeufe.to_csv(VAL / f"morris_laeufe{endung}.csv", index=False)
 
     # Elementareffekte je Trajektorie, Faktor und Ziel
-    ee = {ziel: np.full((r, k), np.nan) for ziel in ZIELE}
+    ee = {ziel: np.full((r, k), np.nan) for ziel in ziele}
     for t, (punkte, reihenfolge) in enumerate(trajs):
         tl = laeufe[(laeufe.art == "traj") & (laeufe.trajektorie == t)].sort_values("punkt")
-        for ziel in ZIELE:
+        for ziel in ziele:
             y = tl[ziel].to_numpy()
             for schritt, i in enumerate(reihenfolge):
                 du = punkte[schritt + 1][i] - punkte[schritt][i]      # ±Δ (im Einheitswürfel)
@@ -107,7 +128,7 @@ def main():
 
     boot_rng = np.random.default_rng(1)
     tabelle = []
-    for ziel in ZIELE:
+    for ziel in ziele:
         e = ee[ziel]
         mu_stern = np.nanmean(np.abs(e), 0)
         # Bootstrap über Trajektorien -> 95-%-Intervall für μ*
@@ -115,7 +136,7 @@ def main():
         haelfte = np.nanmean(np.abs(e[: r // 2]), 0)
         rho = spearmanr(haelfte, mu_stern).statistic if r >= 4 else np.nan
         rauschen = float(basis[ziel].std(ddof=1))
-        for i, f in enumerate(FAKTOREN):
+        for i, f in enumerate(fak):
             tabelle.append({"ziel": ziel, "faktor": f["name"], "mu_stern": mu_stern[i],
                             "mu_stern_lo": np.percentile(boot[:, i], 2.5), "mu_stern_hi": np.percentile(boot[:, i], 97.5),
                             "mu": np.nanmean(e[:, i]), "sigma": np.nanstd(e[:, i], ddof=1),
@@ -127,22 +148,24 @@ def main():
     tab["rang"] = tab.groupby("ziel")["mu_stern"].rank(ascending=False, method="min").astype(int)
     tab = tab.sort_values(["ziel", "rang"])
     tab.to_csv(VAL / f"morris_ergebnisse{endung}.csv", index=False)
-    for ziel in ZIELE:
+    for ziel in ziele:
         tz = tab[tab.ziel == ziel]
-        print(f"\n{ZIEL_TEXT[ziel]}  (Rauschen SD {tz.rauschen_sd_basis.iloc[0]:.4f}, "
+        print(f"\n{ziel_text[ziel]}  (Rauschen SD {tz.rauschen_sd_basis.iloc[0]:.4f}, "
               f"Spearman halb/alle {tz.spearman_halb_gegen_alle.iloc[0]:.2f})")
         print(tz[["faktor", "mu_stern", "mu_stern_lo", "mu_stern_hi", "sigma"]].head(6).round(4).to_string(index=False))
-    abbildung(tab, VAL / f"V2_morris{endung}.png", text)
+    titel = (f"Morris-Screening Design S (Modell V2, Lage {args.lage})" if args.v2 else
+             "Morris-Screening: Welche gesetzten Annahmen bewegen die Ergebnisse? (Grundszenario)")
+    abbildung(tab, VAL / f"V2_morris{endung}.png", text, ziel_text, titel)
 
 
-def abbildung(tab, pfad, text):
+def abbildung(tab, pfad, text, ziel_text=ZIEL_TEXT, titel=None):
     """μ*-σ-Diagramm je Zielgröße (Morris-Standardgrafik) + Balken der Top-Faktoren."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    ziele = list(ZIELE)
-    fig, achsen = plt.subplots(1, len(ziele), figsize=(4.2 * len(ziele), 5.2))
+    ziele = list(ziel_text)
+    fig, achsen = plt.subplots(1, len(ziele), figsize=(4.2 * len(ziele), 5.2 + 0.12 * max(0, tab.faktor.nunique() - 18)))
     for ax, ziel in zip(achsen, ziele):
         tz = tab[tab.ziel == ziel].sort_values("mu_stern")
         rausch = tz.rauschen_sd_basis.iloc[0]
@@ -153,12 +176,12 @@ def abbildung(tab, pfad, text):
         ax.axvline(rausch, color="#c62828", ls="--", lw=1)
         ax.set_yticks(y)
         ax.set_yticklabels(tz.faktor, fontsize=7)
-        ax.set_title(ZIEL_TEXT[ziel], fontsize=9)
+        ax.set_title(ziel_text[ziel], fontsize=8)
         ax.set_xlabel("μ* (Änderung über den ganzen Bereich)", fontsize=7)
         ax.tick_params(axis="x", labelsize=7)
     achsen[0].text(0.0, -0.13, "rot gestrichelt: Zufallsstreuung (SD am Grundpunkt); Linien: 95-%-Bootstrap",
                    transform=achsen[0].transAxes, fontsize=7)
-    fig.suptitle("Morris-Screening: Welche gesetzten Annahmen bewegen die Ergebnisse? (Grundszenario)", fontsize=11)
+    fig.suptitle(titel or "Morris-Screening: Welche gesetzten Annahmen bewegen die Ergebnisse? (Grundszenario)", fontsize=11)
     fig.text(0.01, 0.005, fussnote(text), fontsize=7)
     fig.tight_layout(rect=(0, 0.03, 1, 0.95))
     fig.savefig(pfad, dpi=150)

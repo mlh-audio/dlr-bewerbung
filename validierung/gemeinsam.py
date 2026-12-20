@@ -43,6 +43,12 @@ def argumente(beschreibung):
                     help="50×50-Gitter statt synthetischer Bevölkerung (nur zum Testen)")
     ap.add_argument("--schnell", action="store_true", help="wenige Läufe (Rauchtest)")
     ap.add_argument("--prozesse", type=int, default=None, help="Anzahl paralleler Prozesse")
+    ap.add_argument("--v2", action="store_true",
+                    help="Modell Version 2 (Design S): V2-Basis, V2-Faktoren, Maße Y1/Y2/Y5c je Gruppe")
+    ap.add_argument("--lage", choices=["R0", "alle_an"], default="R0",
+                    help="nur mit --v2: Zelle von Design A, in der gerechnet wird (Standard R0 mit S an)")
+    ap.add_argument("--replikate", type=int, default=None,
+                    help="nur für Rauchtests: weniger Bevölkerungs-Replikate laden")
     return ap
 
 
@@ -50,6 +56,16 @@ def modus_setzen(args):
     """Bevölkerungsmodus an (Standard) oder Gitter (Test). Gibt einen Kurztext für Fußnoten zurück."""
     if args.prozesse:
         abm.BEVOELKERUNG["prozesse"] = args.prozesse
+    if getattr(args, "v2", False):
+        # V2 braucht die synthetische Bevölkerung mit Netz, Merkmalen v2 und Masten (v2_basis);
+        # auf dem Gitter gibt es weder Gruppen noch Netz, darum hier kein --gitter.
+        if args.gitter:
+            raise SystemExit("--v2 geht nicht mit --gitter (V2 braucht die Bevölkerung)")
+        _, basis = abm.faktoren_laden()
+        abm.bevoelkerung_aktivieren(True, replikate=args.replikate, **basis.get("bevoelkerung", {}))
+        if abm.bevoelkerung_laden(1) is None:
+            raise SystemExit("Keine synthetische Bevölkerung gefunden – V2 rechnet nur mit ihr.")
+        return abm.bevoelkerung_beschreibung() + f", Modell V2, Lage {args.lage}"
     if args.gitter:
         abm.bevoelkerung_aktivieren(False)
     else:
@@ -108,6 +124,30 @@ def lauf(aufgabe):
 def viele_laeufe(aufgaben):
     """Alle Aufgaben rechnen (parallel im Bevölkerungsmodus, über abm.parallel)."""
     return abm.parallel(lauf, aufgaben, [a[2] for a in aufgaben])
+
+
+def rechne_v2(aufgaben, lage):
+    """Design S auf Modell Version 2.
+
+    aufgaben: wie bei viele_laeufe, also (szenario_dict, merkmal_aenderungen, seed, kennung);
+              merkmal_aenderungen muss leer sein (V2-Faktoren sind Szenario-Schlüssel).
+    lage:     "R0" oder "alle_an" (faktoren.LAGEN_V2). Jede Aufgabe rechnet in dieser Zelle von
+              Design A; die Werte von Design S überschreiben deren Stufen.
+    Rückgabe: Liste (kennung, {Ziel: Wert}) in der Reihenfolge der Aufgaben. Gerechnet wird mit
+              abm.plan_rechnen (parallel, mit Ergebnis-Cache), je Lauf die Gruppentabelle."""
+    from faktoren import LAGEN_V2, ziele_v2
+    faktoren, basis = abm.faktoren_laden()
+    grund = abm.zelle_szenario(LAGEN_V2[lage], faktoren, basis)
+    plan = []
+    for i, (sz, mk, seed, _) in enumerate(aufgaben):
+        if mk:
+            raise ValueError("Modell V2: Merkmal-Änderungen werden nicht unterstützt")
+        plan.append({"seed": int(seed), "szenario": {**grund, **(sz or {})}, "aufgabe": i})
+    _, gruppen, _ = abm.plan_rechnen(PARAM, PERSONEN, plan, fortschritt=False)
+    aus = []
+    for i, a in enumerate(aufgaben):
+        aus.append((a[3], ziele_v2(gruppen[gruppen["aufgabe"] == i])))
+    return aus
 
 
 def fussnote(text):

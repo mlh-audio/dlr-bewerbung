@@ -26,6 +26,13 @@ Konvergenz: Indizes mit der ersten Hälfte der Zeilen gegen alle Zeilen; 95-%-Bo
 Ausgabe: validierung/sobol_laeufe.csv, sobol_ergebnisse.csv, V3_sobol.png
 Aufruf:  .venv/bin/python validierung/03_sobol.py            (N = 256 -> 1.792 Läufe)
          .venv/bin/python validierung/03_sobol.py --gitter --schnell
+
+Version 2 (Design S, nach 02_morris.py --v2 mit derselben Lage):
+         .venv/bin/python validierung/03_sobol.py --v2 --lage R0     (N = 256, 3 Seeds je Punkt)
+  Auswahl: Top 5 nach normiertem μ* über alle Maße Y1/Y2/Y5c (Stadt, G1). Jeder Punkt der
+  Sobol-Matrizen wird über --wiederholungen Seeds gemittelt (Standard 3 in V2), damit der Zufall
+  die Indizes weniger verdeckt; der verbleibende Zufallsanteil steht als "anteil_rauschen" daneben
+  (Varianz des Mittels über die Wiederholungen am Grundpunkt / Gesamtvarianz).
 """
 import time
 
@@ -33,17 +40,18 @@ import numpy as np
 import pandas as pd
 from scipy.stats import qmc
 
-from gemeinsam import VAL, argumente, modus_setzen, viele_laeufe, fussnote
-from faktoren import FAKTOREN, ZIELE, ZIEL_TEXT, wert, einstellungen
+from gemeinsam import VAL, argumente, modus_setzen, viele_laeufe, rechne_v2, fussnote
+from faktoren import (FAKTOREN, ZIELE, ZIEL_TEXT, wert, einstellungen,
+                      FAKTOREN_V2, ZIEL_TEXT_V2, wert_v2, basis_v2)
 
 AUSWAHL_ZIELE = ["versorgungsgrad", "anteil_luecke_lang", "leuchtturm_last"]
 TOP = 5
 
 
-def faktoren_waehlen(endung):
-    """Top-Faktoren aus den Morris-Ergebnissen (mittlerer Rang über AUSWAHL_ZIELE)."""
+def faktoren_waehlen(endung, alle=FAKTOREN, auswahl_ziele=AUSWAHL_ZIELE):
+    """Top-Faktoren aus den Morris-Ergebnissen (normiertes μ*, Maximum über auswahl_ziele)."""
     m = pd.read_csv(VAL / f"morris_ergebnisse{endung}.csv")
-    m = m[m.ziel.isin(AUSWAHL_ZIELE)].copy()
+    m = m[m.ziel.isin(auswahl_ziele)].copy()
     # μ* je Zielgröße auf das Maximum dieser Zielgröße normieren (0..1) und je Faktor das
     # MAXIMUM über die Zielgrößen nehmen: Ein Faktor zählt, wenn er für IRGENDEINE Zielgröße
     # wichtig ist. (Ein mittlerer Rang würde z. B. die Ladenkapazität verdrängen, die für die
@@ -51,7 +59,7 @@ def faktoren_waehlen(endung):
     m["norm"] = m["mu_stern"] / m.groupby("ziel")["mu_stern"].transform("max")
     rang = m.groupby("faktor")["norm"].max().sort_values(ascending=False)
     namen = list(rang.index[:TOP])
-    return [f for f in FAKTOREN if f["name"] in namen], rang
+    return [f for f in alle if f["name"] in namen], rang
 
 
 def indizes(fA, fB, fAB):
@@ -69,11 +77,23 @@ def indizes(fA, fB, fAB):
 def main():
     ap = argumente(__doc__)
     ap.add_argument("--n", type=int, default=256, help="Basispunkte N (Zweierpotenz)")
+    ap.add_argument("--wiederholungen", type=int, default=None,
+                    help="Seeds je Sobol-Punkt, deren Mittel zählt (Standard: V1 1, V2 3)")
     args = ap.parse_args()
     text = modus_setzen(args)
-    endung = "_rauchtest" if (args.schnell or args.gitter) else ""
+    endung = (f"_v2_{args.lage}" if args.v2 else "") + ("_rauchtest" if (args.schnell or args.gitter) else "")
     n_basis = 16 if args.schnell else args.n
-    faktoren, rang = faktoren_waehlen(endung)
+    wdh = args.wiederholungen or (3 if args.v2 else 1)
+    if args.v2:
+        ziel_text, wert_fn = ZIEL_TEXT_V2, wert_v2
+        faktoren, rang = faktoren_waehlen(endung, FAKTOREN_V2, list(ZIEL_TEXT_V2))
+        grund = basis_v2(args.lage)
+        basiswerte = [grund[f["schluessel"]] for f in faktoren]
+    else:
+        ziel_text, wert_fn = ZIEL_TEXT, wert
+        faktoren, rang = faktoren_waehlen(endung)
+        basiswerte = [f["basis"] for f in faktoren]
+    ziele = list(ziel_text)
     k = len(faktoren)
     print("Faktoren:", [f["name"] for f in faktoren])
 
@@ -87,26 +107,34 @@ def main():
             ab[i] = B[j, i]
             mats[f"AB{i}"] = ab
         for name, u in mats.items():
-            sz, mk = einstellungen([wert(f, ui) for f, ui in zip(faktoren, u)], faktoren)
-            aufgaben.append((sz, mk, 20000 + j, (name, j)))
+            sz, mk = einstellungen([wert_fn(f, ui) for f, ui in zip(faktoren, u)], faktoren)
+            for w in range(wdh):
+                # V1 (wdh = 1): Seed 20000 + j wie bisher; V2: 20000 + 10·j + w (je Zeile gleich)
+                seed = 20000 + j if wdh == 1 else 20000 + 10 * j + w
+                aufgaben.append((sz, mk, seed, (name, j, w)))
     n_rausch = 4 if args.schnell else 20
-    sz0, mk0 = einstellungen([f["basis"] for f in faktoren], faktoren)
+    sz0, mk0 = einstellungen(basiswerte, faktoren)
     for s in range(n_rausch):
-        aufgaben.append((sz0, mk0, 5000 + s, ("basis", s)))
+        for w in range(wdh):
+            aufgaben.append((sz0, mk0, 5000 + s if wdh == 1 else 5000 + 10 * s + w, ("basis", s, w)))
 
     t0 = time.time()
     print(f"{len(aufgaben)} Läufe ({text}) …")
-    ergebnisse = viele_laeufe(aufgaben)
+    if args.v2:
+        ergebnisse = rechne_v2(aufgaben, args.lage)
+    else:
+        ergebnisse = [(kenn, {z: fn(df) for z, fn in ZIELE.items()}) for kenn, df, n in viele_laeufe(aufgaben)]
     print(f"fertig nach {time.time() - t0:.0f} s")
 
-    zeilen = [{"matrix": kenn[0], "zeile": kenn[1], **{z: fn(df) for z, fn in ZIELE.items()}}
-              for kenn, df, n in ergebnisse]
-    laeufe = pd.DataFrame(zeilen)
-    laeufe.to_csv(VAL / f"sobol_laeufe{endung}.csv", index=False)
+    zeilen = [{"matrix": kenn[0], "zeile": kenn[1], "wiederholung": kenn[2], **w} for kenn, w in ergebnisse]
+    einzel = pd.DataFrame(zeilen)
+    einzel.to_csv(VAL / f"sobol_laeufe{endung}.csv", index=False)
+    # Mittel über die Wiederholungen je Punkt (bei wdh = 1 identisch mit den Einzelläufen)
+    laeufe = einzel.groupby(["matrix", "zeile"], as_index=False)[ziele].mean()
 
     rng = np.random.default_rng(2)
     tabelle = []
-    for ziel in ZIELE:
+    for ziel in ziele:
         def holen(mname):
             t = laeufe[laeufe.matrix == mname].sort_values("zeile")
             return t[ziel].to_numpy()
@@ -130,19 +158,20 @@ def main():
                             "N": n_basis})
     tab = pd.DataFrame(tabelle)
     tab.to_csv(VAL / f"sobol_ergebnisse{endung}.csv", index=False)
-    for ziel in ZIELE:
+    for ziel in ziele:
         tz = tab[tab.ziel == ziel]
-        print(f"\n{ZIEL_TEXT[ziel]} (Rauschen {tz.anteil_rauschen.iloc[0]:.1%} der Varianz)")
+        print(f"\n{ziel_text[ziel]} (Rauschen {tz.anteil_rauschen.iloc[0]:.1%} der Varianz)")
         print(tz[["faktor", "S1", "S1_lo", "S1_hi", "ST", "ST_lo", "ST_hi", "ST_halbe"]].round(3).to_string(index=False))
-    abbildung(tab, VAL / f"V3_sobol{endung}.png", text)
+    titel = (f"Sobol-Indizes Design S (Modell V2, Lage {args.lage}): fünf wichtigste Annahmen" if args.v2 else None)
+    abbildung(tab, VAL / f"V3_sobol{endung}.png", text, ziel_text, titel)
 
 
-def abbildung(tab, pfad, text):
+def abbildung(tab, pfad, text, ziel_text=ZIEL_TEXT, titel=None):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    ziele = list(ZIELE)
+    ziele = list(ziel_text)
     fig, achsen = plt.subplots(1, len(ziele), figsize=(4.2 * len(ziele), 4.2), sharey=True)
     for ax, ziel in zip(achsen, ziele):
         tz = tab[tab.ziel == ziel]
@@ -156,10 +185,10 @@ def abbildung(tab, pfad, text):
         ax.set_yticks(y)
         ax.set_yticklabels(tz.faktor, fontsize=8)
         ax.set_xlim(0, 1.05)
-        ax.set_title(f"{ZIEL_TEXT[ziel]}\nRauschen {tz.anteil_rauschen.iloc[0]:.0%} der Varianz", fontsize=9)
+        ax.set_title(f"{ziel_text[ziel]}\nRauschen {tz.anteil_rauschen.iloc[0]:.0%} der Varianz", fontsize=9)
         ax.tick_params(axis="x", labelsize=7)
     achsen[0].legend(fontsize=7, loc="lower right")
-    fig.suptitle("Sobol-Indizes der fünf wichtigsten Annahmen (Grundszenario): Anteil an der Ergebnis-Varianz", fontsize=11)
+    fig.suptitle(titel or "Sobol-Indizes der fünf wichtigsten Annahmen (Grundszenario): Anteil an der Ergebnis-Varianz", fontsize=11)
     fig.text(0.01, 0.005, fussnote(text) + " Linien: 95-%-Bootstrap.", fontsize=7)
     fig.tight_layout(rect=(0, 0.04, 1, 0.93))
     fig.savefig(pfad, dpi=150)
