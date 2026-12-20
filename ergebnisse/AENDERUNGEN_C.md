@@ -1405,3 +1405,8 @@ Grundlage: `report/feuerwehr_pflege_modellierung.md`, Bauvorschläge 4.0–4.6 (
   - Mit 2,6 je Stunde: Wartezeit 0,5 h, am Ende 4–11 Transporte offen.
   - Mit RTW 2/2: Wartezeit 7,5–7,8 h, Y5c Stadt 29–36. Fast alle Transporte bleiben offen (46–48).
   - Der RTW wird also erst mit weniger Fahrzeugen knapp. Die RTW-Zahl gehört in Design S (Spanne 2–6).
+
+### Platzhalter-Test (Präreg V2, Abschnitt 7.5), 20.12.2026
+- Neuer Schalter `platzhalter_gruppen` (Standard 0 = aus). Mit z. B. 20 zieht jeder Lauf mit eigenem Zufallsstrom (Seed, 2030) 20 Pseudogruppen in G1-Größe ohne Zurücklegen aus G1 ∪ Mitte. Sie erscheinen in `gruppen_df` als `pseudo_01` … `pseudo_20` (nur Teil „alle“) mit denselben Maßen (Y1, Y2, Y5c usw.).
+- Bitgleich: V1-Test GRÜN (88 s). Mit 20 Pseudogruppen sind alle echten Gruppenzeilen und alle Laufkennzahlen identisch zum Lauf ohne Schalter (R0, 2 Seeds).
+- Rauchtest R0, 2 Seeds: G1 Y2 25,6 und Mitte 20,6. Die Pseudogruppen liegen bei 20,5–21,4 (Mittel 20,9) und damit nahe der Mitte, weil Mitte den Pool zu rund 85 % stellt. G1 liegt außerhalb ihrer Spanne. Y5c der Pseudogruppen streut stark (1–37).

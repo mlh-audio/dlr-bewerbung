@@ -618,6 +618,9 @@ STANDARD_SZENARIO = {
     "pflege_ohne_netz": 0.8,         # Effizienz ohne Mobilfunk (keine Umplanung) bei 0 % Netz
     "pflege_p3_intervall_h": 48,     # Triage: P3-Besuche dürfen gestreckt werden
     "pflege_spaet_p1_h": 6, "pflege_spaet_p23_h": 12,  # „verpasst“ je Klient ab so viel Verspätung
+    # Präregistrierung V2, Abschnitt 7.5: Platzhalter-Test gegen den Zirkelschluss. Zahl der
+    # Pseudogruppen in G1-Größe, zufällig aus G1 ∪ Mitte (0 = aus). Nur zusätzliche Ausgabe.
+    "platzhalter_gruppen": 0,
 }
 
 # Beschreibung aller V2-Schalter: Name → (V1-Standard, Bedeutung). Für Doku und Lauf-Manifest.
@@ -1406,6 +1409,23 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
     # --- Paket V2: Ausgabe je Gruppe (nur Buchführung, keine Zufallszahlen) ---
     if gruppen_ausgabe:
         g_namen, g_matrix = gruppen_matrix(agenten, n, bbk, replikat)
+        if sz["platzhalter_gruppen"] and ("G1", "alle") in g_namen:
+            # Präreg 7.5 Platzhalter-Test: Pseudogruppen „pseudo_01“ … in der Größe von G1, ohne
+            # Zurücklegen gezogen aus G1 ∪ Mitte. Eigener Zufallsstrom (Seed, 2030), damit alle
+            # übrigen Ergebnisse bitgleich bleiben. Wenn das Modell Gruppenunterschiede nur über
+            # begründete Mechanismen erzeugt, liegen echte Gruppen außerhalb der Pseudo-Verteilung,
+            # Pseudogruppen dagegen zwischen G1 und Mitte.
+            rng_p = np.random.default_rng([int(seed or 0), 2030])
+            m_g1 = g_matrix[:, g_namen.index(("G1", "alle"))].astype(bool)
+            m_mi = g_matrix[:, g_namen.index(("mitte", "alle"))].astype(bool)
+            pool_p = np.flatnonzero(m_g1 | m_mi)
+            spalten_p = []
+            for j_p in range(int(sz["platzhalter_gruppen"])):
+                m_p = np.zeros(n, bool)
+                m_p[rng_p.choice(pool_p, int(m_g1.sum()), replace=False)] = True
+                g_namen.append((f"pseudo_{j_p + 1:02d}", "alle"))
+                spalten_p.append(m_p)
+            g_matrix = np.column_stack([g_matrix] + spalten_p).astype(np.int32)
         g_offen, g_unges, g_da = [], [], []        # je Stunde: Summe je Gruppe
         mangel_summe = np.zeros(n, np.int32)       # Y2: Summe der gleichzeitigen Mängel über Stunden
         mangel_serie = np.zeros(n, np.int32)       # Stunden am Stück mit ≥ 2 Mängeln
