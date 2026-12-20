@@ -8,7 +8,7 @@
 | Teil | **Teil 1 von 2** (vor Pilot, Vorprüfung und jedem Lauf von Design A und Modul B) |
 | Stand | 20.12.2026 |
 | Autor | Marvin (Bewerbungsprojekt DLR, Projekt `blackout-72h-resilience`) |
-| Modellstand bei Teil 1 | Zweig `v2`, Commit `9c40d58` (nach Nachprüfung 2d: Diesel-Nachschub für Heime über die Behörden, Heimbewohner nach Plätzen; V1-Gleichheitstest grün). Vor dem Tag werden alle Skripte der Bevölkerung eingecheckt, damit jedes Ergebnis aus einem sauberen Checkout entsteht. Der endgültige Stand wird in Teil 2 als Tag `v2.0-rc` mit SHA-256 festgeschrieben |
+| Modellstand bei Teil 1 | Zweig `v2`. Letzte Änderung an Modell, Szenarien und Bevölkerung: Commit `9da17e6` (Krankentransporte als RTW-Grundlast; davor `6c71447` Bevölkerung V2 mit allen Skripten eingecheckt, `9c40d58` Diesel-Nachschub und Heimbewohner nach Plätzen). V1-Gleichheitstest grün. Stand des Repositorys beim Hochladen: Commit `[beim Finalisieren eintragen]`. Jedes Ergebnis entsteht aus einem sauberen Checkout; nur die lizenzierten Agentendateien liegen außerhalb von Git. Der endgültige Stand wird in Teil 2 als Tag `v2.0-rc` mit SHA-256 festgeschrieben |
 | Vorlage | ADEMP für Simulationsstudien (Morris, White & Crowther 2019), Gliederung nach Siepe et al. (2024) |
 | Alle Daten | **simuliert**. Die Bevölkerung ist synthetisch (Zensus 2022, Mikrozensus Campus-File), alle Verhaltensparameter (PMT/PADM) stammen aus einer simulierten Befragung. Kein Mensch wurde befragt. **Design A zeigt darum die Logik der Wirkungsketten unter Annahmen, keine empirischen Effektgrößen** |
 
@@ -65,7 +65,7 @@ Das Modell ist ein Werkzeug, um Annahmen durchzurechnen. Jede Aussage gilt **unt
 - **V1-Dosiskurve der BBK-Vorsorge** (`szenario_design_v2.md` 5b.2): indirekter Schutz der Nicht-Vorsorgenden in R0 fast linear, unter Compound-Last erst ab etwa 60 %. Das begründet die Richtung von H-B3.
 - **Prüfläufe in V2** (Ketten- und Nachprüfungen, Knockout-Tabelle `ergebnisse/v2_knockout.csv`): Stadtmittel und Gruppenwerte in R0 und in einzelnen Zellen wie K1+S. Bekannt ist z. B. R0 Y1 1,9 %, Y2 20,7 h; K1+S Y1 8,9 %, Y2 26,7 h; A×K×S im Stadtmittel in Y1 leicht überadditiv (9,9 % gegen additiv 9,0 %), in Y2 additiv. F1 gegen R0: Y2 und Y5c praktisch gleich.
 - **Nicht berechnet** wurde nach bestem Wissen der Kontrast der Haupthypothese: der Gesamt-Compound aller sieben Stressoren je Gruppe (IC_G1 − IC_Mitte). Er wird erst im Hauptlauf berechnet.
-- **Prüf-Pilot der Abschlussprüfung** (`report/abschlusspruefung_v2.md`, 22 Zellen × 8 Seeds): Einzeleffekte je Faktor im Stadtmittel; im Stadtmittel „alle an“ Y1 13,7 %, Y2 40,0 h, Y5c 34,3; K2+S × A in Y1 +0,93 pp über additiv, in Y2 −0,18 h. S wirkt auch ohne Kältewelle (Y1 +0,10 pp, Y2 +0,16 h, G2 Y1 +0,41 pp). Gruppenwerte einzelner Zellen wurden angesehen, der Kontrast IC_G1 − IC_Mitte nicht. Diese Läufe zählen nicht zur Auswertung.
+- **Prüf-Pilot der Abschlussprüfung** (`report/abschlusspruefung_v2.md`, 22 Zellen × 8 Seeds, Modellstand `9c40d58`, also vor den Krankentransporten): Einzeleffekte je Faktor im Stadtmittel; im Stadtmittel „alle an“ Y1 13,7 %, Y2 40,0 h, Y5c 34,3; K2+S × A in Y1 +0,93 pp über additiv, in Y2 −0,18 h. S wirkt auch ohne Kältewelle (Y1 +0,10 pp, Y2 +0,16 h, G2 Y1 +0,41 pp). Gruppenwerte einzelner Zellen wurden angesehen, der Kontrast IC_G1 − IC_Mitte nicht. Für Modul B zeigte eine BBK-Dosis (0/10/30/60 %, alle Haushalte zugeteilt, also nicht Arm 1) bei den nicht vorsorgenden Mitgliedern von G1: Y1 3,8 % → 2,3 %, Y2 28,0 → 23,9 h (10 % → 60 %). Die Nachprüfung der Krankentransporte (Commit `9da17e6`, 5 Zellen × 8 Seeds) ergab RTW-Wartezeiten von 0,13–0,28 h. Diese Läufe zählen nicht zur Auswertung.
 - Muster-Validierung V1 (Endlauf 17.12.2026): kein Muster rot; gelb M1 (Kalibrierung), M8, M9 (Quelle vorläufig) und M10 (Modell informiert zu schnell).
 
 ---
@@ -198,7 +198,7 @@ Auch „widerlegt“ ist ein berichtbares Ergebnis. Die V1-Befunde (Überlappung
 
 **Vorab erwartete Nullbefunde (Äquivalenz, 95-%-KI, Grenzen δ_v aus Abschnitt 4).**
 - **H-F:** Der knappe Personalpool (F) ändert Y1, Y2 und Y5c im Stadtmittel und in G1 nicht über δ_v hinaus. Begründung: Der Engpass ist der Notruf ohne Netz, nicht die Besetzung des Leuchtturms (Nachprüfung 2d). Aussage für die Planung, wenn bestätigt: Mehr Kräfte am Leuchtturm helfen wenig, Notruf-Wege helfen mehr.
-- **H-RTW:** Der RTW-Engpass ist **kein Gegenstand** von Design A. Im Plan wird der Rettungsdienst nie knapp (Wartezeit unter 0,2 h), weil Verlegungen und Krankentransporte als Last fehlen. Aussagen zu RTW-Engpässen gehören in Design S (RTW 2–6).
+- **H-RTW:** Der RTW-Engpass ist **kein Gegenstand** von Design A. Im Plan wird der Rettungsdienst nie knapp: Auch mit Krankentransporten als Grundlast (rund 55–60 in 72 h, R0: 59) bleibt die mittlere Wartezeit bei 0,13–0,28 h; erst mit nur 2 RTW tags steigt sie auf rund 0,7 h. Aussagen zu RTW-Engpässen gehören in Design S (RTW 2–6).
 - **H-N:** Das halbierte Hilfe-Budget (N) ändert Y1 und Y2 nicht über δ_v hinaus, weil das Budget selten bindet (Nachprüfung 2c). Die Hilfe-Rate selbst wird in Design S variiert.
 - Der Pflegedienst ist an keinen Faktor außer Kälte und Mobilfunk gekoppelt; ein Compound über den Pflegedienst wird nicht erwartet (Grenze, Nachprüfung 2c T3).
 
@@ -324,7 +324,7 @@ Verfahren: Morris-Screening (20 Trajektorien, 2 Seeds je Punkt) auf R0 und „al
 - Abreise rund 9 % statt 18 % (Texas, M3), weil Tankstellen ohne Notstrom angenommen sind; nicht nachgestellt.
 - Geräte-Notfälle rund 40 je Lauf, etwa 2,6-mal so viele wie nach dem Berlin-Muster (M11); nicht getunt.
 - **Notruf in R0 eher optimistisch:** Am Tiefpunkt sind 21 % der Bevölkerung im Netz und können zu Hause 112 wählen. In Berlin 2026 war der Mobilfunk nach etwa 30 min weg; Stufe M = 1 liegt näher an Berlin. „112 geht über jedes laufende Netz“ ist der stärkste Hebel für Y5c und nur als Annahme belegt; Festnetz mit USV steht auf 0.
-- **Rettungsdienst nie knapp,** weil Verlegungen und Krankentransporte (Heime, Intensiv-WG, Dialyse ohne Auto) keine RTW-Zeit binden.
+- **Rettungsdienst nie knapp:** Auch mit Krankentransporten (rund 55–60 in 72 h) bleibt die Wartezeit unter 0,3 h. Engpässe beim Rettungsdienst zeigt das Modell erst bei deutlich weniger Fahrzeugen (Design S).
 - **Leuchtturm kippt nie** in Design A; Kipppunkte sind dort keine Aussage.
 - Y5c streut in kleinen Gruppen stark (Abschnitt 7.2).
 - **Horizont 72 h:** Mehrere Ketten (Pflege, Diesel, Leitungsfrost) setzen erst nach 24–48 h ein; Berlin 2026 dauerte 104 h.
