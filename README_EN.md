@@ -158,11 +158,24 @@ Because the factors are combined at random, their effects can be separated. A se
 block varies *mobile network yes/no × cold wave yes/no* to replace the assumptions for compound
 events with data. The codebook maps every question to a model parameter.
 
+**Origin and testing of the items.** There is no standard scale for PMT and PADM in a power
+outage. As is common in this field, the items for these constructs are therefore written for this
+study and closely follow the constructs of the theories. Established building blocks are adopted or
+adapted: the short scales OSSS-3 (social support) and LSNS-6 (social network) in working
+translation, the preparedness list after the BBK checklist, demographics following the German
+Demographic Standards, and seriousness and attention checks. The measurement model is tested
+psychometrically: ordinal CFA, reliability (ω), measurement invariance across age groups and
+parameter recovery ([methods](projekt/survey/methodik_grundlagen.md),
+[measurement model](projekt/survey/messmodell_plan.md), German). These tests run on simulated
+answers and show that the design and the analysis work. Whether the items measure what they should
+in real respondents is what the pretest (cognitive interviews, item pretest with 100–150 people)
+will show.
+
 **Serious game (`game/`).** The player lives through the outage hour by hour and decides each
 round: wait, shop, refuel, pharmacy/doctor, emergency contact point or leave the area. Warning
 time, neighbours' pace and a cold wave from hour 36 (for half of the players, announced on the
 radio as "severe frost down to −12 °C"; the home cools twice as fast) are randomised per person.
-The game items are self-written and **not validated**.
+The game items are written for this study and not yet tested with real players.
 
 **Survey and game linked by a participation code.** SoSci shows a 6-character code with a check
 digit at the end (e.g. `K7M2Q7`; every single typo is detected, `game/teilnahmecode.py`). The player
@@ -256,7 +269,8 @@ All paths are relative to [`projekt/`](projekt/); the project page is in [`docs/
   (cooling, car, radio, network, mobility, care). A missing compound effect can also mean that a
   real amplification path is missing from the model.
 - PMT and PADM predict intentions better than behaviour; the game is not real behaviour either.
-  Survey and game items are not validated.
+  Survey and game have so far been tested psychometrically only on simulated data; the
+  empirical test (pretest, real data collection) is still to come.
 - The information chain is too fast, departures during frost too low (patterns M10, M3 red).
 - Rates of neighbourly help, check-ins and isolation are assumptions; pipe freezing is an upper
   bound; the protective effect of preparedness depends on the assumption that prepared households

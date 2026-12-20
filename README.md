@@ -174,11 +174,23 @@ die Faktoren zufällig kombiniert werden, kann man ihre Effekte trennen. Ein zwe
 variiert *Handynetz ja/nein × Kältewelle ja/nein* und soll die Annahmen für Compound Events durch
 Daten ersetzen. Das Codebook ordnet jede Frage einem Modellparameter zu.
 
+**Herkunft und Prüfung der Fragen.** Für PMT und PADM bei einem Stromausfall gibt es keine
+Standardskala. Die Fragen zu diesen Konstrukten sind deshalb, wie in diesem Forschungsfeld üblich,
+eigens formuliert und eng an die Konstrukte der Theorien angelehnt. Übernommen oder angelehnt sind
+etablierte Bausteine: die Kurzskalen OSSS-3 (soziale Unterstützung) und LSNS-6 (soziales Netz) in
+Arbeitsübersetzung, die Vorsorgeliste nach der BBK-Checkliste, die Demografie nach den
+Demographischen Standards sowie Ernsthaftigkeits- und Aufmerksamkeitsprüfung. Testtheoretisch
+geprüft ist das Messmodell: ordinale CFA, Reliabilität (ω), Messinvarianz über Altersgruppen und
+Parameter Recovery ([Methodik](projekt/survey/methodik_grundlagen.md),
+[Messmodell](projekt/survey/messmodell_plan.md)). Diese Prüfungen laufen auf simulierten Antworten
+und zeigen, dass Aufbau und Auswertung funktionieren. Ob die Fragen bei echten Befragten messen,
+was sie messen sollen, klärt der Pretest (kognitive Interviews, Item-Pretest mit 100–150 Personen).
+
 **Serious Game (`game/`).** Man erlebt den Stromausfall Stunde für Stunde und entscheidet jede
 Runde: abwarten, einkaufen, tanken, Apotheke/Arzt, Anlaufstelle oder Gebiet verlassen.
 Warnzeitpunkt, Tempo der Nachbarn und eine Kältewelle ab Stunde 36 (bei der Hälfte der Personen,
 per Radiomeldung „strenger Frost bis −12 °C“, die Wohnung kühlt doppelt so schnell aus) werden pro
-Person zufällig gesetzt. Die Items im Spiel sind selbst formuliert und **nicht validiert**.
+Person zufällig gesetzt. Die Fragen im Spiel sind eigens formuliert und noch nicht an echten Spielenden geprüft.
 
 **Survey und Spiel über den Teilnahmecode verknüpft.** SoSci zeigt am Ende einen Code aus 6
 Zeichen mit Prüfziffer (z. B. `K7M2Q7`; jeder einzelne Tippfehler fällt auf, `game/teilnahmecode.py`).
@@ -287,7 +299,8 @@ Alle Pfade beziehen sich auf den Ordner [`projekt/`](projekt/); die Projektseite
   Mechanismen (Auskühlung, Auto, Radio, Netz, Mobilität, Pflege). Ein fehlender Compound-Effekt
   kann auch heißen, dass ein realer Verstärkungsweg im Modell fehlt.
 - PMT und PADM sagen Absichten besser vorher als Verhalten; auch das Spiel ist kein echtes
-  Verhalten. Fragebogen- und Spiel-Items sind nicht validiert.
+  Verhalten. Fragebogen und Spiel sind testtheoretisch bisher nur an simulierten Daten geprüft;
+  die empirische Prüfung (Pretest, echte Erhebung) steht noch aus.
 - Die Informationskette ist zu schnell, die Abreise bei Frost zu niedrig (Muster M10, M3 rot).
 - Raten von Nachbarschaftshilfe, Nachsehen und Isolation sind Annahmen; Leitungsfrost ist eine
   Obergrenze; der Herdenschutz hängt an der Annahme, dass Vorsorgende Läden und Ausgabestellen
