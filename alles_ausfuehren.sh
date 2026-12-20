@@ -124,6 +124,8 @@ if [[ -f validierung/hauptlauf_v2_laeufe.csv.gz ]]; then
 else
   echo "   (Rohläufe Design A fehlen; Abbildung bleibt wie eingecheckt)"
 fi
+# Herdenschutz-Kurve aus Modul B: liest nur die eingecheckte Auswertung validierung/modulB/
+"$PY" report/skripte/abbildung_v2_modulb.py > /dev/null
 schritt "M  Lauf-Manifest schreiben";                    "$PY" lauf_manifest.py --start "$START" $SCHNELL
 
 echo

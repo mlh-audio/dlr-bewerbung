@@ -44,7 +44,7 @@ Genaue Definition der Mängel: [odd.md](odd.md), Abschnitt 4.10.
 | Vorprüfung | Welche Faktoren wirken so wenig, dass sie aus Design A fallen? | Streichregel, vorab festgelegt | gerechnet (570 Läufe) |
 | **Design A** | Tragen Alleinlebende ab 75 einen Compound-Effekt über die Summe der Einzeleffekte hinaus (H-A1 auf Y1, H-A2 auf Y2)? | bestätigend, präregistriert | **gerechnet und ausgewertet** (5.760 Läufe) |
 | Knockouts | Welcher Baustein trägt wie viel (ohne Netz, ohne Hilfe, ohne Nachsehen …)? | Verifikation | gerechnet (20 Läufe je Variante) |
-| **Modul B** | Schützt die Vorsorge der anderen die Alleinlebenden ab 75, die nicht vorsorgen (H-B1)? Ab welcher Quote? | bestätigend, präregistriert | Pilot und Nachtrag Teil 2b vor dem Lauf; **Ergebnis offen** |
+| **Modul B** | Schützt die Vorsorge der anderen die Alleinlebenden ab 75, die nicht vorsorgen (H-B1)? Ab welcher Quote? | bestätigend, präregistriert | **gerechnet und ausgewertet** (Pilot 60 Läufe, Nachtrag 2b, Hauptlauf 5.490 Läufe); H-B1 bestätigt |
 | Design S | Wie stark hängen die Ergebnisse an den Spannen der Annahmen? | erkundend | Code vorbereitet, **nicht gerechnet** |
 | Design C | Wo kippt der Rand, während die Mitte ruhig bleibt (PRIM, RDM)? | erkundend | **nicht gerechnet** |
 
@@ -136,6 +136,11 @@ rund 104 h; Ketten, die erst nach 48 h greifen, sind dadurch eher unterschätzt.
 - **Replikationen:** Design A 30 gepaarte Läufe je Zelle (Seeds 0–29). Die Zahl folgt einer
   vorab festgelegten Regel: 2,50 · σ_Δ / √n ≤ δ/2, mit σ_Δ verblindet aus der Vorprüfung
   (Y1 1,35 Pp, Y2 1,26 h). Bei n = 30 ist die Regel erfüllt (Y1 0,62 ≤ 1,0; Y2 0,57 ≤ 2,3).
+- **Modul B:** 30 gepaarte Läufe je Zelle (Seeds 8000–8029), 183 Zellen. Regel
+  2,24 · σ / √n ≤ δ_B/2 mit σ aus dem Pilot (Seeds 9100–9129, 60 Läufe; ausgegeben wurden nur
+  Grundniveau und Streuung, nicht der Effekt); bei n = 30 erfüllt (0,16 ≤ 1,43).
+  δ_B = 2,85 h nach der Regel max(2 h; 10 % des Grundniveaus). Primär 97,5-%-Intervall, sekundär
+  Holm in Intervallen (die Folge bricht beim ersten „unklar“ ab); Wege-Zerlegung nach Shapley.
 - **Gemeinsame Zufallszahlen:** alle Zellen mit denselben Seeds; Lauf *s* nutzt Replikat
   *s* mod 20 + 1 der Bevölkerung. Die Unsicherheit der Synthese ist so Teil der Streuung.
 - **Getrennte Seed-Bereiche:** Vorprüfung 9000–9029 (im Hauptlauf nicht wiederverwendet),
@@ -163,7 +168,9 @@ kommen nur Kennzahlen und Gruppenzeilen zurück. Ergebnis-Cache unter `ergebniss
 SHA-256 über Quelltext, Parameter, Szenario, Seed und Agentendatei. Ein Lauf mit 56.060 Agenten und
 V2-Basis dauert auf einem Kern rund 3,7 s, mit 8 Prozessen effektiv 0,9 s. Der Hauptlauf von
 Design A lief am 20.12.2026 von 02:17 bis 08:50 Uhr. Er wurde einmal abgebrochen (Ende der
-Sitzung) und aus dem Zwischenspeicher fortgesetzt; kein Lauf wurde doppelt gezählt.
+Sitzung) und aus dem Zwischenspeicher fortgesetzt; kein Lauf wurde doppelt gezählt. Der
+Hauptlauf von Modul B (5.490 Läufe) endete am 20.12.2026 um 10:45 Uhr; laut Protokoll dauerte
+er 2.651 s (rund 44 min).
 
 **5.4 Rechner.** Apple M1 Max, 10 Kerne, 64 GB Arbeitsspeicher, macOS 14. Der Hauptprozess braucht
 mit 20 Replikaten und Netz bis zu 3 GB.
@@ -174,7 +181,9 @@ mit 20 Replikaten und Netz bis zu 3 GB.
 Git-Repository des Projekts (Tag `v1.0` für Version 1; Tag `v2.0-rc` für den Stand der
 Präregistrierung Teil 2). Die SHA-256-Werte von `abm.py`, `szenario.json`, Haupt- und
 Auswertungsskript sowie der versiegelten Rohläufe stehen in
-`validierung/praeregistrierung_v2_teil2.md`. **Nicht freigegeben** sind die Agentendateien (Lizenz
+`validierung/praeregistrierung_v2_teil2.md` (Design A) und
+`validierung/praeregistrierung_v2_teil2b.md` (Modul B; `abm.py` hat dort einen anderen Hash, weil
+die Schalter für Modul B dazukamen). **Nicht freigegeben** sind die Agentendateien (Lizenz
 des Campus-Files) und die Punktliste der Mobilfunkstandorte (Lizenz CC BY-ND). Wer das Campus-File
 beim FDZ bezieht, kann die Bevölkerung mit `bevoelkerung/` neu bauen. Ohne Campus-File läuft alles
 mit einem Ersatz-Seed. Die Hauptergebnisse gelten aber nur mit dem Campus-File; der Ersatz prüft

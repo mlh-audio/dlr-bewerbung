@@ -412,8 +412,19 @@ Auswertungsregeln versiegelt.
   Herdenverhalten über denselben Kanal wirken (erkundend).
 - Das soziale Netz schützt vor allem G1 (ohne Netz +7,2 Mangelstunden). Die Raten von Hilfe und
   Nachsehen sind Annahmen; Design S soll sie variieren.
-- **Modul B (Herdenschutz durch Vorsorge):** Ergebnis folgt nach Pilot und Nachtrag zur
-  Präregistrierung.
+
+**Modul B: Herdenschutz durch Vorsorge** ([Nachtrag 2b](https://osf.io/9xpf7/), 5.490 Läufe).
+Wenn 80 statt 10 % der übrigen Haushalte nach BBK vorsorgen, haben Alleinlebende ab 75, die selbst
+**nicht** vorsorgen, **5,4 Mangelstunden weniger** [−5,6; −5,2] bei einer Mindestrelevanz von 2,85 h:
+**bestätigt**.
+- Der Schutz läuft fast nur über Vorräte, weil Vorsorgende Läden und Ausgabestellen entlasten.
+  Information allein bringt fast nichts.
+- Es gibt keine Schwelle; jeder Prozentpunkt hilft. Unter allen Stressoren ist der Schutz etwa halb
+  so groß.
+- Wo die Vorsorgenden wohnen, ist fast egal, und niemand wird verdrängt.
+- Menschen ohne Auto sind ebenfalls geschützt. Bei Pflegebedürftigen liegt der Schutz unter der
+  Mindestrelevanz, bei Familien mit Kleinkind ist er unklar.
+- Wie stark Vorsorgende Läden real entlasten, ist eine Modellannahme.
 
 Dokumentation: [ODD+D mit TRACE](report/odd.md), [STRESS-ABS](report/stress.md) für die
 Simulationsexperimente, [CHERRIES](report/cherries.md) für die geplante Befragung,

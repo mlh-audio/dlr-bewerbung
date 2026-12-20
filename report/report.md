@@ -885,7 +885,7 @@ Menschen ab 75, die allein in einer Privatwohnung leben (G1, 2.825 Personen, 5,0
 werden betrachtet: Pflegebedürftige (G2), Menschen ohne Auto (G3) und Haushalte mit Kind unter 6
 (G4). „Mitte“ heißt: in keiner dieser Gruppen. Fragen, Gruppen, Maße, Mindestrelevanz und
 Auswertung waren **vor** dem Hauptlauf öffentlich registriert: Teil 1 unter
-<https://osf.io/kb58w/>, Teil 2 (nach der Vorprüfung) unter <https://osf.io/b6zva/>. Die
+<https://osf.io/kb58w/>, Teil 2 (nach der Vorprüfung) unter <https://osf.io/b6zva/>, Nachtrag 2b (Modul B) unter <https://osf.io/9xpf7/>. Die
 Simulationsexperimente sind nach STRESS-ABS beschrieben ([stress.md](stress.md)).
 
 ### 10.1 Was im Modell neu ist
@@ -992,19 +992,64 @@ Knockouts schalten einen Baustein ab und vergleichen gepaart mit der V2-Basis (R
 - Der Fragebogen hat dafür seit 19.12.2026 ein Modul zu Netz und Hilfe (Block H), damit echte
   Daten die Raten später ersetzen können.
 
-### 10.5 Modul B: Herdenschutz durch Vorsorge (Ergebnis folgt)
+### 10.5 Modul B: Schützt die Vorsorge der anderen auch Alleinlebende ab 75?
 
 **Frage:** Schützt die Vorsorge der übrigen Haushalte nach dem BBK-Ratgeber die Alleinlebenden
-ab 75, die selbst nicht vorsorgen? Ab welcher Quote, und hält der Schutz unter Compound-Last?
+ab 75, die selbst **nicht** vorsorgen? Ab welcher Quote, und hält der Schutz unter Compound-Last?
 
-**Plan** (Präregistrierung Teil 1, Abschnitt 7.4): Die Vorsorgequote der übrigen Bevölkerung
-steigt in 21 Stufen von 0 bis 100 %; G1 behält ihren Status. Primär ist H-B1: Der indirekte Effekt
-auf Y2 bei 80 % Vorsorge liegt ganz unter −δ_B. Dazu kommen Schwelle, Compound-Last, räumliche
-Klumpung und die Wege (Kapazität, Hilfe, Information). δ_B und die Laufzahl legt ein Nachtrag
-(Teil 2b) nach dem Pilot fest, bevor Modul B gerechnet wird.
+**Design** (Präregistrierung Teil 1, Abschnitt 7.4; Nachtrag 2b nach dem Pilot unter
+<https://osf.io/9xpf7/>): Die Vorsorgequote α der übrigen Bevölkerung steigt in 21 Stufen von 0 bis
+100 %. In Arm 1 behält G1 ihren eigenen Stand. Variiert werden außerdem die Lage (R0 oder alle
+sechs Stressoren), die räumliche Verteilung der Vorsorge (gleichmäßig, geklumpt, nah am Rand) und
+die Wege, über die Schutz wirken kann. Das sind 183 Zellen × 30 gepaarte Läufe = 5.490 Läufe. Maß
+ist Y2 der nicht vorsorgenden Mitglieder einer Gruppe. Der indirekte Effekt ist
+IE(α) = Y2(α) − Y2(10 %); negativ heißt Schutz. Die Mindestrelevanz δ_B = 2,85 h ergibt sich aus
+der festen Regel (10 % des Grundniveaus von 28,5 h).
 
-> **Platzhalter:** Pilot, Nachtrag 2b und Hauptlauf von Modul B stehen noch aus. Hier kommen die
-> Entscheidung zu H-B1, die Herdenschutz-Kurve mit Schwelle und die Zerlegung nach Wegen hin.
+![Herdenschutz-Kurve](bilder/v2_modulb_herdenschutz.png)
+
+*Abbildung 33.* Mangel-Stunden der nicht vorsorgenden Alleinlebenden ab 75 im Vergleich zu 10 %
+Vorsorge der übrigen Haushalte (Arm 1, Vorsorge geklumpt). Band: 97,5-%-Intervall. Gestrichelt:
+die Mindestrelevanz. Simuliert. Skript: `report/skripte/abbildung_v2_modulb.py`.
+
+| Hypothese | Kontrast | IE | 97,5-%-Intervall | Entscheidung |
+|---|---|---|---|---|
+| **H-B1** | G1, R0, α = 80 % | **−5,38 h** | [−5,56; −5,21] | **bestätigt** |
+| H-B1, Arm 2 | G3 ohne Auto | −3,17 h | [−3,26; −3,07] | bestätigt |
+| H-B4 | geklumpt − gleichmäßig | −0,12 h | [−0,48; +0,22] | widerlegt |
+| H-B5 | Kapazität × Hilfe | −0,29 h | [−0,64; +0,09] | widerlegt |
+| H-B5 | Kapazität × Information | −0,23 h | [−0,65; +0,18] | widerlegt |
+| H-B1, Arm 2 | G2 Pflegebedarf | −2,60 h | [−2,75; −2,46] | widerlegt (Schutz unter δ_B) |
+| H-B1, Arm 2 | G4 Kleinkind | −2,91 h | [−3,04; −2,79] | unklar, hier stoppt Holm |
+
+- **Herdenschutz ist bestätigt.** Wenn 80 statt 10 % der übrigen Haushalte vorsorgen, verbringen
+  Alleinlebende ab 75, die selbst nicht vorsorgen, rund **5,4 Stunden weniger in Mangel**. Das
+  ist knapp ein Fünftel ihres Grundniveaus und fast doppelt so viel wie die Mindestrelevanz.
+- **Er wirkt fast nur über Vorräte.** Wer vorsorgt, braucht Läden, Ausgabestellen und
+  Leuchttürme weniger, und dort ist dann mehr für die anderen da. Zerlegung bei 80 %: Kapazität
+  −2,68 h, Hilfe −0,50 h, Information −0,27 h und ein Restweg von −1,93 h (Abreise, Schlangen als
+  Signal, Nachsehen). Ein Bündel „nur Vorräte“ bringt −5,06 h, „nur Information“ −0,09 h.
+- **Es gibt keine Schwelle.** Die Kurve ist fast gerade und wird ab etwa 30 % etwas steiler. Jeder
+  zusätzliche Prozentpunkt Vorsorge hilft; es gibt keinen Wert, unter dem sie nichts bringt.
+- **Unter Compound-Last ist der Schutz etwa halb so groß** (−2,69 h statt −5,38 h bei 80 %).
+  Das ist beschreibend, weil Holm vorher gestoppt hat.
+- **Wo die Vorsorgenden wohnen, ist fast egal** (G1 bei 80 %: gleichmäßig −5,26, geklumpt −5,38,
+  nah am Rand −5,16 h). Das passt zum Weg über die Kapazität, die im ganzen Stadtgebiet geteilt
+  wird, nicht nur in der Nachbarschaft.
+- **Niemand wird verdrängt.** In keiner Gruppe und keiner Lage geht es Nicht-Vorsorgenden
+  schlechter, wenn andere vorsorgen.
+- In Arm 2 (alle vier Gruppen behalten ihren Stand) ist der Schutz mit 2,6–3,2 h kleiner, weil
+  weniger Haushalte auf α gesetzt werden: Menschen ohne Auto sind sicher geschützt, bei
+  Pflegebedürftigen liegt der Schutz unter δ_B, bei Familien mit Kleinkind ist er unklar.
+
+**Für die Planung heißt das:** Eine Vorsorgekampagne schützt auch Menschen, die sie selbst nicht
+erreicht. Das gilt aber nur so weit, wie die Annahme stimmt, dass Vorsorgende Läden und
+Ausgabestellen wirklich entlasten. Wie stark diese Entlastung real ist, ist nicht gemessen. Eine
+Abweichung ist zu nennen: Ein Rauchtest beim Bau gab vier Läufe mit IE-Werten aus, bevor der
+Nachtrag registriert war (Abweichung 18). δ_B folgte trotzdem der festen Regel.
+
+Quelle aller Zahlen: Validierungsbericht Teil 5 ([validierung.md](validierung.md)), Tabellen in
+`validierung/modulB/`.
 
 ### 10.6 Was Version 2 nicht zeigt
 
@@ -1023,6 +1068,8 @@ Klumpung und die Wege (Kapazität, Hilfe, Information). δ_B und die Laufzahl le
   Leitungsfrost greifen erst nach 24–48 h.
 - Die Hauptergebnisse gelten nur mit dem Campus-File-Seed. Mit dem Ersatz-Seed sind die Gruppen
   anders zusammengesetzt; Nachrechnungen damit prüfen nur die Logik.
+- Der Herdenschutz aus Modul B hängt vor allem an der Annahme, dass Vorsorgende Läden,
+  Ausgabestellen und Leuchttürme entlasten. Gemessen ist diese Entlastung nicht.
 - Tod und bleibende Schäden sind nicht modelliert. Y5c misst Stunden mit offenem Notfall.
 - Design S (Spannen der Annahmen), Design C (Scenario Discovery) und die Muster-Validierung auf V2
   sind geplant, aber noch nicht gerechnet.
@@ -1099,21 +1146,20 @@ behebt, steht jeweils dabei. Die eigenen Grenzen von Version 2 stehen in 10.6.
 ## 12 Nächste Schritte
 
 Erledigt in Version 2: Kälte an Akkus, Masten und Einsätze gekoppelt; gegenseitige Hilfe im
-Modell; Ergebnisse nach Gruppen (Abschnitt 10).
+Modell; Ergebnisse nach Gruppen (Abschnitt 10); Herdenschutz durch Vorsorge geprüft (10.5).
 
-1. **Modul B** (Herdenschutz durch Vorsorge) nach Pilot und Nachtrag 2b rechnen und auswerten
-   (10.5).
-2. **Design S:** die Annahmen von Version 2 über ihre Spannen variieren, vor allem Hilfe, Nachsehen,
-   Isolation, Winter-Kopplungen und RTW-Zahl; Muster M1–M11 auf Version 2 prüfen.
-3. Pretest und Erhebung mit dem SoSci-Projekt (N ≈ 1.000, 3 Vignetten), mit dem Netzmodul
+1. **Design S:** die Annahmen von Version 2 über ihre Spannen variieren, vor allem Hilfe, Nachsehen,
+   Isolation, Winter-Kopplungen und RTW-Zahl, dazu die Entlastung durch Vorsorgende, an der der
+   Herdenschutz hängt; Muster M1–M11 auf Version 2 prüfen.
+2. Pretest und Erhebung mit dem SoSci-Projekt (N ≈ 1.000, 3 Vignetten), mit dem Netzmodul
    (Block H), parallel Spiel-Logs über den Teilnahmecode; damit gesetzte Verhaltensannahmen
    durch Schätzungen ersetzen.
-4. Die Gelb-Muster angehen: Informationsgeschwindigkeit (M10) und Leuchtturm-Nutzung (M1) mit
+3. Die Gelb-Muster angehen: Informationsgeschwindigkeit (M10) und Leuchtturm-Nutzung (M1) mit
    echten Daten zur Warnkette nachschärfen; die Validierung danach unverändert neu laufen lassen.
-5. Paket „Netz und Wasser“ und ein Hindcast des Berliner Ausfalls vom Januar 2026.
-6. Schwellenverteilung je Person schätzen (Granovetter); Tagesbevölkerung und Pendler ergänzen.
-7. Verkehrsnachfrage an ein Verkehrsmodell übergeben (Routen, Fahrzeiten, Staus).
-8. Lagebild mit mehreren unbekannten Parametern und Agentenzuständen (Partikelfilter), auf der
+4. Paket „Netz und Wasser“ und ein Hindcast des Berliner Ausfalls vom Januar 2026.
+5. Schwellenverteilung je Person schätzen (Granovetter); Tagesbevölkerung und Pendler ergänzen.
+6. Verkehrsnachfrage an ein Verkehrsmodell übergeben (Routen, Fahrzeiten, Staus).
+7. Lagebild mit mehreren unbekannten Parametern und Agentenzuständen (Partikelfilter), auf der
    synthetischen Bevölkerung.
 
 ## Quellen

@@ -348,8 +348,19 @@ couplings, 192 cells × 30 paired runs. Raw runs were sealed until the analysis 
   herding act through the same channel (exploratory).
 - The social network protects mainly G1 (without it +7.2 deprivation hours). The rates of help and
   check-ins are assumptions; design S is to vary them.
-- **Module B (herd protection through preparedness):** result to follow after the pilot and an
-  addendum to the preregistration.
+
+**Module B: herd protection through preparedness** ([addendum 2b](https://osf.io/9xpf7/), 5,490 runs).
+If 80 % instead of 10 % of the other households prepare as the federal office BBK recommends,
+people aged 75+ living alone who do **not** prepare themselves have **5.4 fewer deprivation hours**
+[−5.6; −5.2], against a smallest relevant effect of 2.85 h: **confirmed**.
+- The protection works almost entirely through supplies, because prepared households relieve shops
+  and distribution points. Information alone adds almost nothing.
+- There is no threshold; every percentage point helps. With all stressors on, the protection is
+  about half as large.
+- Where the prepared households live hardly matters, and nobody is crowded out.
+- People without a car are protected too. For people with care needs the protection is below the
+  smallest relevant effect; for families with a small child it is unclear.
+- How much prepared households really relieve shops is a model assumption.
 
 Documentation: [ODD+D with TRACE](report/odd.md), [STRESS-ABS](report/stress.md) for the
 simulation experiments, [CHERRIES](report/cherries.md) for the planned survey,
