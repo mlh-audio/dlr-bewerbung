@@ -1,0 +1,12 @@
+{
+  "hinweis": "SIMULIERT. Nur Umfang und Laufzeit.",
+  "zellen": 183,
+  "seeds": [
+    8000,
+    8029
+  ],
+  "laeufe": 5490,
+  "abm_sha256": "ab9c644343b66f39881d777082bd303329b95e77738e7456fd68c25c372af317",
+  "laufzeit_s": 2650.9,
+  "ende": "2026-12-20T10:45:15+0100"
+}

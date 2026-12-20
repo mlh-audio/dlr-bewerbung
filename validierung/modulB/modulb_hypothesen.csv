@@ -1,0 +1,11 @@
+hypothese,gruppe,mass,wert,ki_unten,ki_oben,stufe,mcse,entscheidung,psi,psi_ki_unten,psi_ki_oben,anfangssteigung
+H-B1,G1,Y2,-5.3779,-5.5582,-5.2078,0.9750,0.0813,bestätigt (Schutz),,,,
+H-B1 (Sensitivität Y1),G1,Y1,-1.7599,-1.9280,-1.6036,0.9750,0.0733,beschreibend,,,,
+H-B4 IE80 geklumpt − gleich,G1,Y2,-0.1180,-0.4815,0.2160,0.9938,0.1314,widerlegt,,,,
+H-B5 Kapazität × Information,G1,Y2,-0.2283,-0.6485,0.1799,0.9929,0.1587,widerlegt,,,,
+H-B5 Kapazität × Hilfe,G1,Y2,-0.2867,-0.6436,0.0897,0.9917,0.1418,widerlegt,,,,
+H-B1 Arm 2 G3,G3,Y2,-3.1684,-3.2631,-3.0710,0.9900,0.0378,bestätigt (Schutz),,,,
+H-B1 Arm 2 G2,G2,Y2,-2.6031,-2.7494,-2.4637,0.9875,0.0580,widerlegt: kein Herdenschutz,,,,
+H-B1 Arm 2 G4,G4,Y2,-2.9114,-3.0420,-2.7931,0.9833,0.0529,unklar,,,,
+H-B2 Schwelle,G1,Y2,-2.4327,-3.2156,-1.6844,0.9500,,unklar,0.2900,0.2400,0.4300,-5.8166
+H-B3 ψ alle an − R0,G1,Y2,0.5300,0.3800,0.5900,0.9500,,später,,,,

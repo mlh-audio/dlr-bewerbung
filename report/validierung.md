@@ -188,3 +188,40 @@ Lesart: Die Verkettung aller sechs Stressoren trifft Alleinlebende ab 75 **nicht
 **Grenzen:** Alle Aussagen gelten unter den Modellannahmen (Teil 1, Abschnitt 10). Gruppen unterscheiden sich im Modell nur über benannte Mechanismen (Auskühlung, Auto, Radio, Netz, Mobilität, Pflege); eine fehlende Wechselwirkung kann auch heißen, dass das Modell einen realen Verstärkungsweg nicht enthält.
 
 **Erkundend (nicht präregistriert, nach der Auswertung gerechnet):** Zweifach-Wechselwirkungen aus R0 (S an, Mittel über 30 Seeds, ±95-%-Spanne aus MCSE). Größte: W × H in Y2 −1,3 h (Stadt und G1; späte Warnung und Herdenverhalten wirken über denselben Kanal, die Information, und überlappen), K × A in Y1 Stadt +0,8 pp (±0,05). Im Ganzen ist Y1 überadditiv: „alle an“ − R0 = +9,3 pp gegen +7,7 pp Summe der Einzeleffekte (Stadt), in G1 +11,7 gegen +10,0.
+
+## Teil 5 – Modul B (Version 2): Schützt die Vorsorge der anderen auch Alleinlebende ab 75?
+
+**Simuliert.** 183 Zellen × 30 Läufe = 5.490 Läufe (Seeds 8000–8029, gepaart), gerechnet nach Registrierung von Nachtrag 2b (https://osf.io/9xpf7/), versiegelt 20.12.2026 10:45 (Rohläufe SHA 0bedef2d…), Hash des Auswertungsskripts geprüft. Auswertung: `validierung/10_modulb_auswertung_v2.py`, Ausgaben in `validierung/modulB/`. Maß Y2 = Mangel-Personenstunden der **nicht vorsorgenden** Mitglieder einer Gruppe; IE(α) = Y2(α) − Y2(10 %), negativ = Schutz. δ_B = 2,85 h.
+
+**Primäre Hypothese (97,5-%-Intervall):**
+
+| | Kontrast | IE | Intervall | Entscheidung |
+|---|---|---|---|---|
+| H-B1 | G1, R0, geklumpt, Arm 1, α = 80 % | **−5,38 h** | [−5,56; −5,21] | **bestätigt: Herdenschutz** |
+| (Y1, Sensitivität) | dasselbe | −1,76 pp | [−1,93; −1,60] | beschreibend |
+
+Lesart: Wenn 80 statt 10 % der übrigen Haushalte nach BBK vorsorgen, verbringen Alleinlebende ab 75, die selbst **nicht** vorsorgen, rund 5,4 Stunden weniger in Mangel (Grundniveau 28,5 h, also knapp ein Fünftel weniger). Das ist fast doppelt so viel wie die Mindestrelevanz.
+
+**Sekundär (Holm in Intervallen; die Folge bricht beim ersten „unklar“ ab):**
+
+| | Wert | Intervall | Entscheidung |
+|---|---|---|---|
+| H-B1 Arm 2, G3 ohne Auto | −3,17 h | [−3,26; −3,07] | bestätigt |
+| H-B4 Klumpung schwächt (geklumpt − gleich) | −0,12 h | [−0,48; +0,22] | widerlegt: Klumpung ohne Einfluss |
+| H-B5 Kapazität × Hilfe | −0,29 h | [−0,64; +0,09] | widerlegt: Wege verstärken sich nicht |
+| H-B5 Kapazität × Information | −0,23 h | [−0,65; +0,18] | widerlegt |
+| H-B1 Arm 2, G2 Pflegebedarf | −2,60 h | [−2,75; −2,46] | widerlegt (Schutz vorhanden, aber unter δ_B) |
+| H-B1 Arm 2, G4 Kleinkind | −2,91 h | [−3,04; −2,79] | unklar (Intervall schneidet −δ_B) → Holm stoppt |
+
+Nach dem Abbruch nicht entschieden: H-B2 (Schwelle) und H-B3 (Last). Beschreibend dazu:
+- **H-B2:** Die Kurve ist fast linear und wird oberhalb von etwa 30 % etwas steiler (Knick ψ 0,29 [0,24; 0,43], Steigungsänderung −2,4 h je 100 % bei einer Anfangssteigung von −5,8; das Kriterium „≥ 50 % der Anfangssteigung“ wird nicht sicher erreicht). Es gibt **keine Schwelle**, ab der der Schutz erst einsetzt: Jede zusätzliche Vorsorgequote hilft.
+- **H-B3:** Unter Compound-Last („alle an“) ist der Schutz bei 80 % **etwa halb so groß** (−2,69 h statt −5,38 h; Differenz +2,7 h, knapp unter δ_B). Der Knick liegt später (ψ +0,53 [0,38; 0,59]).
+
+**Beschreibend:**
+- **Wege** (Shapley bei 80 %, G1): Kapazität −2,68 h (weniger Andrang an Läden, Ausgabestellen und Leuchttürmen), Hilfe −0,50 h, Information −0,27 h, **Restweg −1,93 h** (Wirkung, die bleibt, wenn alle drei Wege abgeschaltet sind: Abreise, Schlangen als Signal, Nachsehen; Abweichung 22). Bündel: „nur Vorräte“ −5,06 h trägt fast den ganzen Effekt, „nur Information“ −0,09 h fast nichts.
+- **Verteilung:** gleichmäßig, geklumpt und „nah am Rand“ unterscheiden sich kaum (G1 bei 80 %: −5,26 / −5,38 / −5,16 h). Moran's I der Vorsorge: geklumpt 0,20 (0,07–0,33), nah am Rand 0,08, gleichmäßig 0,00. Ein Grund: Der Schutz läuft vor allem über gemeinsame Kapazität im ganzen Stadtgebiet, nicht über die direkte Nachbarschaft.
+- **Arm 2** (G1–G4 halten ihren Stand): Schutz für alle vier Gruppen 2,6–3,2 h bei 80 %, kleiner als in Arm 1, weil dort weniger Haushalte auf α gesetzt werden.
+- **Kein Verdrängungsbefund**: In keiner Gruppe und keiner Last wird es für Nicht-Vorsorgende schlechter, wenn andere vorsorgen (IE in allen Gruppenkurven ≤ 0 ab α > 10 %; zum Stadtmittel bei 100 % siehe unten). Bei α = 0 (niemand außer G1 sorgt vor) liegt Y2 um 0,3–0,6 h höher als bei 10 %.
+- Hinweis zum Stadtmittel bei α = 100 %: Dort sind die einzigen Nicht-Vorsorgenden die Mitglieder von G1; der Sprung der Stadtkurve ist ein Zusammensetzungseffekt, kein Befund.
+
+**Grenzen:** Die Wirkung beruht vor allem auf der Annahme, dass Vorsorgende Läden, Ausgabestellen und Leuchttürme entlasten (Kapazitätsweg). Wie stark das real ist, ist eine Modellannahme. Die Rauchtest-Entblindung (Abweichung 18) betraf 4 Läufe; δ_B folgte der festen Regel. Wohneigentum fehlt in der Klumpungsneigung (Abweichung 22).
