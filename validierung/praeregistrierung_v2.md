@@ -4,11 +4,11 @@
 
 | | |
 |---|---|
-| Status | **ENTWURF, nicht hochladen.** Wird erst finalisiert, wenn die Gesamtprüfung (`report/abschlusspruefung_v2.md`) grün ist |
+| Status | **Final (Teil 1)**, freigegeben nach der Abschlussprüfung V2 (`report/abschlusspruefung_v2.md`, Nachtrag vom 20.12.2026). SHA-256 dieser Datei und des Modellstands: `validierung/praeregistrierung_v2_sha256.txt` |
 | Teil | **Teil 1 von 2** (vor Pilot, Vorprüfung und jedem Lauf von Design A und Modul B) |
 | Stand | 20.12.2026 |
 | Autor | Marvin (Bewerbungsprojekt DLR, Projekt `blackout-72h-resilience`) |
-| Modellstand bei Teil 1 | Zweig `v2`. Letzte Änderung an Modell, Szenarien und Bevölkerung: Commit `9da17e6` (Krankentransporte als RTW-Grundlast; davor `6c71447` Bevölkerung V2 mit allen Skripten eingecheckt, `9c40d58` Diesel-Nachschub und Heimbewohner nach Plätzen). V1-Gleichheitstest grün. Stand des Repositorys beim Hochladen: Commit `[beim Finalisieren eintragen]`. Jedes Ergebnis entsteht aus einem sauberen Checkout; nur die lizenzierten Agentendateien liegen außerhalb von Git. Der endgültige Stand wird in Teil 2 als Tag `v2.0-rc` mit SHA-256 festgeschrieben |
+| Modellstand bei Teil 1 | Zweig `v2`. Letzte Änderung an Modell, Szenarien und Bevölkerung: Commit `9da17e6` (Krankentransporte als RTW-Grundlast; davor `6c71447` Bevölkerung V2 mit allen Skripten eingecheckt, `9c40d58` Diesel-Nachschub und Heimbewohner nach Plätzen). V1-Gleichheitstest grün. Der Commit, der diese Datei enthält, steht in `validierung/praeregistrierung_v2_sha256.txt`. Jedes Ergebnis entsteht aus einem sauberen Checkout; nur die lizenzierten Agentendateien liegen außerhalb von Git. Der endgültige Stand wird in Teil 2 als Tag `v2.0-rc` mit SHA-256 festgeschrieben |
 | Vorlage | ADEMP für Simulationsstudien (Morris, White & Crowther 2019), Gliederung nach Siepe et al. (2024) |
 | Alle Daten | **simuliert**. Die Bevölkerung ist synthetisch (Zensus 2022, Mikrozensus Campus-File), alle Verhaltensparameter (PMT/PADM) stammen aus einer simulierten Befragung. Kein Mensch wurde befragt. **Design A zeigt darum die Logik der Wirkungsketten unter Annahmen, keine empirischen Effektgrößen** |
 
@@ -174,7 +174,7 @@ Wird ein Faktor in der Vorprüfung gestrichen, fällt er aus der Summe und aus �
 |---|---|---|---|
 | **H-A1** | G1 trägt einen überproportionalen Gesamt-Compound: Δ(Y1) > δ_Y1 | Y1 | 0,0125 (98,75-%-KI) |
 | **H-A2** | dasselbe in Y2: Δ(Y2) > δ_Y2 | Y2 | 0,0125 (98,75-%-KI) |
-| **H-B1** | Herdenschutz: IE_G1(80 %) < −δ_B (Abschnitt 7) | Y1 | 0,025 (97,5-%-KI) |
+| **H-B1** | Herdenschutz: IE_G1(80 %) < −δ_B (Abschnitt 7.4) | Y2 | 0,025 (97,5-%-KI) |
 
 Das Gesamtniveau der primären Familie ist damit 0,05 (Bonferroni: 0,025 für Design A, geteilt auf zwei ko-primäre Maße, und 0,025 für Modul B). Jede Hypothese wird einzeln entschieden und berichtet. Eine Gesamtaussage „Compound am Rand“ gilt als gestützt, wenn H-A1 **oder** H-A2 bestätigt ist; die Bonferroni-Teilung deckt genau diesen Fall ab.
 
@@ -220,7 +220,7 @@ Auch „widerlegt“ ist ein berichtbares Ergebnis. Die V1-Befunde (Überlappung
 - **δ_Y1 = max(2 Prozentpunkte; 10 % von Y1_G1 in „alle an“)**
 - **δ_Y2 = max(2 h; 10 % von Y2_G1 in „alle an“)**
 
-Das Grundniveau Y_G1(„alle an“) kommt aus der Vorprüfung (Zellmittel, kein Kontrast). Begründung: 2 pp bzw. 2 h sind die kleinste Änderung, die wir für den Katastrophenschutz für bedeutsam halten; liegt die Belastung von G1 hoch, zählt erst ein Zehntel davon. Dieselbe Logik gilt für δ_B in Modul B.
+Das Grundniveau Y_G1(„alle an“) kommt aus der Vorprüfung (Zellmittel, kein Kontrast). Begründung: 2 pp bzw. 2 h sind die kleinste Änderung, die wir für den Katastrophenschutz für bedeutsam halten; liegt die Belastung von G1 hoch, zählt erst ein Zehntel davon. Dieselbe Logik gilt für δ_B in Modul B (dort auf Y2).
 
 ---
 
@@ -261,9 +261,10 @@ Plan wie in `report/szenario_design_v2.md` 5b, hier verbindlich:
 - **Last L:** R0 und „alle an“ (wie in Design A nach der Vorprüfung). **Verteilung V:** gleichmäßig zufällig, sozial geklumpt (Hauptfall; Neigung aus Eigentum, Auto, Alter, Haushaltsgröße plus Zufallseffekt je 100-m-Zelle; Moran's I wird berichtet; Gewichte sind Annahmen), nah am Rand (nur R0, Arm 1).
 - **Wege-Knockouts** 2³ (Kapazität, Hilfe, Information) bei α = 10, 50, 90 %; **Bündel** (nur Vorräte, nur Information, beides).
 - **Dieselben Personen vergleichen.** „Ohne BBK-Vorsorge“ wäre bei 60 % eine andere Teilmenge als bei 10 %; dann mischte sich ein Zusammensetzungseffekt in den indirekten Effekt. Darum: In Arm 1 ist G1 fest (gleiche Personen in jeder Stufe). Für alle anderen Teilmengen (Arm 2, Nicht-Vorsorgende der übrigen Bevölkerung) wird IE(α) nur über die Personen gebildet, die **bei α nicht vorsorgen**; dank der verschachtelten Zuteilung sorgen sie auch bei 10 % nicht vor, sodass beide Seiten des Vergleichs dieselben Personen sind.
-- **Maß:** Y1 bei den nicht vorsorgenden Mitgliedern von G1. **Indirekter Effekt** IE_G1(α) = Y1_G1(α) − Y1_G1(10 %), gepaart je Seed; negativ heißt Schutz.
-- **δ_B = max(2 pp; 10 % von Y1_G1 bei α = 10 %)**, Grundniveau aus dem Pilot (nur α = 10 %).
-- **Laufzahl:** 30 je Zelle (Abschätzung in 5b.8: KI etwa ±0,3 bis ±1 pp, weit unter δ_B); wenn die halbe Breite des 97,5-%-KI im Pilot über δ_B/2 liegt, gilt die Regel aus 7.2 entsprechend.
+- **Maß (Entscheidung 20.12.2026): Y2**, die Deprivations-Personenstunden der nicht vorsorgenden Mitglieder von G1. **Indirekter Effekt** IE_G1(α) = Y2_G1(α) − Y2_G1(10 %), gepaart je Seed; negativ heißt Schutz. Y2 misst direkt, wie lange Nicht-Vorsorgende in Mangel sind.
+- **Warum nicht Y1:** Seit der Kältegrad-2-Regel ist Y1 vor allem ein Kältemaß. In R0 (ohne Kältewelle) liegt Y1 bei den nicht vorsorgenden Mitgliedern von G1 nur bei rund 3,8 %; ein Schutz könnte höchstens −3,8 pp erreichen, und die Mindestrelevanz von 2 pp wäre am Boden des Maßes kaum erreichbar (Abschlussprüfung, Nachtrag P1). **Y1 läuft für alle Hypothesen von Modul B als vorab festgelegte Sensitivität mit** (δ = max(2 pp; 10 % des Grundniveaus)), ohne eigene Entscheidung.
+- **δ_B = max(2 h; 10 % von Y2_G1 bei α = 10 %)**, Grundniveau aus dem Pilot (nur α = 10 %, kein Kontrast).
+- **Laufzahl:** 30 je Zelle; wenn die halbe Breite des 97,5-%-KI im Pilot (verblindet, nur Standardabweichung von IE) über δ_B/2 liegt, gilt die Regel aus 7.2 entsprechend (bis 200).
 
 | Nr. | Hypothese | Kontrast | bestätigt | widerlegt |
 |---|---|---|---|---|
@@ -272,6 +273,8 @@ Plan wie in `report/szenario_design_v2.md` 5b, hier verbindlich:
 | H-B3 | Unter Compound-Last ist der Schutz schwächer und setzt später ein (Richtung aus V1) | IE(80 %) alle an − IE(80 %) R0; ψ_alle an − ψ_R0 | Differenz > δ_B bzw. ψ später (KI ohne 0) | Differenz in ±δ_B |
 | H-B4 | Klumpung schwächt den Schutz | IE(80 %) geklumpt − gleichmäßig | Differenz > δ_B | in ±δ_B |
 | H-B5 | Die Wege verstärken sich | Wechselwirkung Kapazität × Hilfe (und × Information) bei 80 % | < −δ_B/2 | in ±δ_B/2 |
+
+Alle Kontraste H-B1 bis H-B5 auf Y2 (Stunden), Y1 als Sensitivität.
 
 H-B1 für G2–G4 (Arm 2) und H-B2 bis H-B5 bilden eine sekundäre Familie (Holm, 0,05), ausgewertet nur, wenn H-B1 entschieden ist. Intervalle für Kurven, ψ und Steigungen per Bootstrap über ganze Läufe (ganze Kurven ziehen). **Beitrag je Weg** als Shapley-Zerlegung über die 2³ Knockouts (unabhängig von der Reihenfolge), beschreibend. Sensitivität für H-B2: linear, logistisch, zwei Knicke (Kreuzvalidierung über Läufe); das Hauptmodell (ein Knick) ist fest.
 
@@ -359,6 +362,7 @@ Fortlaufend nummeriert nach den Abweichungen 1–7 in `report/validierung.md` Te
 | 9 | M1 und M1b gelten ausdrücklich als **Kalibrier**muster, nicht als Validierung | V1 hat die Anlaufstelle an Berlin 2025 kalibriert (19.12.2026); ein Muster, an dem kalibriert wurde, kann nichts validieren. In V1 hieß es schon „Kalibrierungskontrolle“ |
 | 10 | Neues Muster M11 (Berlin 2026, Geräte-Notfälle) | Version 2 hat Rettungsdienst und Geräte-Notfälle; Modellwert vorab bekannt (Abschnitt 9) |
 | 11 | Sensitivitätsanalyse auf V2 mit Netz- und Kräfteparametern und mit Kältewelle | Vorschlag aus `report/validierung.md` 2.6; der Faktorbereich ist neu (Design S) |
+| 12 | H-B1 bis H-B5 auf Y2 statt Y1 (gegenüber dem Plan in `szenario_design_v2.md` 5b; keine frühere Registrierung betroffen) | Boden-Effekt von Y1 in R0 (Nachtrag P1 der Abschlussprüfung); Entscheidung 20.12.2026 vor dem Hochladen |
 
 ---
 
