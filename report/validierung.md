@@ -2,6 +2,8 @@
 
 **Alle Modellwerte in diesem Bericht sind simuliert.** Die Verhaltensparameter stammen aus simulierten Befragten (`01_survey_simulieren.py`), die Bevölkerung ist synthetisch (`bevoelkerung/`). Die Vergleichswerte aus realen Ereignissen sind echte Messungen mit Quelle; Quellen ohne Prüfung am Original sind als „zu prüfen“ markiert.
 
+**Präregistrierung Version 2 (Design A, Modul B):** registriert auf OSF am 20.12.2026 (Teil 1, unter Embargo): <https://osf.io/kb58w/>. Text: `validierung/praeregistrierung_v2.md`, PDF und Prüfsummen: `validierung/praeregistrierung_v2_teil1.pdf`, `validierung/praeregistrierung_v2_sha256.txt`. Teil 2 (δ, Laufzahl, Faktorliste nach der Vorprüfung) folgt als Update derselben Registrierung.
+
 Skripte: `validierung/`. Grundlagen: `report/abm_validierung_leitfaden.md` (Abschnitte 2, 3, 5), `report/kipppunkte_methodik.md` (Abschnitt 2), `kontext/empirie_stromausfaelle.md`.
 
 ---
@@ -159,3 +161,4 @@ Der Leuchtturm fällt in Stunde 24–30 aus; die Schlange wächst auf 180–235 
 5. **Batterieradio und BBK-Vorsorge (Nachtrag 11 von C)**: `abm.py` setzt den Batterieradio-Anteil jetzt selbst (Regler `batterieradio_anteil`, 25 %); die präregistrierte Änderung der Agententabelle würde überschrieben. Der Faktor ist darum jetzt dieser Regler mit Bereich 15–50 % (Deutschland ca. 22 %, Spanien 50 %). Neu aufgenommen als 18. Faktor: `bbk_anteil` (Status quo 10 %, Spanne 5–20 % laut `szenario.json`), weil er seit Nachtrag 11 eine zentrale gesetzte Annahme ist. Morris dadurch 19 statt 18 Läufe je Trajektorie.
 6. **Muster M5 zusätzlich mit 50 % Batterieradio** (spanischer Wert) gerechnet, nur als Zusatz; gewertet wird die präregistrierte Variante.
 7. **Leuchtturm-Last**: Seit Nachtrag 11 setzt `abm.py` K = 0, solange der Leuchtturm nicht besetzt ist (Befund aus Abweichung 1, an C gemeldet). Die eigene Umgehung in `faktoren.py` bleibt, ändert aber nichts mehr.
+8. **Ergänzung im OSF-Formular zu Version 2** (20.12.2026, nur im Feld „Number of Simulation Repetitions“, nicht im PDF): Fallen in einer Zelle mehr als 10 % der Seeds technisch aus, wird die Zelle als unzuverlässig gekennzeichnet und die Ursache vor jeder Auswertung behoben und berichtet. Wird in Teil 2 übernommen.
