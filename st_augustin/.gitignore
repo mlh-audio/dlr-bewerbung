@@ -1,3 +1,7 @@
 # Interne Varianten mit den einzelnen EMF-Standorten (BNetzA, CC BY-ND): nie veröffentlichen
 *_intern*
 **/*_intern*
+
+# Web-Export (05_web_export.py, ~560 MB): wird ins Website-Repo kopiert, nicht hier versionieren
+ergebnisse/web/
+ergebnisse/web_rauchtest/
