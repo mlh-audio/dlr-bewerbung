@@ -1,6 +1,8 @@
-# Präregistrierung V2: Compound-Krisen am Rand der Gesellschaft und Herdenschutz durch Vorsorge
+# Mehrtägiger Stromausfall im Winter: Trifft eine Krisenverkettung verletzliche Gruppen stärker – und schützt Vorsorge auch andere?
 
-**Agentenbasiertes Modell eines 72-stündigen Stromausfalls in Sankt Augustin (56.060 synthetische Einwohner)**
+**Präregistrierung einer agentenbasierten Simulation für Sankt Augustin (Teil 1)**
+
+Modell eines 72-stündigen Stromausfalls mit 56.060 synthetischen Einwohnern. „Verletzliche Gruppen“ sind vorab festgelegt (Abschnitt 5.1): Hauptgruppe sind Menschen ab 75, die allein in einer Privatwohnung leben. „Krisenverkettung“ heißt, dass zum Stromausfall weitere Störungen hinzukommen (Kälte, späte Warnung, Mobilfunk- und Wasserausfall u. a.; Abschnitt 3). Projektintern heißt dieser Stand Version 2 (V2).
 
 | | |
 |---|---|
@@ -28,7 +30,7 @@ Diese Präregistrierung ist Teil eines OSF-Projekts mit drei Teilen: (1) dieses 
 
 ## 1 Ziele (A in ADEMP)
 
-1. **Frage A (Compound am Rand).** Tragen alleinlebende Menschen ab 75 Jahren in Privathaushalten einen überproportionalen Compound-Effekt, wenn zu einem 72-stündigen Stromausfall Kälte, späte Warnung, Herdenverhalten, knappe Feuerwehr, schwache Nachbarschaftshilfe, großflächiger Mobilfunkausfall und Wasserausfall zusammenkommen? „Überproportional“ heißt: Der Compound-Überschuss (Wechselwirkung aller Stressoren über die Summe der Einzeleffekte hinaus) ist in dieser Gruppe größer als in der Mitte der Bevölkerung.
+1. **Frage A (Krisenverkettung und verletzliche Gruppen).** Tragen alleinlebende Menschen ab 75 Jahren in Privathaushalten einen überproportionalen Compound-Effekt (Mehrbelastung durch das Zusammentreffen der Störungen), wenn zu einem 72-stündigen Stromausfall Kälte, späte Warnung, Herdenverhalten, knappe Feuerwehr, schwache Nachbarschaftshilfe, großflächiger Mobilfunkausfall und Wasserausfall zusammenkommen? „Überproportional“ heißt: Der Compound-Überschuss (Wechselwirkung aller Stressoren über die Summe der Einzeleffekte hinaus) ist in dieser Gruppe größer als in der Mitte der Bevölkerung.
 2. **Frage B (Herdenschutz durch Vorsorge).** Schützt die Vorsorge der übrigen Haushalte nach BBK-Ratgeber die Alleinlebenden ab 75, die selbst nicht vorsorgen, indirekt? Ab welcher Vorsorgequote, und hält der Schutz unter Compound-Last?
 3. **Frage C (Muster-Validierung V2).** Trifft Version 2 die vorab festgelegten realen Muster weiter, und welche Muster dienen nur der Kalibrierung?
 
@@ -176,14 +178,14 @@ Wird ein Faktor in der Vorprüfung gestrichen, fällt er aus der Summe und aus �
 | **H-A2** | dasselbe in Y2: Δ(Y2) > δ_Y2 | Y2 | 0,0125 (98,75-%-KI) |
 | **H-B1** | Herdenschutz: IE_G1(80 %) < −δ_B (Abschnitt 7.4) | Y2 | 0,025 (97,5-%-KI) |
 
-Das Gesamtniveau der primären Familie ist damit 0,05 (Bonferroni: 0,025 für Design A, geteilt auf zwei ko-primäre Maße, und 0,025 für Modul B). Jede Hypothese wird einzeln entschieden und berichtet. Eine Gesamtaussage „Compound am Rand“ gilt als gestützt, wenn H-A1 **oder** H-A2 bestätigt ist; die Bonferroni-Teilung deckt genau diesen Fall ab.
+Das Gesamtniveau der primären Familie ist damit 0,05 (Bonferroni: 0,025 für Design A, geteilt auf zwei ko-primäre Maße, und 0,025 für Modul B). Jede Hypothese wird einzeln entschieden und berichtet. Eine Gesamtaussage „Krisenverkettung trifft die Hauptgruppe überproportional“ gilt als gestützt, wenn H-A1 **oder** H-A2 bestätigt ist; die Bonferroni-Teilung deckt genau diesen Fall ab.
 
 **Entscheidung über das Intervall gegenüber δ** (wie ein Äquivalenz- bzw. Mindesteffekt-Test, Lakens 2017; keine p-Werte auf Simulationsläufe, White et al. 2014):
 
 | Ausgang | Bedingung |
 |---|---|
 | **bestätigt** | Intervall ganz über +δ |
-| **widerlegt: kein überproportionaler Compound am Rand** | Intervall ganz innerhalb (−δ, +δ) |
+| **widerlegt: kein überproportionaler Compound-Effekt in G1** | Intervall ganz innerhalb (−δ, +δ) |
 | **umgekehrt: Rand trägt weniger** | Intervall ganz unter −δ |
 | **nachweisbar, aber unter der Mindestrelevanz** | Intervall über 0, aber nicht ganz über +δ und nicht ganz in (−δ, +δ) |
 | **unklar** | alles andere |

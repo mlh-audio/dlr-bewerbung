@@ -20,6 +20,7 @@ Aufruf (auf dem Mac, im Projektordner):
 Nur Standardbibliothek (urllib), keine neue Abhängigkeit.
 """
 import argparse
+import difflib
 import hashlib
 import json
 import re
@@ -32,8 +33,8 @@ from pathlib import Path
 VAL = Path(__file__).resolve().parent
 TOKEN_DATEI = VAL / ".osf_token"
 API = "https://api.osf.io/v2"
-TITEL = ("Blackout 72 h Sankt Augustin: Compound-Krisen am Rand und Herdenschutz durch Vorsorge "
-         "(ABM, Präregistrierung V2)")
+TITEL = ("Mehrtägiger Stromausfall im Winter: Trifft eine Krisenverkettung verletzliche Gruppen stärker – "
+         "und schützt Vorsorge auch andere? Präregistrierung einer agentenbasierten Simulation für Sankt Augustin")
 BESCHREIBUNG = ("Präregistrierung (Teil 1) eines agentenbasierten Modells eines 72-stündigen Stromausfalls "
                 "in Sankt Augustin. Alle Daten simuliert. Vollständiger Plan im PDF "
                 "praeregistrierung_v2_teil1.pdf, Prüfsummen in praeregistrierung_v2_sha256.txt.")
@@ -156,12 +157,35 @@ def alle_seiten(url, token):
 # ---------------------------------------------------------------------------------------------
 # Schritte
 # ---------------------------------------------------------------------------------------------
+def normal(titel):
+    """Titel vergleichbar machen (am Handy getippt): klein, Gedankenstriche/Bindestriche und
+    Anführungszeichen vereinheitlicht, Satzzeichen weg, Umlaute ausgeschrieben, Leerraum zusammengefasst."""
+    t = titel.lower()
+    for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
+        t = t.replace(a, b)
+    t = re.sub(r"[\u2010-\u2015\-–—]", " ", t)
+    t = re.sub(r"[^a-z0-9 ]", " ", t)
+    return " ".join(t.split())
+
+
 def projekt(token):
-    q = urllib.parse.urlencode({"filter[title]": TITEL})
-    for n in alle_seiten(f"{API}/users/me/nodes/?{q}", token):
-        if n["attributes"]["title"] == TITEL:
-            print(f"Projekt gibt es schon: https://osf.io/{n['id']}/ (wird weiterverwendet)")
-            return n["id"]
+    """Vorhandenes Projekt mit (fast) gleichem Titel suchen; sonst anlegen.
+    Gleich heißt: normalisierte Titel gleich oder Ähnlichkeit ≥ 0,9 (Tippvarianten)."""
+    ziel = normal(TITEL)
+    beste, wert_beste = None, 0.0
+    for n in alle_seiten(f"{API}/users/me/nodes/?page[size]=100", token):
+        if n["attributes"].get("category") != "project" or n["attributes"].get("registration"):
+            continue
+        w = difflib.SequenceMatcher(None, normal(n["attributes"]["title"]), ziel).ratio()
+        if w > wert_beste:
+            beste, wert_beste = n, w
+    if beste is not None and wert_beste >= 0.9:
+        print(f"Projekt gefunden: „{beste['attributes']['title']}“ (Ähnlichkeit {wert_beste:.2f}), "
+              f"https://osf.io/{beste['id']}/ – wird weiterverwendet")
+        return beste["id"]
+    if beste is not None:
+        print(f"  Ähnlichstes vorhandenes Projekt: „{beste['attributes']['title']}“ "
+              f"(Ähnlichkeit {wert_beste:.2f}, zu gering) – lege neu an.")
     daten = {"data": {"type": "nodes",
                       "attributes": {"title": TITEL, "category": "project", "description": BESCHREIBUNG,
                                      "public": False},
@@ -169,19 +193,29 @@ def projekt(token):
     try:
         r = anfrage("POST", f"{API}/nodes/", token, daten)
     except OSFFehler as e:
+        if "disabled" in str(e).lower() or "405" in str(e):
+            print("  OSF legt keine neuen Projekte mehr an (Umstellung seit 16.11.2026) – "
+                  "Entwurf ohne Projekt.")
+            return None
         print(f"  Hinweis: mit Region {REGION} abgelehnt ({e}); neuer Versuch mit Standard-Region.")
         del daten["data"]["relationships"]
-        r = anfrage("POST", f"{API}/nodes/", token, daten)
+        try:
+            r = anfrage("POST", f"{API}/nodes/", token, daten)
+        except OSFFehler as e2:
+            print(f"  Projekt-Anlage abgelehnt ({str(e2)[:120]}) – Entwurf ohne Projekt.")
+            return None
     nid = r["data"]["id"]
     print(f"Projekt angelegt (privat): https://osf.io/{nid}/")
     return nid
 
 
-def hochladen(token, nid):
-    """Dateien in OSF Storage; gibt {Name: Datei-Eintrag} zurück."""
-    ordner = alle_seiten(f"{API}/nodes/{nid}/files/osfstorage/", token)
+def hochladen(token, nid, basis=None):
+    """Dateien in OSF Storage; gibt {Name: Datei-Eintrag} zurück.
+    basis: API-Adresse des Knotens (Projekt /nodes/{id} oder Entwurfsknoten /draft_nodes/{id})."""
+    basis = basis or f"{API}/nodes/{nid}"
+    ordner = alle_seiten(f"{basis}/files/osfstorage/", token)
     vorhanden = {f["attributes"]["name"]: f for f in ordner if f["attributes"].get("kind") == "file"}
-    prov = anfrage("GET", f"{API}/nodes/{nid}/files/", token)
+    prov = anfrage("GET", f"{basis}/files/", token)
     upload = next(p["links"]["upload"] for p in prov["data"] if p["attributes"]["provider"] == "osfstorage")
     for name in DATEIEN:
         pfad = VAL / name
@@ -195,7 +229,7 @@ def hochladen(token, nid):
             ziel = upload + "?" + urllib.parse.urlencode({"kind": "file", "name": name})
         anfrage("PUT", ziel, token, roh=roh)
         print(f"  hochgeladen: {name} (SHA-256 {hashlib.sha256(roh).hexdigest()[:16]}…)")
-    ordner = alle_seiten(f"{API}/nodes/{nid}/files/osfstorage/", token)
+    ordner = alle_seiten(f"{basis}/files/osfstorage/", token)
     return {f["attributes"]["name"]: f for f in ordner if f["attributes"].get("kind") == "file"}
 
 
@@ -219,6 +253,14 @@ def entwurf(token, nid, schema):
                       "relationships": {"branched_from": {"data": {"type": "nodes", "id": nid}},
                                         "registration_schema": {"data": {"type": "registration-schemas",
                                                                          "id": sid}}}}}
+    if nid is None:
+        # Registrierung ohne Projekt (OSF Registries „Add New“ → „Nein, kein vorhandenes Projekt“):
+        # OSF legt dafür selbst einen Entwurfsknoten an, in den die Dateien kommen.
+        daten["data"]["relationships"] = {
+            "registration_schema": {"data": {"type": "registration-schemas", "id": sid}},
+            "provider": {"data": {"type": "registration-providers", "id": "osf"}}}
+        r = anfrage("POST", f"{API}/draft_registrations/", token, daten)
+        return r["data"]["id"]
     try:
         r = anfrage("POST", f"{API}/draft_registrations/", token, daten)
     except OSFFehler as e:
@@ -226,6 +268,16 @@ def entwurf(token, nid, schema):
         daten["data"]["relationships"].pop("branched_from")
         r = anfrage("POST", f"{API}/nodes/{nid}/draft_registrations/", token, daten)
     return r["data"]["id"]
+
+
+def entwurfsknoten(token, did):
+    """API-Adresse des Knotens hinter einem Entwurf ohne Projekt (für den Datei-Upload)."""
+    d = anfrage("GET", f"{API}/draft_registrations/{did}/", token)["data"]
+    rel = d["relationships"].get("branched_from", {})
+    href = (rel.get("links", {}).get("related", {}) or {}).get("href")
+    if not href:
+        raise OSFFehler("Entwurf ohne Projekt hat keinen Entwurfsknoten – PDF bitte im Entwurf selbst anhängen.")
+    return href.rstrip("/")
 
 
 def felder(token, sid):
@@ -309,17 +361,28 @@ def main():
         print("Token gültig (OSF-Konto verbunden).")
         del me
         nid = projekt(token)
-        dateien = hochladen(token, nid)
         schema = vorlage(token)
         print(f"Vorlage: {schema['attributes']['name']}")
-        did = entwurf(token, nid, schema)
+        if nid is not None:
+            dateien = hochladen(token, nid)
+            did = entwurf(token, nid, schema)
+        else:
+            did = entwurf(token, None, schema)
+            print(f"Entwurf ohne Projekt angelegt (privat): {did}")
+            try:
+                dateien = hochladen(token, None, basis=entwurfsknoten(token, did))
+            except OSFFehler as e:
+                print(f"  Datei-Upload in den Entwurf nicht möglich ({str(e)[:200]}).")
+                print("  → PDF bitte im Entwurf beim Dateifeld selbst hochladen.")
+                dateien = {}
         offen = ausfuellen(token, did, felder(token, schema["id"]), dateien, tx)
     except OSFFehler as e:
         sys.exit(f"Abbruch: {e}")
     print("\nFERTIG – nichts ist registriert. Jetzt im Browser (geht auch am Handy):")
     print(f"  Entwurf:  https://osf.io/registries/drafts/{did}/review")
     print(f"  (falls die Seite nicht lädt: https://osf.io/registries/drafts/{did}/ )")
-    print(f"  Projekt:  https://osf.io/{nid}/")
+    if nid is not None:
+        print(f"  Projekt:  https://osf.io/{nid}/")
     if offen:
         print("Bitte im Entwurf selbst ausfüllen/auswählen:")
         for t in offen:

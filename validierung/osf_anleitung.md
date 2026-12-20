@@ -4,22 +4,25 @@
 
 ## 1 Vorbereiten (auf dem Mac, ca. 5 min)
 
-1. `validierung/praeregistrierung_v2.md` als PDF speichern (z. B. in VS Code mit „Markdown PDF“ oder über die Vorschau drucken → „Als PDF sichern“). Dateiname: `praeregistrierung_v2_teil1.pdf`.
+1. Das PDF `validierung/praeregistrierung_v2_teil1.pdf` liegt fertig vor (aus `praeregistrierung_v2.md` erzeugt).
 2. Hashwerte notieren: Sie stehen nach der Finalisierung in `validierung/praeregistrierung_v2_sha256.txt` (Hash des Textes, des Modellstands und der Bevölkerungsdateien).
 3. **Nicht** hochladen: Agentendateien (`bevoelkerung/agenten/`), Campus-File, EMF-Punktliste, `validierung/.osf_token`.
 
-## 2 Projekt anlegen
+## 2 Registrierung ohne Projekt starten (geht auch am Handy)
 
-1. https://osf.io → oben **My Projects** → **Create new project**.
-2. Titel: *Blackout 72 h Sankt Augustin: Compound-Krisen am Rand und Herdenschutz durch Vorsorge (ABM, Präregistrierung)*. Speicherort: **Germany – Frankfurt**.
-3. Das Projekt bleibt **privat** (Standard). Es muss nicht öffentlich sein, damit die Registrierung später öffentlich wird.
-4. Im Projekt unter **Files → OSF Storage** hochladen: `praeregistrierung_v2_teil1.pdf`, `praeregistrierung_v2_sha256.txt`, dazu `validierung/muster.json` und `validierung/praeregistrierung_2026-12-17.md` (die eingefrorene V1-Fassung, auf die Abschnitt 12 verweist).
+Seit 16.11.2026 legt OSF keine neuen Projekte mehr an („OSF is transitioning away from Projects“). Registrierungen laufen unverändert über **OSF Registries**, und zwar ohne Projekt ([COS: OSF is changing](https://www.cos.io/osf-changes); [OSF-Hilfe: Registration Files](https://help.osf.io/article/410-registration-files)).
 
-## 3 Registrierung starten
+1. https://osf.io/registries → **Add New** (bzw. „Add a Registration“).
+2. Frage „Do you have content for registration in an existing OSF project?“ → **No**.
+3. Vorlage wählen: **Simulation Studies Preregistration Template** (ADEMP-Vorlage nach Siepe et al.). Fehlt sie in der Liste, **Open-Ended Registration** nehmen. → **Create Draft**. Speicherort, falls gefragt: **Germany – Frankfurt**.
+4. Titel: *Mehrtägiger Stromausfall im Winter: Trifft eine Krisenverkettung verletzliche Gruppen stärker – und schützt Vorsorge auch andere? Präregistrierung einer agentenbasierten Simulation für Sankt Augustin (Teil 1)*.
+5. Dateien hängst du direkt im Entwurf an (Dateifeld der Vorlage): `praeregistrierung_v2_teil1.pdf`, `praeregistrierung_v2_sha256.txt`, dazu `validierung/muster.json` und `validierung/praeregistrierung_2026-12-17.md` (die eingefrorene V1-Fassung, auf die Abschnitt 12 verweist). Nach dem Absenden lassen sie sich nicht mehr ändern.
 
-1. Im Projekt oben auf **Registrations** → **New registration**.
-2. Vorlage wählen: **Simulation Studies Preregistration Template** (ADEMP-Vorlage nach Siepe et al.). Fehlt sie in der Liste, **Open-Ended Registration** nehmen.
-3. Die Felder der Simulationsvorlage folgen ADEMP. Einfach je Feld den passenden Abschnitt einfügen:
+Alternative: `validierung/osf_hochladen.py` legt denselben Entwurf ohne Projekt per API an, lädt die Dateien hoch und füllt die Felder vor. „Register“ klickst du in jedem Fall selbst.
+
+## 3 Felder ausfüllen
+
+1. Die Felder der Simulationsvorlage folgen ADEMP. Einfach je Feld den passenden Abschnitt einfügen:
 
 | Feld der Vorlage (sinngemäß) | Abschnitt aus `praeregistrierung_v2.md` |
 |---|---|
@@ -34,8 +37,8 @@
 | Sonstiges | 9 (POM-Nachtrag), 10 (Grenzen), 11 (was in Teil 2 kommt), 12 (Abweichungen), 13 (Quellen) |
 
    Bei **Open-Ended Registration** gibt es nur ein Textfeld: dort Abschnitt 1 einfügen und schreiben „Vollständiger Plan im angehängten PDF praeregistrierung_v2_teil1.pdf (SHA-256 siehe praeregistrierung_v2_sha256.txt)“.
-4. Wo die Vorlage Dateien anhängen lässt: das PDF und die Hashdatei aus OSF Storage auswählen.
-5. Mitwirkende: nur du. Lizenz: **CC BY 4.0**.
+2. Wo die Vorlage Dateien anhängen lässt: das PDF und die Hashdatei hochladen.
+3. Mitwirkende: nur du. Lizenz: **CC BY 4.0**.
 
 ## 4 Embargo wählen und absenden
 

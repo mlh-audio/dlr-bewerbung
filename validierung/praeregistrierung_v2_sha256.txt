@@ -1,7 +1,8 @@
 # SHA-256 Präregistrierung V2 Teil 1 (2026-12-20T00:12Z)
-# Commit mit der finalen Präregistrierung: 405c545 (Zweig v2); letzte Modelländerung 9da17e6
+# Inhalt final in 405c545 (Zweig v2); 20.12. nur Titel und Wortlaut für Außenstehende überarbeitet (kein Inhalt geändert); letzte Modelländerung 9da17e6
 # Agentendateien (Lizenz Campus-File) sind nicht in Git; ihre Hashes stehen hier, damit der Stand prüfbar ist.
-957794f8f4571134c311180c6633c81f7c5a259c00dc83f7d726ed4c80163042  validierung/praeregistrierung_v2.md
+2b1e07b16568724918ba41d62c24a10e321fcf2ebbb26439dae43101bfcf37f1  validierung/praeregistrierung_v2.md
+4cb4f2febe0c294872acb6ade4c81dfb89fe0c096b3d91c51d912604ea77c7b4  validierung/praeregistrierung_v2_teil1.pdf
 e867d09e2ed91e05af6cec52a6638330f218d2679f5ab11d473136aafe74183f  abm.py
 e3cbf03d5abd4e9386e5fd5f107ed10641afe0c2cad0e706dc4a637de4ce10db  daten/szenario.json
 86d44e567f0f0237b06b76f3adf114906655bfc12bc940fd1a5ecdb327d77aaa  daten/parameter.json
