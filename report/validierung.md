@@ -225,3 +225,24 @@ Nach dem Abbruch nicht entschieden: H-B2 (Schwelle) und H-B3 (Last). Beschreiben
 - Hinweis zum Stadtmittel bei α = 100 %: Dort sind die einzigen Nicht-Vorsorgenden die Mitglieder von G1; der Sprung der Stadtkurve ist ein Zusammensetzungseffekt, kein Befund.
 
 **Grenzen:** Die Wirkung beruht vor allem auf der Annahme, dass Vorsorgende Läden, Ausgabestellen und Leuchttürme entlasten (Kapazitätsweg). Wie stark das real ist, ist eine Modellannahme. Die Rauchtest-Entblindung (Abweichung 18) betraf 4 Läufe; δ_B folgte der festen Regel. Wohneigentum fehlt in der Klumpungsneigung (Abweichung 22).
+
+## Teil 6 – Muster-Validierung auf Version 2 (Präregistrierung V2 Teil 1, Abschnitt 9)
+
+**Simuliert.** `validierung/11_muster_v2.py`, 20.12.2026: jede Variante aus `muster.json` auf der V2-Basis in R0 (S = 1), 20 Läufe je Variante (Seeds 0–19), Ziele und Ampelregeln unverändert (SHA geprüft). M1/M1b nur Kalibrierung (Abweichung 9), M11 neu (Abweichung 10, Modellwert vorab bekannt). Ausgaben: `validierung/muster_v2_ergebnisse.csv`, `muster_v2_laeufe.csv`.
+
+| Muster | Ziel | V1 | V2 | Ampel V1 → V2 |
+|---|---|---|---|---|
+| M1 Leuchtturm-Nutzung Berlin 2025 (Kalibrierung) | 1 % | 3,3 % | 3,3 % | gelb → gelb |
+| M1b Last je Leuchtturm und Stunde (Kalibrierung) | 3 | 5,1 | 5,2 | gelb → gelb |
+| M2 Wärmestube Spitze | 0,1 % | 0,01 % | 0,01 % | grün → grün |
+| M3 Abreise bei Frost (Texas 2021) | 18 % | 11,3 % | 4,9 % | grün → **rot** |
+| M4 Wärmestube jemals | 0,4 % | 0,14 % | 0,47 % | grün → grün |
+| M5 Radio-Erreichte nach > 2 h (Spanien 2025) | 36 % | 36 % | 19 % | grün → gelb |
+| M6 ohne Wasser (Köpenick) | 3 % | 0 | 0 | grün → grün (schwacher Test) |
+| M7 Medikamente leer | 0,5 % | 0 | 0 | grün → grün (schwacher Test) |
+| M8 gewarnt 12 h nach Warnung | 95 % | 99,1 % | 99,95 % | gelb → gelb (Quelle zu prüfen) |
+| M9 Cell Broadcast erster Kanal | Rang 1 | 1 | 1 | gelb → gelb (Quelle zu prüfen) |
+| M10 gewarnt nach 5 h (Münsterland 2005) | 50 % | 75 % | 93 % | gelb → **rot** |
+| M11 Geräte-Notfälle (Berlin 2026), neu | 15 | – | 39 | – → gelb |
+
+**Lesart:** Validierungsmuster M2–M11: 4 grün (2 davon schwach), 4 gelb, **2 rot**. Beide roten Muster waren als Grenzen vorab benannt (Teil 1, Abschnitt 10: Informationskette zu schnell; Abreise zu niedrig), sind in Version 2 aber schlechter geworden. Vermutliche Ursache für M10 und M5: Im sozialen Mehrschichtennetz von V2 verbreiten sich Nachrichten schneller, Radio wird seltener zum ersten Kanal. Für M3: Abreise je Haushalt mit Tank-Modul (V2) senkt die Abreise weiter. Nicht nachgestellt, weil an Validierungsmustern nicht kalibriert wird. Konsequenz für die Aussagen: Ergebnisse, die von Warn- und Abreiseverhalten abhängen (Faktor W späte Warnung, H Herdenverhalten), sind eher als Untergrenze der Belastung zu lesen.

@@ -1,0 +1,20 @@
+Präregistrierung unverändert (SHA-256 stimmt).
+Muster V2: 7 Varianten × 20 Läufe = 140
+  50/126 Läufe (25 s)
+  100/126 Läufe (41 s)
+  126/126 Läufe (53 s)
+plan_rechnen: 140 Läufe, davon 14 aus dem Cache, 53 s
+ id                     groesse   ziel  modell_v1_mittel ampel_v1  modell_v2_mittel  modell_v2_se ampel_v2                      hinweis_v2
+ M1          nutzer_anteil_ende  0.010          0.032744     gelb          0.033206      0.000138     gelb                                
+M1b nutzer_je_leuchtturm_stunde  3.000          5.099028     gelb          5.170972      0.021466     gelb                Quelle zu prüfen
+ M2        waerme_spitze_anteil  0.001          0.000095     grün          0.000100      0.000009     grün                                
+ M3              abgereist_ende  0.180          0.113179     grün          0.049011      0.000354      rot                                
+ M4        waerme_jemals_anteil  0.004          0.001406     grün          0.004747      0.000047     grün                                
+ M5          radio_spaet_anteil  0.358          0.361486     grün          0.189507      0.003285     gelb                                
+ M6            ohne_wasser_ende  0.030          0.000000     grün          0.000000      0.000000     grün schwacher Test (Modell exakt 0)
+ M7        medikament_leer_ende  0.005          0.000000     grün          0.000000      0.000000     grün schwacher Test (Modell exakt 0)
+ M8    gewarnt_12h_nach_warnung  0.950          0.990565     gelb          0.999544      0.000019     gelb                Quelle zu prüfen
+ M9           erstkanal_cb_rang  1.000          1.000000     gelb          1.000000      0.000000     gelb                Quelle zu prüfen
+M10                  gewarnt_5h  0.500          0.747176     gelb          0.930219      0.001287      rot                                
+M11            geraet_notfaelle 15.000               NaN        –         39.000000      1.395481     gelb                                
+Laufzeit 53 s. SIMULIERT.
