@@ -5,7 +5,7 @@
 > of the simulation and all scenario values are assumptions. Only the locations (OpenStreetMap, the
 > town's list of emergency contact points), the population distribution and household structure of
 > Sankt Augustin (Census 2022) and the household sample of the Microcensus 2010 Campus File, from
-> which the synthetic population is built, are real. *Version 1, 18 December 2026.*
+> which the synthetic population is built, are real. *Version 2, 20 December 2026 (version 1: tag `v1.0`).*
 
 Deutsche Version: [README.md](README.md) · Full report with all figures (German): [report/report.md](report/report.md)
 
@@ -316,9 +316,48 @@ case, no empty medication, no severe cold).
   in Berlin. Morris and Sobol analyses: supply depends mainly on shop capacity, social influence
   and preparedness.
 
+## Version 2: who bears a cascade of crises?
+
+*As of 20 December 2026, branch `v2`. Version 1 is frozen as tag `v1.0`; with version 1 settings
+the model still reproduces it bit for bit. Details (German): report, section 10.*
+
+Version 2 asks not only how the town fares but **who** is hit. The main group is people aged 75+
+living alone in a private home (G1, 5 % of the population). New in the model:
+- care needs from the national care statistics;
+- a social network of building, family, acquaintances, home-care services and digital groups, with
+  neighbourhood help and check-ins on older people;
+- ambulance and fire service as staff pools, care homes, hospitals and dialysis;
+- winter couplings (batteries, masts, emergencies, frozen pipes);
+- 22 masts from the public count of the federal EMF database.
+
+**Preregistered experiment (design A,** [OSF part 1](https://osf.io/kb58w/), [part 2](https://osf.io/b6zva/)**):**
+cold × late warning × herding × weak neighbourhood help × mobile network × water outage × winter
+couplings, 192 cells × 30 paired runs. Raw runs were sealed until the analysis rules were registered.
+
+| Hypothesis | Measure | G1 vs. middle | Smallest relevant effect | Decision |
+|---|---|---|---|---|
+| H-A1 | share with ≥ 12 h of ≥ 2 deprivations | +0.09 pp [−0.58; +0.80] | 2.0 pp | refuted |
+| H-A2 | deprivation person-hours | +0.81 h [+0.30; +1.34] | 4.61 h | refuted |
+
+- **No disproportionate compound effect** for people 75+ living alone, nor for people with care
+  needs, without a car or with a small child.
+- **G1 is still harder hit** (all stressors: 15.4 % severely deprived vs. 11.1 % in the middle).
+  This comes from the single effects, above all the cold, not from an amplification.
+- Whether the compound effect is super- or sub-additive depends on the measure: in Y1 it is about
+  20 % super-additive for the town (cold × water), in Y2 sub-additive because late warning and
+  herding act through the same channel (exploratory).
+- The social network protects mainly G1 (without it +7.2 deprivation hours). The rates of help and
+  check-ins are assumptions; design S is to vary them.
+- **Module B (herd protection through preparedness):** result to follow after the pilot and an
+  addendum to the preregistration.
+
+Documentation: [ODD+D with TRACE](report/odd.md), [STRESS-ABS](report/stress.md) for the
+simulation experiments, [CHERRIES](report/cherries.md) for the planned survey,
+[assumptions register V2](report/annahmen_register_v2.md) (all German).
+
 ## Limitations
 
-The full list is in the report (section 10); the origin and status of every number is in the
+The full list is in the report (sections 10.6 and 11); the origin and status of every number is in the
 assumptions register.
 
 - **All behavioural data are simulated.** Validation shows plausibility, not correctness.
@@ -326,15 +365,17 @@ assumptions register.
 - Population: seed from 2010; attitudes via hot-deck; resident population only, no commuters.
 - Calibrated to Berlin in September, transferred to a mid-sized town in January.
 - Many infrastructure and behavioural values are assumed, not measured.
-- No tipping point and a slightly negative compound effect hold only for the modelled couplings
-  (cold does not affect batteries or masts, for example).
+- No tipping point and a slightly negative compound effect (version 1) hold only for the modelled
+  couplings. Version 2 couples cold to batteries, masts, emergencies and pipes.
 - Service in random order rather than first come, first served; no traffic jams, travel times or
   ATMs with capacity; agents do not learn.
 - Situation picture and Bayesian network use the grid; the same model generates and estimates
   the data.
 - Survey and game items are not validated.
-- Not covered: household electricity demand, results by population group, separate crises with
-  recovery in between, mutual help.
+- Not covered: household electricity demand, separate crises with recovery in between. Results by
+  group and mutual help exist since version 2; the help rates are assumptions.
+- Version 2: information spreads too fast, frozen pipes are an upper bound, the ambulance service
+  is never scarce in design A, horizon 72 h; main results only with the Campus File.
 
 ## Data and licences
 

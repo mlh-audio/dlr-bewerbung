@@ -115,6 +115,15 @@ schritt "F4 Abbildungen Sankt Augustin";                "$PY" st_augustin/04_abb
 schritt "W  Zahlen und Grafiken für die Website";       "$PY" site/zahlen_holen.py
 
 # Lauf-Manifest: Commit, Paketversionen, Bevölkerungs- und Mastquelle, Laufzeit
+# Doku von Version 2: Annahmen-Register aus szenario.json erzeugen (Sekunden). Die Abbildung zu
+# Design A liest die versiegelten Rohläufe des Hauptlaufs; die liegen nicht im Repository
+# (gitignored) und werden hier nur gelesen, wenn es sie gibt.
+schritt "E  Doku V2: Annahmen-Register, Abbildung Design A"; "$PY" report/skripte/register_v2.py
+if [[ -f validierung/hauptlauf_v2_laeufe.csv.gz ]]; then
+  "$PY" report/skripte/abbildung_v2_compound.py > /dev/null
+else
+  echo "   (Rohläufe Design A fehlen; Abbildung bleibt wie eingecheckt)"
+fi
 schritt "M  Lauf-Manifest schreiben";                    "$PY" lauf_manifest.py --start "$START" $SCHNELL
 
 echo

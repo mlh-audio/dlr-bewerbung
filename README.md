@@ -5,7 +5,7 @@
 > Menschen verhalten. Echt sind nur die Orte (OpenStreetMap, Liste der KAT-Leuchttürme der Stadt),
 > Einwohnerverteilung und Haushaltsstruktur von Sankt Augustin (Zensus 2022) und die
 > Haushaltsstichprobe des Mikrozensus-Campus-Files 2010, aus der die synthetische Bevölkerung
-> gebaut ist. *Stand: Version 1, 18.12.2026.*
+> gebaut ist. *Stand: Version 2, 20.12.2026 (Version 1: Tag `v1.0`).*
 
 Das Projekt führt die Kette vor, um die es in der DLR-Stelle 6923 „Erhebung und Modellierung von
 Bevölkerungsverhalten“ geht: Eine Online-Befragung und ein Serious Game erheben Verhalten, eine
@@ -146,7 +146,7 @@ Baustein.
 | `web/` | JavaScript-Port von `abm.py` im Browser, gegen Python geprüft | Präsentation |
 | `st_augustin/` | dasselbe Modell mit der synthetischen Bevölkerung auf der Karte von Sankt Augustin, Nachfrage über das Straßennetz den echten Orten zugeordnet | räumlich verankertes ABM |
 | `site/zahlen_holen.py` | kopiert Ergebnisse und Kennzahlen für die Projekt-Website | Präsentation |
-| `report/` | Bericht, ODD+D mit TRACE (`odd.md`), Validierung, Annahmen-Register, Ablauf der Vorführung, Grafik des theoretischen Rahmens (`theorie_grafik.py`) | Präsentation |
+| `report/` | Bericht, ODD+D mit TRACE (`odd.md`), STRESS-ABS (`stress.md`), CHERRIES (`cherries.md`), Validierung, Annahmen-Register (V2 erzeugt von `skripte/register_v2.py`), Ablauf der Vorführung, Grafik des theoretischen Rahmens (`theorie_grafik.py`) | Präsentation |
 | `_archiv/` | überholte Stände (nichts wird gelöscht) | |
 
 ## Grundlage 1 – Erheben
@@ -378,6 +378,47 @@ Akutfall, keine leere Medikation, keine starke Auskühlung).
   Kalibrierung rund dreimal so viele Menschen zum Leuchtturm schickt wie in Berlin. Morris- und
   Sobol-Analyse: Die Versorgung hängt vor allem an Ladenkapazität, sozialem Einfluss und Vorsorge.
 
+## Version 2: Wen trifft eine Krisenverkettung?
+
+*Stand 20.12.2026, Zweig `v2`. Version 1 ist als Tag `v1.0` eingefroren; mit V1-Einstellungen
+rechnet das Modell weiterhin bitgleich. Details: Bericht, Abschnitt 10.*
+
+Version 2 fragt nicht mehr nur, wie es der Stadt geht, sondern **wen** es trifft. Hauptgruppe sind
+Menschen ab 75, die allein in einer Privatwohnung leben (G1, 5 % der Bevölkerung). Neu im Modell:
+- Pflegebedarf nach der Pflegestatistik;
+- ein soziales Netz aus Hausgemeinschaft, Familie, Bekannten, Pflegediensten und digitalen Gruppen,
+  mit Nachbarschaftshilfe und Nachsehen bei Älteren;
+- Rettungsdienst und Feuerwehr als Kräfte-Pools, Pflegeheime, Kliniken und Dialyse;
+- Winter-Kopplungen (Akkus, Masten, Notfälle, Leitungsfrost);
+- 22 Masten aus der öffentlichen EMF-Zählung.
+
+**Präregistriertes Experiment (Design A,** [OSF Teil 1](https://osf.io/kb58w/), [Teil 2](https://osf.io/b6zva/)**):**
+Kälte × späte Warnung × Herdenverhalten × schwache Nachbarschaftshilfe × Mobilfunk × Wasserausfall
+× Winter-Kopplungen, 192 Zellen × 30 gepaarte Läufe. Die Rohläufe waren bis zur Registrierung der
+Auswertungsregeln versiegelt.
+
+| Hypothese | Maß | G1 gegen Mitte | Mindestrelevanz | Entscheidung |
+|---|---|---|---|---|
+| H-A1 | Anteil ≥ 12 h mit ≥ 2 Mängeln | +0,09 Pp [−0,58; +0,80] | 2,0 Pp | widerlegt |
+| H-A2 | Mangel-Personenstunden | +0,81 h [+0,30; +1,34] | 4,61 h | widerlegt |
+
+- **Kein überproportionaler Compound-Effekt** für Alleinlebende ab 75, ebenso wenig für
+  Pflegebedürftige, Menschen ohne Auto und Familien mit Kleinkind.
+- **G1 ist trotzdem stärker belastet** (alle Stressoren: 15,4 % schwer mehrfach depriviert gegen
+  11,1 % in der Mitte). Das kommt aus den Einzeleffekten, vor allem der Kälte, nicht aus einem
+  Aufschaukeln.
+- Ob der Compound-Effekt über- oder unteradditiv ist, hängt am Maß: In Y1 ist er im Stadtmittel
+  rund 20 % überadditiv (Kälte × Wasser), in Y2 unteradditiv, weil späte Warnung und
+  Herdenverhalten über denselben Kanal wirken (erkundend).
+- Das soziale Netz schützt vor allem G1 (ohne Netz +7,2 Mangelstunden). Die Raten von Hilfe und
+  Nachsehen sind Annahmen; Design S soll sie variieren.
+- **Modul B (Herdenschutz durch Vorsorge):** Ergebnis folgt nach Pilot und Nachtrag zur
+  Präregistrierung.
+
+Dokumentation: [ODD+D mit TRACE](report/odd.md), [STRESS-ABS](report/stress.md) für die
+Simulationsexperimente, [CHERRIES](report/cherries.md) für die geplante Befragung,
+[Annahmen-Register V2](report/annahmen_register_v2.md).
+
 ## Entwicklung
 
 Frühere Fassungen rechneten mit 2.500 Agenten auf einem Gitter, einer Warnung nach 12 Stunden und
@@ -390,7 +431,7 @@ unter `szenarien_alt` in `daten/szenario.json`.
 ## Ehrliche Grenzen
 
 Woher jede Zahl kommt und wie gut sie belegt ist, steht im
-[Annahmen-Register](report/annahmen_register.md); die vollständige Liste im Bericht, Abschnitt 10.
+[Annahmen-Register](report/annahmen_register.md); die vollständige Liste im Bericht, Abschnitte 10.6 und 11.
 
 - **Alle Verhaltensdaten sind simuliert.** Die Validierung zeigt Plausibilität, nicht Richtigkeit.
 - PMT und PADM sagen Absichten besser vorher als Verhalten; auch das Spiel ist kein echtes
@@ -398,14 +439,17 @@ Woher jede Zahl kommt und wie gut sie belegt ist, steht im
 - Bevölkerung: Seed von 2010; Einstellungen per Hot-Deck; nur Wohnbevölkerung, keine Pendler.
 - Kalibrierung an Berlin im September, übertragen auf eine mittelgroße Stadt im Januar.
 - Viele Infrastruktur- und Verhaltenswerte sind gesetzt, nicht erhoben.
-- Kein Kipppunkt und ein leicht negativer Compound-Effekt gelten nur unter den modellierten
-  Kopplungen (Kälte wirkt z. B. nicht auf Akkus oder Masten).
+- Kein Kipppunkt und ein leicht negativer Compound-Effekt (Version 1) gelten nur unter den
+  modellierten Kopplungen. Version 2 koppelt Kälte an Akkus, Masten, Notfälle und Leitungen.
 - Bedienung in zufälliger Reihenfolge statt nach Ankunft; keine Staus, Fahrzeiten oder
   Bargeldautomaten mit Kapazität; Agenten lernen nicht.
 - Lagebild und Bayes-Netz rechnen auf dem Gitter; dasselbe Modell erzeugt und schätzt die Daten.
 - Fragebogen- und Spiel-Items sind nicht validiert.
-- Nicht abgedeckt: Stromnachfrage der Haushalte, Ergebnisse nach Gruppen, getrennte Krisen mit
-  Erholung dazwischen, gegenseitige Hilfe.
+- Nicht abgedeckt: Stromnachfrage der Haushalte, getrennte Krisen mit Erholung dazwischen.
+  Ergebnisse nach Gruppen und gegenseitige Hilfe gibt es seit Version 2; die Raten der Hilfe sind
+  Annahmen.
+- Version 2: Informationskette zu schnell, Leitungsfrost eine Obergrenze, Rettungsdienst in
+  Design A nie knapp, Horizont 72 h; Hauptergebnisse nur mit dem Campus-File (Bericht 10.6).
 
 ## Quellen
 

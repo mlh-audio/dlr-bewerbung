@@ -2,6 +2,10 @@
 
 **Stand:** 17.12.2026, 18:30 Uhr, **Modellstand Nachtrag 9 (abgeschlossen)**. Gelesen wurden `abm.py` (Änderung 17:57: gestufter Netzausfall, begrenzter Notstrom, Wasser, Bargeld, BBK-Vorsorge, Szenarien S1–S8), `daten/szenario.json` (17:52), `daten/parameter.json`, `daten/wahre_parameter.json`, `01_survey_simulieren.py`, `05`–`10`, `st_augustin/`, `game/szenario.py`, `web/`. Ergebnisse: `ergebnisse/AENDERUNGEN_C.md` bis einschließlich Nachtrag 9, `kipppunkte.csv` (18:19), `padm_szenarien.csv` (18:05), `notstrom_hebel.csv` (18:07). Bei späteren Nachträgen dieses Register abgleichen. **Nachgetragen am 18.12.2026 (Paket E):** Einträge `regler.batterieradio_anteil`, `regler.bbk_anteil` und `netz.standard_variante` aus Nachtrag 11 (Abschnitt 1.2); die übrigen Zeilen sind nicht neu abgeglichen.
 
+> **Version 2:** Die neuen Annahmen (Netz, Hilfe, KRITIS, Kräfte-Pools) stehen mit Standardwert,
+> Spanne, Typ und Quelle in [annahmen_register_v2.md](annahmen_register_v2.md). Die Datei wird aus
+> `daten/szenario.json` erzeugt (`report/skripte/register_v2.py`).
+
 **Vorgehen:** Nur gelesen und recherchiert, keine Projektdatei außer dieser geändert, kein Projektskript ausgeführt.
 
 **Alle Daten im Projekt sind simuliert.** Dieses Register sagt, *woher jede Zahl kommt* und *wie gut sie belegt ist*. Es misst nichts.

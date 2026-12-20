@@ -1,6 +1,6 @@
 # Bericht: Bevölkerungsverhalten bei einem 72-stündigen Stromausfall
 
-*Marvin Hannas · Stand 18.12.2026 (Version 1)*
+*Marvin Hannas · Stand 20.12.2026 (Version 2; Abschnitte 5–9 beschreiben Version 1, Abschnitt 10 Version 2)*
 
 > **Alle Verhaltensdaten sind simuliert.** Das Projekt ist ein Lern- und Demonstrationsmodell.
 > Die Zahlen zeigen, dass die Methode funktioniert und was sie liefern kann, nicht wie sich echte
@@ -875,11 +875,165 @@ und Münsterland 2005.
 des sozialen Einflusses × 10 Seeds) ist die Schlange spätestens eine Stunde nach Wiederöffnung
 wieder auf dem Verlauf ohne Ausfall: keine Hysterese (Abschnitt 7.2).
 
-## 10 Grenzen
+## 10 Version 2: Wen trifft eine Krisenverkettung?
+
+*Stand 20.12.2026. Version 1 (Abschnitte 5–9) ist als Tag `v1.0` eingefroren. Version 2 baut
+darauf auf; mit V1-Einstellungen rechnet das Modell weiterhin bitgleich wie `v1.0`.*
+
+Version 1 fragt, wie es der Stadt geht. Version 2 fragt, **wen** es trifft. Hauptgruppe sind
+Menschen ab 75, die allein in einer Privatwohnung leben (G1, 2.825 Personen, 5,0 %). Sekundär
+werden betrachtet: Pflegebedürftige (G2), Menschen ohne Auto (G3) und Haushalte mit Kind unter 6
+(G4). „Mitte“ heißt: in keiner dieser Gruppen. Fragen, Gruppen, Maße, Mindestrelevanz und
+Auswertung waren **vor** dem Hauptlauf öffentlich registriert: Teil 1 unter
+<https://osf.io/kb58w/>, Teil 2 (nach der Vorprüfung) unter <https://osf.io/b6zva/>. Die
+Simulationsexperimente sind nach STRESS-ABS beschrieben ([stress.md](stress.md)).
+
+### 10.1 Was im Modell neu ist
+
+Alle Bausteine stehen in [odd.md](odd.md) (markiert mit [V2]), alle neuen Annahmen mit Spanne im
+erzeugten Register [annahmen_register_v2.md](annahmen_register_v2.md).
+
+| Baustein | Inhalt |
+|---|---|
+| Bevölkerung | Pflegebedarf nach Pflegestatistik 2025 (Alter × Geschlecht × Wohnform), Gruppen G1–G4 |
+| Soziales Netz | Haushalte mit Hausgemeinschaft und Nachbarschaft, Familie, Bekannten, Pflegediensten und digitalen Gruppen; Herdenverhalten als komplexe Ansteckung (erst ab 2 Kontakten) |
+| Gegenseitige Hilfe | Nachbarschaftshilfe mit Budget (Helfende geben aus eigenen Vorräten), Nachsehen bei Alleinlebenden ab 75, Besuche des Pflegedienstes mit Triage |
+| Kräfte | Rettungsdienst als Pool aus RTW mit Fahrzeiten zu Kliniken außerhalb und Krankentransporten; Feuerwehr als gemeinsamer Personalpool mit Vorrang (Brand, Heime, Leuchtturm) |
+| KRITIS | Kinderklinik, Notaufnahmen außerhalb, Dialyse, 4 Pflegeheime ohne eigenen Notstrom |
+| Winter-Kopplungen (Schalter S) | Akkus und Mast-Batterien schwächer bei Frost, mehr Notfälle, Leitungen frieren ein |
+| Masten | 22 Masten aus der öffentlichen Zählung der EMF-Datenbank je 1-km-Zelle, mit Redundanz |
+| Maße | Y1 (≥ 12 h am Stück mit ≥ 2 Mängeln), Y2 (Mangel-Personenstunden), Y5c (Stunden mit offenem schwerem Notfall je 1.000) und Verteilungsmaße, je Gruppe |
+
+**Was sich gegenüber V1 ändert** (R0, gleiche Messung, nicht gepaart; `ergebnisse/v2_gegen_v1.csv`):
+Im Stadtmittel ändert sich wenig (Y1 2,1 % → 1,9 %, Y2 21,1 → 20,7 h). Für G1 sinkt die Belastung
+deutlich: Y2 32,3 → 26,1 h, Versorgungsverlust 25,1 → 20,1 h. Der Grund ist vor allem das Netz,
+das gezielt Älteren hilft (10.4). Stunden mit offenem schwerem Notfall (Y5c) fallen von 72 auf
+16 je 1.000, weil Notfälle jetzt aus der realen Grundrate des Rettungsdienstes kommen statt aus
+der zu hohen Akutrate von V1.
+
+### 10.2 Design und Präregistrierung
+
+- **Vorprüfung** (570 Läufe): Ein Faktor fällt aus dem Plan, wenn sein Effekt in allen Lagen,
+  Gruppen und Maßen innerhalb einer kleinen Grenze liegt. Gestrichen wurde nur **F**
+  (Feuerwehr knapp): Der Engpass ist der Notruf ohne Netz, nicht die Besetzung des Leuchtturms.
+  Das war vorab als Nullbefund vorhergesagt.
+- **Design A:** Kältewelle (K, 3 Stufen) × späte Warnung (W) × Herdenverhalten (H) × schwache
+  Nachbarschaftshilfe (N) × Mobilfunk großflächig (M) × Wasserausfall (A) × Winter-Kopplungen (S)
+  = 192 Zellen × 30 gepaarte Läufe = **5.760 Läufe**.
+- **Hypothesen:** Der Compound-Überschuss IC = (alle an − R0) − Σ Einzeleffekte ist in G1 um mehr
+  als δ größer als in der Mitte. H-A1 auf Y1 (δ = 2,0 Pp), H-A2 auf Y2 (δ = 4,61 h). Entscheidung
+  über 98,75-%-Intervalle: „bestätigt“ (ganz über δ), „widerlegt“ (ganz in ±δ) oder „unklar“.
+- **Verblindung:** Die Rohläufe wurden direkt nach dem Lauf versiegelt (SHA-256) und erst nach der
+  Registrierung von Teil 2 geöffnet. Abweichungen von der Registrierung sind dort nummeriert
+  aufgeführt (Teil 2, Abschnitt 6).
+
+### 10.3 Ergebnis Design A: kein überproportionaler Compound-Effekt
+
+![Compound je Gruppe](bilder/v2_compound_gruppen.png)
+
+*Abbildung 32.* Je Gruppe: R0 (grau), die additive Erwartung aus R0 plus der Summe der sechs
+Einzeleffekte (blau) und der gemessene Wert, wenn alle sechs Stressoren zusammenkommen (orange).
+Der Abstand von Blau zu Orange ist der Compound-Überschuss. Mittel über 30 gepaarte Läufe,
+Winter-Kopplungen an, Kältestufe 1. Simuliert. Skript: `report/skripte/abbildung_v2_compound.py`.
+
+| Hypothese | Maß | Δ = IC_G1 − IC_Mitte | 98,75-%-Intervall | δ | Entscheidung |
+|---|---|---|---|---|---|
+| H-A1 | Y1 | +0,09 Pp | [−0,58; +0,80] | 2,0 Pp | **widerlegt** |
+| H-A2 | Y2 | +0,81 h | [+0,30; +1,34] | 4,61 h | **widerlegt** |
+
+- **Die Haupthypothese ist widerlegt.** Die Verkettung aller sechs Stressoren trifft
+  Alleinlebende ab 75 **nicht über die Summe der Einzeleffekte hinaus** stärker als die Mitte. In
+  Y2 gibt es einen kleinen Mehr-Effekt von knapp einer Stunde. Er ist größer als in allen 20
+  Platzhalter-Gruppen, liegt aber weit unter der vorab festgelegten Mindestrelevanz von 4,6 h.
+- **G1 ist trotzdem stärker belastet.** Wenn alle Stressoren zusammenkommen, sind 15,4 % von G1
+  schwer mehrfach depriviert, in der Mitte 11,1 %; in Y2 sind es 46,3 gegen 38,1 Stunden. Der
+  Abstand entsteht aus den Einzeleffekten, vor allem aus der Kälte: Der lineare Kälte-Kontrast in
+  Y1 ist in G1 10,8 Pp, in der Mitte 8,4 Pp. Für die Planung heißt das: G1 braucht Hilfe, weil jede
+  einzelne Störung sie stärker trifft, nicht weil sich die Störungen bei ihnen besonders aufschaukeln.
+- **Sekundär (Holm):** Auch für G2, G3 und G4 sind alle sechs Kontraste widerlegt (|Δ| ≤ 0,5).
+  Kälte × Wasser trifft G1 nicht stärker als die Mitte; die Richtung ist sogar leicht negativ
+  (Y1 −0,62 Pp, Y2 −0,20 h).
+
+**Beschreibend und erkundend** (nicht präregistriert bzw. ohne Hypothese, so gekennzeichnet):
+
+- **Die Richtung des Compound-Effekts hängt am Maß.** In Y1 ist er im Stadtmittel überadditiv
+  (+1,6 Pp; „alle an“ − R0 = +9,3 Pp gegen +7,7 Pp als Summe der Einzeleffekte, also rund 20 %
+  mehr). Größter Treiber ist Kälte × Wasserausfall (+0,8 Pp). In Y2 ist er unteradditiv
+  (−1,5 h), vor allem weil späte Warnung und Herdenverhalten über denselben Kanal wirken, die
+  Information, und sich bei denselben Personen überlappen (W × H −1,3 h).
+- **Was die Streuung erklärt:** Y1 hängt fast nur an der Kälte (95–97 % der Varianz zwischen den
+  Zellen). Y2 hängt an Kälte (rund 45 %), später Warnung (rund 38 %) und Herdenverhalten
+  (11–16 %). Mobilfunk, Nachbarschaftshilfe, Wasser und Winter-Kopplungen erklären je höchstens 2 %.
+- Die Kälte wirkt als Dosis linear, ohne quadratischen Anteil.
+
+Quelle aller Zahlen: Validierungsbericht Teil 4 ([validierung.md](validierung.md)), Tabellen in
+`validierung/designA/`.
+
+### 10.4 Woran das hängt: Mechanismen und Annahmen
+
+Knockouts schalten einen Baustein ab und vergleichen gepaart mit der V2-Basis (R0, 20 Läufe;
+`ergebnisse/v2_knockout.csv`). Differenz in Y2 (Stunden, positiv = ohne den Baustein schlechter):
+
+| Ohne … | Stadt | G1 | Mitte |
+|---|---|---|---|
+| soziales Netz (enthält Hilfe, Nachsehen, Pflegedienst) | +1,1 | **+7,2** | +0,6 |
+| Nachsehen bei Älteren | +0,2 | +2,7 | 0,0 |
+| Nachbarschaftshilfe | +1,1 | +1,4 | +1,1 |
+| Warnung im Haus | +0,9 | +1,1 | +0,8 |
+| Pflegedienst-Besuche | +0,1 | +0,7 | 0,0 |
+| Tank-Modul (alle können abreisen) | −0,9 | −0,2 | −1,0 |
+
+- Das Netz schützt vor allem G1, und zwar über das Nachsehen: Jemand aus Haus, Nachbarschaft oder
+  Familie schaut vorbei, setzt den Notruf ab und organisiert Essen und Wasser.
+- **Diese Raten sind Annahmen.** Für Hilfe (0,3 je Tag), Nachsehen (0,5 je Tag) und Isolation
+  (0,25) gibt es noch kein Kalibriermuster. Die Befunde in 10.3 gelten darum **mit** diesen Raten.
+  Ohne Nachbarschaftshilfe liegt Y2 in R0 bei 21,8 statt 20,7 h (Stadt) und 27,5 statt 26,1 h (G1).
+  Design S soll die Raten über ihre Spannen variieren; gerechnet ist es noch nicht.
+- Der Fragebogen hat dafür seit 19.12.2026 ein Modul zu Netz und Hilfe (Block H), damit echte
+  Daten die Raten später ersetzen können.
+
+### 10.5 Modul B: Herdenschutz durch Vorsorge (Ergebnis folgt)
+
+**Frage:** Schützt die Vorsorge der übrigen Haushalte nach dem BBK-Ratgeber die Alleinlebenden
+ab 75, die selbst nicht vorsorgen? Ab welcher Quote, und hält der Schutz unter Compound-Last?
+
+**Plan** (Präregistrierung Teil 1, Abschnitt 7.4): Die Vorsorgequote der übrigen Bevölkerung
+steigt in 21 Stufen von 0 bis 100 %; G1 behält ihren Status. Primär ist H-B1: Der indirekte Effekt
+auf Y2 bei 80 % Vorsorge liegt ganz unter −δ_B. Dazu kommen Schwelle, Compound-Last, räumliche
+Klumpung und die Wege (Kapazität, Hilfe, Information). δ_B und die Laufzahl legt ein Nachtrag
+(Teil 2b) nach dem Pilot fest, bevor Modul B gerechnet wird.
+
+> **Platzhalter:** Pilot, Nachtrag 2b und Hauptlauf von Modul B stehen noch aus. Hier kommen die
+> Entscheidung zu H-B1, die Herdenschutz-Kurve mit Schwelle und die Zerlegung nach Wegen hin.
+
+### 10.6 Was Version 2 nicht zeigt
+
+- Alle Aussagen gelten **unter den Modellannahmen**. Gruppen unterscheiden sich im Modell nur über
+  benannte Mechanismen (Auskühlung, Auto, Radio, Netz, Mobilität, Pflege). Ein fehlender
+  Compound-Effekt kann auch heißen, dass das Modell einen realen Verstärkungsweg nicht enthält.
+- Die Informationskette ist zu schnell (Muster M8–M10 gelb). Die Faktoren späte Warnung und
+  Mobilfunk unterschätzen den Informationsmangel deshalb eher.
+- Leitungsfrost ist eine Obergrenze (56 % ohne Leitungswasser in Kälte mit Winter-Kopplungen).
+- Abreise rund 9 % statt 18 % wie in Texas 2021 (Muster M3), weil Tankstellen ohne Notstrom
+  angenommen sind. Das wurde bewusst nicht nachgestellt, weil M3 ein Validierungsmuster ist.
+- Der Rettungsdienst wird in den Szenarien von Design A nie knapp (Wartezeit unter 0,3 h), der
+  Leuchtturm kippt nie. Engpässe der Kräfte zeigen erst deutlich kleinere Pools (Design S).
+- Geräte-Notfälle rund 40 je Lauf, etwa 2,6-mal so viele wie nach dem Berlin-Muster (M11).
+- Der Horizont ist 72 h. Berlin 2026 dauerte rund 104 h, und Ketten wie Pflege, Diesel und
+  Leitungsfrost greifen erst nach 24–48 h.
+- Die Hauptergebnisse gelten nur mit dem Campus-File-Seed. Mit dem Ersatz-Seed sind die Gruppen
+  anders zusammengesetzt; Nachrechnungen damit prüfen nur die Logik.
+- Tod und bleibende Schäden sind nicht modelliert. Y5c misst Stunden mit offenem Notfall.
+- Design S (Spannen der Annahmen), Design C (Scenario Discovery) und die Muster-Validierung auf V2
+  sind geplant, aber noch nicht gerechnet.
+
+## 11 Grenzen
 
 Woher jede Zahl kommt und wie gut sie belegt ist, steht im **Annahmen-Register**
-([annahmen_register.md](annahmen_register.md)). Wie das Modell geprüft wurde, steht im TRACE-Teil
-von [odd.md](odd.md).
+([annahmen_register.md](annahmen_register.md), für Version 2
+[annahmen_register_v2.md](annahmen_register_v2.md)). Wie das Modell geprüft wurde, steht im
+TRACE-Teil von [odd.md](odd.md). Die Grenzen hier gelten für Version 1; was Version 2 davon
+behebt, steht jeweils dabei. Die eigenen Grenzen von Version 2 stehen in 10.6.
 
 **Daten und Bevölkerung**
 
@@ -912,19 +1066,24 @@ von [odd.md](odd.md).
   für die modellierten Rückkopplungen; eine Schwellenverteilung nach Granovetter könnte eine echte
   Kaskade erzeugen.
 - Der Compound-Befund (Stressoren überlappen) gilt nur für die modellierten Kopplungen. Kälte wirkt
-  nicht auf Akkus, Masten, Wege oder Einsätze.
+  in V1 nicht auf Akkus, Masten, Wege oder Einsätze. *Version 2 koppelt Kälte an Akkus, Masten,
+  Notfälle und Leitungen (Schalter S); in Y1 ist der Compound dann überadditiv, in Y2 weiter
+  unteradditiv (10.3).*
 - Ressourcen ohne Kapazitätsgrenze: Bargeldautomaten, Straßen (keine Staus, keine Fahrzeiten),
   Rettungsdienst nur als Zähler. Personal ist nur an den Leuchttürmen eine Größe, Lieferketten
-  nur über die tägliche Nachlieferung (Standard: keine).
+  nur über die tägliche Nachlieferung (Standard: keine). *Version 2 hat Pools für RTW (mit
+  Fahrzeiten zu Kliniken), Feuerwehr und Pflegedienste.*
 - Bedient wird in **zufälliger** Reihenfolge, nicht nach Ankunft. Das ist eine Vereinfachung; eine
   echte Warteschlange könnte Aufgaben und Wartezeiten anders verteilen.
 - Das Hazardmodell beschreibt das **erste** Losgehen; weitere Gänge folgen festen Bedarfsregeln.
 - Die Agenten lernen nicht und sagen nichts voraus; Wissen über die Lage stammt nur aus der
   letzten Stunde (`report/odd.md`, Abschnitt 4.3).
-- Gegenseitige Hilfe in der Nachbarschaft fehlt (Abschnitt 1.4).
+- Gegenseitige Hilfe in der Nachbarschaft fehlt (Abschnitt 1.4). *Version 2 hat
+  Nachbarschaftshilfe und Nachsehen über ein soziales Netz; die Raten sind Annahmen (10.4).*
 - Die Stromnachfrage der Haushalte (z. B. Lastspitzen bei der Wiederversorgung) ist nicht
   modelliert, ebenso ÖPNV, Ampeln und kühlpflichtige Medikamente.
 - Ergebnisse werden nicht nach Bevölkerungsgruppen ausgewiesen, obwohl die Merkmale im Modell sind.
+  *Version 2 weist alle Maße je Gruppe aus (Abschnitt 10).*
 - Konsekutive Krisen nur teilweise: Die Kältewelle folgt innerhalb desselben Ausfalls; getrennte
   Krisen mit Erholung dazwischen fehlen.
 
@@ -937,18 +1096,24 @@ von [odd.md](odd.md).
 - Fragebogen- und Spiel-Items sind nicht validiert.
 - Die Web-Demo rechnet auf dem Gitter und zeigt noch nicht alle Szenarien der Leiter.
 
-## 11 Nächste Schritte
+## 12 Nächste Schritte
 
-1. Pretest und Erhebung mit dem SoSci-Projekt (N ≈ 1.000, 3 Vignetten), parallel Spiel-Logs über
-   den Teilnahmecode; damit gesetzte Verhaltensannahmen durch Schätzungen ersetzen.
-2. Die Gelb-Muster angehen: Informationsgeschwindigkeit (M10) und Leuchtturm-Nutzung (M1) mit
+Erledigt in Version 2: Kälte an Akkus, Masten und Einsätze gekoppelt; gegenseitige Hilfe im
+Modell; Ergebnisse nach Gruppen (Abschnitt 10).
+
+1. **Modul B** (Herdenschutz durch Vorsorge) nach Pilot und Nachtrag 2b rechnen und auswerten
+   (10.5).
+2. **Design S:** die Annahmen von Version 2 über ihre Spannen variieren, vor allem Hilfe, Nachsehen,
+   Isolation, Winter-Kopplungen und RTW-Zahl; Muster M1–M11 auf Version 2 prüfen.
+3. Pretest und Erhebung mit dem SoSci-Projekt (N ≈ 1.000, 3 Vignetten), mit dem Netzmodul
+   (Block H), parallel Spiel-Logs über den Teilnahmecode; damit gesetzte Verhaltensannahmen
+   durch Schätzungen ersetzen.
+4. Die Gelb-Muster angehen: Informationsgeschwindigkeit (M10) und Leuchtturm-Nutzung (M1) mit
    echten Daten zur Warnkette nachschärfen; die Validierung danach unverändert neu laufen lassen.
-3. Kälte an Akkus, Masten und Einsätze koppeln und den Compound-Überschuss neu prüfen.
-4. Schwellenverteilung je Person schätzen (Granovetter) und gegenseitige Hilfe ins Modell
-   aufnehmen (Drury).
-5. Tagesbevölkerung und Pendler ergänzen; Ergebnisse nach Bevölkerungsgruppen ausweisen.
-6. Verkehrsnachfrage an ein Verkehrsmodell übergeben (Routen, Fahrzeiten, Staus).
-7. Lagebild mit mehreren unbekannten Parametern und Agentenzuständen (Partikelfilter), auf der
+5. Paket „Netz und Wasser“ und ein Hindcast des Berliner Ausfalls vom Januar 2026.
+6. Schwellenverteilung je Person schätzen (Granovetter); Tagesbevölkerung und Pendler ergänzen.
+7. Verkehrsnachfrage an ein Verkehrsmodell übergeben (Routen, Fahrzeiten, Staus).
+8. Lagebild mit mehreren unbekannten Parametern und Agentenzuständen (Partikelfilter), auf der
    synthetischen Bevölkerung.
 
 ## Quellen
@@ -958,9 +1123,17 @@ Theorie (bibliografische Angaben vor Veröffentlichung prüfen):
 - Rogers, R. W. (1975). A protection motivation theory of fear appeals and attitude change. *The Journal of Psychology, 91*(1), 93–114.
 - Rogers, R. W. (1983). Cognitive and physiological processes in fear appeals and attitude change: A revised theory of protection motivation. In J. T. Cacioppo & R. E. Petty (Hrsg.), *Social Psychophysiology* (S. 153–176). Guilford.
 - Floyd, D. L., Prentice-Dunn, S. & Rogers, R. W. (2000). A meta-analysis of research on protection motivation theory. *Journal of Applied Social Psychology.*
-- Lindell, M. K. & Perry, R. W. (2012). The Protective Action Decision Model: Theoretical modifications and additional evidence. *Risk Analysis.*
+- Lindell, M. K. & Perry, R. W. (2012). The Protective Action Decision Model: Theoretical modifications and additional evidence. *Risk Analysis, 32*(4), 616–632. https://doi.org/10.1111/j.1539-6924.2011.01647.x
 - Granovetter, M. (1978). Threshold models of collective behavior. *American Journal of Sociology.*
 - Drury, J., Cocking, C. & Reicher, S. (2009). Everyone for themselves? A comparative study of crowd solidarity among emergency survivors. *British Journal of Social Psychology.*
+
+Methoden der Version 2 (DOI über Crossref geprüft am 20.12.2026):
+
+- Centola, D. & Macy, M. (2007). Complex contagions and the weakness of long ties. *American Journal of Sociology, 113*(3), 702–734. https://doi.org/10.1086/521848
+- Eysenbach, G. (2004). Improving the quality of web surveys: The Checklist for Reporting Results of Internet E-Surveys (CHERRIES). *Journal of Medical Internet Research, 6*(3), e34. https://doi.org/10.2196/jmir.6.3.e34
+- Grimm, V. et al. (2020). The ODD protocol for describing agent-based and other simulation models: A second update. *Journal of Artificial Societies and Social Simulation, 23*(2), 7. https://doi.org/10.18564/jasss.4259
+- Monks, T., Currie, C. S. M., Onggo, B. S., Robinson, S., Kunc, M. & Taylor, S. J. E. (2019). Strengthening the reporting of empirical simulation studies: Introducing the STRESS guidelines. *Journal of Simulation, 13*(1), 55–67. https://doi.org/10.1080/17477778.2018.1442155
+- Morris, T. P., White, I. R. & Crowther, M. J. (2019). Using simulation studies to evaluate statistical methods. *Statistics in Medicine, 38*(11), 2074–2102. https://doi.org/10.1002/sim.8086
 
 Bezug zur Abteilung, nur Kurzbeschreibungen und Abstracts bekannt, deshalb überall „inspiriert von“:
 
