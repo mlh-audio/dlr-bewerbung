@@ -186,3 +186,5 @@ Lesart: Die Verkettung aller sechs Stressoren trifft Alleinlebende ab 75 **nicht
 - Platzhalter-Test: Δ_pseudo Y1 −0,51 bis +0,40, Y2 −0,29 bis +0,54 (Pseudogruppen liegen nahe der Mitte, weil die Mitte ~85 % des Pools stellt; Abweichung 14).
 
 **Grenzen:** Alle Aussagen gelten unter den Modellannahmen (Teil 1, Abschnitt 10). Gruppen unterscheiden sich im Modell nur über benannte Mechanismen (Auskühlung, Auto, Radio, Netz, Mobilität, Pflege); eine fehlende Wechselwirkung kann auch heißen, dass das Modell einen realen Verstärkungsweg nicht enthält.
+
+**Erkundend (nicht präregistriert, nach der Auswertung gerechnet):** Zweifach-Wechselwirkungen aus R0 (S an, Mittel über 30 Seeds, ±95-%-Spanne aus MCSE). Größte: W × H in Y2 −1,3 h (Stadt und G1; späte Warnung und Herdenverhalten wirken über denselben Kanal, die Information, und überlappen), K × A in Y1 Stadt +0,8 pp (±0,05). Im Ganzen ist Y1 überadditiv: „alle an“ − R0 = +9,3 pp gegen +7,7 pp Summe der Einzeleffekte (Stadt), in G1 +11,7 gegen +10,0.
