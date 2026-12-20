@@ -1,0 +1,16 @@
+{
+  "hinweis": "SIMULIERT. Pilot Modul B; IE nur als SD (verblindet).",
+  "seeds": [
+    9100,
+    9129
+  ],
+  "laeufe": 60,
+  "Y2_G1_ohne_bbk_alpha10": 28.51491691163848,
+  "delta_B": 2.851491691163848,
+  "sd_IE80_verblindet": 0.398823500586199,
+  "n_B": 30,
+  "reicht_200": true,
+  "abm_sha256": "ab9c644343b66f39881d777082bd303329b95e77738e7456fd68c25c372af317",
+  "rohlaeufe_sha256": "6131e6b04af526d33660c1a8920de38fbdac8f207f06d88e2a84599f8a65679d",
+  "laufzeit_s": 34.1
+}

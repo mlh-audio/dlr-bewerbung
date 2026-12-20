@@ -63,3 +63,5 @@ validierung/.osf_token
 # Versiegelte Rohläufe der Präregistrierung V2 (Hash in *_versiegelt.sha256)
 validierung/vorpruefung_v2_laeufe*.csv.gz
 validierung/hauptlauf_v2_*.csv.gz
+validierung/modulb_*laeufe*.csv.gz
+validierung/modulb_*kennzahlen*.csv.gz
