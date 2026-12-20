@@ -22,7 +22,7 @@ an sechs dokumentierten Ausfällen. Theoretische Grundlage
 ist die *Protection Motivation Theory* (PMT), eingebettet in das *Protective Action Decision Model*
 (PADM): Jeder Agent durchläuft jede Stunde die Kette von der Warnung bis zur Handlung.
 
-**Projektseite:** [https://mlh-audio.github.io/dlr-bewerbung/](https://mlh-audio.github.io/dlr-bewerbung/) (Überblick in fünf Minuten, Live-Karte, Spiel im Browser) · English version: [README_EN.md](README_EN.md) · Bericht mit allen Grafiken: [report/report.md](report/report.md)
+**Projektseite:** [https://mlh-audio.github.io/dlr-bewerbung/](https://mlh-audio.github.io/dlr-bewerbung/) (Überblick in fünf Minuten, Live-Karte, Spiel im Browser) · English version: [README_EN.md](README_EN.md) · Bericht mit allen Grafiken: [report/report.md](projekt/report/report.md)
 
 *Mit KI-Unterstützung (Claude Code) gebaut; Fragestellung, Design und Prüfung: Marvin Hannas.*
 
@@ -41,7 +41,8 @@ ist die *Protection Motivation Theory* (PMT), eingebettet in das *Protective Act
 ## Starten
 
 ```bash
-cd ~/Desktop/agentic-model
+git clone https://github.com/mlh-audio/dlr-bewerbung.git
+cd dlr-bewerbung/projekt                             # alle Projektdateien liegen in projekt/
 python3 -m venv .venv                                  # nur beim ersten Mal
 .venv/bin/python -m pip install -r requirements.txt    # feste Versionen
 ./alles_ausfuehren.sh                                  # alles, ca. 105 Minuten
@@ -96,11 +97,11 @@ Zwei Theorien teilen sich die Arbeit (bibliografische Angaben vor Veröffentlich
   Bewältigungseinschätzung (Wirksamkeit + Selbstwirksamkeit − Kosten der Maßnahme) → adaptive oder
   maladaptive Reaktion.
 
-![PADM-Kette mit eingebetteter PMT-Bewertung](report/bilder/pmt_padm_kette.png)
+![PADM-Kette mit eingebetteter PMT-Bewertung](projekt/report/bilder/pmt_padm_kette.png)
 
 Jedes Konstrukt ist im Fragebogen, in den Daten, in der Auswertung und im Modell nachvollziehbar.
 Die vollständige Tabelle Konstrukt → Theorie → Item → Variable → Parameter steht im
-[Bericht, Abschnitt 1.2](report/report.md#12-vom-konstrukt-zum-modellparameter); hier die Kurzform:
+[Bericht, Abschnitt 1.2](projekt/report/report.md#12-vom-konstrukt-zum-modellparameter); hier die Kurzform:
 
 | Konstrukt | Theorie | Frage | Variable | Modellparameter |
 |---|---|---|---|---|
@@ -128,6 +129,8 @@ Verhalten im Modell *Horten* und *Verdrängen*, nicht Panik, und gegenseitige Hi
 Baustein.
 
 ## Was wo liegt
+
+Alle Pfade in diesem README beziehen sich auf den Ordner [`projekt/`](projekt/); die Projektseite liegt in [`docs/`](docs/).
 
 | Datei / Ordner | Was passiert | Aufgabe aus der Anzeige |
 |---|---|---|
@@ -158,7 +161,7 @@ Baustein.
 
 **Online-Befragung (`survey/`).** Der Fragebogen ist als Projekt in SoSci Survey angelegt
 (Projekt-ID 573432; Import-Datei `survey/sosci_projekt.xml`, Abgleich über die SoSci-API mit
-`survey/sosci_hochladen.py pruefen`). Die Druckansicht aus SoSci liegt als [survey/fragebogen_sosci.pdf](survey/fragebogen_sosci.pdf). `survey/fragebogen.md` wird bei jedem Gesamtlauf aus derselben
+`survey/sosci_hochladen.py pruefen`). Die Druckansicht aus SoSci liegt als [survey/fragebogen_sosci.pdf](projekt/survey/fragebogen_sosci.pdf). `survey/fragebogen.md` wird bei jedem Gesamtlauf aus derselben
 Quelle erzeugt wie das XML, damit beide wortgleich bleiben. Er erhebt Merkmale (Alter, Kinder, Auto,
 Bus, Mobilität, Pflege, Vorräte, Erfahrung, Medikamente, medizinische Geräte, Heizung ohne Strom),
 die sechs PMT-Konstrukte und Furcht mit je drei Items, die PADM-Blöcke (Warnkanäle, Beachten,
@@ -239,7 +242,7 @@ Ergebnis: `daten/parameter.json`, die einzige Verbindung zwischen Statistik und 
 ## Grundlage 3 – Modellieren (`abm.py`)
 
 Die vollständige Beschreibung nach dem ODD-Protokoll (mit ODD+D für die Entscheidungen und TRACE
-für die Prüfung) steht in [report/odd.md](report/odd.md). Kurzfassung:
+für die Prüfung) steht in [report/odd.md](projekt/report/odd.md). Kurzfassung:
 
 - **Synthetische Bevölkerung** (`bevoelkerung/`): die 56.060 Einwohnerinnen und Einwohner von
   Sankt Augustin als Agenten, in rund 27.800 Haushalten auf 1.254 bewohnten 100-m-Zellen. Gebaut
@@ -291,12 +294,12 @@ YouGov 2026, Originale prüfen); Kampagne, Vertrauen, Warnmix.
 
 Die Gewichte von Hazard, Ziel- und Reaktionswahl und der PADM-Kette sind **geschätzt** (aus
 simulierten Daten). Alles andere sind **gesetzte Annahmen** mit Quelle; Herkunft und Prüfstatus im
-[Annahmen-Register](report/annahmen_register.md).
+[Annahmen-Register](projekt/report/annahmen_register.md).
 
 ## Ergebnisse
 
 Alle Zahlen: Mittel über 30 Läufe mit der synthetischen Bevölkerung, simuliert. Details und
-Grafiken im [Bericht](report/report.md).
+Grafiken im [Bericht](projekt/report/report.md).
 
 ### Überwachen: Wie ist die Lage?
 
@@ -377,7 +380,7 @@ Akutfall, keine leere Medikation, keine starke Auskühlung).
   vorher (Brier-Skill 0,85), aber schlechter als eine direkte Auszählung (0,91). Rückwärts erkennt
   es fehlenden Notstrom und fehlende Vorsorge, Kälte und Wasser nicht. **Welche Beobachtungen ein
   Lagebild braucht, hängt davon ab, welche Ursache man erkennen will.**
-- **Validierung (`validierung/`, [Bericht](report/validierung.md)):** zehn präregistrierte Muster aus
+- **Validierung (`validierung/`, [Bericht](projekt/report/validierung.md)):** zehn präregistrierte Muster aus
   Berlin 2025, Köpenick 2019, Texas 2021, Spanien 2025, Warntag 2024 und Münsterland 2005. **Kein
   Muster ist rot**; die gelben zeigen, dass das Modell zu schnell informiert und selbst nach der
   Kalibrierung rund dreimal so viele Menschen zum Leuchtturm schickt wie in Berlin. Morris- und
@@ -431,9 +434,9 @@ Wenn 80 statt 10 % der übrigen Haushalte nach BBK vorsorgen, haben Alleinlebend
   Mindestrelevanz, bei Familien mit Kleinkind ist er unklar.
 - Wie stark Vorsorgende Läden real entlasten, ist eine Modellannahme.
 
-Dokumentation: [ODD+D mit TRACE](report/odd.md), [STRESS-ABS](report/stress.md) für die
-Simulationsexperimente, [CHERRIES](report/cherries.md) für die geplante Befragung,
-[Annahmen-Register V2](report/annahmen_register_v2.md).
+Dokumentation: [ODD+D mit TRACE](projekt/report/odd.md), [STRESS-ABS](projekt/report/stress.md) für die
+Simulationsexperimente, [CHERRIES](projekt/report/cherries.md) für die geplante Befragung,
+[Annahmen-Register V2](projekt/report/annahmen_register_v2.md).
 
 ## Entwicklung
 
@@ -447,7 +450,7 @@ unter `szenarien_alt` in `daten/szenario.json`.
 ## Ehrliche Grenzen
 
 Woher jede Zahl kommt und wie gut sie belegt ist, steht im
-[Annahmen-Register](report/annahmen_register.md); die vollständige Liste im Bericht, Abschnitte 10.6 und 11.
+[Annahmen-Register](projekt/report/annahmen_register.md); die vollständige Liste im Bericht, Abschnitte 10.6 und 11.
 
 - **Alle Verhaltensdaten sind simuliert.** Die Validierung zeigt Plausibilität, nicht Richtigkeit.
 - PMT und PADM sagen Absichten besser vorher als Verhalten; auch das Spiel ist kein echtes

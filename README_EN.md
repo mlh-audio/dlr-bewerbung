@@ -10,7 +10,7 @@
 > Sankt Augustin (Census 2022) and the household sample of the Microcensus 2010 Campus File, from
 > which the synthetic population is built, are real. *Version 2, 20 December 2026 (version 1: tag `v1.0`).*
 
-**Project page:** [https://mlh-audio.github.io/dlr-bewerbung/](https://mlh-audio.github.io/dlr-bewerbung/) (five-minute overview, live map, game in the browser) · Deutsche Version: [README.md](README.md) · Full report with all figures (German): [report/report.md](report/report.md)
+**Project page:** [https://mlh-audio.github.io/dlr-bewerbung/](https://mlh-audio.github.io/dlr-bewerbung/) (five-minute overview, live map, game in the browser) · Deutsche Version: [README.md](README.md) · Full report with all figures (German): [report/report.md](projekt/report/report.md)
 
 *Built with AI assistance (Claude Code); research question, design and checking: Marvin Hannas.*
 
@@ -55,7 +55,7 @@ Two theories share the work (check bibliographic details before publication):
   middle: threat appraisal (severity + vulnerability − rewards of not acting) and coping appraisal
   (response efficacy + self-efficacy − response costs) → adaptive or maladaptive response.
 
-![PADM chain with embedded PMT appraisal](report/bilder/pmt_padm_kette.png)
+![PADM chain with embedded PMT appraisal](projekt/report/bilder/pmt_padm_kette.png)
 
 *Figure labels are in German.* Every agent runs through this chain every hour. A warning only
 arrives through channels the agent has and that still work: when the mobile network fails, the
@@ -123,6 +123,8 @@ flowchart LR
 ## Quick start
 
 ```bash
+git clone https://github.com/mlh-audio/dlr-bewerbung.git
+cd dlr-bewerbung/projekt     # all project files live in projekt/
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt   # pinned versions, Python 3.10
 ./alles_ausfuehren.sh                                 # full run, about 105 minutes
@@ -159,7 +161,7 @@ Code comments and file names are in German.
   environmental cues × share of neighbours already out) for five time windows (0–3, 3–12, 12–24,
   24–48, 48–72 h) and states an overall response (adaptive, seek information, wait, hoard, deny).
   A second block crosses mobile network outage × cold wave.
-- **Questionnaire as respondents see it** (German): SoSci print view in [survey/fragebogen_sosci.pdf](survey/fragebogen_sosci.pdf).
+- **Questionnaire as respondents see it** (German): SoSci print view in [survey/fragebogen_sosci.pdf](projekt/survey/fragebogen_sosci.pdf).
 - **Participation code.** SoSci shows a 6-character code with a check character at the end
   (any single typo is detected, `game/teilnahmecode.py`). Players enter it in the game;
   `survey/export_sosci.py` brings the SoSci export into the pipeline format, and
@@ -169,7 +171,7 @@ Code comments and file names are in German.
 ## How the model works
 
 The full model description following the ODD protocol (with ODD+D for decisions and TRACE for
-testing) is in [report/odd.md](report/odd.md) (German). In short:
+testing) is in [report/odd.md](projekt/report/odd.md) (German). In short:
 
 - **Synthetic population** (`bevoelkerung/`): all 56,060 residents of Sankt Augustin as agents, in
   about 27,800 households on 1,254 populated 100 m cells. Built from households of the German
@@ -315,7 +317,7 @@ case, no empty medication, no severe cold).
   skill 0.85), but worse than a direct lookup table (0.91). Backwards it recognises missing backup
   power and missing preparedness, not cold or water. **Which observations a situation picture needs
   depends on which cause one wants to detect.**
-- **Validation (`validierung/`, [report](report/validierung.md), German):** ten preregistered
+- **Validation (`validierung/`, [report](projekt/report/validierung.md), German):** ten preregistered
   patterns from Berlin 2025, Berlin-Köpenick 2019, Texas 2021, Spain 2025, the German warning day
   2024 and Münsterland 2005. **No pattern is red**; the yellow ones show that the model informs too
   fast and, even after calibration, sends about three times as many people to the contact point as
@@ -368,9 +370,9 @@ people aged 75+ living alone who do **not** prepare themselves have **5.4 fewer 
   smallest relevant effect; for families with a small child it is unclear.
 - How much prepared households really relieve shops is a model assumption.
 
-Documentation: [ODD+D with TRACE](report/odd.md), [STRESS-ABS](report/stress.md) for the
-simulation experiments, [CHERRIES](report/cherries.md) for the planned survey,
-[assumptions register V2](report/annahmen_register_v2.md) (all German).
+Documentation: [ODD+D with TRACE](projekt/report/odd.md), [STRESS-ABS](projekt/report/stress.md) for the
+simulation experiments, [CHERRIES](projekt/report/cherries.md) for the planned survey,
+[assumptions register V2](projekt/report/annahmen_register_v2.md) (all German).
 
 ## Limitations
 

@@ -1,7 +1,7 @@
 # Lizenzen für Inhalte und Daten
 
 Der **Code** dieses Repositorys steht unter der MIT-Lizenz (Datei `LICENSE`).
-Für alles andere gilt:
+Für alles andere gilt (Pfade relativ zu `projekt/`, außer `docs/`):
 
 | Inhalt | Lizenz | Namensnennung |
 |---|---|---|

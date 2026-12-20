@@ -5,7 +5,7 @@ Dokument zusammen: Titelseite, Autorenhinweis, Inhaltsverzeichnis, Hauptteil, An
 Satz nach APA 7: Serifenschrift 12 pt, doppelter Zeilenabstand im Fließtext, Seitenzahl oben
 rechts, Überschriften-Ebenen 1 bis 3 nach APA. Tabellen einzeilig und kleiner, damit sie passen.
 
-Braucht pandoc (≥ 3) und Node mit Playwright (Chromium). Aufruf aus dem Projektordner:
+Braucht pandoc (≥ 3) und Node mit Playwright (Chromium). Aufruf aus dem Ordner projekt/:
     python3 report/skripte/bericht_pdf.py            # schreibt docs/downloads/technischer_bericht.pdf
 """
 import re
@@ -15,7 +15,7 @@ from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parents[2]
 REPORT = WURZEL / "report"
-ZIEL = WURZEL / "docs" / "downloads" / "technischer_bericht.pdf"
+ZIEL = WURZEL.parent / "docs" / "downloads" / "technischer_bericht.pdf"
 
 TITEL = "Bevölkerungsverhalten bei einem mehrtägigen Stromausfall im Winter"
 UNTERTITEL = "Technischer Bericht zu Version 2.0 des Projekts in Sankt Augustin"
@@ -147,7 +147,7 @@ const {{ chromium }} = require('playwright');
   await b.close();
 }})();"""
         subprocess.run(["node", "-e", js], check=True)
-    print("geschrieben:", ZIEL.relative_to(WURZEL))
+    print("geschrieben:", ZIEL.relative_to(WURZEL.parent))
 
 
 if __name__ == "__main__":
