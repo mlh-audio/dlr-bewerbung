@@ -1,0 +1,27 @@
+Hauptlauf: 192 Zellen × 30 Seeds = 5760 Läufe
+  50/430 Läufe (58 s)
+  100/430 Läufe (91 s)
+  150/430 Läufe (124 s)
+  200/430 Läufe (157 s)
+  250/430 Läufe (191 s)
+  300/430 Läufe (224 s)
+  350/430 Läufe (258 s)
+  400/430 Läufe (293 s)
+  430/430 Läufe (312 s)
+plan_rechnen: 5760 Läufe, davon 5330 aus dem Cache, 315 s
+{
+ "hinweis": "SIMULIERT. Nur Umfang und Laufzeit, keine Ergebnisse.",
+ "zellen": 192,
+ "seeds": [
+  0,
+  29
+ ],
+ "laeufe": 5760,
+ "platzhalter_gruppen": 20,
+ "abm_sha256": "fe9520b1f6db4d223b7631290f26c0ddc7a5e3dab1f82bfdd660867e0bb968ae",
+ "laufzeit_s": 319.7,
+ "ende": "2026-12-20T08:50:27+0100"
+}
+04dc7e5a3922800d744ebc1995ae7ff596090f0dd97d20551edcbd74587e7afd  validierung/hauptlauf_v2_laeufe.csv.gz
+d32be41b227d55e62e7c38e7ed8dc83cb5982ae883827bbb37b286cd0a364b23  validierung/hauptlauf_v2_kennzahlen.csv.gz
+# Rohläufe des Hauptlaufs Design A; erst öffnen, wenn Teil 2 auf OSF registriert ist.
