@@ -21,7 +21,7 @@ Mindestrelevanz und Auswertung wurden **vor** den Hauptläufen auf OSF registrie
 ([Teil 1](https://osf.io/kb58w/), [Teil 2](https://osf.io/b6zva/), [Nachtrag 2b](https://osf.io/9xpf7/));
 die Rohläufe waren bis dahin versiegelt und liegen mit Prüfsummen im Repository.
 
-**Projektseite:** [https://mlh-audio.github.io/dlr-bewerbung/](https://mlh-audio.github.io/dlr-bewerbung/) · **Technischer Bericht (PDF, APA 7):** [docs/downloads/technischer_bericht.pdf](docs/downloads/technischer_bericht.pdf) · English version: [README_EN.md](README_EN.md)
+**Projektseite:** [https://mlh-audio.github.io/dlr-bewerbung/](https://mlh-audio.github.io/dlr-bewerbung/) · English version: [README_EN.md](README_EN.md)
 
 *Mit KI-Unterstützung (Claude Code) gebaut; Fragestellung, Design und Prüfung: Marvin Hannas.*
 
@@ -287,7 +287,7 @@ Alle Pfade beziehen sich auf den Ordner [`projekt/`](projekt/); die Projektseite
 | `st_augustin/` | Geodaten (OpenStreetMap, Straßennetz, KRITIS), räumliche Simulation, Karte, Web-Export der Live-Karte |
 | `daten/` | `szenario.json` (alle Annahmen mit Quelle), `parameter.json` (geschätzte Gewichte), simulierte Befragungs- und Spieldaten |
 | `ergebnisse/` | Tabellen und Abbildungen der Begleitanalysen, Lauf-Manifest |
-| `report/` | Bericht, ODD+D mit TRACE, STRESS-ABS, CHERRIES, Validierungsbericht, Annahmen-Register, Hintergrundpapiere, unabhängige Prüfberichte; `skripte/bericht_pdf.py` setzt den Technischen Bericht |
+| `report/` | Bericht, ODD+D mit TRACE, STRESS-ABS, CHERRIES, Validierungsbericht, Annahmen-Register, Hintergrundpapiere, unabhängige Prüfberichte |
 | `web/` | Browser-Port des Kernmodells auf einem vereinfachten Gitter, gegen Python geprüft |
 | `kontext/` | Empirie zu realen Stromausfällen, Mobilfunkstandorte je 1-km-Zelle |
 | `tests/` | Gleichheitstest des Modells |

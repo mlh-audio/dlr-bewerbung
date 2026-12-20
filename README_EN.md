@@ -20,7 +20,7 @@ effects of interest and analysis were registered on OSF **before** the main runs
 ([part 1](https://osf.io/kb58w/), [part 2](https://osf.io/b6zva/), [addendum 2b](https://osf.io/9xpf7/));
 the raw runs stayed sealed until then and are in the repository with checksums.
 
-**Project page:** [https://mlh-audio.github.io/dlr-bewerbung/](https://mlh-audio.github.io/dlr-bewerbung/) · **Technical report (PDF, APA 7, German):** [docs/downloads/technischer_bericht.pdf](docs/downloads/technischer_bericht.pdf) · Deutsche Version: [README.md](README.md)
+**Project page:** [https://mlh-audio.github.io/dlr-bewerbung/](https://mlh-audio.github.io/dlr-bewerbung/) · Deutsche Version: [README.md](README.md)
 
 *Built with AI assistance (Claude Code); research question, design and checking: Marvin Hannas.*
 
@@ -257,7 +257,7 @@ All paths are relative to [`projekt/`](projekt/); the project page is in [`docs/
 | `st_augustin/` | geodata (OpenStreetMap, road network, critical infrastructure), spatial simulation, map, web export of the live map |
 | `daten/` | `szenario.json` (all assumptions with source), `parameter.json` (estimated weights), simulated survey and game data |
 | `ergebnisse/` | tables and figures of the supporting analyses, run manifest |
-| `report/` | report, ODD+D with TRACE, STRESS-ABS, CHERRIES, validation report, assumption register, background papers, independent review reports; `skripte/bericht_pdf.py` typesets the technical report |
+| `report/` | report, ODD+D with TRACE, STRESS-ABS, CHERRIES, validation report, assumption register, background papers, independent review reports |
 | `web/` | browser port of the core model on a simplified grid, checked against Python |
 | `kontext/` | evidence on real power outages, mobile sites per 1-km cell |
 | `tests/` | equality test of the model |
