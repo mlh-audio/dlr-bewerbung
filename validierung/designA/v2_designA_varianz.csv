@@ -1,0 +1,33 @@
+mass,gruppe,quelle,anteil
+Y1,stadt,K,0.9737
+Y1,stadt,W,0.0011
+Y1,stadt,H,0.0004
+Y1,stadt,N,0.0010
+Y1,stadt,M,0.0007
+Y1,stadt,A,0.0162
+Y1,stadt,S,0.0012
+Y1,stadt,zwischen Seeds (innerhalb Zelle),0.0012
+Y1,G1,K,0.9541
+Y1,G1,W,0.0005
+Y1,G1,H,0.0008
+Y1,G1,N,0.0030
+Y1,G1,M,0.0028
+Y1,G1,A,0.0128
+Y1,G1,S,0.0060
+Y1,G1,zwischen Seeds (innerhalb Zelle),0.0136
+Y2,stadt,K,0.4381
+Y2,stadt,W,0.3753
+Y2,stadt,H,0.1572
+Y2,stadt,N,0.0011
+Y2,stadt,M,0.0032
+Y2,stadt,A,0.0180
+Y2,stadt,S,0.0004
+Y2,stadt,zwischen Seeds (innerhalb Zelle),0.0016
+Y2,G1,K,0.4492
+Y2,G1,W,0.3922
+Y2,G1,H,0.1097
+Y2,G1,N,0.0041
+Y2,G1,M,0.0049
+Y2,G1,A,0.0241
+Y2,G1,S,0.0020
+Y2,G1,zwischen Seeds (innerhalb Zelle),0.0080

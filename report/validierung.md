@@ -2,7 +2,7 @@
 
 **Alle Modellwerte in diesem Bericht sind simuliert.** Die Verhaltensparameter stammen aus simulierten Befragten (`01_survey_simulieren.py`), die Bevölkerung ist synthetisch (`bevoelkerung/`). Die Vergleichswerte aus realen Ereignissen sind echte Messungen mit Quelle; Quellen ohne Prüfung am Original sind als „zu prüfen“ markiert.
 
-**Präregistrierung Version 2 (Design A, Modul B):** registriert auf OSF am 20.12.2026 (Teil 1, unter Embargo): <https://osf.io/kb58w/>. Text: `validierung/praeregistrierung_v2.md`, PDF und Prüfsummen: `validierung/praeregistrierung_v2_teil1.pdf`, `validierung/praeregistrierung_v2_sha256.txt`. Teil 2 (δ, Laufzahl, Faktorliste nach der Vorprüfung) folgt als Update derselben Registrierung.
+**Präregistrierung Version 2 (Design A, Modul B):** registriert auf OSF am 20.12.2026 (Teil 1, unter Embargo): <https://osf.io/kb58w/>. Text: `validierung/praeregistrierung_v2.md`, PDF und Prüfsummen: `validierung/praeregistrierung_v2_teil1.pdf`, `validierung/praeregistrierung_v2_sha256.txt`. Teil 2 (Faktorliste, δ, Laufzahl, Hashes) registriert am 20.12.2026: <https://osf.io/b6zva/> (`validierung/praeregistrierung_v2_teil2.md`, Tag `v2.0-rc`). Ergebnisse von Design A: Teil 4 unten.
 
 Skripte: `validierung/`. Grundlagen: `report/abm_validierung_leitfaden.md` (Abschnitte 2, 3, 5), `report/kipppunkte_methodik.md` (Abschnitt 2), `kontext/empirie_stromausfaelle.md`.
 
@@ -162,3 +162,27 @@ Der Leuchtturm fällt in Stunde 24–30 aus; die Schlange wächst auf 180–235 
 6. **Muster M5 zusätzlich mit 50 % Batterieradio** (spanischer Wert) gerechnet, nur als Zusatz; gewertet wird die präregistrierte Variante.
 7. **Leuchtturm-Last**: Seit Nachtrag 11 setzt `abm.py` K = 0, solange der Leuchtturm nicht besetzt ist (Befund aus Abweichung 1, an C gemeldet). Die eigene Umgehung in `faktoren.py` bleibt, ändert aber nichts mehr.
 8. **Ergänzung im OSF-Formular zu Version 2** (20.12.2026, nur im Feld „Number of Simulation Repetitions“, nicht im PDF): Fallen in einer Zelle mehr als 10 % der Seeds technisch aus, wird die Zelle als unzuverlässig gekennzeichnet und die Ursache vor jeder Auswertung behoben und berichtet. Wird in Teil 2 übernommen.
+
+## Teil 4 – Design A (Version 2): Trifft eine Krisenverkettung allein lebende Menschen ab 75 stärker?
+
+**Simuliert.** 192 Zellen × 30 Läufe = 5.760 Läufe (Faktor F nach der Vorprüfung gestrichen), Seeds 0–29 gepaart, Rohläufe versiegelt und erst nach Registrierung von Teil 2 geöffnet (Hash geprüft). Auswertung: `validierung/07_auswertung_v2.py`, Ausgaben in `validierung/designA/`.
+
+**Primäre Hypothesen (98,75-%-Intervall, Entscheidung gegen δ):**
+
+| | Maß | Δ = IC_G1 − IC_Mitte | Intervall | δ | Entscheidung |
+|---|---|---|---|---|---|
+| H-A1 | Y1 (Anteil ≥ 12 h mit ≥ 2 Mängeln) | +0,09 pp | [−0,58; +0,80] | 2,0 pp | **widerlegt**: kein überproportionaler Compound-Effekt |
+| H-A2 | Y2 (Mangel-Personenstunden) | +0,81 h | [+0,30; +1,34] | 4,61 h | **widerlegt**: kein überproportionaler Compound-Effekt |
+
+Lesart: Die Verkettung aller sechs Stressoren trifft Alleinlebende ab 75 **nicht nennenswert stärker** als die Mitte der Bevölkerung. In Y2 ist ein kleiner Mehr-Effekt von knapp 1 Stunde nachweisbar (größer als in allen 20 Platzhalter-Gruppen), er liegt aber deutlich unter der vorab festgelegten Mindestrelevanz von 4,6 h. G1 ist dennoch stärker belastet, nur nicht *über die Summe der Einzeleffekte hinaus*: Die Kälte wirkt in G1 stärker (linearer Kälte-Kontrast Y1 10,8 gegen 8,4 in der Mitte).
+
+**Sekundär (Holm):** S-A1 (G2 Pflegebedarf, G3 ohne Auto, G4 Kleinkind, je Y1 und Y2): alle sechs **widerlegt** (|Δ| ≤ 0,5). S-A2 Kälte × Wasser für G1 gegen Mitte: **widerlegt**, Richtung sogar negativ (Y1 −0,62 pp, Y2 −0,20 h).
+
+**Beschreibend:**
+- Der Gesamt-Compound selbst ist in Y1 überadditiv (Stadt +1,6 pp, G1 +1,7 pp), in Y2 unteradditiv (Stadt −1,5 h; die Stressoren überlappen bei denselben Personen). Ohne Winter-Kopplungen (S aus) ähnlich; bei Kältestufe 2 ähnlich.
+- Varianzanteile: Y1 hängt fast nur an der Kälte (95–97 %); Y2 an Kälte (~45 %), später Warnung (~38 %) und Herdenverhalten (11–16 %). Mobilfunk, Nachbarschaftshilfe, Wasser und S je ≤ 2 %.
+- Kälte als Dosis: kein quadratischer Anteil (Intervalle um 0), die Wirkung folgt linear der Temperaturabsenkung.
+- A × K × S ist in G1 negativ (Y1 −0,74 pp): eher Überlappung als Verstärkung.
+- Platzhalter-Test: Δ_pseudo Y1 −0,51 bis +0,40, Y2 −0,29 bis +0,54 (Pseudogruppen liegen nahe der Mitte, weil die Mitte ~85 % des Pools stellt; Abweichung 14).
+
+**Grenzen:** Alle Aussagen gelten unter den Modellannahmen (Teil 1, Abschnitt 10). Gruppen unterscheiden sich im Modell nur über benannte Mechanismen (Auskühlung, Auto, Radio, Netz, Mobilität, Pflege); eine fehlende Wechselwirkung kann auch heißen, dass das Modell einen realen Verstärkungsweg nicht enthält.
