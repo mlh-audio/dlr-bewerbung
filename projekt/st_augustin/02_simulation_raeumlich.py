@@ -102,9 +102,49 @@ RAUM_ANNAHMEN = {
     "replikat": 1,                 # welche der 20 synthetischen Bevölkerungen (bevoelkerung/agenten)
 }
 
-# Die gemeinsamen Szenarien aus daten/szenario.json (wie abm.py, Spiel, Survey, Web)
-SZENARIEN = {sid: {"titel": f"{sid} · {e['name']}", "kontext": e["kontext"], "sz": e["abm"]}
-             for sid, e in szenarien_laden().items()}
+# --- Szenarien ---------------------------------------------------------------------------
+# V1 (bis 20.12.2026): die Szenario-Leiter R0, B1–B4, C1–C3, D1–D4, X1 aus daten/szenario.json.
+# Nur noch mit --v1 (und für den Mast-Vergleich aus Paket 2a, der auf V1-R0 gerechnet wurde).
+SZENARIEN_V1 = {sid: {"titel": f"{sid} · {e['name']}", "kontext": e["kontext"], "sz": e["abm"]}
+                for sid, e in szenarien_laden().items()}
+SZENARIEN = SZENARIEN_V1     # wird in main() für V2 ersetzt
+
+# V2 (Standard seit 20.12.2026): Zellen von Design A (Modell Version 2), genau wie im Hauptlauf
+# über abm.zelle_szenario() mit der V2-Basis aus daten/szenario.json. Gezeigt wird die Leiter
+# (jede Stufe schaltet einen Stressor mehr dazu; F bleibt auf Stufe 0 wie im Web-Export) und
+# Modul B (Vorsorge) auf "alles an". Namen wie im Web-Export und im Betrachter der Website.
+FAKTOREN_LEITER = "KWHNMAS"
+LEITER_V2 = ["0000000", "1000000", "1100000", "1100100", "1110100", "1111100", "1111110", "1111111"]
+VORSORGE_V2 = [0.30, 0.50, 0.80, 1.00]
+
+
+def zell_code(stufen):
+    """{"K": 1, "W": 0, …} -> "K1W0H0N0M0A0S0" (Reihenfolge K W H N M A S)."""
+    return "".join(f"{f}{stufen.get(f, 0)}" for f in FAKTOREN_LEITER)
+
+
+def szenarien_v2():
+    """{Zellcode: {titel, kontext, sz}} für die Karte (Modell Version 2)."""
+    faktoren, basis = abm.faktoren_laden()
+    roh = json.loads((PROJEKT / "daten" / "szenario.json").read_text())["faktoren_v2"]
+    out = {}
+    for bits in LEITER_V2:
+        stufen = {f: int(b) for f, b in zip(FAKTOREN_LEITER, bits)}
+        an = [f for f, b in stufen.items() if b]
+        texte = [f"{roh[f]['name']}: {roh[f]['stufen'][1]['text']}" for f in an]
+        out[zell_code(stufen)] = {
+            "titel": f"{zell_code(stufen)} · " + (" + ".join(an) if an else "nur Stromausfall"),
+            "kontext": "Modell Version 2, Design A. " + ("; ".join(texte) if texte else
+                                                         "Nur Stromausfall (alle Faktoren auf Stufe 0)."),
+            "sz": abm.zelle_szenario(stufen, faktoren, basis)}
+    alles = zell_code({f: 1 for f in FAKTOREN_LEITER})
+    for a in VORSORGE_V2:
+        out[f"{alles}_vorsorge{int(a * 100):03d}"] = {
+            "titel": f"alles an + {int(a * 100)} % Vorsorge",
+            "kontext": f"Wie {alles}, dazu Modul B: {int(a * 100)} % der Haushalte haben nach BBK-Ratgeber "
+                       "vorgesorgt (10 Tage Essen und Wasser, Batterieradio).",
+            "sz": {**out[alles]["sz"], "modul_b_alpha": a}}
+    return out
 MIN_STUNDEN = 3                    # Ort überlastet: ≥ 3 h am Stück über Kapazität (wie abm)
 LAEUFE = 10                        # Monte-Carlo-Läufe je Szenario (mit 56.060 Agenten streut ein
                                    # Lauf kaum; Nachtrag 10, Abschnitt 8: SD sinkt wie 1/√n)
@@ -360,7 +400,7 @@ def masten_vergleich(param, geo, wege, aktionen, intern=False):
         raum = baue_raum(geo, wege, ag, aktionen)
         je_mast = np.bincount(ra["mast"], minlength=ra["mast_anzahl"])
         for i in range(LAEUFE):
-            erg = lauf(param, ag, ra, raum, SZENARIEN["R0"]["sz"], seed=100 + i)
+            erg = lauf(param, ag, ra, raum, SZENARIEN_V1["R0"]["sz"], seed=100 + i)
             v = erg["verlauf"]
             zeilen.append({"mast_quelle": name, "masten": ra["mast_anzahl"],
                            "menschen_je_mast_median": float(np.median(je_mast[je_mast > 0])),
@@ -388,6 +428,7 @@ def masten_vergleich(param, geo, wege, aktionen, intern=False):
 
 
 def main():
+    global SZENARIEN, LAEUFE
     t0 = time.time()
     param = json.loads((PROJEKT / "daten" / "parameter.json").read_text())
     aktionen = param["aktionen"]
@@ -401,9 +442,24 @@ def main():
     if RAUM_ANNAHMEN["mast_quelle"] == "emf_punkte" and not intern:
         raise SystemExit("emf_punkte (Punktliste, CC BY-ND) nur mit --intern: nie in die öffentliche Karte")
     endung = "_intern" if intern else ""
-    agenten, raum_abm = lade_fuer_abm(RAUM_ANNAHMEN["replikat"], k=RAUM_ANNAHMEN["nachbarn_k"],
-                                      mast_quelle=RAUM_ANNAHMEN["mast_quelle"],
-                                      mast_nur_belegt=RAUM_ANNAHMEN["mast_nur_belegt"])
+    # Modell: V2 ist Standard (Design A, V2-Bevölkerung wie im Hauptlauf). --v1 rechnet wie bis
+    # 20.12.2026 (V1-Leiter, V1-Merkmale) und schreibt *_v1-Dateien, die alte Karte bleibt so erhalten.
+    v1 = "--v1" in sys.argv or "--masten-vergleich" in sys.argv or intern
+    if v1:
+        bev = {"mast_quelle": RAUM_ANNAHMEN["mast_quelle"], "mast_nur_belegt": RAUM_ANNAHMEN["mast_nur_belegt"]}
+        endung += "_v1" if "--v1" in sys.argv else ""
+    else:
+        _, basis = abm.faktoren_laden()
+        bev = dict(basis["bevoelkerung"])          # merkmale v2, koordinaten zelle, emf_1km, netz …
+        RAUM_ANNAHMEN["mast_quelle"] = bev["mast_quelle"]
+        RAUM_ANNAHMEN["modell"] = "v2"
+        RAUM_ANNAHMEN["bevoelkerung_v2"] = bev
+        SZENARIEN = szenarien_v2()
+        if "--rauch" in sys.argv:                  # Rauchtest: 2 Szenarien × 2 Läufe, eigene Dateien
+            SZENARIEN = {k: SZENARIEN[k] for k in list(SZENARIEN)[:1] + list(SZENARIEN)[-1:]}
+            LAEUFE = 2
+            endung += "_rauchtest"
+    agenten, raum_abm = lade_fuer_abm(RAUM_ANNAHMEN["replikat"], k=RAUM_ANNAHMEN["nachbarn_k"], **bev)
     raum = baue_raum(geo, wege, agenten, aktionen)
     n = len(agenten)
     # Mast je 100-m-Zelle: Die Zuordnung (Voronoi bzw. 1-km-Zelle) richtet sich nach dem

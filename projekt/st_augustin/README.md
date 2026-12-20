@@ -8,12 +8,12 @@ Das Modell aus `abm.py` läuft hier nicht auf einem abstrakten 50 × 50-Gitter, 
 
 ## Vorführen (5 Minuten)
 
-`st_augustin/sankt_augustin_karte.html` im Browser öffnen (Doppelklick). Die Datei (rund 37 MB) läuft offline, ohne Installation.
+`st_augustin/sankt_augustin_karte.html` im Browser öffnen (Doppelklick). Die Datei (rund 29 MB) läuft offline, ohne Installation.
 
-1. **R0, Abspielen.** 1 Punkt = 1 Mensch, zufällig in seiner 100-m-Zelle. Blaue Dreiecke sind Mobilfunkmasten, die blaue Fläche ihr Versorgungsgebiet; schon in Stunde 1 fallen die meisten aus (rotes Dreieck, Fläche verschwindet) und kommen gestuft zurück. Ab Stunde 3 kommt die Warnung, Menschen ziehen los und stauen sich als Spiralen an den wenigen Läden mit Notstrom. Nach 20 h ist der Diesel leer, Tankstellen werden dunkel (grau gestrichelt).
+1. **K0W0H0N0M0A0S0 (nur Stromausfall), Abspielen.** 1 Punkt = 1 Mensch, zufällig in seiner 100-m-Zelle. Blaue Dreiecke sind Mobilfunkmasten, die blaue Fläche ihr Versorgungsgebiet; schon in Stunde 1 fallen die meisten aus (rotes Dreieck, Fläche verschwindet) und kommen gestuft zurück. Ab Stunde 3 kommt die Warnung, Menschen ziehen los und stauen sich als Spiralen an den wenigen Läden mit Notstrom. Nach 20 h ist der Diesel leer, Tankstellen werden dunkel (grau gestrichelt).
 2. **Rechts:** Versorgungsgrad, „bisher ≥ 12 h am Stück ohne Essen oder Wasser“, Handynetz und Innentemperatur. Darunter die Auslastung je Service (logarithmisch: Läden bis Faktor 100 überlastet, der Leuchtturm bleibt unter 1).
-3. **D1 (Vorsorge nach BBK):** Fast niemand muss los, der Versorgungsgrad bleibt nahe 100 %.
-4. **B3 (Herdeneffekt) und C3 (Worst Case):** In C3 kippen zusätzlich die schwach besetzten Leuchttürme. Mehr Menschen gehen los, die Versorgung bricht tiefer ein.
+3. **alles an + 100 % Vorsorge:** Kaum jemand bleibt 12 h ohne Essen oder Wasser (2 % statt 33 %).
+4. **Leiter durchklicken:** Ab H (Herdenverhalten) gehen mehr Menschen los und die Schlangen wachsen; mit A (Wasserausfall) steigt die lange Versorgungslücke. Ab M ist das Handynetz großflächig weg.
 5. **Kasten „Alle Szenarien im Vergleich“** (rechts unten): Klick auf eine Zeile wählt das Szenario.
 
 Für Folien: `ergebnisse/F1_luftlinie_vs_strassennetz.png` und `ergebnisse/F2_szenarien.png`.
@@ -23,8 +23,10 @@ Für Folien: `ergebnisse/F1_luftlinie_vs_strassennetz.png` und `ergebnisse/F2_sz
 ```bash
 .venv/bin/python st_augustin/01_daten_holen.py          # Geodaten holen (nur beim ersten Mal Internet nötig)
 .venv/bin/python st_augustin/01b_wege_berechnen.py      # Wegenetz, kürzeste Wege (ca. 5 s mit Cache)
-.venv/bin/python st_augustin/02_simulation_raeumlich.py # 17 Szenarien × 10 Läufe + Beispielläufe, ca. 10 Minuten
-.venv/bin/python st_augustin/03_karte_bauen.py          # HTML-Karte schreiben
+.venv/bin/python st_augustin/02_simulation_raeumlich.py # Modell V2: 12 Szenarien × 10 Läufe + Beispielläufe, ca. 13 Minuten
+                                                        # --v1: alte V1-Leiter (→ *_v1-Dateien), --rauch: 2 × 2 Läufe
+.venv/bin/python st_augustin/03_karte_bauen.py          # HTML-Karte schreiben (--v1 / --rauch wie bei 02)
+.venv/bin/python st_augustin/05_web_export.py --bev standard [--alle-zellen]  # Dateien für die Website (ergebnisse/web/, nicht im Repo)
 .venv/bin/python st_augustin/04_abbildungen.py          # Abbildungen F1, F2
 ```
 
@@ -38,6 +40,7 @@ Voraussetzung für `02`: die synthetische Bevölkerung in `bevoelkerung/agenten/
 | `01c_kritis.py` | Paket 2b (M1c): KRITIS-Orte für `abm.py` – Kinderklinik (170 Betten), 4 Pflegeheime (Bewohner aus der synthetischen Bevölkerung, pflegeart 4, dem nächsten Heim zugeordnet), 3 Kliniken außerhalb als Randknoten mit Fahrzeit (Annahme: Luftlinie × 1,34 bei 40 km/h + 3 min, je 1-km-Zelle), Dialyse (in der Stadt keine bekannt → Annahme Siegburg), Kläranlagen (nur Orientierung); Notstrom und Fahrzeiten als Annahmen mit Spanne. → `daten/kritis.json` |
 | `01b_wege_berechnen.py` | Fuß- und Autonetz aus OSM, kürzeste Wege (Dijkstra) von jeder bewohnten Zensus-Zelle zu jeder Einrichtung. → `daten/wege.json` |
 | `02_simulation_raeumlich.py` | Ruft `abm.simuliere()` mit der synthetischen Bevölkerung auf (`raum`, `agenten`, `einwohner_faktor`) und ordnet die Wartenden danach Einrichtungen zu. → `daten/simulation.json`, `ergebnisse/szenarien_monte_carlo.csv` |
+| `05_web_export.py` | Web-Export für den One-Pager: je Szenario Zählwerte je 100-m-Zelle (5 Zustände), Last je Einrichtung, Mastzustand und Bewegung im Kartenformat; Leiter, Vorsorge oder alle 192 Zellen von Design A (`--alle-zellen`, ~16 min, ~560 MB). → `ergebnisse/web/` (gitignored) |
 | `03_karte_bauen.py` | Ortsausgänge bestimmen, alles in `karte_vorlage.html` einsetzen. → `sankt_augustin_karte.html` |
 | `04_abbildungen.py` | F1 (Luftlinie vs. Straßennetz), F2 (Szenarien) |
 | `karte_vorlage.html` | Aussehen und Animation (Canvas, ohne externe Bibliotheken). Hier ändern, nicht in der fertigen Datei. |
@@ -63,29 +66,24 @@ Seit Nachtrag 10 hat die Karte **keine eigene Verhaltenslogik mehr**. Sie ruft `
 
 **Datenschutz:** Die synthetische Bevölkerung beruht auf dem Mikrozensus-Campus-File. Die Karte enthält deshalb nur **Zählwerte je 100-m-Zelle und Stunde** (wie viele zuhause, in der Schlange an Ort X …). Die Punkte streut der Browser zufällig in die Zelle; ein Punkt ist kein Haushalt.
 
-## Ergebnisse (10 Läufe je Szenario, je 56.060 Menschen, simuliert; Stand Nachtrag 11)
+## Ergebnisse Modell Version 2 (10 Läufe je Szenario, je 56.060 Menschen, simuliert; Stand 20.12.2026)
 
-Die Szenarien kommen 1:1 aus `daten/szenario.json`: Referenz R0, Einzelbelastungen B1–B4, Compound-Leiter C1–C3, Hebel D1–D4 auf R0 und auf C3, X1 ohne Warnung.
+Seit 20.12.2026 rechnet die Karte mit Modell Version 2: V2-Bevölkerung (Merkmale v2, Koordinaten je Zelle, Netz, 22 Masten je 1 km) und Zellen von Design A über `abm.zelle_szenario()` mit der V2-Basis, genau wie im Hauptlauf. Gezeigt wird die Leiter (jede Stufe schaltet einen Stressor mehr dazu: K Kältewelle, W späte Warnung, H Herdenverhalten, N Nachbarschaftshilfe schwach, M Mobilfunk großflächig, A Wasserausfall, S Winter-Kopplungen; F bleibt auf Stufe 0) und Modul B (Anteil vorsorgender Haushalte) auf „alles an“. Die Zahlen sind Mittel aus 10 Läufen derselben Bevölkerung (Replikat 1) und beschreiben die Karte; die berichteten Ergebnisse mit Intervallen und allen 20 Replikaten stehen im Bericht (Design A, Modul B).
 
-| Szenario | Leuchttürme kippen¹ | Versorgungsgrad Ø² | ≥ 12 h ohne Essen/Wasser³ | Warten an überlasteten Orten⁴ | höchste Last Leuchtturm | abgereist bis 72 h |
+| Szenario | Versorgungsgrad Ø² | ≥ 12 h ohne Essen/Wasser³ | Warten an überlasteten Orten⁴ | abgereist bis 72 h | Netz nach 24 h | Leuchttürme kippen¹ |
 |---|---|---|---|---|---|---|
-| R0 Grundszenario | 0 % | 77 % | 26 % | 9,7 h | 0,49 | 22 % |
-| B1 Kältewelle | 0 % | 77 % | 26 % | 9,8 h | 0,49 | 23 % |
-| B2 Späte Warnung (12 h) | 0 % | 77 % | 27 % | 9,4 h | 0,56 | 22 % |
-| B3 Herdeneffekt | 0 % | 71 % | 26 % | 13,4 h | 0,50 | 26 % |
-| B4 Leuchttürme nur mit 1 Kraft | 100 % | 77 % | 26 % | 9,9 h | 2,52 | 22 % |
-| C1 Kälte + späte Warnung | 0 % | 77 % | 27 % | 9,4 h | 0,56 | 23 % |
-| C2 + Herdeneffekt | 0 % | 72 % | 26 % | 12,5 h | 0,54 | 28 % |
-| C3 Worst Case | 90 % | 72 % | 26 % | 12,6 h | 2,25 | 28 % |
-| D1 Vorsorge nach BBK | 0 % | 98 % | 0 % | 2,0 h | 0,62 | 7 % |
-| D2 Robuster Mobilfunk | 0 % | 77 % | 25 % | 9,8 h | 0,74 | 22 % |
-| D3 Diesel-Nachschub für den Handel | 0 % | 78 % | 27 % | 10,1 h | 0,49 | 12 % |
-| D4 Besonnene Bevölkerung | 0 % | 80 % | 26 % | 8,2 h | 0,49 | 18 % |
-| D1_C3 Vorsorge nach BBK im Worst Case | 100 % | 93 % | 0 % | 4,8 h | 3,79 | 16 % |
-| D2_C3 Robuster Mobilfunk im Worst Case | 100 % | 72 % | 26 % | 12,5 h | 3,63 | 29 % |
-| D3_C3 Diesel-Nachschub für den Handel im Worst Case | 90 % | 73 % | 28 % | 13,2 h | 2,25 | 16 % |
-| D4_C3 Besonnene Bevölkerung im Worst Case | 90 % | 79 % | 27 % | 8,0 h | 2,63 | 20 % |
-| X1 Keine offizielle Warnung | 0 % | 80 % | 28 % | 7,5 h | 0,01 | 15 % |
+| K0W0H0N0M0A0S0 nur Stromausfall | 77 % | 26 % | 11,1 h | 9 % | 69 % | 0 % |
+| K1W0H0N0M0A0S0 + Kälte | 77 % | 27 % | 11,2 h | 10 % | 69 % | 0 % |
+| K1W1H0N0M0A0S0 + späte Warnung | 77 % | 27 % | 10,5 h | 10 % | 69 % | 0 % |
+| K1W1H0N0M1A0S0 + Mobilfunk großflächig | 77 % | 28 % | 10,6 h | 9 % | 30 % | 0 % |
+| K1W1H1N0M1A0S0 + Herdenverhalten | 72 % | 28 % | 14,4 h | 11 % | 30 % | 0 % |
+| K1W1H1N1M1A0S0 + Hilfe schwach | 72 % | 28 % | 14,5 h | 11 % | 30 % | 0 % |
+| K1W1H1N1M1A1S0 + Wasserausfall | 70 % | 33 % | 14,8 h | 11 % | 30 % | 0 % |
+| K1W1H1N1M1A1S1 alles an | 70 % | 33 % | 14,8 h | 11 % | 30 % | 0 % |
+| alles an + 30 % Vorsorge | 74 % | 26 % | 13,4 h | 11 % | 31 % | 0 % |
+| alles an + 50 % Vorsorge | 78 % | 19 % | 12,1 h | 10 % | 32 % | 0 % |
+| alles an + 80 % Vorsorge | 83 % | 9 % | 10,0 h | 9 % | 33 % | 0 % |
+| alles an + 100 % Vorsorge | 88 % | 2 % | 8,3 h | 8 % | 34 % | 0 % |
 
 ¹ wie `abm.gekippt`: alle KAT-Leuchttürme zusammen 3 h am Stück über Kapazität.
 ² Anteil der Menschen, die zuhause versorgt sind (nicht in der Schlange, mit Essen und Wasser), Mittel über 72 h.
@@ -93,13 +91,14 @@ Die Szenarien kommen 1:1 aus `daten/szenario.json`: Referenz R0, Einzelbelastung
 ⁴ Personenstunden in Schlangen an Orten mit Last > 1, geteilt durch die Einwohnerzahl (`wartestunden_ueberlastet`, Stunden je Einwohner in 72 h).
 
 **Was die Karte zeigt (Mittel aus 10 Läufen):**
-- **Versorgung zuhause ist der Engpass:** In R0 sind rund 26 % mindestens 12 h am Stück ohne Essen oder Wasser, weil nur wenige Läden Notstrom haben. Vorsorge nach BBK (D1) senkt das auf 0 %, auch im Worst Case (D1_C3). Kein anderer Hebel bewegt diese Zahl deutlich.
-- **Leuchttürme kippen nur, wenn sie schwach besetzt sind:** mit 4 Kräften nie (Spitzenlast ≈ 0,5), mit 1 Kraft (B4, C3 und alle Hebel auf C3) in 90–100 % der Läufe ab Stunde 3 bzw. 12. In D1_C3 und D2_C3 ist die Last sogar höher (3,8 bzw. 3,6), weil mehr Menschen die Leuchttürme kennen bzw. erreichen.
-- **Herdeneffekt treibt das Warten:** B3 13,4 h je Einwohner statt 9,7 h in R0; besonnene Bevölkerung (D4) 8,2 h. Im Worst Case wirkt D4 am stärksten auf das Warten (8,0 statt 12,6 h).
-- **Diesel-Nachschub für den Handel (D3)** halbiert die Abreise (12 % statt 22 %), verbessert die Versorgung aber kaum, weil ohnehin nur wenige Läden Notstrom haben.
-- **Robuster Mobilfunk (D2):** Netz für 91 % statt 42 % nach 24 h, die Versorgung bleibt gleich.
-- **Wo es sich staut:** In jedem Szenario liegen 63–69 der 78 Orte mindestens 3 h am Stück über Kapazität, darunter alle 18 Supermärkte. Grund: Läden ohne Notstrom haben fast keine Kapazität. Die Zahl ist gesättigt und steht nur noch in der CSV; trennscharf ist die Wartezeit (Spalte ⁴).
-- **Masten:** Nach der Netzkurve `berlin_aggregate` fällt in Stunde 1 der Großteil aus, danach geht das Netz gestuft wieder an. Die Karte zeigt den Zustand je Stunde (blaues Dreieck und blaue Fläche = Netz, rotes Dreieck = Mast aus).
+- **Herdenverhalten treibt das Warten:** H hebt die Wartezeit von 10,6 auf 14,4 h je Einwohner und senkt den Versorgungsgrad um 5 Pp. Kälte, späte Warnung, schwache Nachbarschaftshilfe und S ändern die Kartenzahlen kaum.
+- **Wasserausfall (A)** erhöht den Anteil mit langer Versorgungslücke von 28 auf 33 %.
+- **Mobilfunk großflächig (M)** senkt das Netz nach 24 h von 69 auf 30 %, die Versorgung bleibt in diesen Läufen gleich.
+- **Vorsorge wirkt fast linear:** Auf „alles an“ senkt Vorsorge die lange Lücke von 33 % (ohne Modul B) auf 2 % (alle Haushalte). Erst ab 80 % liegt sie unter 10 %.
+- **Leuchttürme kippen in keinem V2-Szenario** (wie in Design A). Die Abreise liegt in V2 bei 9–11 % (V1: 22 %), weil die Abreise seit Nachtrag 11 je Haushalt entschieden wird und die V2-Merkmale gelten.
+- **Gesättigt:** In jedem Szenario liegen 63 der 78 Orte mindestens 3 h am Stück über Kapazität, darunter alle 18 Supermärkte (Läden ohne Notstrom). Trennscharf ist die Wartezeit.
+
+Die V1-Karte (Szenario-Leiter R0–X1, Stand Nachtrag 11) liegt in `_archiv/vor_v2_F/` und lässt sich mit `--v1` neu bauen (→ `simulation_v1.json`, `sankt_augustin_karte_v1.html`).
 
 ### Mast-Sensitivität: 38 schematische gegen 22 echte Masten (Paket 2a)
 

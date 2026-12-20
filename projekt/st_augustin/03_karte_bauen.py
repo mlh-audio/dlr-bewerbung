@@ -53,6 +53,9 @@ def main():
     # --intern: Karte aus simulation_intern.json (einzelne EMF-Standorte, CC BY-ND) -> nur lokal,
     # gitignored, nie veröffentlichen.
     endung = "_intern" if "--intern" in sys.argv else ""
+    # --v1: alte Karte (V1-Leiter) aus simulation_v1.json; --rauch: Rauchtest-Datei aus 02 --rauch
+    endung += "_v1" if "--v1" in sys.argv else ""
+    endung += "_rauchtest" if "--rauch" in sys.argv else ""
     sim = json.loads((DATEN / f"simulation{endung}.json").read_text())
 
     for e in geo["einrichtungen"]:
@@ -68,7 +71,7 @@ def main():
         return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     assert "/*GEO*/null" in vorlage and "/*SIM*/null" in vorlage
     html = vorlage.replace("/*GEO*/null", js(geo)).replace("/*SIM*/null", js(sim))
-    if endung:   # interne Karte deutlich markieren, damit sie niemand weitergibt
+    if "_intern" in endung:   # interne Karte deutlich markieren, damit sie niemand weitergibt
         html = html.replace("je 1 km gezählt)", "einzelne Standorte, CC BY-ND)").replace(
             "\n<body>", '\n<body><div style="background:#b91c1c;color:#fff;text-align:center;padding:4px;'
             'font-weight:bold">INTERN – nicht weitergeben oder veröffentlichen: enthält einzelne '

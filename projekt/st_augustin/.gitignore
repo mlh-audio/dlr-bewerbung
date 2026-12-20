@@ -5,3 +5,6 @@
 # Web-Export (05_web_export.py, ~560 MB): wird ins Website-Repo kopiert, nicht hier versionieren
 ergebnisse/web/
 ergebnisse/web_rauchtest/
+
+# Rauchtests (02/03/05 --rauch)
+*_rauchtest*

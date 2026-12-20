@@ -140,6 +140,7 @@
         </ul>
         <p><b>Synthetisch:</b> Die Bevölkerung (Alter, Haushalte, Auto, Heizung, Stockwerk …) ist eine synthetische Bevölkerung 1:1, an Zensus-Randsummen angepasst (IPU, Mikrozensus-Campus-File als Startwerte, siehe <code>bevoelkerung/</code>). Die Karte zeigt nur <b>Zählwerte je 100-m-Zelle</b>; die Punkte sind zufällig in der Zelle verteilt und keine Haushalte.</p>
         <p><b>Simuliert:</b> Alles Verhalten, mit genau dem Modell aus <code>abm.py</code> (PMT, Warnkette nach PADM, Hazardmodell, Zielwahl, Schlangen je Service, Notstrom, Wasser, Bargeld, Akutfälle). Die Entscheidungsregeln sind aus <i>synthetischen</i> Befragungs- und Spieldaten geschätzt.</p>
+        <p><b>Szenarien:</b> Modell Version 2. Gezeigt werden Zellen von Design A (Faktoren K Kälte, W späte Warnung, H Herdenverhalten, N Nachbarschaftshilfe schwach, M Mobilfunk großflächig, A Wasserausfall, S Winter-Kopplungen; 1 = Stressor an) und Modul B (Anteil vorsorgender Haushalte). Je Szenario ein Beispiellauf für die Animation; die Tabelle mittelt mehrere Läufe. Die berichteten Ergebnisse mit Intervallen stehen im Bericht.</p>
         <p><b>Angenommen (nicht erhoben, Begründungen in <code>daten/szenario.json</code>):</b></p>
         <ul>
           <li>Kapazität je Service aus <code>abm.py</code>, hochgerechnet auf <span id="nEw2"></span> Einwohner. Je KAT-Leuchtturm rund 48 Anliegen pro Stunde (4 Kräfte × 12), nach der Warnung doppelt so viel.</li>
