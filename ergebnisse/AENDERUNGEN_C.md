@@ -1410,3 +1410,52 @@ Grundlage: `report/feuerwehr_pflege_modellierung.md`, Bauvorschläge 4.0–4.6 (
 - Neuer Schalter `platzhalter_gruppen` (Standard 0 = aus). Mit z. B. 20 zieht jeder Lauf mit eigenem Zufallsstrom (Seed, 2030) 20 Pseudogruppen in G1-Größe ohne Zurücklegen aus G1 ∪ Mitte. Sie erscheinen in `gruppen_df` als `pseudo_01` … `pseudo_20` (nur Teil „alle“) mit denselben Maßen (Y1, Y2, Y5c usw.).
 - Bitgleich: V1-Test GRÜN (88 s). Mit 20 Pseudogruppen sind alle echten Gruppenzeilen und alle Laufkennzahlen identisch zum Lauf ohne Schalter (R0, 2 Seeds).
 - Rauchtest R0, 2 Seeds: G1 Y2 25,6 und Mitte 20,6. Die Pseudogruppen liegen bei 20,5–21,4 (Mittel 20,9) und damit nahe der Mitte, weil Mitte den Pool zu rund 85 % stellt. G1 liegt außerhalb ihrer Spanne. Y5c der Pseudogruppen streut stark (1–37).
+
+## Modul B: Herdenschutz durch Vorsorge (20.12.2026)
+
+Grundlage: Präreg V2 7.4 und `report/szenario_design_v2.md` 5b. Ein Schalter-Block in `abm.py`, Standard aus. Die Annahmen stehen in `szenario.json → modul_b`.
+
+- `modul_b_alpha` (None = aus, sonst 0–1) ist die Vorsorgequote der nicht festgehaltenen Personen. Mit `modul_b_arm` 1 behalten Haushalte mit G1 ihren R0-Status (`bbk_anteil` 0,10, dieselbe Ziehung). Mit Arm 2 gilt das für alle Haushalte mit G1–G4.
+- Zuteilung: Die Haushalte bekommen je Seed eine feste Reihenfolge aus einem eigenen Zufallsstrom (Seed, 2031). Der Status quo steht vorn und zählt mit. Die Zuteilung ist verschachtelt; geprüft ist, dass jeder, der bei 30 % vorsorgt, auch bei 60 % vorsorgt.
+- `modul_b_verteilung`:
+  - gleich;
+  - geklumpt: Logit aus Auto, Alter und Haushaltsgröße plus ein räumlich geglätteter Zufallseffekt je 100-m-Zelle. Eigentum fehlt in den Agenten und geht deshalb mit 0 ein;
+  - rand: G1-Zelle und Nachbarzellen zuerst.
+  - Moran's I wird ausgegeben (`modulb_moran_i`).
+- `modul_b_wege_aus` ⊆ {kapazitaet, hilfe, information}:
+  - Kapazität: Phantomnachfrage mit der Rate neuer Gänge der Nicht-Vorsorgenden.
+  - Hilfe: Schatten-Vorrat ohne Vorsorge.
+  - Information: Wer übers Batterieradio zuerst gewarnt wurde, gibt nichts ins Netz weiter.
+- `modul_b_buendel`: alles / nur_vorraete / nur_information.
+- Ausgabe je Lauf: `modulb_alpha`, `anteil_var`, `anteil_fest`, `n_fest`, `status_quo_var`, `moran_i`, `eigentum_fehlt` und `phantom_<service>`. Als Maß dient die Gruppentabelle „ohne_bbk“.
+
+**Tests**
+- V1-Gleichheitstest GRÜN.
+- V2-Gleichheitstest gegen HEAD GRÜN: R0 und K1+S+A, je 2 Seeds, Verlauf und Gruppentabelle bitgleich.
+
+**Rauchtest** (R0, Arm 1, 4 Seeds; nur zur Prüfung der Mechanik, kein Ergebnis): Y2 der nicht vorsorgenden G1-Mitglieder (2.537 Personen, in allen Stufen dieselben).
+
+| | Y2 der nicht vorsorgenden G1 |
+|---|---|
+| α 10 % | 28,4 |
+| α 50 % | 25,1 |
+| α 90 % | 22,0 |
+| α 90 %, geklumpt (Moran's I 0,20) | 22,0 |
+| α 90 %, nah am Rand | 22,4 |
+| α 90 %, Arm 2 | 24,4 |
+| α 90 %, nur Vorräte | 22,2 |
+| α 90 %, nur Information | 28,5 |
+
+Wege-Knockouts bei 90 % (Y2 der nicht vorsorgenden G1):
+
+| Knockout | Y2 |
+|---|---|
+| ohne Kapazität | 25,3 |
+| ohne Hilfe | 22,5 |
+| ohne Information | 22,0 |
+| alle aus | 26,1 |
+| alle aus, bei 10 % | 28,5 |
+
+Lesart: Der Schutz läuft vor allem über Kapazität. Ein Rest von rund −2,4 h bleibt auch mit allen drei Wegen aus. Er läuft also über weitere Kanäle, zum Beispiel Abreise, Schlangen als Signal oder Nachsehen. Das ist im Bericht als „Restweg“ zu nennen und keine Zerlegungslücke der Shapley-Rechnung über die drei Wege.
+
+**Offen:** Wunsch an die Bevölkerung, die Spalte `eigentuemer` in die Agentendatei aufzunehmen. Sie entsteht in `merkmale.py`, wird aber nicht exportiert.

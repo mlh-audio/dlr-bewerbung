@@ -1850,5 +1850,55 @@
         ]
       }
     }
+  },
+  "modul_b": {
+    "_hinweis": "Modul B 'Herdenschutz durch Vorsorge' (Präreg V2 7.4, report/szenario_design_v2.md 5b). Schalter in abm.py: modul_b_alpha (None = aus), modul_b_arm, modul_b_verteilung, modul_b_wege_aus, modul_b_buendel. Eigener Zufallsstrom (Seed, 2031).",
+    "zuteilung": {
+      "typ": "Design",
+      "begruendung": "Feste Zufallsreihenfolge der nicht festgehaltenen Haushalte je Seed; Status quo (Vorsorge laut Daten) steht vorn und zählt mit; dann der Reihe nach, bis α der Personen erreicht ist (verschachtelt). Unter dem Status quo bleibt der Status quo (Vorräte aus den Daten lassen sich nicht wegnehmen; ≈ 0,4 % der Variierten).",
+      "quelle": "Hudgens & Halloran 2008 (zweistufige Zuteilung); Präreg 7.4"
+    },
+    "gewichte_geklumpt": {
+      "typ": "Annahme",
+      "begruendung": "Logit-Neigung zur Vorsorge: Auto +0,5 (Anteil im Haushalt), Alter +0,1 je 10 Jahre (Haushaltsmittel), Haushaltsgröße +0,2 je Person, Eigentum +0,7, Zufallseffekt je 100-m-Zelle SD 1,0, räumlich über die Queen-Nachbarschaft geglättet (Wohnsegregation), dazu logistisches Rauschen je Haushalt. Richtung nach Kohn et al. 2012, Al-Rousan et al. 2014, Bubeck et al. 2012, McPherson et al. 2001 (laut Designpapier, DOIs dort prüfen); Größen sind Annahmen. Eigentum fehlt in der Agentendatei (Spalte eigentuemer) und geht deshalb bisher mit 0 ein (Wunsch an Bevölkerung). Moran's I im Rauchtest 0,14–0,30.",
+      "quelle": "eigene Annahme; report/szenario_design_v2.md 5b.4",
+      "spanne": {
+        "auto": [
+          0,
+          1
+        ],
+        "alter_10j": [
+          -0.3,
+          0.3
+        ],
+        "hh_groesse": [
+          0,
+          0.4
+        ],
+        "eigentuemer": [
+          0,
+          1.5
+        ],
+        "zelle_sd": [
+          0.5,
+          1.5
+        ]
+      }
+    },
+    "rand": {
+      "typ": "Annahme",
+      "begruendung": "'Nah am Rand': Haushalte in der 100-m-Zelle eines G1-Haushalts oder einer Nachbarzelle sorgen zuerst vor (Vorsorge-Patenschaft), darin zufällig. Nachbarschaft räumlich statt über das Netz, weil die Zuteilung vor dem Netzaufbau läuft.",
+      "quelle": "report/szenario_design_v2.md 5b.4"
+    },
+    "wege": {
+      "typ": "Design + Näherung",
+      "begruendung": "Kapazität aus: Vorsorgende stehen je Stunde so oft NEU an wie vergleichbare Nicht-Vorsorgende (gleiche Stunde, gleicher Service) und belegen Plätze und Lager (Mittelwert-Näherung der Phantomnachfrage, Ausgabe modulb_phantom_*). Hilfe aus: Vorsorgende können nur mit dem Schatten-Vorrat helfen, den sie ohne Vorsorge hätten (gleicher Verbrauch, ohne Nachkäufe). Information aus: Wer als Vorsorgender zuerst übers Batterieradio gewarnt wurde, gibt die Warnung nicht ins Netz weiter.",
+      "quelle": "report/szenario_design_v2.md 5b.5"
+    },
+    "buendel": {
+      "typ": "Design",
+      "begruendung": "nur_vorraete = Lebensmittel, Wasser, Hausapotheke, Medikamente; nur_information = Batterieradio, Bargeld, Powerbank; gilt nur für die variierten Vorsorgenden.",
+      "quelle": "report/szenario_design_v2.md 5b.5"
+    }
   }
 }

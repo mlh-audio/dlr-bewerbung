@@ -621,6 +621,16 @@ STANDARD_SZENARIO = {
     # Präregistrierung V2, Abschnitt 7.5: Platzhalter-Test gegen den Zirkelschluss. Zahl der
     # Pseudogruppen in G1-Größe, zufällig aus G1 ∪ Mitte (0 = aus). Nur zusätzliche Ausgabe.
     "platzhalter_gruppen": 0,
+    # Modul B „Herdenschutz durch Vorsorge“ (Präreg V2, 7.4; report/szenario_design_v2.md 5b).
+    # None = aus (V2 bitgleich). Sonst Vorsorgequote α (0–1) der NICHT festgehaltenen Haushalte.
+    "modul_b_alpha": None,
+    "modul_b_arm": 1,                # 1: G1 fest auf R0-Status; 2: alle Haushalte mit G1–G4 fest
+    "modul_b_verteilung": "gleich",  # gleich / geklumpt / rand
+    "modul_b_wege_aus": [],          # Teilmenge von ["kapazitaet", "hilfe", "information"]
+    "modul_b_buendel": "alles",      # alles / nur_vorraete / nur_information
+    # Neigung zur Vorsorge (geklumpt): Logit-Gewichte, alle ANNAHMEN mit Spanne in szenario.json
+    "modul_b_gewichte": {"auto": 0.5, "alter_10j": 0.1, "hh_groesse": 0.2, "eigentuemer": 0.7,
+                         "zelle_sd": 1.0},
 }
 
 # Beschreibung aller V2-Schalter: Name → (V1-Standard, Bedeutung). Für Doku und Lauf-Manifest.
@@ -1074,16 +1084,26 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         p_zus = 1.0 if bbk_ziel >= 1 else max(0.0, (bbk_ziel - bbk_status_quo) / max(1 - bbk_status_quo, 1e-9))
         u = rng.random(hh.max() + 1)[hh] if hh is not None else rng.random(n)
         bbk = ist_bbk | (u < p_zus)
+    # Modul B: Standard aus → bbk_v (Vorräte) und bbk_i (Information) sind dasselbe wie bbk
+    modul_b = sz["modul_b_alpha"] is not None
+    bbk_v = bbk_i = bbk
+    b_var = np.zeros(n, bool)                   # Vorsorgende unter den NICHT festgehaltenen Haushalten
+    modulb_info = {}
+    if modul_b:
+        bbk, bbk_v, bbk_i, b_var, mb_fest, modulb_info = modul_b_zuteilen(
+            sz, agenten, replikat, hh, ist_bbk, bbk, seed)
+        vorrat_vor_bbk = pop["vorrat_tage"].copy()       # für den Hilfe-Knockout (Schatten-Vorrat)
+        wasser_vor_bbk = pop["wasser_tage"].copy()
     if bbk.any():
-        pop["vorsorge_hausapotheke"] = np.where(bbk, 1.0, pop["vorsorge_hausapotheke"])
-        pop["medikamente_vorrat"] = np.where(bbk & (pop["medikamente"] == 1),
+        pop["vorsorge_hausapotheke"] = np.where(bbk_v, 1.0, pop["vorsorge_hausapotheke"])
+        pop["medikamente_vorrat"] = np.where(bbk_v & (pop["medikamente"] == 1),
                                              np.maximum(pop["medikamente_vorrat"], sz["bbk_vorrat_tage"]),
                                              pop["medikamente_vorrat"])
         # 10 Tage Lebensmittel und Wasser, Batterieradio, Bargeld
-        pop["vorrat_tage"] = np.where(bbk, np.maximum(pop["vorrat_tage"], sz["bbk_vorrat_tage"]), pop["vorrat_tage"])
-        pop["wasser_tage"] = np.where(bbk, np.maximum(pop["wasser_tage"], sz["bbk_vorrat_tage"]), pop["wasser_tage"])
-        pop["kanal_batterieradio"] = np.where(bbk, 1.0, pop["kanal_batterieradio"])
-        pop["hat_bargeld"] = np.where(bbk, 1.0, pop["hat_bargeld"]) if "hat_bargeld" in pop else bbk.astype(float)
+        pop["vorrat_tage"] = np.where(bbk_v, np.maximum(pop["vorrat_tage"], sz["bbk_vorrat_tage"]), pop["vorrat_tage"])
+        pop["wasser_tage"] = np.where(bbk_v, np.maximum(pop["wasser_tage"], sz["bbk_vorrat_tage"]), pop["wasser_tage"])
+        pop["kanal_batterieradio"] = np.where(bbk_i, 1.0, pop["kanal_batterieradio"])
+        pop["hat_bargeld"] = np.where(bbk_i, 1.0, pop["hat_bargeld"]) if "hat_bargeld" in pop else bbk_i.astype(float)
     pop["vertrauen_behoerden_c"] = np.clip(pop["vertrauen_behoerden_c"] + sz["vertrauen_verschiebung"], -2, 2)
     # Mehr Vertrauen -> Warnungen werden eher beachtet (geschätzte latente Steigung aus 02)
     pop["beachten_c"] = pop["beachten_c"] + param.get("padm", {}).get("beachten_steigung", 0.0) * sz["vertrauen_verschiebung"]
@@ -1224,12 +1244,17 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
     geraet_rest = np.full(n, float(sz["geraet_akku_stunden"]))   # B10: Geräteakku in Stunden
     bargeld = (pop["bargeld_euro"].astype(float) if "bargeld_euro" in personen
                else pop["hat_bargeld"] * 100.0)                  # B9: Bargeld in Euro (Zustand)
-    bargeld = np.where(bbk, np.maximum(bargeld, 200.0), bargeld)  # BBK: Bargeld für einige Tage
+    bargeld = np.where(bbk_i, np.maximum(bargeld, 200.0), bargeld)  # BBK: Bargeld für einige Tage
     umwelt_kennt = np.zeros(n, bool)         # B13: weiß, dass Läden zu sind
     je_anlauf = np.zeros(n, bool)            # war schon einmal (bedient) an der Anlaufstelle
     # Powerbank (BBK-Liste, Survey vorsorge_powerbank): eine volle Ladung als Reserve
     powerbank = (pop["vorsorge_powerbank"] if "vorsorge_powerbank" in pop else np.zeros(n)).astype(float)
-    powerbank = np.where(bbk, 1.0, powerbank)
+    powerbank = np.where(bbk_i, 1.0, powerbank)
+    if modul_b:
+        # Wege-Knockouts (5b.5): Schatten-Vorrat ohne Vorsorge (Hilfe), Sperre der Radio-Weitergabe (Information)
+        mb_aus = set(sz["modul_b_wege_aus"])
+        vorrat_sch = vorrat_vor_bbk * 24.0
+        wasser_sch = wasser_vor_bbk * 24.0
     je_luecke_lang = np.zeros(n, bool)        # schon einmal ≥ versorgung_luecke_stunden am Stück
     je_verdraengt = np.zeros(n, bool)
     hort_gang = np.zeros(n, bool)             # aktueller Gang ist ein Hortkauf
@@ -1238,6 +1263,7 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
     umwelt_seit = None
     # Lagerbestände (Einheiten = Bedienungen); unbegrenzt = inf
     lager = {a: (np.inf if sz["lager"].get(a) is None else float(sz["lager"][a])) for a in services}
+    modulb_phantom = {}                       # Modul B: bediente Phantomnachfrage je Service
     eingeschraenkt_vor = {a: False for a in services}   # Vorstunde: Strom fehlt oder ausverkauft
     ausverkauft_vor = {a: False for a in services}
     stau_vor = {a: False for a in services}             # Vorstunde: K > 1 (für Gewarnte sichtbar)
@@ -1498,6 +1524,9 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
         # 0b) Verbrauchen: Vorrat sinkt um eine Stunde (in kalter Wohnung schneller), nicht unter 0
         vorrat = np.maximum(vorrat - (1.0 + (sz["kaelte_verbrauch"] - 1.0) * np.minimum(grad, 1)), 0)
         wasser = np.where(hat_wasser, wasser, np.maximum(wasser - 1.0, 0))   # Wasservorrat nur ohne Leitung
+        if modul_b:
+            vorrat_sch = np.maximum(vorrat_sch - (1.0 + (sz["kaelte_verbrauch"] - 1.0) * np.minimum(grad, 1)), 0)
+            wasser_sch = np.where(hat_wasser, wasser_sch, np.maximum(wasser_sch - 1.0, 0))
         ohne_wasser = ~hat_wasser & (wasser <= 0)                            # weder Leitung noch Vorrat
         if mit_netz and not ist_nacht(sz, h):
             # Paket 2b, überarbeitet nach dem Gegencheck: Nachbarschaftshilfe MIT Massenerhaltung.
@@ -1515,8 +1544,14 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
                 schwelle = sz["hilfe_schwelle_tage"] * 24
                 nz_bed = _hh_maske(nm, nz_essen | nz_wasser)
                 hh_leitung = _hh_maske(nm, da & hat_wasser)
-                nz_kann = (_hh_maske(nm, da & (vorrat > schwelle))
-                           & (hh_leitung | _hh_maske(nm, da & (wasser > schwelle)))
+                if modul_b and "hilfe" in mb_aus:
+                    # Modul B, Hilfe-Weg aus: Vorsorgende helfen nur mit dem, was sie OHNE Vorsorge hätten
+                    v_k = np.where(b_var, np.minimum(vorrat, vorrat_sch), vorrat)
+                    w_k = np.where(b_var, np.minimum(wasser, wasser_sch), wasser)
+                else:
+                    v_k, w_k = vorrat, wasser
+                nz_kann = (_hh_maske(nm, da & (v_k > schwelle))
+                           & (hh_leitung | _hh_maske(nm, da & (w_k > schwelle)))
                            & (hilfe_budget > 0))
                 nz_k = nm["hilfe"] @ nz_kann.astype(float)
                 p_std = 1 - (1 - sz["hilfe_rate_tag"]) ** (1.0 / sz["hilfe_stunden_tag"])
@@ -1625,8 +1660,13 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
                 # (3) Familie/Bekannte weiter weg per Telefon (beide brauchen Netz), (4) digitale
                 # Gruppe (Netz + Akku). Der V1-Zufallswert wird für (2) weiterverwendet.
                 nz_u = rng.random(n)
-                nz_x_h = _hh_maske(nm, empfangen & da)
-                nz_x_netz = _hh_maske(nm, empfangen & da & hat_netz)
+                nz_sender = empfangen & da
+                if modul_b and "information" in mb_aus:
+                    # Modul B, Info-Weg aus: wer als Vorsorgender zuerst übers Batterieradio gewarnt
+                    # wurde, gibt die Warnung nicht weiter
+                    nz_sender = nz_sender & ~(b_var & (erster_kanal == KANAELE.index("batterieradio")))
+                nz_x_h = _hh_maske(nm, nz_sender)
+                nz_x_netz = _hh_maske(nm, nz_sender & hat_netz)
                 nz_offen = da & ~empfangen
                 nz_w_haus = nz_offen & (rng_n.random(n) < sz["netz_haus_rate"]
                                         * np.minimum(nm["haus"] @ nz_x_h.astype(float), 1.0)[hh_n])
@@ -2252,6 +2292,21 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
                 heim = kandidaten[:0]
             # Aufwand je Person: 1 Platz, Informationssuchende an der Anlaufstelle weniger
             aufwand = np.where(info_gang[kandidaten], sz["info_aufwand"], 1.0)
+            if modul_b and "kapazitaet" in mb_aus:
+                # Modul B, Kapazitäts-Weg aus: Vorsorgende (b_var) stehen so oft an wie vergleichbare
+                # Nicht-Vorsorgende (mittlere Rate dieser Stunde) und belegen Plätze und Lager
+                # („Phantomnachfrage“, Mittelwert-Näherung). Ihr eigener Nutzen bleibt.
+                ohne = da & ~bbk
+                # Rate NEUER Gänge dieser Stunde (nicht der Wartenden, sonst zählte die Schlange doppelt)
+                rate_a = float((neu_in_schlange & (ziel == i) & ohne).sum()) / max(int(ohne.sum()), 1)
+                phantom = float((b_var & da).sum()) * rate_a
+                k_real = len(kandidaten)
+                if phantom > 0 and k_real + phantom > 0:
+                    bedient_ph = min(phantom, kap * phantom / (k_real + phantom))
+                    kap = max(kap - bedient_ph, 0.0)
+                    if a != "anlaufstelle" and np.isfinite(lager[a]):
+                        lager[a] = max(lager[a] - bedient_ph * float(lager_verbrauch(sz, False)), 0.0)
+                    modulb_phantom[a] = modulb_phantom.get(a, 0.0) + bedient_ph
             # Kettenprüfung B2/B3/B8/B9: Bezahlen VOR der Ware. Kosten: Supermarkt, Tankstelle und
             # rezeptfreie Käufe in der Apotheke. Arzt, Rezept (Versichertenkarte/Papierrezept) und
             # Akutfall kosten nichts. Karte geht nur, wo der Laden Notstrom hat (Diesel läuft) UND
@@ -2443,6 +2498,11 @@ def simuliere(param, personen, szenario=None, seed=None, zustaende=False, raum=N
             # 2d (4.0): wartende schwere Notrufe nach der Disposition, schwere Fälle ohne Notruf
             verlauf.setdefault("rd_wartend", []).append(int((notruf & akut_schwer).sum()))
             verlauf.setdefault("schwer_ohne_notruf", []).append(int((akut_schwer & ~notruf & da).sum()))
+        if modul_b:
+            for k_z, v_z in modulb_info.items():
+                verlauf.setdefault(f"modulb_{k_z}", []).append(v_z)
+            for a_ph in services:
+                verlauf.setdefault(f"modulb_phantom_{a_ph}", []).append(modulb_phantom.get(a_ph, 0.0))
         if einsatz or pool_rd or pool_fw:
             for k_z, v_z in kz_2d.items():
                 verlauf.setdefault(f"kz2d_{k_z}", []).append(v_z)
@@ -2547,6 +2607,130 @@ KIPP_MIN_STUNDEN = 3
 # Paket V2 (2b): KRITIS-Daten der Karte (st_augustin/daten/kritis.json, Thread F)
 # ---------------------------------------------------------------------------------------------
 _KRITIS = {}
+
+
+def _zelle_xy(ids):
+    """x, y (EPSG:3035, linke untere Ecke) aus Gitter-IDs 'CRS3035RES100mN<y>E<x>'."""
+    s = pd.Series(ids).astype(str)
+    y = s.str.extract(r"mN(\d+)E")[0].astype(float).to_numpy()
+    x = s.str.extract(r"E(\d+)$")[0].astype(float).to_numpy()
+    return x, y
+
+
+def morans_i(wert, x, y, schritt=100.0):
+    """Moran's I eines Werts je Zelle mit Queen-Nachbarschaft (Zellen im Abstand ≤ 1 Schritt in x und y,
+    ohne sich selbst), Gewichte 1. Werte nahe 0 = zufällig, > 0 = räumlich geklumpt."""
+    import scipy.sparse as sp
+    from scipy.spatial import cKDTree
+    pkt = np.column_stack([x / schritt, y / schritt])
+    paare = cKDTree(pkt).query_pairs(r=1.5, p=np.inf, output_type="ndarray")
+    if len(paare) == 0:
+        return float("nan")
+    k = len(wert)
+    w = sp.coo_matrix((np.ones(2 * len(paare)), (np.r_[paare[:, 0], paare[:, 1]], np.r_[paare[:, 1], paare[:, 0]])),
+                      shape=(k, k)).tocsr()
+    z = wert - wert.mean()
+    nenner = (z ** 2).sum()
+    if nenner == 0:
+        return float("nan")
+    return float(k / w.sum() * (z @ (w @ z)) / nenner)
+
+
+def modul_b_zuteilen(sz, agenten, replikat, hh, ist_bbk, bbk_r0, seed):
+    """Modul B „Herdenschutz durch Vorsorge“: wer sorgt bei Quote α vor?
+
+    - Fest (Arm 1: Haushalte mit G1; Arm 2: Haushalte mit G1–G4) behalten ihren R0-Status bbk_r0
+      (bbk_anteil, dieselbe Ziehung wie in R0).
+    - Alle übrigen Haushalte bekommen je Seed eine FESTE Reihenfolge aus eigenem Zufallsstrom
+      (Seed, 2031). Wer schon nach den Daten vorsorgt (Status quo), steht vorn und zählt mit.
+      Danach sorgen Haushalte der Reihe nach vor, bis der Anteil α der Personen erreicht ist.
+      Wer bei α vorsorgt, sorgt bei jedem größeren α auch vor (verschachtelt). Liegt α unter dem
+      Status quo, bleibt der Status quo (Vorräte aus den Daten lassen sich nicht wegnehmen).
+    - Reihenfolge je Verteilung: gleich (zufällig), geklumpt (Logit-Neigung aus Auto, Alter,
+      Haushaltsgröße, Eigentum + Zufallseffekt je 100-m-Zelle, plus logistisches Rauschen),
+      rand (Haushalte in der 100-m-Zelle eines G1-Haushalts oder einer Nachbarzelle zuerst).
+    - Bündel: alles / nur_vorraete (Essen, Wasser, Medikamente) / nur_information (Batterieradio,
+      Bargeld, Powerbank) – gilt nur für die variierten Vorsorgenden.
+    Rückgabe: bbk, bbk_v, bbk_i, b_var, fest, info (Kennzahlen für die Ausgabe)."""
+    if agenten is None or hh is None or "g1" not in agenten:
+        raise ValueError("Modul B braucht die synthetische Bevölkerung mit Haushalten und Gruppen (merkmale v2)")
+    n = len(agenten)
+    H = hh.max() + 1
+    rng_b = np.random.default_rng([int(seed or 0), 2031])
+    g = {k: agenten[k].to_numpy() == 1 for k in ["g1", "g2", "g3", "g4"]}
+    fest_p = g["g1"] if sz["modul_b_arm"] == 1 else (g["g1"] | g["g2"] | g["g3"] | g["g4"])
+    fest_h = np.bincount(hh, weights=fest_p, minlength=H) > 0
+    fest = fest_h[hh]
+    sq_h = np.bincount(hh, weights=ist_bbk, minlength=H) > 0
+    groesse = np.bincount(hh, minlength=H).astype(float)
+    zelle_id = pd.factorize(agenten["gitter_id"].to_numpy())[0] if "gitter_id" in agenten else np.zeros(n, int)
+    zelle_h = np.zeros(H, int); zelle_h[hh] = zelle_id
+    vert = sz["modul_b_verteilung"]
+    u_h = rng_b.random(H)                                     # wird in jeder Verteilung gezogen
+    gw = sz["modul_b_gewichte"]
+    eigentum_da = "eigentuemer" in agenten
+    if vert == "gleich":
+        schluessel = u_h
+    elif vert == "geklumpt":
+        auto_h = np.bincount(hh, weights=agenten["auto"].to_numpy(), minlength=H) / groesse
+        alter_h = np.bincount(hh, weights=agenten["alter"].to_numpy(), minlength=H) / groesse
+        eig_h = (np.bincount(hh, weights=agenten["eigentuemer"].to_numpy(), minlength=H) / groesse
+                 if eigentum_da else np.zeros(H))
+        # Zufallseffekt je 100-m-Zelle, räumlich geglättet (Mittel über die Zelle und ihre
+        # Queen-Nachbarn, danach wieder auf zelle_sd skaliert): Nachbarviertel ähneln sich
+        # (Wohnsegregation), sonst wäre Moran's I ≈ 0 trotz Klumpung innerhalb der Zellen
+        z_roh = rng_b.normal(0, 1, zelle_id.max() + 1)
+        xg, yg = _zelle_xy(pd.Series(agenten["gitter_id"].to_numpy()).groupby(zelle_id).first().to_numpy())
+        from scipy.spatial import cKDTree
+        baum_z = cKDTree(np.column_stack([xg, yg]) / 100.0)
+        nb_z = baum_z.query_ball_point(np.column_stack([xg, yg]) / 100.0, r=1.5, p=np.inf)
+        z_gl = np.array([z_roh[j].mean() for j in nb_z])
+        z_eff = gw["zelle_sd"] * (z_gl - z_gl.mean()) / max(z_gl.std(), 1e-9)
+        logit = (gw["auto"] * auto_h + gw["alter_10j"] * (alter_h - 50) / 10
+                 + gw["hh_groesse"] * (groesse - 2) + gw["eigentuemer"] * eig_h + z_eff[zelle_h])
+        schluessel = logit + np.log(u_h / (1 - u_h + 1e-12) + 1e-12)   # + logistisches Rauschen
+    elif vert == "rand":
+        x, y = _zelle_xy(agenten["gitter_id"].to_numpy())
+        xz = np.zeros(zelle_id.max() + 1); yz = np.zeros(zelle_id.max() + 1)
+        xz[zelle_id] = x; yz[zelle_id] = y
+        from scipy.spatial import cKDTree
+        g1_zellen = np.unique(zelle_id[g["g1"]])
+        baum = cKDTree(np.column_stack([xz[g1_zellen], yz[g1_zellen]]) / 100.0)
+        d, _ = baum.query(np.column_stack([xz, yz]) / 100.0, p=np.inf)
+        nah_z = d <= 1.0                                       # eigene oder Nachbarzelle
+        schluessel = nah_z[zelle_h] * 1.0 + u_h                # nahe zuerst, darin zufällig
+    else:
+        raise ValueError(f"modul_b_verteilung unbekannt: {vert}")
+    # Reihenfolge der variierbaren Haushalte: Status quo vorn, dann nach Schlüssel absteigend
+    frei_h = ~fest_h & (groesse > 0)
+    idx = np.flatnonzero(frei_h)
+    idx = idx[np.lexsort((-schluessel[idx], ~sq_h[idx]))]
+    kum_vor = np.cumsum(groesse[idx]) - groesse[idx]
+    ziel = sz["modul_b_alpha"] * groesse[idx].sum()
+    waehlt_h = np.zeros(H, bool)
+    waehlt_h[idx[kum_vor < ziel - 1e-9]] = True
+    waehlt_h |= sq_h & frei_h
+    var = waehlt_h[hh] & ~fest
+    bbk = np.where(fest, bbk_r0, var)
+    b = sz["modul_b_buendel"]
+    bbk_v = np.where(fest, bbk_r0, var & (b != "nur_information")) | ist_bbk
+    bbk_i = np.where(fest, bbk_r0, var & (b != "nur_vorraete")) | ist_bbk
+    b_var = bbk & ~fest
+    # Moran's I der Vorsorge unter den Variierten je 100-m-Zelle
+    moran = float("nan")
+    if "gitter_id" in agenten:
+        frei_p = ~fest
+        k_z = np.bincount(zelle_id, weights=frei_p, minlength=zelle_id.max() + 1)
+        v_z = np.bincount(zelle_id, weights=var, minlength=zelle_id.max() + 1)
+        ok = k_z > 0
+        x, y = _zelle_xy(pd.Series(agenten["gitter_id"].to_numpy()).groupby(zelle_id).first().to_numpy())
+        if ok.sum() > 2:
+            moran = morans_i(v_z[ok] / k_z[ok], x[ok], y[ok])
+    info = {"alpha": float(sz["modul_b_alpha"]), "anteil_var": float(var[~fest].mean()) if (~fest).any() else 0.0,
+            "anteil_fest": float(bbk[fest].mean()) if fest.any() else 0.0, "n_fest": int(fest.sum()),
+            "status_quo_var": float(ist_bbk[~fest].mean()) if (~fest).any() else 0.0,
+            "moran_i": moran, "eigentum_fehlt": float(not eigentum_da)}
+    return bbk, bbk_v, bbk_i, b_var, fest, info
 
 
 def kritis_laden():
@@ -2881,6 +3065,7 @@ def kennzahlen_eines_laufs(x):
             **{c: float(x[c].iloc[-1]) for c in x.columns if c.startswith("netz_")},
             # 2d: Einsatzkräfte (nur mit den Schaltern); Wartezeit RTW im Mittel
             **{c[5:]: float(x[c].iloc[-1]) for c in x.columns if c.startswith("kz2d_")},
+            **{c: float(x[c].iloc[-1]) for c in x.columns if c.startswith("modulb_")},
             **({"rd_wartezeit_mittel_h": float(x.kz2d_rd_wartestunden.iloc[-1] / max(x.kz2d_rd_einsaetze.iloc[-1], 1))}
                if "kz2d_rd_einsaetze" in x else {}),
             **({"rd_wartend_max": float(x.rd_wartend.max())} if "rd_wartend" in x else {})}
