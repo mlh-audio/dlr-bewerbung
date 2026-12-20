@@ -98,6 +98,11 @@ wirkt im Modell über Ketten (Strom → Technik → Information → Verhalten �
   Kälte nur 0,19.
 - Eine einfache logistische Regression sagt gleich gut voraus (0,96 / 0,94), passend zu „fast additiv“.
   Der Wert des Netzes liegt in den sichtbaren Wegen und im Rückschluss, nicht in besserer Vorhersage.
+- Lagebild (`08_lagebild_bayes.py`): Ein stündliches Bayes-Update aus Schlangen-Meldungen grenzt nach 12 h den
+  sozialen Einfluss ein; Vorhersage „mehr als die Hälfte unversorgt in 12 h“ 0,85 [0,79; 0,91]. Abdeckung der
+  90-%-Intervalle 88 % (knapp unter Soll); bei falscher Ladenkapazität nur 52 %, Vorhersage noch 0,70.
+- Blind bleibt das Netz für schwache Nachbarschaftshilfe und Winter-Kopplungen (keine Spur in den Lagemeldungen).
+  Modul B im Netz: Risiko hoher Not für G1 bei schwerer Lage 99 % → 7 %, wenn 80–100 % der anderen vorsorgen.
 - Die Kipppunkte (nächster Block) kommen direkt aus Modellläufen; das Netz ist ihre kompakte, prüfbare
   Zusammenfassung.
 

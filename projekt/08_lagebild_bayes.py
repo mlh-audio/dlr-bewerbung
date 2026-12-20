@@ -99,21 +99,23 @@ E) Ehrliche Prüfung (Kalibrierung): Viele "wahre" Läufe mit zufälligem θ aus
    Wellen, Läufe, die früh "hoch" liegen, bleiben hoch). Deshalb kann das geschätzte τ
    deutlich unter τ_AR1 liegen; maßgeblich ist das geschätzte (Abdeckung ≥ 90 %).
 
-Was die Prüfung zeigt (Endlauf 17.12.2026 nach Cs Nachtrag 11, Grundszenario R0, Gitter)
+Was die Prüfung zeigt (Endlauf 20.12.2026, Modell V2, ganze Stadt, Grundszenario R0 von V2)
 ------------------------------------------------------------------------------------------
-- Schwellenwert im Ensemble: ab θ ≈ 1,0 fällt der Versorgungsgrad in mehr als der Hälfte
-  der Läufe einmal unter 50 %.
-- Temperierung τ = 0,40 (τ_AR1 = 0,56; die Abweichungen hängen länger als eine Stunde
-  zusammen, deshalb ist das geschätzte τ kleiner).
-- Abdeckung der 90-%-Intervalle 91–97 % (Wilson-Intervall in der Grafik).
-- 12-h-Vorhersage: BSS 0,79 [0,73; 0,85] gegen die Vorhersage nur mit Prior; je Stunde
-  (nur Stunden mit Grundrate 5–95 %) 0,70 bis 0,99. Die Lagemeldungen helfen deutlich.
-- Fehlspezifikation (Supermarkt in Wirklichkeit mit 80 % Kapazität): Die Intervalle für θ
-  werden zu schmal (Abdeckung 68 % statt 93 %), weil das Update die längeren Schlangen
-  fälschlich einer höheren Ansteckung zuschreibt. Die Vorhersage des Ereignisses bleibt
-  aber brauchbar (BSS 0,75 [0,67; 0,81]): Lange Schlangen bedeuten so oder so Engpass.
-  Lehre: Der geschätzte Parameter ist nur so gut wie das angenommene Modell; die
-  Vorhersage ist robuster als die Deutung.
+- 16 Gitterwerte × 40 Läufe + 60 Abstimm- + 2 × 60 Prüfläufe mit 56.060 Agenten, 6 min (8 Kerne).
+- Schwellenwert im Ensemble: ab θ ≈ 0,8 fällt der Versorgungsgrad in mehr als der Hälfte der
+  Läufe einmal unter 50 %. Das Grundszenario (θ = 1) liegt also knapp darüber.
+- Temperierung τ = 0,90 (τ_AR1 = 0,50). Die Regel nimmt das größte τ mit Abdeckung ≥ 90 % in
+  den Abstimmläufen; dort lag die Abdeckung bei genau 90 %. In den 60 unabhängigen Prüfläufen
+  sind es 85–92 % je Stunde (im Mittel 88 %), also knapp unter dem Soll, aber innerhalb des
+  Wilson-Intervalls. Ein vorsichtigeres τ (0,6) gäbe ≈ 93 % bei etwas breiteren Intervallen.
+- Das Update ist schnell: Nach 12 h ist θ auf ±0,2 eingegrenzt (Intervallbreite 0,38, nach
+  24 h 0,29).
+- 12-h-Vorhersage des Ereignisses: BSS 0,85 [0,79; 0,91] gegen die Vorhersage nur mit dem
+  Prior; je Stunde (Grundrate 5–95 %) 0,69–0,96; Log-Score 0,10 statt 0,46.
+- Fehlspezifikation (Supermarkt in Wirklichkeit mit 80 % Kapazität): Die θ-Intervalle treffen
+  nur noch zu 52 %, weil das Update die längeren Schlangen fälschlich einer stärkeren
+  Ansteckung zuschreibt. Die Vorhersage bleibt brauchbar (BSS 0,70 [0,60; 0,79]). Lehre wie
+  in V1: Die Vorhersage ist robuster als die Deutung des Parameters.
 
 Grenzen (bewusst einfach)
 -------------------------
@@ -142,6 +144,7 @@ Starten:  .venv/bin/python 08_lagebild_bayes.py             (Laufzeit steht am E
                                                          mit Endung _rauchtest)
 """
 import multiprocessing as mp
+import os
 import sys
 import time
 from pathlib import Path
@@ -160,27 +163,36 @@ START = time.time()
 SCHNELL = "--schnell" in sys.argv
 ERG = Path(__file__).parent / "ergebnisse"
 ERG.mkdir(exist_ok=True)
-HINWEIS = "Simulierte Daten (auch die Lagemeldungen) · vereinfachte, von ERIMap inspirierte Idee"
+HINWEIS = ("Simulierte Daten (auch die Lagemeldungen) · Modell V2, synthetische Bevölkerung Sankt Augustin · "
+           "vereinfachte, von ERIMap inspirierte Idee")
 # Im Schnell-Modus (grobes Gitter, kleines Ensemble) bekommen alle Ausgaben die Endung
 # "_rauchtest", damit die richtigen Grafiken nicht überschrieben werden (wie in 06).
 ENDUNG = "_rauchtest" if SCHNELL else ""
 if SCHNELL:
     HINWEIS += " · RAUCHTEST (grobes Gitter, kleines Ensemble)"
 
-# Gitter statt synthetischer Bevölkerung (Nachtrag 11): Dieses Skript braucht tausende
-# ABM-Läufe (Ensemble bzw. Fallakten). Mit allen 56.060 Einwohnern von Sankt Augustin würde
-# das Stunden dauern. Die Methode lässt sich am 2.500-Agenten-Gitter mit demselben
-# Mechanismus und denselben Szenarien zeigen; Anteile und Wahrscheinlichkeiten sind je
-# Einwohner gerechnet und damit vergleichbar. Deshalb schalten wir den Bevölkerungsmodus
-# ausdrücklich AUS, auch wenn ABM_BEVOELKERUNG=1 gesetzt ist.
-if hasattr(abm, "bevoelkerung_aktivieren"):
-    abm.bevoelkerung_aktivieren(False)
+# Modell Version 2 (seit 20.12.2026): Das Update läuft jetzt auf dem aktuellen Modell, also mit
+# der synthetischen Bevölkerung von Sankt Augustin (56.060 Agenten, Replikat = Seed mod 20 + 1)
+# und den V2-Grundeinstellungen aller Zellen von Design A (v2_basis in daten/szenario.json:
+# Netz der Bevölkerung mit komplexer Ansteckung, KRITIS, Kräfte-Pools, Winter-Notruf ...).
+# Grundlage ist das Grundszenario R0 von V2 (alle Design-A-Faktoren auf Stufe 0); θ ist der
+# Faktor H (sozial_faktor, in V2 auf den Netz-Hinweisreiz). Früher lief 08 auf dem 2.500er-
+# Gitter, weil die Bevölkerung zu langsam war; mit dem V2-Rechenkern (≈ 3–4 s je Lauf) und
+# einem kleineren Ensemble (unten begründet) geht es jetzt mit der echten Stadt.
+FAKTOREN_V2, BASIS_V2 = abm.faktoren_laden()
+abm.bevoelkerung_aktivieren(True, **BASIS_V2["bevoelkerung"])
 param, personen = lade()
+if abm.bevoelkerung_laden(1) is None:
+    sys.exit("Keine synthetische Bevölkerung gefunden – 08 braucht sie seit Version 2.")
+REPLIKATE = abm.BEVOELKERUNG["replikate"]
+for _r in range(1, REPLIKATE + 1):         # vor dem Fork laden: alle Prozesse teilen den Speicher
+    abm.bevoelkerung_laden(_r)
+EINWOHNER = len(abm.bevoelkerung_laden(1)[0])
 
 # -------------------------------------------------------------------------------------
 # Einstellungen
 # -------------------------------------------------------------------------------------
-SZENARIO = {}                                 # Standard-Szenario aus abm.py (Stromausfall 72 h)
+SZENARIO = abm.zelle_szenario({}, FAKTOREN_V2, BASIS_V2)   # R0 in Version 2 (alle Faktoren Stufe 0)
 # Wo es Lagemeldungen gibt (Befund S13 der Statistik-Prüfung): Seit Nachtrag 9 haben nur
 # 8 % der Tankstellen Notstrom, die Tankstelle ist also faktisch geschlossen und liefert
 # kaum Information. Wir beobachten deshalb die beiden Orte, an denen im Szenario wirklich
@@ -191,14 +203,21 @@ SZENARIO = {}                                 # Standard-Szenario aus abm.py (St
 #                  den Zustand, über den wir eine Prognose wollen – realistisch, aber das
 #                  Lagebild muss dann vor allem die Zukunft (nächste 6/12 h) vorhersagen)
 BEOBACHTET = ["einkaufen", "anlaufstelle"]
-SCHRITT_GITTER = 0.2 if SCHNELL else 0.1
+# Ensemble-Größe (V2): 16 Gitterwerte × 40 Läufe. Begründung: Die synthetische Likelihood braucht
+# je θ nur Mittel und Streuung; mit der ganzen Stadt streuen die Läufe je θ wenig (die Streuung
+# innerhalb einer Zelle von Design A ist ≤ 1 % der Gesamtstreuung von Y2), 40 Läufe schätzen
+# sie also stabil. Die Schrittweite 0,2 ist feiner als die Unsicherheit der θ-Schätzung nach
+# wenigen Stunden (Intervallbreite > 0,3). Der Ensemble-Fehler geht über (1 + 1/n) in die Varianz.
+SCHRITT_GITTER = 0.5 if SCHNELL else 0.2
 GITTER = np.round(np.arange(0.0, 3.0 + 1e-9, SCHRITT_GITTER), 2)   # mögliche Werte von θ
-LAEUFE_JE_WERT = 15 if SCHNELL else 60        # Ensemble-Größe pro Gitterwert
+LAEUFE_JE_WERT = 8 if SCHNELL else 40        # Ensemble-Größe pro Gitterwert
 PRIOR_MEDIAN, PRIOR_SD_LOG = 1.0, 0.5         # Prior aus Survey + Spiel (siehe Kopf)
-RAUSCHEN_REL, RAUSCHEN_ABS = 0.15, 2.0        # Messfehler: sd = 15 % des Werts + 2 Personen
+# Messfehler: sd = 15 % des Werts + 2 Personen je 2.500 Einwohner (wie früher am Gitter,
+# auf die ganze Stadt hochgerechnet, damit die Meldung gleich ungenau bleibt)
+RAUSCHEN_REL, RAUSCHEN_ABS = 0.15, 2.0 * EINWOHNER / 2500
 TAU_GITTER = np.round(np.arange(0.05, 1.0001, 0.05), 2)   # Kandidaten für die Temperierung τ
-ABSTIMM_LAEUFE = 20 if SCHNELL else 80        # eigene Läufe nur zur Wahl von τ
-PROZESSE = max(1, min(8, (mp.cpu_count() or 2) - 1))       # Simulationen parallel
+ABSTIMM_LAEUFE = 10 if SCHNELL else 60        # eigene Läufe nur zur Wahl von τ
+PROZESSE = int(os.environ.get("ABM_PROZESSE", max(1, min(8, (mp.cpu_count() or 2) - 1))))  # parallel
 HORIZONTE = (6, 12)                           # Vorhersage-Fenster in Stunden
 # Kipp-Definition: dieselbe wie in abm.py (abm.gekippt / abm.kipp_stunde), damit 05, 08, 09
 # und 10 dasselbe meinen. Seit Nachtrag 9: Die Anlaufstelle (KAT-Leuchtturm) ist mindestens
@@ -211,7 +230,7 @@ VERSORGUNG_SCHWELLE = 0.5          # Ereignis: Versorgungsgrad < 50 % (Begründu
 EREIGNIS_TEXT = (f"Versorgungsgrad < {VERSORGUNG_SCHWELLE:.0%}" if EREIGNIS == "versorgung"
                  else f"{'/'.join(KIPP_SERVICES)} ≥ {MIN_STUNDEN} h am Stück überlastet")
 BEISPIELE = {"ruhige Lage (θ = 0,8)": 0.8, "kritische Lage (θ = 1,8)": 1.8}
-KALIBRIERUNG_LAEUFE = 20 if SCHNELL else 100
+KALIBRIERUNG_LAEUFE = 10 if SCHNELL else 60
 
 STUNDEN = szenario_zusammenbauen(SZENARIO)["stunden"]
 print(f"Gitter: {len(GITTER)} Werte von θ, je {LAEUFE_JE_WERT} Läufe, {STUNDEN} Stunden"

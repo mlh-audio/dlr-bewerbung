@@ -152,6 +152,7 @@ schritt "12 Knockouts der V2-Mechanismen, V2 gegen V1";      "$PY" 12_v2_knockou
 schritt "13 Kipppunkte, Überlastschwellen, Resilienzkurve (V2) $SCHNELL"; "$PY" 13_v2_kipppunkte.py $SCHNELL
 schritt "14 Warnkette: warum M10 rot ist (V2) $SCHNELL";  "$PY" 14_v2_warnung.py $SCHNELL
 schritt "10 Bayes-Netz für das Lagebild $SCHNELL";           "$PY" 10_bayes_netz.py $SCHNELL
+schritt "8  Lagebild per Bayes-Update (V2) $SCHNELL";      "$PY" 08_lagebild_bayes.py $SCHNELL
 
 # --- Version 2: Validierung (Muster M1–M11, Puls-Test, Sensitivität) ---------------------------
 schritt "Va Muster M1–M11 auf Version 2 $SCHNELL";           "$PY" validierung/11_muster_v2.py $SCHNELL
@@ -172,7 +173,6 @@ if [ -n "$MIT_V1" ]; then
   schritt "5  V1: Kapazität, Kipppunkte, Compound (2^4) $SCHNELL"; "$PY" 05_kipppunkte.py $SCHNELL
   schritt "7  V1: Abhängigkeiten, Verkehr, Resilienzkurve, BBK-Dosis"; "$PY" 07_abhaengigkeiten.py
   schritt "9  V1: Warnung, Reaktion, Regler (PADM/PMT) $SCHNELL"; "$PY" 09_warnung_padm.py $SCHNELL
-  schritt "8  V1: Lagebild per Bayes-Update $SCHNELL";    "$PY" 08_lagebild_bayes.py $SCHNELL
   schritt "8b V1: Parameter + Lagebild in die Web-Demo einbetten"; "$PY" web/daten_einbetten.py
   schritt "V  V1: Validierung und Sensitivität $SCHNELL"; bash validierung/alle_validierung.sh $SCHNELL
 fi

@@ -102,6 +102,11 @@ from the 5,760 sealed Design A runs summarises these chains (26 edges):
   cold only 0.19.
 - A plain logistic regression predicts as well (0.96 / 0.94), consistent with "nearly additive". The
   network's value lies in the visible pathways and the backward inference, not in better prediction.
+- Situation picture (`08_lagebild_bayes.py`): an hourly Bayesian update from queue reports narrows down social
+  influence after 12 h; forecast "more than half unsupplied within 12 h" 0.85 [0.79; 0.91]. Coverage of the 90 %
+  intervals 88 % (slightly below target); with wrong shop capacity only 52 %, forecast still 0.70.
+- The network is blind to weak neighbourly help and winter couplings (no trace in situation reports). Module B
+  in the network: risk of severe hardship for G1 in a severe situation 99 % → 7 % when 80–100 % of others prepare.
 - The tipping points (next block) come directly from model runs; the network is their compact, testable
   summary.
 
