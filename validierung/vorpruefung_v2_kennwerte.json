@@ -1,0 +1,55 @@
+{
+  "hinweis": "SIMULIERT. Vorprüfung Design A, Präregistrierung V2 (OSF kb58w). Δ nur als SD (verblindet).",
+  "seeds": [
+    9000,
+    9029
+  ],
+  "zellen": 19,
+  "laeufe": 570,
+  "laufzeit_s": 280.3,
+  "grundniveaus": {
+    "Y1": {
+      "alle_an_G1": 15.126433801023996,
+      "alle_an_stadt": 11.303543822095376,
+      "R0_stadt": 1.9423831608990365
+    },
+    "Y2": {
+      "alle_an_G1": 46.12657310628424,
+      "alle_an_stadt": 38.40852776786776,
+      "R0_stadt": 20.823934474967295
+    },
+    "Y5c": {
+      "alle_an_G1": 51.50931209455087,
+      "alle_an_stadt": 38.386847425377574,
+      "R0_stadt": 18.35117136401475
+    }
+  },
+  "delta": {
+    "Y1": 2.0,
+    "Y2": 4.612657310628424
+  },
+  "faktoren_bleiben": [
+    "K",
+    "W",
+    "H",
+    "N",
+    "M",
+    "A"
+  ],
+  "faktoren_gestrichen": [
+    "F"
+  ],
+  "zelle_alle_an_fuer_sigma": "alle_an_ohne_F",
+  "sigma_delta_verblindet": {
+    "Y1": 1.3546954964496318,
+    "Y1_reicht_200": true,
+    "Y2": 1.2559476870882715,
+    "Y2_reicht_200": true
+  },
+  "n_H_je_mass": {
+    "Y1": 30,
+    "Y2": 30
+  },
+  "n_H": 30,
+  "rohlaeufe_sha256": "df7602cc73565f5ca364807b2f830326dce9ff465b78f2ccf8cee39da01d276a"
+}

@@ -1,0 +1,9 @@
+faktor,alle_intervalle_innerhalb,anzahl_intervalle,davon_innerhalb,urteil
+K,False,18,3,bleibt (nie gestrichen)
+W,False,12,8,bleibt
+H,False,12,7,bleibt
+F,True,12,12,gestrichen
+N,False,12,9,bleibt
+M,False,12,4,bleibt
+A,False,12,6,bleibt
+S,False,12,11,bleibt (nie gestrichen)
