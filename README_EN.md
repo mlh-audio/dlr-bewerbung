@@ -43,7 +43,18 @@ Groups: **G1** people aged 75+ living alone in a private home (2,825 people, 5.0
 "middle" = in none of these groups. Measures: **Y1** share with at least 12 h in a row with at
 least two deprivations, **Y2** deprivation person-hours.
 
-**Question 1 – Does a cascade of crises hit the vulnerable disproportionately?** (Design A: cold
+**Question 1 – Do the disruptions amplify each other across the town?** (descriptive, not
+preregistered; from the same sealed Design A runs)
+
+- **Yes, about 20 % more than the sum:** all six stressors together raise Y1 by +9.3 pp, while the
+  single effects add up to only +7.7 pp. Just over half of the excess comes from cold × water
+  outage (+0.8 pp).
+- On Y2 the cascade is subadditive, because late warning and herd behaviour act through the same
+  channel, information.
+- Because the question arose during the analysis, there is no "confirmed" here; it should be
+  re-tested in a preregistered study.
+
+**Question 2 – Does a cascade of crises hit the vulnerable disproportionately?** (preregistered; Design A: cold
 wave at 3 levels × late warning × herd behaviour × weak neighbourly help × large-scale mobile
 outage × water outage × winter couplings = 192 cells × 30 paired runs = 5,760 runs)
 
@@ -52,18 +63,14 @@ outage × water outage × winter couplings = 192 cells × 30 paired runs = 5,760
 | H-A1 | Y1 | +0.09 pp | [−0.58; +0.80] | 2.0 pp | rejected |
 | H-A2 | Y2 | +0.81 h | [+0.30; +1.34] | 4.61 h | rejected |
 
-- **No disproportionate compound effect**, also not for G2, G3 and G4 (Holm).
+- **No disproportionate compound effect** for older people, also not for G2, G3 and G4 (Holm).
 - **G1 is still more burdened:** when all stressors coincide, 15.4 % of G1 are severely
   multiply deprived, 11.1 % in the middle. This comes from the single effects, mainly the cold,
   not from an amplification.
-- **Across the town the cascade is about 20 % superadditive** (descriptive, not tested as a
-  hypothesis): all stressors together raise Y1 by +9.3 pp, while the single effects add up to only
-  +7.7 pp. Cold and water outage amplify each other most (+0.8 pp). On Y2 the cascade is
-  subadditive, because late warning and herd behaviour act through the same channel.
 - The social network protects G1 above all (without network +7.2 deprivation hours), mainly
   through check-ins on older people. The rates of help and check-ins are assumptions.
 
-**Question 2 – Does other people's preparedness also protect people aged 75+ living alone?**
+**Question 3 – Does other people's preparedness also protect people aged 75+ living alone?**
 (Module B: share of the other households prepared according to the BBK guide 0–100 % in 21 steps,
 183 cells × 30 runs = 5,490 runs)
 
@@ -75,6 +82,13 @@ outage × water outage × winter couplings = 192 cells × 30 paired runs = 5,760
 - No threshold: every percentage point of preparedness helps. Under all stressors combined the
   protection is about half as large. Where the prepared households live hardly matters, and nobody
   is crowded out.
+
+**What follows** (under the model assumptions):
+1. Do not plan for disruptions one at a time: cold and water outage belong in one joint plan.
+2. Support older people early: every single disruption hits them harder; the social network
+   carries a lot.
+3. Preparedness is a common good: supplies relieve shops and distribution points and so also
+   protect those who cannot prepare themselves.
 
 **Validation against real outages** (patterns from Berlin 2025/2026, Köpenick 2019, Texas 2021,
 Spain 2025, Münsterland 2005; registered in advance, not calibrated): 4 patterns green (2 of them

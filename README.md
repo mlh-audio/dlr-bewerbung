@@ -42,7 +42,18 @@ Gruppen: **G1** Alleinlebende ab 75 in Privatwohnung (2.825 Personen, 5,0 %, Hau
 in keiner dieser Gruppen. Maße: **Y1** Anteil mit mindestens 12 h am Stück mit mindestens zwei
 Mängeln, **Y2** Mangel-Personenstunden.
 
-**Frage 1 – Trifft eine Krisenverkettung die Verletzlichen stärker?** (Design A: Kältewelle in 3
+**Frage 1 – Schaukeln sich die Störungen in der Stadt auf?** (beschreibend, nicht präregistriert;
+aus denselben versiegelten Läufen von Design A)
+
+- **Ja, rund 20 % mehr als die Summe:** Alle sechs Stressoren zusammen erhöhen Y1 um +9,3 Pp, die
+  Einzeleffekte aufaddiert nur um +7,7 Pp. Gut die Hälfte des Überschusses kommt aus Kälte ×
+  Wasserausfall (+0,8 Pp).
+- In Y2 ist die Verkettung dagegen unteradditiv, weil späte Warnung und Herdenverhalten über
+  denselben Kanal, die Information, wirken.
+- Weil die Frage erst beim Auswerten entstand, gibt es hier kein „bestätigt“; sie sollte vorab
+  registriert nachgeprüft werden.
+
+**Frage 2 – Trifft eine Krisenverkettung die Verletzlichen stärker?** (präregistriert; Design A: Kältewelle in 3
 Stufen × späte Warnung × Herdenverhalten × schwache Nachbarschaftshilfe × Mobilfunk großflächig
 × Wasserausfall × Winter-Kopplungen = 192 Zellen × 30 gepaarte Läufe = 5.760 Läufe)
 
@@ -51,18 +62,14 @@ Stufen × späte Warnung × Herdenverhalten × schwache Nachbarschaftshilfe × M
 | H-A1 | Y1 | +0,09 Pp | [−0,58; +0,80] | 2,0 Pp | widerlegt |
 | H-A2 | Y2 | +0,81 h | [+0,30; +1,34] | 4,61 h | widerlegt |
 
-- **Kein überproportionaler Compound-Effekt**, auch nicht für G2, G3 und G4 (Holm).
+- **Kein überproportionaler Compound-Effekt** für Ältere, auch nicht für G2, G3 und G4 (Holm).
 - **G1 ist trotzdem stärker belastet:** Wenn alle Stressoren zusammenkommen, sind 15,4 % von G1
   schwer mehrfach depriviert, in der Mitte 11,1 %. Das kommt aus den Einzeleffekten, vor allem der
   Kälte, nicht aus einem Aufschaukeln.
-- **Für die Stadt insgesamt ist die Verkettung rund 20 % überadditiv** (beschreibend, nicht als
-  Hypothese getestet): Alle Stressoren zusammen erhöhen Y1 um +9,3 Pp, die Summe der Einzeleffekte
-  beträgt nur +7,7 Pp. Am stärksten verstärken sich Kälte und Wasserausfall (+0,8 Pp). In Y2 ist die
-  Verkettung dagegen unteradditiv, weil späte Warnung und Herdenverhalten über denselben Kanal wirken.
 - Das soziale Netz schützt vor allem G1 (ohne Netz +7,2 Mangelstunden), vor allem über das
   Nachsehen bei Älteren. Die Raten von Hilfe und Nachsehen sind Annahmen.
 
-**Frage 2 – Schützt die Vorsorge der anderen auch Alleinlebende ab 75?** (Modul B: Vorsorgequote
+**Frage 3 – Schützt die Vorsorge der anderen auch Alleinlebende ab 75?** (Modul B: Vorsorgequote
 der übrigen Haushalte nach BBK-Ratgeber 0–100 % in 21 Stufen, 183 Zellen × 30 Läufe = 5.490 Läufe)
 
 - **Bestätigt (H-B1):** Wenn 80 statt 10 % der übrigen Haushalte vorsorgen, haben Alleinlebende ab
@@ -72,6 +79,12 @@ der übrigen Haushalte nach BBK-Ratgeber 0–100 % in 21 Stufen, 183 Zellen × 3
   Leuchttürme. Information allein bringt fast nichts.
 - Keine Schwelle: Jeder Prozentpunkt Vorsorge hilft. Unter allen Stressoren ist der Schutz etwa
   halb so groß. Wo die Vorsorgenden wohnen, ist fast egal, und niemand wird verdrängt.
+
+**Was folgt daraus** (unter den Modellannahmen):
+1. Störungen nicht einzeln planen: Kälte und Wasserausfall gehören in einen gemeinsamen Plan.
+2. Ältere früh unterstützen: Jede einzelne Störung trifft sie härter, das soziale Netz trägt viel.
+3. Vorsorge ist ein Gemeingut: Vorräte entlasten Läden und Ausgabestellen und schützen so auch
+   die, die selbst nicht vorsorgen können.
 
 **Validierung an realen Ausfällen** (Muster aus Berlin 2025/2026, Köpenick 2019, Texas 2021,
 Spanien 2025, Münsterland 2005; vorab registriert, nicht kalibriert): 4 Muster grün (2 davon
