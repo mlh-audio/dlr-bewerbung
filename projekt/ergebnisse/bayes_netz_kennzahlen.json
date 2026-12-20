@@ -1,0 +1,470 @@
+{
+ "hinweis": "SIMULIERT. Erkundende Bayes-Netz-Auswertung von Design A und Modul B (Modell V2); nicht präregistriert. BSS-Werte: [Schätzer, 5 %, 95 %], Intervalle aus Zellen-Bootstrap.",
+ "teil_a": {
+  "siegel_ok": true,
+  "laeufe": 5760,
+  "zellen": 192,
+  "grenzen": {
+   "Warnung_erreicht": [
+    0.9752,
+    0.9837
+   ],
+   "Schlangen": [
+    13.0131,
+    17.4362
+   ],
+   "Abreise": [
+    0.0956,
+    0.1096
+   ],
+   "Rettungsdienst": [
+    86.0,
+    99.0
+   ],
+   "Versorgungsluecke": [
+    0.2795,
+    0.3233
+   ],
+   "Y1_Stadt": [
+    0.0651,
+    0.1093
+   ],
+   "Y2_Stadt": [
+    28.9533,
+    33.9926
+   ],
+   "Y2_G1": [
+    35.6129,
+    40.6914
+   ]
+  },
+  "kanten_neu": [
+   "Warnung_spaet -> Y2_G1",
+   "Wasserausfall -> Y2_Stadt",
+   "Warnung_spaet -> Y2_Stadt",
+   "Warnung_spaet -> Versorgungsluecke",
+   "Wasserausfall -> Abreise",
+   "Wasserausfall -> Schlangen",
+   "Mobilfunk_weit -> Abreise",
+   "Herde -> Warnung_erreicht",
+   "Schlangen -> Y2_G1",
+   "Herde -> Versorgungsluecke"
+  ],
+  "kanten_entfernt": [
+   "Kaelte -> Rettungsdienst",
+   "Winterkopplung -> Rettungsdienst",
+   "Schlangen -> Versorgungsluecke",
+   "Warnung_erreicht -> Y1_Stadt",
+   "Warnung_erreicht -> Y2_Stadt",
+   "Versorgungsluecke -> Y2_Stadt",
+   "Kaelte -> Y2_G1"
+  ],
+  "gtest_fehlende_kanten_deutlich": 30,
+  "vorwaerts": {
+   "seeds/szenario/Y1 Stadt hoch": {
+    "netz": [
+     0.834,
+     0.784,
+     0.879
+    ],
+    "hand": [
+     0.839,
+     0.788,
+     0.884
+    ],
+    "tabelle": [
+     0.893,
+     0.857,
+     0.925
+    ],
+    "logit": [
+     0.886,
+     0.847,
+     0.922
+    ]
+   },
+   "seeds/szenario/Y2 Stadt hoch": {
+    "netz": [
+     0.951,
+     0.917,
+     0.979
+    ],
+    "hand": [
+     0.653,
+     0.59,
+     0.709
+    ],
+    "tabelle": [
+     0.963,
+     0.941,
+     0.98
+    ],
+    "logit": [
+     0.958,
+     0.935,
+     0.977
+    ]
+   },
+   "seeds/szenario/Y2 G1 hoch": {
+    "netz": [
+     0.888,
+     0.846,
+     0.926
+    ],
+    "hand": [
+     0.581,
+     0.51,
+     0.644
+    ],
+    "tabelle": [
+     0.929,
+     0.902,
+     0.954
+    ],
+    "logit": [
+     0.923,
+     0.893,
+     0.951
+    ]
+   },
+   "seeds/lage/Y1 Stadt hoch": {
+    "netz": [
+     0.118,
+     0.073,
+     0.158
+    ],
+    "hand": [
+     0.103,
+     0.067,
+     0.136
+    ],
+    "tabelle": [
+     0.128,
+     0.083,
+     0.174
+    ],
+    "logit": [
+     0.063,
+     0.015,
+     0.11
+    ]
+   },
+   "seeds/lage/Y2 Stadt hoch": {
+    "netz": [
+     0.411,
+     0.339,
+     0.477
+    ],
+    "hand": [
+     0.246,
+     0.192,
+     0.296
+    ],
+    "tabelle": [
+     0.409,
+     0.341,
+     0.473
+    ],
+    "logit": [
+     0.398,
+     0.333,
+     0.457
+    ]
+   },
+   "seeds/lage/Y2 G1 hoch": {
+    "netz": [
+     0.43,
+     0.357,
+     0.497
+    ],
+    "hand": [
+     0.259,
+     0.211,
+     0.306
+    ],
+    "tabelle": [
+     0.428,
+     0.357,
+     0.492
+    ],
+    "logit": [
+     0.415,
+     0.35,
+     0.475
+    ]
+   },
+   "zellen/szenario/Y1 Stadt hoch": {
+    "netz": [
+     0.822,
+     0.757,
+     0.873
+    ],
+    "hand": [
+     0.828,
+     0.77,
+     0.876
+    ],
+    "tabelle": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "logit": [
+     0.873,
+     0.829,
+     0.912
+    ]
+   },
+   "zellen/szenario/Y2 Stadt hoch": {
+    "netz": [
+     0.845,
+     0.783,
+     0.904
+    ],
+    "hand": [
+     0.567,
+     0.493,
+     0.638
+    ],
+    "tabelle": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "logit": [
+     0.936,
+     0.908,
+     0.96
+    ]
+   },
+   "zellen/szenario/Y2 G1 hoch": {
+    "netz": [
+     0.827,
+     0.762,
+     0.886
+    ],
+    "hand": [
+     0.519,
+     0.442,
+     0.593
+    ],
+    "tabelle": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "logit": [
+     0.919,
+     0.884,
+     0.947
+    ]
+   },
+   "zellen/lage/Y1 Stadt hoch": {
+    "netz": [
+     0.109,
+     0.069,
+     0.149
+    ],
+    "hand": [
+     0.086,
+     0.048,
+     0.12
+    ],
+    "tabelle": [
+     0.067,
+     0.023,
+     0.112
+    ],
+    "logit": [
+     0.023,
+     -0.028,
+     0.072
+    ]
+   },
+   "zellen/lage/Y2 Stadt hoch": {
+    "netz": [
+     0.375,
+     0.296,
+     0.449
+    ],
+    "hand": [
+     0.212,
+     0.158,
+     0.264
+    ],
+    "tabelle": [
+     0.365,
+     0.287,
+     0.434
+    ],
+    "logit": [
+     0.357,
+     0.287,
+     0.42
+    ]
+   },
+   "zellen/lage/Y2 G1 hoch": {
+    "netz": [
+     0.404,
+     0.322,
+     0.477
+    ],
+    "hand": [
+     0.231,
+     0.182,
+     0.278
+    ],
+    "tabelle": [
+     0.387,
+     0.305,
+     0.461
+    ],
+    "logit": [
+     0.377,
+     0.304,
+     0.442
+    ]
+   }
+  },
+  "kalibrierungssteigung_netz_zellen_szenario": {
+   "Y1 Stadt hoch": 1.1,
+   "Y2 Stadt hoch": 0.98,
+   "Y2 G1 hoch": 1.05
+  },
+  "diagnose_bss": {
+   "lage": {
+    "Kältewelle (B1 oder streng)": [
+     0.185,
+     0.137,
+     0.232
+    ],
+    "Warnung spät (12 h)": [
+     0.769,
+     0.732,
+     0.807
+    ],
+    "Herde verstärkt": [
+     0.968,
+     0.954,
+     0.978
+    ],
+    "Nachbarschaftshilfe schwach": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Mobilfunk großflächig aus": [
+     0.598,
+     0.564,
+     0.631
+    ],
+    "Wasserausfall": [
+     0.266,
+     0.209,
+     0.328
+    ],
+    "Winter-Kopplungen": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "lage_folgen": {
+    "Kältewelle (B1 oder streng)": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Warnung spät (12 h)": [
+     0.928,
+     0.9,
+     0.949
+    ],
+    "Herde verstärkt": [
+     0.999,
+     0.999,
+     1.0
+    ],
+    "Nachbarschaftshilfe schwach": [
+     0.078,
+     0.045,
+     0.117
+    ],
+    "Mobilfunk großflächig aus": [
+     0.652,
+     0.627,
+     0.677
+    ],
+    "Wasserausfall": [
+     0.868,
+     0.835,
+     0.899
+    ],
+    "Winter-Kopplungen": [
+     0.018,
+     -0.003,
+     0.038
+    ]
+   }
+  },
+  "abm_pruefung": {
+   "Y1 Stadt hoch": {
+    "im_intervall": 161,
+    "zellen": 192,
+    "mae_netz": 0.057,
+    "mae_logit": 0.033
+   },
+   "Y2 G1 hoch": {
+    "im_intervall": 162,
+    "zellen": 192,
+    "mae_netz": 0.06,
+    "mae_logit": 0.031
+   },
+   "Y2 Stadt hoch": {
+    "im_intervall": 168,
+    "zellen": 192,
+    "mae_netz": 0.055,
+    "mae_logit": 0.039
+   }
+  }
+ },
+ "teil_b": {
+  "laeufe": 2520,
+  "siegel_ok": true,
+  "grenze_y2_g1_hoch_h": 44.06,
+  "bss_y2_g1_hoch": {
+   "netz": [
+    0.805,
+    0.733,
+    0.87
+   ],
+   "hand": [
+    0.807,
+    0.736,
+    0.87
+   ],
+   "tabelle": [
+    0.807,
+    0.737,
+    0.871
+   ]
+  },
+  "kanten_neu": [],
+  "kanten_entfernt": [
+   "Verteilung -> Hilfe",
+   "Schlangen -> Y2_G1",
+   "Verteilung -> Y2_G1"
+  ],
+  "p_y2_g1_hoch": {
+   "0-15/R0": 0.001,
+   "0-15/alle_an": 0.994,
+   "20-45/R0": 0.001,
+   "20-45/alle_an": 0.936,
+   "50-75/R0": 0.001,
+   "50-75/alle_an": 0.676,
+   "80-100/R0": 0.001,
+   "80-100/alle_an": 0.068
+  }
+ },
+ "laufzeit_s": 169
+}

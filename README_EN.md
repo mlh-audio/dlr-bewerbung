@@ -90,6 +90,21 @@ outage × water outage × winter couplings = 192 cells × 30 paired runs = 5,760
 3. Preparedness is a common good: supplies relieve shops and distribution points and so also
    protect those who cannot prepare themselves.
 
+**Impact chains and Bayesian network** (exploratory, not preregistered; `10_bayes_netz.py`): in the model
+the outage acts through chains (power → technology → information → behaviour → shops, lighthouse, ambulance
+service → consequences). All 19 chains were checked link by link before the main run
+([report/ketten_pruefung_v2.md](projekt/report/ketten_pruefung_v2.md), German). A Bayesian network learned
+from the 5,760 sealed Design A runs summarises these chains (26 edges):
+
+- Predicting shortage hours from the scenario: Brier skill score 0.95, 0.85 for unseen combinations;
+  a hand-drawn network reaches 0.65.
+- Inferring the cause from situation reports: herd behaviour 0.97, late warning 0.77, mobile network 0.60,
+  cold only 0.19.
+- A plain logistic regression predicts as well (0.96 / 0.94), consistent with "nearly additive". The
+  network's value lies in the visible pathways and the backward inference, not in better prediction.
+- The tipping points (next block) come directly from model runs; the network is their compact, testable
+  summary.
+
 **Tipping points and thresholds** (exploratory, not preregistered; `13_v2_kipppunkte.py`, 20 runs per step):
 - No tipping point: varying the social influence from 0 to 3 times its estimate raises the
   deprivation hours almost linearly (city 16.8 → 28.5 h), without a jump.

@@ -1,21 +1,49 @@
-schalter,alternative,groesse,mittel_standard,mittel_alternative,effekt_abm,effekt_lo90,effekt_hi90,effekt_netz,hinweis_netz
-Mobilfunk,robust,Anteil Bevölkerung mit Lücke ≥ 12 h,0.0919,0.0793,-0.0126,-0.0204,-0.0053,0.0000,Netz: Änderung P(Versorgungslücke = ja)
-Mobilfunk,robust,Not zuhause (Anteil Haushalte),0.0434,0.0373,-0.0061,-0.0102,-0.0024,0.0000,"Netz: Änderung P(Not hoch), nicht Mittelwert"
-Mobilfunk,robust,Spitzen-Nachfrage Anlaufstelle (× Kapazität),2.9030,3.6246,0.7216,0.6605,0.7820,,
-Mobilfunk,robust,Versorgungsverlust (h),6.5817,6.1078,-0.4740,-1.0229,0.1028,,
-Notstrom,voll,Anteil Bevölkerung mit Lücke ≥ 12 h,0.1318,0.0388,-0.0930,-0.0996,-0.0858,-0.3859,Netz: Änderung P(Versorgungslücke = ja)
-Notstrom,voll,Not zuhause (Anteil Haushalte),0.0651,0.0152,-0.0499,-0.0532,-0.0464,-0.4699,"Netz: Änderung P(Not hoch), nicht Mittelwert"
-Notstrom,voll,Spitzen-Nachfrage Anlaufstelle (× Kapazität),3.0572,3.4827,0.4255,0.3637,0.4888,,
-Notstrom,voll,Versorgungsverlust (h),11.3617,1.2708,-10.0909,-10.4955,-9.6519,,
-Wasser,bleibt,Anteil Bevölkerung mit Lücke ≥ 12 h,0.0872,0.0837,-0.0035,-0.0111,0.0041,0.0000,Netz: Änderung P(Versorgungslücke = ja)
-Wasser,bleibt,Not zuhause (Anteil Haushalte),0.0423,0.0381,-0.0042,-0.0080,-0.0007,0.0000,"Netz: Änderung P(Not hoch), nicht Mittelwert"
-Wasser,bleibt,Spitzen-Nachfrage Anlaufstelle (× Kapazität),3.2598,3.2787,0.0188,-0.0428,0.0854,,
-Wasser,bleibt,Versorgungsverlust (h),6.4309,6.2449,-0.1860,-0.7037,0.3257,,
-Vorsorge,BBK,Anteil Bevölkerung mit Lücke ≥ 12 h,0.1734,0.0000,-0.1734,-0.1782,-0.1690,-0.5971,Netz: Änderung P(Versorgungslücke = ja)
-Vorsorge,BBK,Not zuhause (Anteil Haushalte),0.0818,0.0000,-0.0818,-0.0843,-0.0793,-0.4790,"Netz: Änderung P(Not hoch), nicht Mittelwert"
-Vorsorge,BBK,Spitzen-Nachfrage Anlaufstelle (× Kapazität),3.0544,3.4775,0.4231,0.3590,0.4906,,
-Vorsorge,BBK,Versorgungsverlust (h),10.9191,1.8902,-9.0289,-9.4676,-8.5845,,
-Kaelte,ja,Anteil Bevölkerung mit Lücke ≥ 12 h,0.0866,0.0845,-0.0021,-0.0102,0.0054,0.0000,Netz: Änderung P(Versorgungslücke = ja)
-Kaelte,ja,Not zuhause (Anteil Haushalte),0.0409,0.0397,-0.0012,-0.0050,0.0025,0.0000,"Netz: Änderung P(Not hoch), nicht Mittelwert"
-Kaelte,ja,Spitzen-Nachfrage Anlaufstelle (× Kapazität),2.8400,3.6927,0.8527,0.7956,0.9084,,
-Kaelte,ja,Versorgungsverlust (h),6.4292,6.2547,-0.1745,-0.7128,0.4239,,
+faktor,knoten,stufe,groesse,mittel_aus,mittel_an,effekt_abm,lo90,hi90,delta_p_hoch_netz
+K,Kaelte,B1,Y1,0.0230,0.0996,0.0766,0.0751,0.0782,0.0927
+K,Kaelte,B1,Y2,27.1152,32.7905,5.6753,4.5889,6.6541,0.3913
+K,Kaelte,B1,Y2_G1,33.0392,39.4594,6.4202,5.3007,7.4894,0.3968
+K,Kaelte,B1,anteil_luecke_lang,0.3000,0.3017,0.0017,-0.0054,0.0087,0.0000
+K,Kaelte,B1,wartestunden_ueberlastet_je_ew,15.4565,15.5925,0.1359,-0.6853,0.9369,0.0687
+K,Kaelte,B1,gewarnt_24h,0.9770,0.9770,0.0000,-0.0032,0.0034,0.0000
+K,Kaelte,streng,Y1,0.0230,0.1213,0.0983,0.0967,0.1002,0.8953
+K,Kaelte,streng,Y2,27.1152,34.5256,7.4104,6.3929,8.4937,0.6078
+K,Kaelte,streng,Y2_G1,33.0392,41.4052,8.3660,7.2396,9.5233,0.5549
+K,Kaelte,streng,anteil_luecke_lang,0.3000,0.3023,0.0023,-0.0046,0.0094,0.0000
+K,Kaelte,streng,wartestunden_ueberlastet_je_ew,15.4565,15.6056,0.1491,-0.6152,0.9775,0.0703
+K,Kaelte,streng,gewarnt_24h,0.9770,0.9770,0.0000,-0.0030,0.0034,0.0000
+W,Warnung_spaet,ja,Y1,0.0799,0.0827,0.0029,-0.0077,0.0129,0.0403
+W,Warnung_spaet,ja,Y2,28.5481,34.4061,5.8579,4.9764,6.6446,0.5218
+W,Warnung_spaet,ja,Y2_G1,34.6280,41.3078,6.6798,5.7645,7.6844,0.5613
+W,Warnung_spaet,ja,anteil_luecke_lang,0.2983,0.3044,0.0061,0.0008,0.0116,0.2394
+W,Warnung_spaet,ja,wartestunden_ueberlastet_je_ew,16.1720,14.9311,-1.2409,-1.8589,-0.5814,-0.3330
+W,Warnung_spaet,ja,gewarnt_24h,0.9849,0.9692,-0.0157,-0.0177,-0.0139,-0.4579
+H,Herde,ja,Y1,0.0805,0.0821,0.0016,-0.0092,0.0125,0.0113
+H,Herde,ja,Y2,29.5812,33.3730,3.7918,2.7638,4.7699,0.1442
+H,Herde,ja,Y2_G1,36.2014,39.7344,3.5330,2.3598,4.7821,0.1046
+H,Herde,ja,anteil_luecke_lang,0.3005,0.3022,0.0017,-0.0035,0.0084,0.0763
+H,Herde,ja,wartestunden_ueberlastet_je_ew,12.8766,18.2265,5.3499,5.1774,5.5132,0.6661
+H,Herde,ja,gewarnt_24h,0.9762,0.9779,0.0016,-0.0010,0.0043,0.0541
+N,Hilfe_schwach,ja,Y1,0.0800,0.0826,0.0027,-0.0072,0.0135,0.0310
+N,Hilfe_schwach,ja,Y2,31.3180,31.6362,0.3181,-0.8514,1.5066,0.0000
+N,Hilfe_schwach,ja,Y2_G1,37.6250,38.3109,0.6859,-0.5566,1.8789,0.0000
+N,Hilfe_schwach,ja,anteil_luecke_lang,0.2990,0.3038,0.0048,-0.0010,0.0111,0.1450
+N,Hilfe_schwach,ja,wartestunden_ueberlastet_je_ew,15.5062,15.5969,0.0907,-0.5816,0.7555,0.0000
+N,Hilfe_schwach,ja,gewarnt_24h,0.9770,0.9771,0.0000,-0.0025,0.0025,0.0000
+M,Mobilfunk_weit,ja,Y1,0.0802,0.0824,0.0022,-0.0069,0.0126,0.0000
+M,Mobilfunk_weit,ja,Y2,31.2062,31.7480,0.5418,-0.5265,1.7184,0.0000
+M,Mobilfunk_weit,ja,Y2_G1,37.5935,38.3424,0.7489,-0.4707,1.9098,0.0000
+M,Mobilfunk_weit,ja,anteil_luecke_lang,0.3001,0.3026,0.0025,-0.0033,0.0085,0.0000
+M,Mobilfunk_weit,ja,wartestunden_ueberlastet_je_ew,15.5543,15.5488,-0.0055,-0.6738,0.5944,0.0000
+M,Mobilfunk_weit,ja,gewarnt_24h,0.9846,0.9694,-0.0152,-0.0170,-0.0131,-0.5245
+A,Wasserausfall,ja,Y1,0.0759,0.0867,0.0109,0.0015,0.0211,0.1303
+A,Wasserausfall,ja,Y2,30.8351,32.1191,1.2839,0.2259,2.4506,0.1422
+A,Wasserausfall,ja,Y2_G1,37.1403,38.7955,1.6552,0.3900,2.9399,0.1143
+A,Wasserausfall,ja,anteil_luecke_lang,0.2769,0.3258,0.0489,0.0476,0.0501,0.6661
+A,Wasserausfall,ja,wartestunden_ueberlastet_je_ew,15.3355,15.7676,0.4321,-0.1632,1.0905,0.1665
+A,Wasserausfall,ja,gewarnt_24h,0.9770,0.9770,-0.0000,-0.0026,0.0025,0.0000
+S,Winterkopplung,ja,Y1,0.0798,0.0828,0.0030,-0.0080,0.0137,0.0884
+S,Winterkopplung,ja,Y2,31.3776,31.5766,0.1990,-0.8065,1.3030,0.0000
+S,Winterkopplung,ja,Y2_G1,37.7324,38.2034,0.4710,-0.6757,1.7450,0.0000
+S,Winterkopplung,ja,anteil_luecke_lang,0.3009,0.3018,0.0009,-0.0053,0.0067,0.0000
+S,Winterkopplung,ja,wartestunden_ueberlastet_je_ew,15.5087,15.5944,0.0858,-0.5636,0.7495,0.0000
+S,Winterkopplung,ja,gewarnt_24h,0.9770,0.9770,-0.0000,-0.0027,0.0026,0.0000

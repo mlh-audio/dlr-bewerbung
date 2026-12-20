@@ -1,199 +1,180 @@
 """
-SCHRITT 10 – Ein kleines Bayes'sches Netz für das Lagebild
-==========================================================
+SCHRITT 10 – Bayes'sches Netz für das Lagebild (Modell Version 2)
+=================================================================
 
 Wozu?
 -----
-08_lagebild_bayes.py schätzt EINEN unbekannten Parameter (die soziale Ansteckung) aus
-Schlangenlängen; das ist ein Bayes-Update eines Parameters, kein Bayes-Netz. Ein Bayes'sches
-Netz (BN) geht einen Schritt weiter: Es beschreibt, wie mehrere Größen voneinander abhängen –
-Ausfälle von KRITIS-Diensten (Mobilfunk, Notstrom, Wasser), Vorsorge der Haushalte, die
-Warnkette, die Nachfrage nach Services, Engpässe und Versorgungslücken – und erlaubt
-Schlüsse in BEIDE Richtungen:
+08_lagebild_bayes.py schätzt EINEN unbekannten Parameter (die soziale Ansteckung) laufend aus
+Schlangenlängen. Ein Bayes'sches Netz (BN) beschreibt dagegen, wie MEHRERE Größen
+zusammenhängen, und erlaubt Schlüsse in beide Richtungen:
 
-  vorwärts     (Prognose):  "Es wird kalt und das Leitungswasser fällt aus – wie
-                             wahrscheinlich gibt es eine große Versorgungslücke?"
-  rückwärts    (Diagnose):  "Viele Menschen sind seit 12 h ohne Essen oder Wasser – was ist
-                             wahrscheinlich die Ursache? Notstrom, Vorsorge, Herdeneffekt?"
+  vorwärts   (Prognose):  "Kältewelle und späte Warnung – wie wahrscheinlich ist eine hohe
+                            Deprivation (Y2), auch in der Randgruppe G1?"
+  rückwärts  (Diagnose):  "Die Lagemeldungen zeigen lange Schlangen und wenig Gewarnte –
+                            welche Stressoren liegen wahrscheinlich vor?"
 
-Zielgröße seit Cs Nachtrag 10: Nach der Kalibrierung an Berlin 2025 kippt die Anlaufstelle
-in keinem Szenario mehr. Der Engpass ist jetzt die Versorgung der Bevölkerung. Hauptziel
-des Netzes ist deshalb die VERSORGUNGSLÜCKE: Waren bis 72 h mindestens 10 % der Bevölkerung
-einmal 12 h oder länger am Stück ohne Essen oder Wasser? (abm.py: je_luecke_lang). Das
-Kippen der Anlaufstelle wird nur noch zur Information gezählt.
+Bezug zur Abteilung: inspiriert von ERIMap (Schneider, Halekotte, Comes, Lichte & Fiedrich 2025,
+Reliability Engineering & System Safety 255, doi:10.1016/j.ress.2024.110640). Wir kennen davon
+Titel und Kurzbeschreibung; nachgebaut wird nichts. Gemeinsam ist nur die Idee, Beobachtungen
+in einer Krise über ein Bayes'sches Netz zu verarbeiten.
 
-Bezug zur Abteilung: inspiriert von ERIMap (Schneider, Halekotte, Comes, Lichte & Fiedrich
-2025: "Emergency Response Inference Mapping (ERIMap): A Bayesian network-based method for
-dynamic observation processing"). Wir kennen davon nur Titel und Kurzbeschreibung; hier wird
-nichts davon nachgebaut. Gemeinsam ist nur die Idee, Beobachtungen in einer Krise über ein
-Bayes'sches Netz zu verarbeiten. Die Abhängigkeit der Services von Strom, Notstrom, Netz und
-Wasser ist inspiriert von den Service-Abhängigkeitsmodellen in PreKris (ebenfalls nur aus
-der Projektbeschreibung bekannt).
+Was ist neu in Version 2 (20.12.2026)?
+--------------------------------------
+Das Netz lernt nicht mehr aus eigenen Gitter-Läufen, sondern aus den Läufen, die das
+Modell Version 2 ohnehin schon gerechnet hat:
 
-Wie man ein BN solide anlegt, steht mit Quellen in report/bayes_netz_leitfaden.md. Dieses
-Skript setzt die Punkte aus Abschnitt 12.3 des Leitfadens um; die Nummern [L…] unten
-verweisen dorthin.
+  Teil A  Design A (Hauptlauf, präregistriert, osf.io/kb58w): 192 Zellen = alle Kombinationen
+          der Faktoren K (Kälte, 3 Stufen), W, H, N, M, A, S (je 2 Stufen), je 30 Läufe mit
+          der synthetischen Bevölkerung von Sankt Augustin (56.060 Agenten, V2-Basis mit Netz
+          der Bevölkerung, KRITIS, Kräfte-Pools). Zusammen 5.760 Läufe.
+  Teil B  Modul B "Herdenschutz durch Vorsorge", Block A: Vorsorge-Anteil α 0–100 % in
+          21 Stufen × Lage (R0 / alle an) × Verteilung (gleich / geklumpt), je 30 Läufe
+          (2.520 Läufe). Arm 1: Die Randgruppe G1 behält ihren eigenen Vorsorgestand.
 
-Was ist ein Bayes'sches Netz? (kurz)
-------------------------------------
-Ein gerichteter Graph ohne Kreise. Jeder Knoten ist eine diskrete Zufallsgröße (z. B.
-"Versorgungslücke: ja/nein"). Ein Pfeil A -> B heißt: B hängt direkt von A ab.
-Zu jedem Knoten gehört eine Tabelle P(Knoten | Eltern) ("bedingte Wahrscheinlichkeitstabelle",
-CPT). Die gemeinsame Verteilung aller Knoten ist das Produkt dieser Tabellen:
-    P(alle) = Π_Knoten P(Knoten | Eltern)
-Die zentrale Annahme: Gegeben seine Eltern, hängt ein Knoten von keinem anderen Vorfahren
-mehr ab. Genau diese Annahme wird unten getestet (Teil B2). Für Abfragen
-("P(Kälte | Versorgungslücke)") summiert die Variablen-Elimination alle nicht
-beobachteten Knoten heraus – exakt, ohne Simulation.
+Warum diese Daten und keine neuen Läufe?
+  (1) Sie sind ein vollständiger, randomisierter Versuchsplan: Jede Kombination der Ursachen
+      kommt gleich oft vor. Für ein Netz, das Ursachen und Folgen trennen soll, ist das die
+      beste denkbare Lerngrundlage (Leitfaden Abschnitt 8: BN als Meta-Modell eines ABM).
+  (2) Sie sind versiegelt gerechnet worden (SHA-256 in validierung/*_versiegelt.sha256). Das
+      Skript prüft die Prüfsumme; die Daten sind also genau die des Berichts.
+  (3) Keine Rechenlast: Das ganze Skript ist reine Statistik.
+  WICHTIG: Die Präregistrierung betrifft die Hypothesen H-A1/H-A2 und H-B1–B5. Dieses
+  Bayes-Netz ist eine ERKUNDENDE Zusatzauswertung derselben Daten und nicht präregistriert.
 
-Aufbau des Netzes (Schichten, von Ursache zu Wirkung; Treiber wie in daten/szenario.json)
-------------------------------------------------------------------------------------------
-  1 Szenario     Mobilfunk     gestuft (Berlin-Kurve, Standard R0) / robust (D2)
-                 Notstrom      wenig (Standard laut szenario.json) / voll
-                 Wasser        Leitung fällt aus (Standard) / bleibt
-                 Vorsorge      wie befragt (10 % BBK, Standard) / alle nach BBK (D1)
-                 Kälte         nein / Kältewelle ab 36 h (B1)
-                 Ansteckung    niedrig / mittel / hoch (sozialer Faktor; B3 = hoch)
-  2 Lage zuhause Warnung verstanden (gut/schlecht)       <- Mobilfunk, Vorsorge (Batterieradio)
-                 Not zuhause (keine/mittel/hoch)         <- Wasser, Vorsorge, Notstrom, Kälte
-                 (Anteil der Haushalte ohne Essen oder Wasser, über die 72 h gemittelt)
-  3 Nachfrage    Spitzen-Nachfrage je Service (niedrig/mittel/hoch)
-                 <- Warnung, Not zuhause, Ansteckung, Kälte
-  4 Engpässe     Läden überlastet (gering/mittel/hoch: Stunden mit K > 1 in Supermarkt,
-                 Tankstelle, Apotheke zusammen) <- Nachfrage der Läden, Notstrom
-  5 Leistung     Versorgungslücke (ja/nein, Schwelle 10 %, siehe oben)
-                 <- Not zuhause, Läden überlastet, Nachfrage Anlaufstelle (Ausgabe von
-                    Wasser/Essen), Ansteckung (Herdeneffekt leert Läden schneller)
-                 Versorgungsverlust (gering/mittel/hoch: Fläche über der Kurve
-                 1 − Versorgungsgrad) <- Läden überlastet, Not zuhause
-Dazu kommen Pfeile, die die Bootstrap-Strukturprüfung (Teil B1) als stabil findet.
+Aufbau von Netz A (Schichten von Ursache zu Folge)
+--------------------------------------------------
+  1 Stressoren (Design A)   Kaelte keine/B1/streng · Warnung_spaet · Herde · Hilfe_schwach ·
+                            Mobilfunk_weit · Wasserausfall · Winterkopplung (je nein/ja)
+  2 Lagemeldungen           Warnung_erreicht (Anteil gewarnt nach 24 h), Schlangen
+                            (Wartestunden an überlasteten Orten je Einwohner), Abreise
+                            (Anteil abgereist), Rettungsdienst (Einsätze in 72 h)
+  3 Versorgung              Versorgungsluecke (Anteil ≥ 12 h am Stück ohne Essen/Wasser)
+  4 Folgen Stadt            Y1_Stadt (Anteil ≥ 12 h mit ≥ 2 gleichzeitigen Mängeln),
+                            Y2_Stadt (Deprivations-Personenstunden je Person)
+  5 Folgen Randgruppe       Y2_G1 (Y2 in G1: allein lebend ab 75 in Privathaushalten)
+Warum die Lagemeldungen? Das sind Größen, die ein Krisenstab tatsächlich zählen kann
+(Umfrage/App zur Warnung, Meldungen der Leuchttürme und Läden, Verkehrszählung, Leitstelle).
+Die Stressoren dagegen kennt er oft nicht sicher (Wie stark ist das Herdenverhalten? Erreicht
+die Warnung die Leute?). Genau dafür ist die Diagnose da.
 
 Annahmen und ihre Begründung
 ----------------------------
-Struktur von Hand + Datenprüfung [L 3.1, 12.3 Nr. 6/7]
-  Die Pfeile von Hand folgen dem bekannten Mechanismus in abm.py. Das kann Pfeile
-  übersehen. Deshalb (1) sucht eine Hill-Climbing-Suche mit dem BIC zusätzliche Pfeile, nur
-  von früheren in spätere Schichten (sonst wäre das Netz kausal nicht lesbar). (2) Diese
-  Suche wird auf KANTEN_BOOTSTRAP Bootstrap-Stichproben wiederholt; nur Pfeile, die in
-  mindestens 70 % der Wiederholungen auftauchen, kommen ins Netz. Eine Kante aus einer
-  einzigen Suche wäre ein Zufallsbefund. (3) Jede Pfeil-Annahme und jede fehlende Kante wird
-  mit einem bedingten Unabhängigkeitstest (G-Test) geprüft, mit Effektgröße (bedingte
-  Mutual Information), weil bei vielen Läufen fast alles "signifikant" wird.
-Höchstens 4 Eltern je Knoten [L 3.5, 12.3 Nr. 4]
-  Die Zahl der Tabellenzeilen wächst mit dem Produkt der Elternstufen. Faustregel der
-  Literatur: etwa drei, höchstens vier Eltern. Die Fallzahl je Tabellenzeile wird berichtet.
-Dirichlet-Prior (BDeu) mit ESS = 5 [L 5.1/5.2, 12.3 Nr. 12]
-  Verhindert 0 %/100 % bei seltenen Kombinationen ("unmöglich" würde jede Diagnose
-  auslöschen). ESS = 5 heißt: so viel gleichverteiltes Vorwissen wie 5 Fallakten, verteilt
-  über alle Tabellenzeilen eines Knotens. Geprüft wird ESS 1, 5 und 10.
-Diskretisierung [L 4, 12.3 Nr. 3]
-  Stufengrenzen nur aus den Lern-Daten (sonst sickert Prüf-Information ein).
-  Nachfrage, Läden, Versorgungsverlust: Terzile (gleich viele Fälle je Stufe; es gibt keine
-  fachliche Schwelle). Warnung: Median-Teilung (eine feste 80-%-Schwelle ließ "gut" leer).
-  Not zuhause: FACHLICHE Grenze. Alle Läufe mit BBK-Vorsorge haben exakt 0 (BBK-Haushalte
-  haben Vorrat für 10 Tage). Terzile über diese Punktmasse machten "gering" zu einem anderen
-  Wort für "BBK". Jetzt: "keine" = praktisch kein Haushalt in Not (≤ 0,1 %), "mittel"/"hoch"
-  = Median-Teilung der Läufe mit Not. Dass "keine Not" trotzdem fast nur mit BBK vorkommt,
-  ist dann eine Eigenschaft des ABM, kein Artefakt; die Diagnose der Vorsorge wird deshalb
-  zusätzlich OHNE "Not zuhause" als Beobachtung geprüft.
-Versuchsplan (Wurzel-Priors) [L 8, 12.3 Nr. 10]
-  Je 50 % für die fünf Schalter, θ gleichverteilt 0,3–3. Begründung: 50 % heißt "vorher
-  keine Ahnung"; so kommt jede Kombination ähnlich oft vor. θ gleichverteilt, damit auch
-  der Bereich des Herdeneffekts (B3: θ = 2) oft genug vorkommt; mit dem Prior aus 08
-  (log-normal, Median 1) wären hohe Werte selten und ihre Tabellenzeilen kaum lernbar. Folge: Diagnosen ("wie wahrscheinlich ist hohe Ansteckung?")
-  gelten für diesen Versuchsplan. 08 meint mit "θ" eine andere Prior-Verteilung.
+Struktur von Hand + Datenprüfung [Leitfaden 3.1, 12.3 Nr. 6/7]
+  Die Pfeile von Hand folgen dem Mechanismus in abm.py (Kommentar je Pfeil). PFLICHT sind nur
+  Pfeile, die im Code als feste Regel wirken (z. B. Kälte ist Teil der Definition von Y1).
+  Die übrigen sind Vorschläge: Eine Hill-Climbing-Suche mit BIC startet nur mit den
+  Pflichtpfeilen und nimmt Vorschläge wie neue Pfeile nur auf, wenn die Daten sie stützen
+  (nur von früheren in spätere Schichten; Grund für diesen Start in bic_suche()). Die Suche wird auf Bootstrap-
+  Stichproben wiederholt; ins Netz kommt nur, was in ≥ 70 % der Wiederholungen auftaucht.
+Bootstrap NACH ZELLEN geschichtet
+  Die Zellen sind feste Versuchspunkte, nicht zufällig gezogen. Unsicher ist nur, was die
+  30 Läufe je Zelle zeigen. Darum wird innerhalb jeder Zelle neu gezogen (geschichteter
+  Bootstrap) – für Struktur und Tabellen.
+Höchstens 4 Eltern je Knoten [L 3.5]; Dirichlet-Prior BDeu mit ESS = 5 [L 5.1/5.2], geprüft
+  mit ESS 1/5/10. ESS = 5 heißt: so viel gleichverteiltes Vorwissen wie 5 Fallakten.
+Diskretisierung [L 4]: Terzile (gleich viele Läufe je Stufe; es gibt keine fachliche
+  Schwelle für "viel" Deprivation). Grenzen NUR aus den Lern-Daten jeder Falte.
+  Ereignis der Prüfung: "hoch" = oberes Terzil (z. B. Y2_Stadt hoch). Das ist eine
+  ANNAHME; die Schwellen in Stunden bzw. Prozent stehen in der Ausgabe und in den Grafiken.
 
-Prüfung [L 6, 12.3 Nr. 1, 5, 8, 9, 11]
----------------------------------------
-- 5-fache Kreuzvalidierung: In jeder Falte werden Stufengrenzen, Strukturprüfung und
-  Tabellen NEU aus den vier Lern-Falten bestimmt und auf der fünften geprüft. So ist keine
-  Entscheidung von den Prüfdaten beeinflusst.
-- Gütemaße: Brier, Brier Skill Score (BSS, gegen die Grundrate), Log-Score, AUC,
-  Kalibrierungsdiagramm und Kalibrierungs-Steigung. Alle mit 90-%-Bootstrap-Intervall
-  über die Läufe; der Unterschied Netz − Tabelle mit gepaartem Intervall.
-- Vergleich: ergänztes Netz, Netz von Hand, "Tabelle direkt" (Häufigkeit je Kombination
-  der Ursachen; braucht keine Struktur) und Grundrate. Bei VOLL beobachteten Ursachen kann
-  ein Netz die Tabelle nur einholen, nicht schlagen. Sein Nutzen: Diagnose (rückwärts) und
-  Schlüsse aus Teilwissen, wenn nur ein Teil der Lage bekannt ist.
-- Direkte ABM-Prüfung der Vorwärts-Tabelle: Für jedes benannte Szenario werden neue
-  ABM-Läufe gerechnet (θ wie im Netz: über den Versuchsplan gemittelt bzw. aus der Stufe
-  "hoch") und die Häufigkeit mit Wilson-Intervall neben die Netz-Vorhersage gestellt.
-- Parameter-Unsicherheit: 90-%-Spanne jeder Abfrage aus einem Bootstrap der Tabellen.
-- Direkte Effekte im ABM: Weil die Schalter zufällig gezogen sind, ist der Unterschied
-  zwischen "an" und "aus" ein kausaler Effekt (gemittelt über die übrigen Schalter). Er wird
-  mit Intervall berichtet und mit dem Effekt im Netz verglichen. So sieht man z. B., ob
-  Wasser im Netz keine Wirkung hat, weil das ABM keine hat oder weil die Stufen sie verwischen.
+Prüfung [L 6, 12.3]
+-------------------
+Zwei Arten der Kreuzvalidierung (je 5 Falten, alles Lernen in jeder Falte neu):
+  * nach Seeds: Prüfläufe sind NEUE ABM-Läufe (andere Zufallszahlen) aus bekannten Zellen.
+  * nach Zellen: Die Prüfzellen kommen beim Lernen GAR NICHT vor. Prüft, ob das Netz auf
+    Kombinationen von Stressoren schließen kann, die nie simuliert wurden. Eine Tabelle
+    "Häufigkeit je Kombination" kann das nicht (sie fällt auf die Grundrate zurück); ein
+    Netz kann es, wenn seine Struktur stimmt. Das ist der eigentliche Prüfstein.
+Gütemaße: Brier Skill Score (BSS gegen die Grundrate), Log-Score, AUC, Kalibrierungssteigung.
+  Intervalle (90 %) aus einem Bootstrap ÜBER ZELLEN: Läufe einer Zelle sind fast gleich; sie
+  als unabhängige Fälle zu zählen, würde die Intervalle künstlich schmal machen.
+Vergleiche: Netz ergänzt, Netz von Hand, Tabelle direkt, additive logistische Regression
+  (Haupteffekte, L2-regularisiert; ein starker, einfacher Konkurrent) und Grundrate.
+Zwei Wissensstände: (a) Szenario bekannt (alle Stressoren), (b) nur die vier Lagemeldungen.
+Diagnose: P(Stressor | Lagemeldungen) und P(Stressor | Lagemeldungen + Folgen), BSS gegen
+  den Prior (Versuchsplan) je Stressor.
+ABM-Prüfung ohne neue Läufe: Für JEDE der 192 Zellen wird die Vorhersage des Netzes aus der
+  Zellen-Kreuzvalidierung (Zelle nicht gelernt) mit dem Anteil in ihren 30 ABM-Läufen
+  verglichen (Wilson-Intervall).
+G-Tests (bedingte Unabhängigkeit, Holm) mit Effektgröße CMI; Fallzahl je Tabellenzeile;
+  direkte Effekte jedes Faktors im ABM (balancierter Versuchsplan = kausal) gegen das Netz.
 
-Was die Prüfung zeigt (Endlauf 17.12.2026 nach Cs Nachtrag 11, Szenario-Leiter R0/B/D, Gitter)
----------------------------------------------------------------------------------------------
-- Versorgungslücke in 30 % der Läufe des Versuchsplans; die Anlaufstelle kippt nie.
-- Vorwärts (5-fache Kreuzvalidierung, BSS mit 90-%-Intervall): Tabelle direkt 0,91
-  [0,90; 0,93], Netz von Hand 0,87 [0,85; 0,89], Netz ergänzt 0,85 [0,83; 0,87].
-  Netz ergänzt − Tabelle: −0,064 [−0,083; −0,048]. ESS 1/5/10 ändert nichts.
-  Ehrlich: Die BIC-Ergänzung verbessert hier die Vorhersage der Zielgröße NICHT. Der BIC
-  bewertet die Passung aller Knoten zusammen, nicht die Vorhersage eines einzelnen; er
-  entfernt z. B. den Pfeil Nachfrage Anlaufstelle -> Lücke, der für die Vorhersage etwas
-  bringt. (Nach Nachtrag 10 war es umgekehrt; die Wahl hängt am Modellstand.) Bei voll
-  bekanntem Szenario bleibt die Tabelle das beste einfache Werkzeug; das Netz lohnt sich
-  für Diagnose und Teilwissen.
-- Stabil ergänzt (≥ 99 %): Notstrom -> Nachfrage an allen vier Stellen (dunkle Läden lenken
-  um), Mobilfunk -> Nachfrage Anlaufstelle (Information/Notruf nur noch dort),
-  Ansteckung -> Versorgungsverlust.
-- Direkte ABM-Prüfung: 25 von 32 Netz-Werten liegen im 90-%-Intervall neuer ABM-Läufe,
-  mittlere Abweichung 2,5 Prozentpunkte. Größte Abweichung: "Notstrom voll" (Netz 21 %,
-  ABM 40 %), weil Notstrom nur über die Nachfrage-Stufen auf die Lücke wirkt.
-- Diagnose ohne "Not zuhause": Notstrom 0,86, Vorsorge 0,85, Ansteckung 0,22, Mobilfunk
-  0,15, Wasser und Kälte 0. Mit "Not zuhause" werden Notstrom und Vorsorge perfekt (1,0),
-  weil dieser Knoten sie im ABM praktisch festlegt. Wasser und Kälte haben schon im ABM
-  keinen erkennbaren Effekt auf Lücke oder Not (direkte Effekte, Intervalle um 0).
+Was die Prüfung zeigt (Lauf 20.12.2026, Daten von Design A und Modul B)
+---------------------------------------------------------------------
+- Siegel beider Datensätze geprüft: Die Daten sind die des Berichts. Laufzeit ≈ 2,5 min.
+- Stufen "hoch" (oberes Terzil): Y1 Stadt > 10,9 %, Y2 Stadt > 34 h, Y2 G1 > 40,7 h.
+  Ein einzelner Stressor bringt keine dieser Größen in "hoch"; das schaffen nur Kombinationen.
+- Szenario bekannt, Kreuzvalidierung nach Seeds (BSS, 90-%-Intervall aus Zellen-Bootstrap):
+  Netz ergänzt Y2 Stadt 0,95 [0,92; 0,98], Y2 G1 0,89, Y1 Stadt 0,83; Tabelle 0,96/0,93/0,89.
+  Bei bekannten Kombinationen ist die Tabelle wie erwartet kaum zu schlagen.
+- Neue Kombinationen (Kreuzvalidierung nach Zellen): Die Tabelle fällt auf 0, das Netz hält
+  0,85 (Y2 Stadt), 0,83 (Y2 G1), 0,82 (Y1). Die additive logistische Regression ist noch
+  besser (0,94/0,92/0,87; Netz − Logit −0,09 [−0,14; −0,05] für Y2). Das passt zum
+  präregistrierten Befund von Design A (kein überproportionaler Compound-Effekt, H-A1/H-A2
+  widerlegt): Die Stressoren wirken fast additiv, und ein additives Modell trifft das am besten.
+- Nur Lagemeldungen bekannt: BSS 0,41 (Y2 Stadt), 0,43 (Y2 G1), 0,12 (Y1); Netz = Tabelle
+  = Logit innerhalb der Intervalle. Y1 ist ein Kältemaß und aus Schlangen/Warnung kaum ablesbar.
+- Diagnose aus den vier Lagemeldungen: Herde 0,97, späte Warnung 0,77, Mobilfunk 0,60,
+  Wasser 0,27, Kälte 0,18; Nachbarschaftshilfe und Winter-Kopplungen 0 (sie hinterlassen
+  in diesen Meldungen keine Spur; im ABM wirken sie auch auf Y1/Y2 kaum, siehe Varianz-
+  zerlegung von Design A). Mit Versorgungslücke, Y1 und Y2 dazu: Kälte 1,00, Herde 1,00,
+  Warnung 0,93, Wasser 0,87, Mobilfunk 0,65, Hilfe 0,08, Kopplungen 0,02.
+- ABM-Prüfung je Zelle (Zelle nicht gelernt): Y2 Stadt 168 von 192 im Wilson-Intervall,
+  mittlere Abweichung 5,5 Prozentpunkte (Logit 3,9). Einzelne Zellen verfehlt das Netz
+  deutlich, z. B. Y1 hoch bei "K2 strenger Winter" (Netz 43 %, ABM 0 %), weil Y1 an der
+  Kombination Kälte × Wasser hängt, die mit Terzil-Stufen verwischt.
+- Ergänzte Pfeile (100 % der Bootstrap-Suchen): Warnung_spaet -> Y2 Stadt, Y2 G1 und
+  Versorgungslücke (der Effekt der späten Warnung läuft NICHT über den Anteil Gewarnter nach
+  24 h, der ist da längst aufgeholt), Wasserausfall -> Y2, Schlangen, Abreise; Herde ->
+  Versorgungslücke; Schlangen -> Y2 G1. Entfernt: u. a. Kälte -> Rettungsdienst.
+- G-Tests: 30 fehlende Kanten mit CMI ≥ 0,005 (höchstens 0,03 nats); das ist der Preis der
+  Grenze von 4 Eltern und der Terzile. Sie sind in bayes_netz_unabhaengigkeit.csv aufgeführt.
+- Modul B: Vorhersage P(Y2 G1 hoch | Vorsorge-Anteil, Lage) BSS 0,81 [0,73; 0,87] (= Tabelle).
+  Unter "alle an" fällt das Risiko für G1 von 99 % (0–15 % Vorsorge) auf 7 % (80–100 %),
+  obwohl G1 selbst nicht mehr vorsorgt: Herdenschutz, wie H-B1. Die Suche fand keinen
+  direkten Pfeil Vorsorge -> Y2 G1; der Schutz läuft im Netz über die Nachbarschaftshilfe.
 
 Grenzen
 -------
-- Zeit fehlt: Das Netz fasst 72 h in einen Zustand zusammen (statisches BN). Für ein
-  stündliches Lagebild bräuchte man ein dynamisches BN.
-- Diskretisieren kostet Information (z. B. Nachfrage in drei Stufen).
-- Perfektes Modell: Gelernt und geprüft wird an derselben simulierten Welt (interne
-  Validierung). Echte Lagemeldungen wären unschärfer.
-- Die Parameter des ABM selbst sind fest; ihre Unsicherheit steckt nicht im Netz.
+- Statisches Netz: 72 h werden zu einem Zustand je Lauf. Das stündliche Update macht 08.
+- Gelernt und geprüft an derselben simulierten Welt (interne Validierung).
+- Die Stufen der Stressoren sind die von Design A; anderswo gilt das Netz nicht.
+- Die Parameter des ABM selbst (z. B. Hilfe-Rate) sind fest; ihre Unsicherheit steckt in der
+  Sensitivitätsanalyse der Validierung, nicht im Netz.
 
-ALLE DATEN SIND SIMULIERT. Die Zahlen zeigen, wie die Methode funktioniert, nicht wie
-sich echte Menschen oder echte Infrastrukturen verhalten.
+ALLE DATEN SIND SIMULIERT. Die Zahlen zeigen, wie die Methode funktioniert, nicht wie sich
+echte Menschen oder Infrastrukturen verhalten.
 
-Erzeugt in ergebnisse/:
-  bayes_netz_struktur.png      – das Netz als Grafik (Schichten, Pfeile, Bootstrap-Häufigkeit)
-  bayes_netz_inferenz.png      – vorwärts: Risiko je Szenario; rückwärts: Diagnose (mit Spannen)
-  bayes_netz_kalibrierung.png  – Kreuzvalidierung, Diagnose-Güte, direkte ABM-Prüfung
-  bayes_netz_vorwaerts.csv, bayes_netz_diagnose.csv   – Abfragen mit 90-%-Spannen
-  bayes_netz_kalibrierung.csv  – Gütemaße mit 90-%-Intervallen (Kreuzvalidierung)
-  bayes_netz_kanten.csv        – Bootstrap-Häufigkeit jeder möglichen Zusatzkante
-  bayes_netz_unabhaengigkeit.csv – G-Tests: Pfeile von Hand und fehlende Kanten
-  bayes_netz_zellen.csv        – Fallzahl je Tabellenzeile (CPT) je Knoten
-  bayes_netz_direkte_effekte.csv – Effekt jedes Schalters im ABM und im Netz
-  bayes_netz_abm_pruefung.csv  – Netz-Vorhersage gegen neue ABM-Läufe je Szenario
-  bayes_netz_faelle.csv        – alle simulierten "Fallakten" (Knotenwerte je Lauf)
+Erzeugt in ergebnisse/ (mit --schnell Endung _rauchtest):
+  bayes_netz_struktur.png, bayes_netz_inferenz.png, bayes_netz_kalibrierung.png,
+  bayes_netz_modulb.png,
+  bayes_netz_kalibrierung.csv (alle Gütemaße), bayes_netz_vorwaerts.csv, bayes_netz_diagnose.csv,
+  bayes_netz_kanten.csv, bayes_netz_unabhaengigkeit.csv, bayes_netz_zellen.csv,
+  bayes_netz_direkte_effekte.csv, bayes_netz_abm_pruefung.csv, bayes_netz_modulb.csv,
+  bayes_netz_kennzahlen.json (Kurzfassung für die Website)
 
-Starten:  .venv/bin/python 10_bayes_netz.py            (Laufzeit am Ende der Ausgabe)
-          .venv/bin/python 10_bayes_netz.py --schnell  (Rauchtest, Endung _rauchtest)
-Benötigt pgmpy (in requirements.txt).
+Starten:  .venv/bin/python 10_bayes_netz.py [--schnell]      (keine ABM-Läufe nötig)
+Benötigt pgmpy und scikit-learn (requirements.txt).
 """
+import hashlib
+import json
 import logging
-import multiprocessing as mp
 import sys
 import time
 import warnings
 from pathlib import Path
 
 import matplotlib
-matplotlib.use("Agg")                    # ohne Fenster, nur Dateien schreiben
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 import numpy as np
 import pandas as pd
-from scipy.stats import chi2, norm
+from scipy.stats import chi2
 import statsmodels.api as sm
+from sklearn.linear_model import LogisticRegression
 
-warnings.filterwarnings("ignore", category=FutureWarning)   # pgmpy kündigt Umbenennungen an
-warnings.filterwarnings("ignore", category=UserWarning)
+warnings.filterwarnings("ignore")
 logging.getLogger("pgmpy").setLevel(logging.ERROR)
 from pgmpy.base import DAG
 from pgmpy.causal_discovery import ExpertKnowledge
@@ -202,275 +183,244 @@ from pgmpy.inference import VariableElimination
 from pgmpy.models import DiscreteBayesianNetwork
 from pgmpy.parameter_estimator import DiscreteBayesianEstimator
 
-# Nur Funktionen aus abm.py werden benutzt; abm.py selbst wird hier nicht verändert.
-import abm
-from abm import lade, services_mit_kapazitaet, simuliere, szenario_zusammenbauen
-
 START = time.time()
 SCHNELL = "--schnell" in sys.argv
-ERG = Path(__file__).parent / "ergebnisse"
+ORDNER = Path(__file__).resolve().parent
+ERG = ORDNER / "ergebnisse"
+VAL = ORDNER / "validierung"
 ERG.mkdir(exist_ok=True)
 ENDUNG = "_rauchtest" if SCHNELL else ""
-HINWEIS = ("Simulierte Daten · CPTs aus ABM-Läufen gelernt · von ERIMap inspirierte, "
-           "stark vereinfachte Idee" + (" · RAUCHTEST" if SCHNELL else ""))
-
-# Gitter statt synthetischer Bevölkerung (Nachtrag 11): Dieses Skript braucht tausende
-# ABM-Läufe (Ensemble bzw. Fallakten). Mit allen 56.060 Einwohnern von Sankt Augustin würde
-# das Stunden dauern. Die Methode lässt sich am 2.500-Agenten-Gitter mit demselben
-# Mechanismus und denselben Szenarien zeigen; Anteile und Wahrscheinlichkeiten sind je
-# Einwohner gerechnet und damit vergleichbar. Deshalb schalten wir den Bevölkerungsmodus
-# ausdrücklich AUS, auch wenn ABM_BEVOELKERUNG=1 gesetzt ist.
-if hasattr(abm, "bevoelkerung_aktivieren"):
-    abm.bevoelkerung_aktivieren(False)
-param, personen = lade()
-SERVICES = services_mit_kapazitaet(param)          # einkaufen, tanken, apotheke_arzt, anlaufstelle
-KIPP_SERVICES = list(abm.KIPP_SERVICES)            # seit Nachtrag 9: ["anlaufstelle"]
-LAEDEN = [s for s in SERVICES if s not in KIPP_SERVICES]
-KAP_NORMAL = szenario_zusammenbauen({})["kapazitaet"]   # normale Kapazität je Service
-
-# -------------------------------------------------------------------------------------
-# Versuchsplan: wie die Szenario-Knoten in den ABM-Läufen gezogen werden.
-# Der Standardwert jedes Schalters ist das Grundszenario R0 aus daten/szenario.json (Szenario-Leiter seit Nachtrag 11);
-# die Alternative ist jeweils ein Override für abm.simuliere().
-# -------------------------------------------------------------------------------------
-_S = abm.szenarien_laden()
-ALTERNATIVE = {
-    "Mobilfunk": dict(_S["D2"]["abm"]) if "D2" in _S else {"netz_kurve": [[0, 1.0], [72, 1.0]]},
-    "Notstrom": {"notstrom_anteil": {s: 1.0 for s in SERVICES}, "notstrom_stunden": None},
-    "Wasser": {"wasser_kurve": [[0, 1.0]]},
-    "Vorsorge": dict(_S["D1"]["abm"]) if "D1" in _S else {"bbk_vorsorge": True},
-    "Kaelte": dict(_S["B1"]["abm"]) if "B1" in _S else {"kaelte_ab": 36},
-}
-P_SCHALTER = 0.5                                  # je 50 %: Alternative statt Standard
-THETA_MIN, THETA_MAX = 0.3, 3.0                   # θ gleichverteilt (Begründung im Kopf)
-THETA_GRENZEN = (1.0, 1.75)                       # niedrig < 1 ≤ mittel < 1,75 ≤ hoch (B3 = 2)
-LAEUFE = 400 if SCHNELL else 2000                 # alle für Kreuzvalidierung und Endnetz
-PRUEF_LAEUFE = 20 if SCHNELL else 60              # neue ABM-Läufe je benanntem Szenario
-PROZESSE = max(1, min(8, (mp.cpu_count() or 2) - 1))
-WARNUNG_STUNDE = 24                               # "verstanden bis 24 h"
+HINWEIS = ("Simulierte Daten (Modell V2, synthetische Bevölkerung Sankt Augustin) · CPTs aus "
+           "Design A gelernt · erkundend, nicht präregistriert · von ERIMap inspiriert"
+           + (" · RAUCHTEST" if SCHNELL else ""))
 
 # Einstellungen der Statistik (Begründungen im Kopf)
-MAX_ELTERN = 4                    # Faustregel: höchstens 3–4 Eltern je Knoten
-ESS = 5                           # Dirichlet-Prior (BDeu), "Vorwissen" wie 5 Fallakten
-ESS_PRUEFEN = (1, 5, 10)          # Sensitivität
-KANTEN_BOOTSTRAP = 30 if SCHNELL else 100      # Wiederholungen der Struktursuche (Endnetz)
-KANTEN_BOOTSTRAP_FALTE = 10 if SCHNELL else 30  # ... innerhalb jeder Falte
-KANTEN_SCHWELLE = 0.7             # Kante gilt als stabil ab 70 % der Wiederholungen
-FALTEN = 5                        # Kreuzvalidierung
-GUETE_BOOTSTRAP = 300 if SCHNELL else 1000     # für Intervalle der Gütemaße
-PARAM_BOOTSTRAP = 20 if SCHNELL else 100       # für Spannen der Abfragen
-NOT_NULL = 0.001                  # "keine Not": höchstens 0,1 % der Haushalte
-# Zielgröße "Versorgungslücke = ja": mindestens 10 % der Bevölkerung waren bis 72 h einmal
-# ≥ 12 h am Stück ohne Essen oder Wasser. ANNAHME (keine Quelle): Jede/r Zehnte ist eine
-# Größenordnung, bei der die Gefahrenabwehr flächig versorgen muss; im ABM trennt die
-# Schwelle R0 (≈ 26–30 %) von D1 (≈ 0 %). Die Wahl wird im Bericht als Annahme genannt.
-LUECKE_SCHWELLE = 0.10
-
-# Knotennamen (kurz, weil sie in Tabellen und Grafiken stehen)
-K_NETZ, K_NOTSTROM, K_WASSER, K_VORSORGE, K_KAELTE, K_SOZIAL = (
-    "Mobilfunk", "Notstrom", "Wasser", "Vorsorge", "Kaelte", "Ansteckung")
-SCHALTER = [K_NETZ, K_NOTSTROM, K_WASSER, K_VORSORGE, K_KAELTE]
-URSACHEN = SCHALTER + [K_SOZIAL]
-K_WARNUNG, K_NOT = "Warnung", "Not_zuhause"
-K_NACHFRAGE = {s: f"Nachfrage_{s}" for s in SERVICES}
-K_LUECKE, K_LAEDEN, K_VERSORGUNG = "Versorgungsluecke", "Laeden_ueberlastet", "Versorgung"
+MAX_ELTERN = 4
+ESS = 5
+ESS_PRUEFEN = (1, 5, 10)
+KANTEN_BOOTSTRAP = 10 if SCHNELL else 50        # Struktursuche, Endnetz
+KANTEN_BOOTSTRAP_FALTE = 4 if SCHNELL else 15    # ... je Falte
+KANTEN_SCHWELLE = 0.7
+FALTEN = 5
+GUETE_BOOTSTRAP = 200 if SCHNELL else 1000       # Zellen-Bootstrap der Gütemaße
+PARAM_BOOTSTRAP = 10 if SCHNELL else 100         # geschichteter Bootstrap der Tabellen
+SEEDS = 10 if SCHNELL else 30                    # Rauchtest: nur Seeds 0–9
 STUFEN3 = ["gering", "mittel", "hoch"]
-
-ZUSTAENDE = {
-    K_NETZ: ["gestuft", "robust"],          # Index 0 = Standard (R0), 1 = Alternative
-    K_NOTSTROM: ["wenig", "voll"],
-    K_WASSER: ["faellt_aus", "bleibt"],
-    K_VORSORGE: ["wie_befragt", "BBK"],
-    K_KAELTE: ["nein", "ja"],
-    K_SOZIAL: ["niedrig", "mittel", "hoch"],
-    K_WARNUNG: ["gut", "schlecht"],
-    K_NOT: ["keine", "mittel", "hoch"],
-    **{K_NACHFRAGE[s]: ["niedrig", "mittel", "hoch"] for s in SERVICES},
-    K_LUECKE: ["nein", "ja"],
-    K_LAEDEN: STUFEN3,
-    K_VERSORGUNG: STUFEN3,                  # Versorgungsverlust
-}
-
-# Die Pfeile des Netzes von Hand (Eltern -> Kind), aus dem Mechanismus in abm.py.
-KANTEN = [(K_NETZ, K_WARNUNG),             # ohne Netz keine App/Cell Broadcast
-          (K_VORSORGE, K_WARNUNG),         # BBK: Batterieradio für alle
-          (K_WASSER, K_NOT),               # ohne Leitungswasser zehrt man vom Vorrat
-          (K_VORSORGE, K_NOT),             # BBK: 10 Tage Essen und Wasser
-          (K_NOTSTROM, K_NOT),             # Läden ohne Strom -> man bekommt weniger nach
-          (K_KAELTE, K_NOT),               # Kälte: schnellerer Verbrauch
-          (K_NOT, K_LUECKE),               # wer zuhause nichts hat, ...
-          (K_LAEDEN, K_LUECKE),            # ... und in überlasteten Läden nichts bekommt
-          (K_NACHFRAGE["anlaufstelle"], K_LUECKE),   # Anlaufstelle gibt Wasser/Essen aus
-          (K_SOZIAL, K_LUECKE),            # Herdeneffekt: Läden schneller leer
-          (K_NOTSTROM, K_LAEDEN),          # Kapazität der Läden hängt am Notstrom
-          (K_LAEDEN, K_VERSORGUNG), (K_NOT, K_VERSORGUNG)]
-for s in SERVICES:
-    KANTEN += [(K_WARNUNG, K_NACHFRAGE[s]),        # verstandene Warnung -> man handelt
-               (K_NOT, K_NACHFRAGE[s]),            # wer nichts mehr hat, muss los
-               (K_SOZIAL, K_NACHFRAGE[s]),         # Nachbarn sehen Schlangen -> gehen auch
-               (K_KAELTE, K_NACHFRAGE[s])]         # Kälte: Wärmestube, Arzt, Abreise
-for s in LAEDEN:
-    KANTEN.append((K_NACHFRAGE[s], K_LAEDEN))
-
-# Pflichtkanten: die Teilmenge der Pfeile von Hand, die im ABM sicher so wirken (feste
-# Regel im Code, nicht Verhalten). Alle übrigen Pfeile von Hand sind nur VORSCHLÄGE: Die
-# Strukturprüfung startet mit ihnen, darf sie aber wieder entfernen, wenn die Daten sie
-# nicht stützen. Grund: Mit höchstens 4 Eltern ist für einen stärkeren Pfeil nur Platz,
-# wenn ein schwacher geht (z. B. wirkt Notstrom im ABM viel stärker auf die Nachfrage
-# als die Kälte).
-KANTEN_PFLICHT = [(K_NETZ, K_WARNUNG), (K_VORSORGE, K_WARNUNG), (K_VORSORGE, K_NOT),
-                  (K_NOT, K_LUECKE), (K_LAEDEN, K_LUECKE), (K_NOTSTROM, K_LAEDEN),
-                  (K_LAEDEN, K_VERSORGUNG), (K_NOT, K_VERSORGUNG)]
-KANTEN_VORSCHLAG = [k for k in KANTEN if k not in KANTEN_PFLICHT]
-
-# Schichten (Ursache -> Wirkung). Zusatzpfeile nur von einer früheren in eine spätere Schicht.
-SCHICHTEN = [URSACHEN, [K_WARNUNG, K_NOT], [K_NACHFRAGE[s] for s in SERVICES],
-             [K_LAEDEN], [K_LUECKE, K_VERSORGUNG]]
-KANDIDATEN = [(a, b) for i, sa in enumerate(SCHICHTEN) for sb in SCHICHTEN[i + 1:]
-              for a in sa for b in sb if (a, b) not in KANTEN]
+NJ = ["nein", "ja"]
 
 
 # =====================================================================================
-# A) Fallakten: ABM-Läufe mit zufälligen Szenarien
+# Netz-Definition (damit Teil A und Teil B dieselben Funktionen benutzen)
 # =====================================================================================
-def stufe(wert, grenzen, namen):
-    """Ordnet einen Zahlenwert einer Stufe zu (grenzen aufsteigend, len(namen) = len(grenzen)+1).
-    side="left": Ein Wert genau auf der Grenze zählt zur unteren Stufe."""
-    return namen[int(np.searchsorted(grenzen, wert, side="left"))]
+class Netzdef:
+    """Alles, was ein Netz beschreibt: Zustände, Pfeile von Hand (Pflicht/Vorschlag),
+    Schichten, welche Rohspalte zu welchem Knoten gehört."""
+
+    def __init__(self, name, ursachen, zustaende, roh_spalte, kanten, pflicht, schichten):
+        self.name, self.ursachen, self.zustaende = name, ursachen, zustaende
+        self.roh_spalte = roh_spalte              # Knoten -> Rohspalte (Terzile)
+        self.kanten, self.pflicht, self.schichten = kanten, pflicht, schichten
+        self.vorschlag = [k for k in kanten if k not in pflicht]
+        self.kandidaten = [(a, b) for i, sa in enumerate(schichten) for sb in schichten[i + 1:]
+                           for a in sa for b in sb if (a, b) not in kanten]
 
 
-def szenario_aus_schaltern(schalter, theta):
-    """Baut aus den gezogenen Schaltern (0 = Standard, 1 = Alternative) die Overrides."""
-    sz = {}
-    for name, an in zip(SCHALTER, schalter):
-        if an:
-            sz.update(ALTERNATIVE[name])
-    sz["sozial_faktor"] = theta          # B3/D4 o. ä. dürfen θ nicht überschreiben
-    return sz
+# ---- Teil A: Design A ---------------------------------------------------------------
+FAKTOR_KNOTEN = {"K": "Kaelte", "W": "Warnung_spaet", "H": "Herde", "N": "Hilfe_schwach",
+                 "M": "Mobilfunk_weit", "A": "Wasserausfall", "S": "Winterkopplung"}
+URS_A = list(FAKTOR_KNOTEN.values())
+LAGE_A = ["Warnung_erreicht", "Schlangen", "Abreise", "Rettungsdienst"]
+K_LUECKE, K_Y1, K_Y2, K_Y2G1 = "Versorgungsluecke", "Y1_Stadt", "Y2_Stadt", "Y2_G1"
+ZUST_A = {"Kaelte": ["keine", "B1", "streng"], **{k: NJ for k in URS_A[1:]},
+          **{k: STUFEN3 for k in LAGE_A + [K_LUECKE, K_Y1, K_Y2, K_Y2G1]}}
+ROH_A = {"Warnung_erreicht": "gewarnt_24h", "Schlangen": "wartestunden_ueberlastet_je_ew",
+         "Abreise": "abgereist_72h", "Rettungsdienst": "rd_einsaetze",
+         K_LUECKE: "anteil_luecke_lang", K_Y1: "Y1", K_Y2: "Y2", K_Y2G1: "Y2_G1"}
+KANTEN_A = [
+    ("Mobilfunk_weit", "Warnung_erreicht"),    # P: App/Cell Broadcast brauchen Netz
+    ("Warnung_spaet", "Warnung_erreicht"),     # P: Warnzeitpunkt ist eine feste Regel
+    ("Herde", "Schlangen"),                    # P: sozial_faktor verstärkt den Nachbar-Hinweisreiz
+    ("Warnung_spaet", "Schlangen"),            # V: wer spät gewarnt wird, geht später los
+    ("Kaelte", "Schlangen"),                   # V: Kälte -> Wärmestube, Apotheke
+    ("Herde", "Abreise"),                      # V: Abreise folgt auch den Nachbarn
+    ("Kaelte", "Abreise"),                     # V: abreise_bonus bei Kälte
+    ("Mobilfunk_weit", "Rettungsdienst"),      # V: Notruf ohne Netz kommt nicht an
+    ("Kaelte", "Rettungsdienst"),              # V: Unterkühlung, Stürze
+    ("Winterkopplung", "Rettungsdienst"),      # V: Winter-Kopplungen erzeugen Einsätze
+    ("Wasserausfall", K_LUECKE),               # P: ohne Leitungswasser zehrt man vom Vorrat
+    ("Hilfe_schwach", K_LUECKE),               # V: Nachbarn teilen Wasser/Essen
+    ("Schlangen", K_LUECKE),                   # V: überlastete Läden -> man bekommt nichts
+    ("Kaelte", K_Y1),                          # P: Auskühlung ist Teil der Definition von Y1
+    ("Winterkopplung", K_Y1),                  # V: Kopplungen kühlen Wohnungen weiter aus
+    (K_LUECKE, K_Y1),                          # V: Versorgungsmangel ist zweiter Mangel in Y1
+    ("Warnung_erreicht", K_Y1),                # V: "ohne Information" ist ein Mangel in Y1
+    ("Kaelte", K_Y2),                          # P: Auskühlung zählt in Y2
+    ("Schlangen", K_Y2),                       # V: Warten = Stunden ohne Versorgung
+    ("Warnung_erreicht", K_Y2),                # V: Stunden ohne Information zählen in Y2
+    (K_LUECKE, K_Y2),                          # V: Versorgungsmangel zählt in Y2
+    (K_Y2, K_Y2G1),                            # V: G1 lebt in derselben Lage wie die Stadt
+    ("Kaelte", K_Y2G1),                        # V: Ältere kühlen schneller aus
+]
+PFLICHT_A = [KANTEN_A[i] for i in (0, 1, 2, 10, 13, 17)]
+SCHICHTEN_A = [URS_A, LAGE_A, [K_LUECKE], [K_Y1, K_Y2], [K_Y2G1]]
+NETZ_A = Netzdef("A", URS_A, ZUST_A, ROH_A, KANTEN_A, PFLICHT_A, SCHICHTEN_A)
+
+# ---- Teil B: Modul B, Block A -------------------------------------------------------
+ALPHA_GRENZEN = (0.175, 0.475, 0.775)      # 0–15 % | 20–45 % | 50–75 % | 80–100 %
+ZUST_B = {"Vorsorge": ["0-15", "20-45", "50-75", "80-100"], "Last": ["R0", "alle_an"],
+          "Verteilung": ["gleich", "geklumpt"],
+          **{k: STUFEN3 for k in ["Schlangen", "Hilfe", K_Y2, K_Y2G1]}}
+ROH_B = {"Schlangen": "wartestunden_ueberlastet_je_ew", "Hilfe": "netz_hilfe", K_Y2: "Y2",
+         K_Y2G1: "Y2_G1"}
+KANTEN_B = [("Vorsorge", "Schlangen"),     # P: wer Vorrat hat, steht nicht an
+            ("Last", "Schlangen"),         # P: Stressoren der Lage
+            ("Vorsorge", "Hilfe"),         # V: Vorsorgende können helfen
+            ("Last", "Hilfe"),             # V
+            ("Verteilung", "Hilfe"),       # V: geklumpt -> Helfer wohnen anders
+            ("Vorsorge", K_Y2),            # P: eigene Vorsorge schützt (Stadt enthält Vorsorgende)
+            ("Last", K_Y2),                # P
+            ("Schlangen", K_Y2),           # V
+            ("Last", K_Y2G1),              # P: Lage trifft auch G1
+            ("Schlangen", K_Y2G1),         # V: Herdenschutz über kürzere Schlangen
+            ("Hilfe", K_Y2G1),             # V: Herdenschutz über Nachbarschaftshilfe
+            ("Verteilung", K_Y2G1)]        # V
+# Kein Pfeil Vorsorge -> Y2_G1 von Hand: In Arm 1 behält G1 ihren eigenen Vorsorgestand. Die
+# Wirkung auf G1 sollte also nur über Schlangen und Hilfe laufen. Findet die Suche den
+# direkten Pfeil trotzdem, gibt es einen Weg, den Schlangen/Hilfe nicht abbilden.
+PFLICHT_B = [KANTEN_B[i] for i in (0, 1, 5, 6, 8)]
+SCHICHTEN_B = [["Vorsorge", "Last", "Verteilung"], ["Schlangen", "Hilfe"], [K_Y2], [K_Y2G1]]
+NETZ_B = Netzdef("B", ["Vorsorge", "Last", "Verteilung"], ZUST_B, ROH_B, KANTEN_B, PFLICHT_B,
+                 SCHICHTEN_B)
 
 
-def ein_lauf(aufgabe):
-    """Ein ABM-Lauf für ein gezogenes Szenario. Gibt die Fallakte als Dictionary zurück:
-    die Szenario-Knoten und die gemessenen Rohwerte (die Stufen kommen später)."""
-    lauf_nr, schalter, theta, seed = aufgabe
-    df = simuliere(param, personen, szenario_aus_schaltern(schalter, theta), seed=seed)
-    akte = {"lauf": lauf_nr, "theta": theta}
-    for name, an in zip(SCHALTER, schalter):
-        akte[name] = ZUSTAENDE[name][an]
-    akte["verstanden_24h"] = float(df["anteil_verstanden"].iloc[min(WARNUNG_STUNDE, len(df)) - 1])
-    # Not zuhause: Anteil ohne Essen plus Anteil ohne Wasser, über die Stunden gemittelt
-    ohne_wasser = df["anteil_ohne_wasser"] if "anteil_ohne_wasser" in df else 0
-    akte["not_zuhause"] = float((df["anteil_ohne_vorrat"] + ohne_wasser).mean())
-    # Versorgungsverlust in "Bevölkerungs-Stunden": Fläche über der Versorgungskurve
-    akte["versorgungsverlust_h"] = float((1 - df["versorgungsgrad"]).sum())
-    akte["gekippt"] = bool(abm.gekippt(df))           # Anlaufstelle (nur zur Information)
-    # Hauptzielgröße seit Nachtrag 10: Anteil der Bevölkerung, der bis 72 h mindestens
-    # einmal ≥ 12 h am Stück ohne Essen oder Wasser war (abm.py: je_luecke_lang)
-    akte["luecke_lang"] = float(df["je_luecke_lang"].iloc[-1]) if "je_luecke_lang" in df else np.nan
-    akte["versorgungsgrad_min"] = float(df["versorgungsgrad"].min())
-    akte["laeden_ueber_h"] = int(sum((df[f"kritikalitaet_{s}"] > 1).sum() for s in LAEDEN))
-    for s in SERVICES:
-        akte[f"spitze_{s}"] = float(df[f"nachfrage_{s}"].max() / KAP_NORMAL[s])
-    return akte
+# =====================================================================================
+# Daten laden (versiegelte Läufe, Prüfsumme)
+# =====================================================================================
+def pruefsumme(datei, siegel):
+    """Vergleicht die Datei mit dem Eintrag in der Siegel-Datei (SHA-256)."""
+    soll = {z.split()[1].split("/")[-1]: z.split()[0] for z in siegel.read_text().splitlines()
+            if z and not z.startswith("#")}
+    ist = hashlib.sha256(datei.read_bytes()).hexdigest()
+    return soll.get(datei.name) == ist
 
 
-def ziehe_szenarien(n, rng, start_nr=0, seed0=200_000):
-    """Versuchsplan: jeder Schalter und θ unabhängig gezogen."""
-    schalter = (rng.random((n, len(SCHALTER))) < P_SCHALTER).astype(int)
-    theta = rng.uniform(THETA_MIN, THETA_MAX, n)
-    return [(start_nr + i, tuple(schalter[i]), round(float(theta[i]), 3), seed0 + start_nr + i)
-            for i in range(n)]
+def lade_gruppen(datei, schluessel):
+    gr = pd.read_csv(datei, low_memory=False, usecols=["gruppe", "teil", "Y1", "Y2"] + schluessel)
+    gr = gr[gr.teil == "alle"]
+    st = gr[gr.gruppe == "stadt"][schluessel + ["Y1", "Y2"]]
+    g1 = gr[gr.gruppe == "G1"][schluessel + ["Y1", "Y2"]].rename(columns={"Y1": "Y1_G1", "Y2": "Y2_G1"})
+    return st.merge(g1, on=schluessel)
 
 
-def terzile(x):
-    """Grenzen für drei gleich große Gruppen."""
-    return tuple(np.quantile(x, [1 / 3, 2 / 3]))
+def lade_design_a():
+    kz_d, gr_d = VAL / "hauptlauf_v2_kennzahlen.csv.gz", VAL / "hauptlauf_v2_laeufe.csv.gz"
+    siegel = VAL / "hauptlauf_v2_versiegelt.sha256"
+    ok = pruefsumme(kz_d, siegel) and pruefsumme(gr_d, siegel)
+    kz = pd.read_csv(kz_d)
+    roh = kz.merge(lade_gruppen(gr_d, ["seed", "zelle"]), on=["seed", "zelle"])
+    roh = roh[roh.seed < SEEDS].reset_index(drop=True)
+    return roh, ok
 
 
-def grenzen_bestimmen(L):
-    """Alle Stufengrenzen NUR aus den Lern-Läufen L (Begründungen im Kopf)."""
-    positiv = L.loc[L.not_zuhause > NOT_NULL, "not_zuhause"]
-    med_pos = float(np.median(positiv)) if len(positiv) else NOT_NULL * 2
-    return {"warnung": float(np.median(L["verstanden_24h"])),
-            "not": (NOT_NULL, med_pos),
-            "laeden": terzile(L["laeden_ueber_h"]), "verlust": terzile(L["versorgungsverlust_h"]),
-            **{s: terzile(L[f"spitze_{s}"]) for s in SERVICES}}
+def lade_modul_b():
+    kz_d, gr_d = VAL / "modulb_hauptlauf_kennzahlen.csv.gz", VAL / "modulb_hauptlauf_laeufe.csv.gz"
+    ok = pruefsumme(kz_d, VAL / "modulb_hauptlauf_versiegelt.sha256") and \
+        pruefsumme(gr_d, VAL / "modulb_hauptlauf_versiegelt.sha256")
+    schl = ["seed", "block", "alpha", "last", "verteilung", "arm", "buendel"]
+    kz = pd.read_csv(kz_d)
+    kz = kz[kz.block == "A"]
+    gr = lade_gruppen(gr_d, schl)
+    roh = kz.merge(gr[gr.block == "A"], on=schl).reset_index(drop=True)
+    roh = roh[roh.seed.rank(method="dense") <= SEEDS].reset_index(drop=True)
+    roh["zelle"] = (roh.alpha.round(2).astype(str) + "_" + roh["last"] + "_" + roh.verteilung)
+    return roh, ok
 
 
-def diskretisieren(roh, g):
-    """Aus den Rohwerten der Fallakten die Knotenzustände machen (g = Grenzen aus den Lern-Läufen)."""
-    d = pd.DataFrame({k: roh[k].to_numpy() for k in SCHALTER})
-    d[K_SOZIAL] = [stufe(t, THETA_GRENZEN, ZUSTAENDE[K_SOZIAL]) for t in roh["theta"]]
-    d[K_WARNUNG] = np.where(roh["verstanden_24h"].to_numpy() >= g["warnung"], "gut", "schlecht")
-    d[K_NOT] = [stufe(x, g["not"], ZUSTAENDE[K_NOT]) for x in roh["not_zuhause"]]
-    for s in SERVICES:
-        d[K_NACHFRAGE[s]] = [stufe(x, g[s], ZUSTAENDE[K_NACHFRAGE[s]]) for x in roh[f"spitze_{s}"]]
-    d[K_LUECKE] = np.where(roh["luecke_lang"].to_numpy() >= LUECKE_SCHWELLE, "ja", "nein")
-    d[K_LAEDEN] = [stufe(x, g["laeden"], STUFEN3) for x in roh["laeden_ueber_h"]]
-    d[K_VERSORGUNG] = [stufe(x, g["verlust"], STUFEN3) for x in roh["versorgungsverlust_h"]]
+# =====================================================================================
+# Diskretisieren
+# =====================================================================================
+def stufe_von(werte, grenzen, namen):
+    return np.array(namen)[np.searchsorted(grenzen, np.asarray(werte, float), side="left")]
+
+
+def grenzen_bestimmen(nd, L):
+    """Terzil-Grenzen NUR aus den Lern-Läufen L."""
+    return {k: tuple(np.quantile(L[sp].astype(float), [1 / 3, 2 / 3])) for k, sp in nd.roh_spalte.items()}
+
+
+def diskretisieren(nd, roh, g):
+    d = pd.DataFrame(index=roh.index)
+    if nd.name == "A":
+        for f, k in FAKTOR_KNOTEN.items():
+            d[k] = np.array(ZUST_A[k])[roh[f].to_numpy()]
+    else:
+        d["Vorsorge"] = stufe_von(roh.alpha, ALPHA_GRENZEN, ZUST_B["Vorsorge"])
+        d["Last"] = roh["last"].to_numpy()
+        d["Verteilung"] = roh.verteilung.to_numpy()
+    for k, sp in nd.roh_spalte.items():
+        d[k] = stufe_von(roh[sp], g[k], STUFEN3)
     return d
 
 
 # =====================================================================================
-# B) Struktur und Tabellen lernen
+# Struktur und Tabellen lernen
 # =====================================================================================
-def lerne_netz(daten, kanten=None, ess=ESS):
-    """Struktur aus `kanten` (Standard: von Hand), Tabellen aus den Daten mit Dirichlet-Prior
-    (BDeu): Posterior-Mittel (n + α) / (N + Σα), α = ess / (Zeilen · Stufen)."""
-    netz = DiscreteBayesianNetwork(KANTEN if kanten is None else kanten)
-    netz.add_nodes_from(ZUSTAENDE)
-    netz.fit(daten, estimator=DiscreteBayesianEstimator(
-        state_names=ZUSTAENDE, prior_type="BDeu", equivalent_sample_size=ess))
+def lerne_netz(nd, daten, kanten, ess=ESS):
+    netz = DiscreteBayesianNetwork(kanten)
+    netz.add_nodes_from(nd.zustaende)
+    netz.fit(daten[list(nd.zustaende)], estimator=DiscreteBayesianEstimator(
+        state_names=nd.zustaende, prior_type="BDeu", equivalent_sample_size=ess))
     return netz
 
 
-def bic_suche(daten):
-    """Eine Hill-Climbing-Suche mit BIC (Passung minus ½·Parameterzahl·ln n).
-    Start: alle Pfeile von Hand. Pflichtkanten bleiben; Vorschlagskanten darf die Suche
-    entfernen; neue Pfeile nur aus KANDIDATEN (vorwärts zwischen Schichten); höchstens
-    MAX_ELTERN Eltern. Zurück: alle Kanten außer den Pflichtkanten."""
-    wissen = ExpertKnowledge(required_edges=KANTEN_PFLICHT, search_space=KANTEN + KANDIDATEN)
-    start = DAG(KANTEN)
-    start.add_nodes_from(ZUSTAENDE)
-    dag = HillClimbSearch(daten).estimate(scoring_method="bic-d", start_dag=start,
-                                          expert_knowledge=wissen, max_indegree=MAX_ELTERN,
-                                          show_progress=False)
-    return [k for k in dag.edges() if k not in KANTEN_PFLICHT]
+def bic_suche(nd, daten):
+    wissen = ExpertKnowledge(required_edges=nd.pflicht, search_space=nd.kanten + nd.kandidaten)
+    # Start NUR mit den Pflichtkanten (Vorschläge von Hand stehen im Suchraum und werden wie jede
+    # Kante nach dem BIC aufgenommen). Grund (Befund im ersten V2-Lauf): Startet die Suche mit
+    # allen Pfeilen von Hand, sind bei Y2_Stadt alle 4 Elternplätze mit schwachen Zwischen-
+    # größen belegt; der starke direkte Pfeil Warnung_spaet -> Y2_Stadt (CMI 0,23 nats) kam nicht
+    # hinein, weil das Entfernen eines Elternteils allein den BIC erst verschlechtert
+    # (lokales Optimum der Hill-Climbing-Suche).
+    start = DAG(nd.pflicht)
+    start.add_nodes_from(nd.zustaende)
+    dag = HillClimbSearch(daten[list(nd.zustaende)]).estimate(
+        scoring_method="bic-d", start_dag=start, expert_knowledge=wissen, max_indegree=MAX_ELTERN,
+        show_progress=False)
+    return [k for k in dag.edges() if k not in nd.pflicht]
 
 
-def kanten_bootstrap(daten, wiederholungen, rng):
-    """Stabilität der Struktur: Suche auf Bootstrap-Stichproben wiederholen und zählen, wie
-    oft jede Kante (Vorschlag von Hand oder neuer Kandidat) im Ergebnis steht. Ins Netz
-    kommt eine Kante ab KANTEN_SCHWELLE. Hätte ein Knoten dann mehr als MAX_ELTERN Eltern,
-    bleiben die häufigsten. Zurück: (gewählte Kanten ohne Pflichtkanten, Häufigkeit)."""
-    zaehler = dict.fromkeys(KANTEN_VORSCHLAG + KANDIDATEN, 0)
-    n = len(daten)
+def geschichtet(daten, zellen, rng):
+    """Bootstrap-Indizes: innerhalb jeder Zelle mit Zurücklegen ziehen."""
+    idx = []
+    for _, i in pd.Series(np.arange(len(daten))).groupby(np.asarray(zellen)):
+        idx.append(rng.choice(i.to_numpy(), len(i)))
+    return np.concatenate(idx)
+
+
+def kanten_bootstrap(nd, daten, zellen, wiederholungen, rng):
+    zaehler = dict.fromkeys(nd.vorschlag + nd.kandidaten, 0)
     for _ in range(wiederholungen):
-        stichprobe = daten.iloc[rng.integers(0, n, n)].reset_index(drop=True)
-        for k in bic_suche(stichprobe):
+        stp = daten.iloc[geschichtet(daten, zellen, rng)].reset_index(drop=True)
+        for k in bic_suche(nd, stp):
             zaehler[k] += 1
-    haeufigkeit = pd.Series(zaehler, dtype=float) / wiederholungen
-    stabil = haeufigkeit[haeufigkeit >= KANTEN_SCHWELLE].sort_values(ascending=False)
-    eltern = {k: sum(1 for a, b in KANTEN_PFLICHT if b == k) for k in ZUSTAENDE}
+    h = pd.Series(zaehler, dtype=float) / wiederholungen
+    stabil = h[h >= KANTEN_SCHWELLE].sort_values(ascending=False)
+    eltern = {k: sum(1 for a, b in nd.pflicht if b == k) for k in nd.zustaende}
     gewaehlt = []
     for (a, b) in stabil.index:
         if eltern[b] < MAX_ELTERN:
             gewaehlt.append((a, b))
             eltern[b] += 1
-    return gewaehlt, haeufigkeit
+    return gewaehlt, h
 
 
 def g_test(d, x, y, z):
-    """Bedingter Unabhängigkeitstest X ⊥ Y | Z (G-Test = Likelihood-Quotienten-Test).
-    G = 2 · Σ n_xyz · ln(n_xyz · n_z / (n_xz · n_yz)), Freiheitsgrade aus den belegten
-    Schichten. Effektgröße: bedingte Mutual Information CMI = G / (2N) in nats
-    (0 = unabhängig). Bei vielen Läufen zählt die Effektgröße mehr als der p-Wert."""
+    """Bedingter Unabhängigkeitstest X ⊥ Y | Z (G-Test) mit Effektgröße CMI = G/(2N) in nats."""
     tab = d.groupby(list(z) + [x, y], observed=True).size() if z else d.groupby([x, y]).size()
     G, df = 0.0, 0
     schichten = tab.groupby(level=list(range(len(z)))) if z else [(None, tab)]
     for _, t in schichten:
-        m = t.unstack(fill_value=0).to_numpy(float) if not z else \
-            t.droplevel(list(range(len(z)))).unstack(fill_value=0).to_numpy(float)
+        m = (t.droplevel(list(range(len(z)))) if z else t).unstack(fill_value=0).to_numpy(float)
         m = m[m.sum(1) > 0][:, m.sum(0) > 0]
         if m.shape[0] < 2 or m.shape[1] < 2:
             continue
@@ -478,14 +428,19 @@ def g_test(d, x, y, z):
         nz = m > 0
         G += 2 * (m[nz] * np.log(m[nz] / erw[nz])).sum()
         df += (m.shape[0] - 1) * (m.shape[1] - 1)
-    p = chi2.sf(G, df) if df > 0 else np.nan
-    return G, df, p, G / (2 * len(d))
+    return G, df, (chi2.sf(G, df) if df > 0 else np.nan), G / (2 * len(d))
 
 
-def p_zustand(inferenz, knoten, zustand, evidenz):
-    """P(knoten = zustand | evidenz) per Variablen-Elimination (exakt)."""
-    erg = inferenz.query([knoten], evidence=evidenz, show_progress=False)
-    return float(erg.values[erg.state_names[knoten].index(zustand)])
+def p_zustand(inf, knoten, zustaende, evidenz, cache):
+    """P(knoten ∈ zustaende | evidenz), exakt per Variablen-Elimination (mit Zwischenspeicher)."""
+    schl = (id(inf), knoten, tuple(zustaende), tuple(sorted(evidenz.items())))
+    if schl not in cache:
+        if knoten in evidenz:
+            cache[schl] = float(evidenz[knoten] in zustaende)
+        else:
+            e = inf.query([knoten], evidence=evidenz, show_progress=False)
+            cache[schl] = float(sum(e.values[e.state_names[knoten].index(z)] for z in zustaende))
+    return cache[schl]
 
 
 # =====================================================================================
@@ -494,9 +449,20 @@ def p_zustand(inferenz, knoten, zustand, evidenz):
 EPS = 1e-6
 
 
+def brier(p, y):
+    return float(np.mean((np.asarray(p) - np.asarray(y, float)) ** 2))
+
+
+def bss(p, y, pg):
+    return 1 - brier(p, y) / max(brier(pg, y), 1e-12)
+
+
+def log_score(p, y):
+    p = np.clip(np.asarray(p, float), EPS, 1 - EPS)
+    return float(-np.mean(np.where(np.asarray(y, bool), np.log(p), np.log(1 - p))))
+
+
 def auc(p, y):
-    """Fläche unter der ROC-Kurve: Wahrscheinlichkeit, dass ein zufälliger Fall MIT
-    Ereignis eine höhere Vorhersage bekommt als einer OHNE (0,5 = Raten, 1 = perfekt)."""
     p, y = np.asarray(p), np.asarray(y, bool)
     if y.all() or (~y).all():
         return np.nan
@@ -504,663 +470,728 @@ def auc(p, y):
     return (r[y].sum() - y.sum() * (y.sum() + 1) / 2) / (y.sum() * (~y).sum())
 
 
-def brier(p, y):
-    return float(np.mean((np.asarray(p) - np.asarray(y, float)) ** 2))
-
-
-def log_score(p, y):
-    """Mittlere negative Log-Wahrscheinlichkeit des Eingetretenen (kleiner = besser)."""
-    p = np.clip(np.asarray(p, float), EPS, 1 - EPS)
-    return float(-np.mean(np.where(np.asarray(y, bool), np.log(p), np.log(1 - p))))
-
-
-def kalibrierungs_steigung(p, y):
-    """Logistische Nachkalibrierung: logit P(y) = a + b · logit(p). Gut kalibriert: b ≈ 1
-    (b < 1 = zu extreme Vorhersagen, b > 1 = zu zaghafte). Dazu "calibration in the large":
-    mittlere Vorhersage minus beobachtete Häufigkeit (0 = im Mittel richtig)."""
+def kal_steigung(p, y):
+    """Logistische Nachkalibrierung logit P(y) = a + b·logit(p); b ≈ 1 ideal."""
     p = np.clip(np.asarray(p, float), 1e-4, 1 - 1e-4)
     y = np.asarray(y, float)
-    if y.min() == y.max():
-        return np.nan, float(p.mean() - y.mean())
+    if y.min() == y.max() or np.ptp(p) < 1e-9:
+        return np.nan
     try:
-        fit = sm.GLM(y, sm.add_constant(np.log(p / (1 - p))), family=sm.families.Binomial()).fit()
-        return float(fit.params[1]), float(p.mean() - y.mean())
-    except Exception:                                   # z. B. perfekte Trennung
-        return np.nan, float(p.mean() - y.mean())
+        return float(sm.GLM(y, sm.add_constant(np.log(p / (1 - p))),
+                            family=sm.families.Binomial()).fit().params[1])
+    except Exception:
+        return np.nan
 
 
-def intervall(werte):
-    """90-%-Perzentil-Intervall."""
-    w = np.asarray(werte, float)
+def intervall(w):
+    w = np.asarray(w, float)
     w = w[np.isfinite(w)]
     return (np.quantile(w, 0.05), np.quantile(w, 0.95)) if len(w) else (np.nan, np.nan)
 
 
 def wilson(k, n, z=1.645):
-    """90-%-Wilson-Intervall für einen Anteil k/n (auch bei 0 % oder 100 % sinnvoll)."""
     if n == 0:
         return np.nan, np.nan
     p = k / n
-    mitte = (p + z ** 2 / (2 * n)) / (1 + z ** 2 / n)
-    halb = z * np.sqrt(p * (1 - p) / n + z ** 2 / (4 * n ** 2)) / (1 + z ** 2 / n)
-    return mitte - halb, mitte + halb
+    m = (p + z ** 2 / (2 * n)) / (1 + z ** 2 / n)
+    h = z * np.sqrt(p * (1 - p) / n + z ** 2 / (4 * n ** 2)) / (1 + z ** 2 / n)
+    return m - h, m + h
+
+
+def zellen_bootstrap_idx(zellen, rng, n):
+    """Bootstrap über Zellen (Cluster): ganze Zellen mit Zurücklegen ziehen."""
+    gruppen = pd.Series(np.arange(len(zellen))).groupby(np.asarray(zellen)).apply(lambda s: s.to_numpy())
+    g = list(gruppen)
+    return [np.concatenate([g[j] for j in rng.integers(0, len(g), len(g))]) for _ in range(n)]
+
+
+def guete(P, y, zellen, rng, n_boot, bezug="grundrate"):
+    """Gütemaße je Modell mit Zellen-Bootstrap (gepaart über die Modelle)."""
+    idx = zellen_bootstrap_idx(zellen, rng, n_boot)
+    zeilen = []
+    for m, p in P.items():
+        b = [bss(p[i], y[i], P[bezug][i]) for i in idx]
+        bl = [log_score(p[i], y[i]) for i in idx]
+        zeilen.append({"modell": m, "n": len(y), "brier": brier(p, y), "bss": bss(p, y, P[bezug]),
+                       "bss_lo90": intervall(b)[0], "bss_hi90": intervall(b)[1],
+                       "log_score": log_score(p, y), "log_lo90": intervall(bl)[0],
+                       "log_hi90": intervall(bl)[1], "auc": auc(p, y), "kal_steigung": kal_steigung(p, y)})
+    return pd.DataFrame(zeilen), idx
 
 
 # =====================================================================================
-# Vorhersagen für eine Prüf-Falte
+# Teil A: Vorhersagen einer Falte
 # =====================================================================================
-# Beobachtbare Folgen für die Diagnose. Variante "ohne Not": weil "Not zuhause = keine"
-# im ABM fast nur mit BBK-Vorsorge vorkommt, wäre die Vorsorge-Diagnose sonst trivial.
-BEOB_MIT_NOT = [K_LUECKE, K_LAEDEN, K_NOT, K_VERSORGUNG, K_WARNUNG]
-BEOB_OHNE_NOT = [K_LUECKE, K_LAEDEN, K_VERSORGUNG, K_WARNUNG]
-# Was wir diagnostizieren wollen: die "ungünstige" Ausprägung jeder Ursache
-ZIEL = {K_NETZ: "gestuft", K_NOTSTROM: "wenig", K_WASSER: "faellt_aus",
-        K_VORSORGE: "wie_befragt", K_KAELTE: "ja", K_SOZIAL: "hoch"}
-ZIEL_LESBAR = {K_NETZ: "Mobilfunk gestuft", K_NOTSTROM: "Notstrom wenig",
-               K_WASSER: "Wasser fällt aus", K_VORSORGE: "keine BBK-Vorsorge",
-               K_KAELTE: "Kältewelle", K_SOZIAL: "Ansteckung hoch"}
+ZIELE_VW = {"Y1 Stadt hoch": (K_Y1, ["hoch"]), "Y2 Stadt hoch": (K_Y2, ["hoch"]),
+            "Y2 G1 hoch": (K_Y2G1, ["hoch"])}
+ZIEL_DIAG = {"Kaelte": (["B1", "streng"], "Kältewelle (B1 oder streng)"),
+             "Warnung_spaet": (["ja"], "Warnung spät (12 h)"), "Herde": (["ja"], "Herde verstärkt"),
+             "Hilfe_schwach": (["ja"], "Nachbarschaftshilfe schwach"),
+             "Mobilfunk_weit": (["ja"], "Mobilfunk großflächig aus"),
+             "Wasserausfall": (["ja"], "Wasserausfall"), "Winterkopplung": (["ja"], "Winter-Kopplungen")}
+BEOB = {"lage": LAGE_A, "lage_folgen": LAGE_A + [K_LUECKE, K_Y1, K_Y2]}
 
 
-def vorhersagen(lern, test, netze):
-    """Vorwärts: P(Versorgungslücke | alle sechs Ursachen) aus jedem Netz in `netze`, aus der Tabelle
-    direkt (Laplace +1/+2) und als Grundrate. Rückwärts: P(Ursache | Folgen) aus dem
-    Hauptnetz netze["netz"], mit und ohne "Not zuhause"."""
+def logit_vorhersage(lern, test, spalten, ziel_ja):
+    """Additive logistische Regression (Haupteffekte, L2, C = 1) auf Dummy-Kodierung."""
+    X_l = pd.get_dummies(lern[spalten].astype(str), drop_first=False)
+    X_t = pd.get_dummies(test[spalten].astype(str), drop_first=False).reindex(columns=X_l.columns,
+                                                                               fill_value=0)
+    if ziel_ja.min() == ziel_ja.max():
+        return np.full(len(test), float(ziel_ja.mean()))
+    m = LogisticRegression(C=1.0, max_iter=2000).fit(X_l.to_numpy(float), ziel_ja)
+    return m.predict_proba(X_t.to_numpy(float))[:, 1]
+
+
+def tabelle_vorhersage(lern, test, spalten, knoten, zust, grund):
+    tab = lern.groupby(spalten)[knoten].agg(lambda s: (s.isin(zust).sum() + 1) / (len(s) + 2))
+    return np.array([float(tab.get(tuple(r), grund)) for r in test[spalten].itertuples(index=False)])
+
+
+def falte_auswerten(lern, test, netze, mit_diagnose):
+    """Vorwärts je Ziel und Wissensstand (szenario/lage); optional Diagnose."""
+    cache = {}
     inf = {m: VariableElimination(n) for m, n in netze.items()}
-    grund = float(np.mean(lern[K_LUECKE] == "ja"))
-    tabelle = lern.groupby(URSACHEN)[K_LUECKE].agg(lambda s: ((s == "ja").sum() + 1) / (len(s) + 2))
-    vw, cache = [], {}
-    for _, z in test.iterrows():
-        ev = {k: z[k] for k in URSACHEN}
-        schl = tuple(ev.values())
-        if schl not in cache:
-            cache[schl] = {f"p_{m}": p_zustand(i, K_LUECKE, "ja", ev) for m, i in inf.items()}
-            cache[schl]["p_tabelle"] = float(tabelle.get(schl, 0.5))
-        vw.append({"lauf": z["lauf"], "eingetreten": z[K_LUECKE] == "ja", **cache[schl],
-                   "p_grundrate": grund})
-    rw, cache = [], {}
-    for variante, beob in (("mit_not", BEOB_MIT_NOT), ("ohne_not", BEOB_OHNE_NOT)):
-        for _, z in test.iterrows():
-            ev = {k: z[k] for k in beob}
-            for k, w in ZIEL.items():
-                schl = (variante, tuple(ev.values()), k)
-                if schl not in cache:
-                    cache[schl] = p_zustand(inf["netz"], k, w, ev)
-                rw.append({"lauf": z["lauf"], "variante": variante, "ursache": k,
-                           "eingetreten": z[k] == w, "p_netz": cache[schl],
-                           "p_prior": float(np.mean(lern[k] == w))})
-    return pd.DataFrame(vw), pd.DataFrame(rw)
+    vw = []
+    for zname, (knoten, zust) in ZIELE_VW.items():
+        y = test[knoten].isin(zust).to_numpy()
+        grund = float(lern[knoten].isin(zust).mean())
+        for wissen, ev_sp in (("szenario", URS_A), ("lage", LAGE_A)):
+            ev_rows = [dict(zip(ev_sp, r)) for r in test[ev_sp].itertuples(index=False)]
+            P = {m: np.array([p_zustand(i, knoten, zust, e, cache) for e in ev_rows])
+                 for m, i in inf.items()}
+            P["tabelle"] = tabelle_vorhersage(lern, test, ev_sp, knoten, zust, grund)
+            P["logit"] = logit_vorhersage(lern, test, ev_sp, lern[knoten].isin(zust).to_numpy())
+            P["grundrate"] = np.full(len(test), grund)
+            vw.append(pd.DataFrame({"ziel": zname, "wissen": wissen, "lauf_id": test.index,
+                                    "eingetreten": y, **{f"p_{m}": p for m, p in P.items()}}))
+    rw = []
+    if mit_diagnose:
+        for variante, beob in BEOB.items():
+            ev_rows = [dict(zip(beob, r)) for r in test[beob].itertuples(index=False)]
+            for k, (zust, _) in ZIEL_DIAG.items():
+                p = np.array([p_zustand(inf["netz"], k, zust, e, cache) for e in ev_rows])
+                rw.append(pd.DataFrame({"variante": variante, "ursache": k, "lauf_id": test.index,
+                                        "eingetreten": test[k].isin(zust).to_numpy(), "p_netz": p,
+                                        "p_prior": float(lern[k].isin(zust).mean())}))
+    return pd.concat(vw, ignore_index=True), (pd.concat(rw, ignore_index=True) if rw else None)
 
 
-# Benannte Szenarien für die Vorwärts-Tabelle (Evidenz auf den Szenario-Knoten).
-# Nicht genannte Schalter stehen auf dem Standard (R0); Ansteckung wird, wenn nicht
-# genannt, über den Versuchsplan gemittelt (θ gleichverteilt 0,3–3).
-R0 = {K_NETZ: "gestuft", K_NOTSTROM: "wenig", K_WASSER: "faellt_aus", K_VORSORGE: "wie_befragt",
-      K_KAELTE: "nein"}
-VORWAERTS_SZENARIEN = {
-    "R0 Grundszenario": R0,
-    "B1 Kältewelle": {**R0, K_KAELTE: "ja"},
-    "B3 Herdeneffekt (Ansteckung hoch)": {**R0, K_SOZIAL: "hoch"},
-    "B1 + B3 Kälte und Herdeneffekt": {**R0, K_KAELTE: "ja", K_SOZIAL: "hoch"},
-    "D1 Vorsorge nach BBK": {**R0, K_VORSORGE: "BBK"},
-    "D2 Robuster Mobilfunk": {**R0, K_NETZ: "robust"},
-    "Notstrom voll (alle Läden)": {**R0, K_NOTSTROM: "voll"},
-    "Wasser bleibt": {**R0, K_WASSER: "bleibt"},
-}
-FAELLE = {
-    "nichts beobachtet (Prior)": {},
-    "Versorgungslücke": {K_LUECKE: "ja"},
-    "Läden stark überlastet": {K_LAEDEN: "hoch"},
-    "Not zuhause hoch": {K_NOT: "hoch"},
-    "Versorgungsverlust hoch": {K_VERSORGUNG: "hoch"},
-    "Versorgungslücke,\nWarnung schlecht verstanden": {K_LUECKE: "ja", K_WARNUNG: "schlecht"},
-    "Versorgungslücke,\nKälte bekannt": {K_LUECKE: "ja", K_KAELTE: "ja"},
-    "Versorgungsverlust gering": {K_VERSORGUNG: "gering"},
-}
-VW_SPALTEN = {"P_versorgungsluecke": (K_LUECKE, "ja"), "P_laeden_ueberlastet_hoch": (K_LAEDEN, "hoch"),
-              "P_not_zuhause_hoch": (K_NOT, "hoch"), "P_versorgungsverlust_hoch": (K_VERSORGUNG, "hoch")}
+# Benannte Szenarien (Design-A-Zellen) für die Vorwärts-Tabelle
+def zelle(**f):
+    st = {k: 0 for k in FAKTOR_KNOTEN}
+    st.update(f)
+    return st
 
 
-def abfragen(netz):
-    """Alle Vorwärts- und Diagnose-Abfragen eines Netzes als zwei flache Dictionaries."""
+SZENARIEN_A = {"R0 (V2-Basis)": zelle(), "K1 Kältewelle (wie B1)": zelle(K=1),
+               "K2 strenger Winter": zelle(K=2), "W späte Warnung (wie B2)": zelle(W=1),
+               "H Herde verstärkt (wie B3)": zelle(H=1), "A Wasserausfall": zelle(A=1),
+               "M Mobilfunk großflächig": zelle(M=1), "N Hilfe schwach": zelle(N=1),
+               "K1 + W + H (wie C2)": zelle(K=1, W=1, H=1),
+               "alle an (K1)": zelle(K=1, W=1, H=1, N=1, M=1, A=1, S=1)}
+VW_SPALTEN = {"P_Y1_hoch": (K_Y1, ["hoch"]), "P_Y2_hoch": (K_Y2, ["hoch"]),
+              "P_Y2_G1_hoch": (K_Y2G1, ["hoch"]), "P_Luecke_hoch": (K_LUECKE, ["hoch"])}
+FAELLE = {"nichts beobachtet\n(Prior)": {}, "wenige gewarnt": {"Warnung_erreicht": "gering"},
+          "lange Schlangen": {"Schlangen": "hoch"}, "viele Abreisen": {"Abreise": "hoch"},
+          "Rettungsdienst\nstark gefordert": {"Rettungsdienst": "hoch"},
+          "ruhige Lage\n(Schlangen gering,\nviele gewarnt)": {"Schlangen": "gering", "Warnung_erreicht": "hoch"},
+          "Versorgungslücke hoch": {K_LUECKE: "hoch"}, "Y1 hoch\n(Mehrfachmangel)": {K_Y1: "hoch"}}
+
+
+def abfragen_a(netz):
+    cache = {}
     inf = VariableElimination(netz)
-    vw = {(n, sp): p_zustand(inf, k, w, ev) for n, ev in VORWAERTS_SZENARIEN.items()
-          for sp, (k, w) in VW_SPALTEN.items()}
-    dg = {(n, f"P_{k}_{w}"): (np.nan if k in ev else p_zustand(inf, k, w, ev))
-          for n, ev in FAELLE.items() for k, w in ZIEL.items()}
+    vw = {}
+    for n, st in SZENARIEN_A.items():
+        ev = {FAKTOR_KNOTEN[f]: ZUST_A[FAKTOR_KNOTEN[f]][v] for f, v in st.items()}
+        for sp, (k, z) in VW_SPALTEN.items():
+            vw[(n, sp)] = p_zustand(inf, k, z, ev, cache)
+    dg = {(n, k): (np.nan if k in ev else p_zustand(inf, k, z, ev, cache))
+          for n, ev in FAELLE.items() for k, (z, _) in ZIEL_DIAG.items()}
     return vw, dg
 
 
-def pruef_aufgaben(rng):
-    """Neue ABM-Läufe je benanntem Szenario (für die direkte Prüfung der Vorwärts-Tabelle).
-    θ wie im Netz: gleichverteilt über den Versuchsplan bzw. aus der Stufe 'hoch'."""
-    aufgaben, nr = [], 900_000
-    for name, ev in VORWAERTS_SZENARIEN.items():
-        schalter = tuple(ZUSTAENDE[k].index(ev[k]) for k in SCHALTER)
-        lo, hi = (THETA_GRENZEN[1], THETA_MAX) if ev.get(K_SOZIAL) == "hoch" else (THETA_MIN, THETA_MAX)
-        for th in rng.uniform(lo, hi, PRUEF_LAEUFE):
-            aufgaben.append((nr, schalter, round(float(th), 3), nr))
-            nr += 1
-    return aufgaben
-
-
 # =====================================================================================
-# C/D) Hauptprogramm
+# Hauptprogramm Teil A
 # =====================================================================================
-def main():
-    rng = np.random.default_rng(10)
-    aufgaben = ziehe_szenarien(LAEUFE, rng)
-    pruef = pruef_aufgaben(np.random.default_rng(11))
-    print(f"A) {LAEUFE} ABM-Läufe mit zufälligen Szenarien + {len(pruef)} Prüfläufe "
-          f"({PROZESSE} Prozesse) ...")
-    # "fork": die Kindprozesse erben die geladenen Daten, das Skript läuft nicht erneut
-    with mp.get_context("fork").Pool(PROZESSE) as pool:
-        roh = pd.DataFrame(pool.map(ein_lauf, aufgaben, chunksize=4))
-        roh_pruef = pd.DataFrame(pool.map(ein_lauf, pruef, chunksize=4))
-    t_sim = time.time() - START
-    print(f"   fertig nach {t_sim:.0f} s; Versorgungslücke (≥ {LUECKE_SCHWELLE:.0%} der Bevölkerung "
-          f"≥ 12 h ohne Essen/Wasser) in {np.mean(roh.luecke_lang >= LUECKE_SCHWELLE):.0%} der Läufe; "
-          f"Anlaufstelle gekippt (nur Info) in {roh.gekippt.mean():.0%}")
+def teil_a():
+    nd = NETZ_A
+    roh, siegel_ok = lade_design_a()
+    print(f"A) Design A: {len(roh)} Läufe, {roh.zelle.nunique()} Zellen; Siegel geprüft: "
+          f"{'ja, Daten unverändert' if siegel_ok else 'NEIN – Daten weichen vom Siegel ab!'}")
+    zellen = roh.zelle.to_numpy()
+    ergebnis = {"siegel_ok": bool(siegel_ok), "laeufe": int(len(roh)), "zellen": int(roh.zelle.nunique())}
 
-    # ---------------------------------------------------------------------------------
-    # A2) Direkte Effekte im ABM (zufällig gezogene Schalter -> kausaler Effekt)
-    # ---------------------------------------------------------------------------------
+    # Direkte Effekte im ABM (balancierter Plan: Effekt = Mittel "an" − Mittel "aus",
+    # gemittelt über alle anderen Faktoren); Intervall aus Zellen-Bootstrap
     effekte = []
-    groessen = {"luecke_lang": "Anteil Bevölkerung mit Lücke ≥ 12 h",
-                "not_zuhause": "Not zuhause (Anteil Haushalte)",
-                "spitze_anlaufstelle": "Spitzen-Nachfrage Anlaufstelle (× Kapazität)",
-                "versorgungsverlust_h": "Versorgungsverlust (h)"}
     brng = np.random.default_rng(12)
-    for k in SCHALTER:
-        an = roh[k] == ZUSTAENDE[k][1]
-        for gr, text in groessen.items():
-            x, y = roh.loc[an, gr].astype(float).to_numpy(), roh.loc[~an, gr].astype(float).to_numpy()
-            boot = [brng.choice(x, len(x)).mean() - brng.choice(y, len(y)).mean() for _ in range(1000)]
-            lo, hi = intervall(boot)
-            effekte.append({"schalter": k, "alternative": ZUSTAENDE[k][1], "groesse": text,
-                            "mittel_standard": y.mean(), "mittel_alternative": x.mean(),
-                            "effekt_abm": x.mean() - y.mean(), "effekt_lo90": lo, "effekt_hi90": hi})
+    zell_mittel = roh.groupby("zelle").agg({**{f: "first" for f in FAKTOR_KNOTEN},
+                                            **{sp: "mean" for sp in ROH_A.values()}})
+    for f, k in FAKTOR_KNOTEN.items():
+        for stufe_an in ([1, 2] if f == "K" else [1]):
+            for sp in ["Y1", "Y2", "Y2_G1", "anteil_luecke_lang", "wartestunden_ueberlastet_je_ew",
+                       "gewarnt_24h"]:
+                x = zell_mittel.loc[zell_mittel[f] == stufe_an, sp].to_numpy()
+                y0 = zell_mittel.loc[zell_mittel[f] == 0, sp].to_numpy()
+                b = [brng.choice(x, len(x)).mean() - brng.choice(y0, len(y0)).mean() for _ in range(500)]
+                effekte.append({"faktor": f, "knoten": k, "stufe": ZUST_A[k][stufe_an], "groesse": sp,
+                                "mittel_aus": y0.mean(), "mittel_an": x.mean(), "effekt_abm": x.mean() - y0.mean(),
+                                "lo90": intervall(b)[0], "hi90": intervall(b)[1]})
 
     # ---------------------------------------------------------------------------------
-    # B) Kreuzvalidierung: alles Lernen in jeder Falte neu
+    # Kreuzvalidierung nach Seeds und nach Zellen
     # ---------------------------------------------------------------------------------
-    print(f"B) {FALTEN}-fache Kreuzvalidierung (Grenzen, Struktur-Bootstrap mit "
-          f"{KANTEN_BOOTSTRAP_FALTE} Wiederholungen und Tabellen je Falte neu) ...")
-    falte = np.random.default_rng(13).permutation(np.arange(LAEUFE) % FALTEN)
+    rng = np.random.default_rng(13)
+    seeds = np.sort(roh.seed.unique())
+    falte_seed = dict(zip(seeds, rng.permutation(np.arange(len(seeds)) % FALTEN)))
+    zl = np.sort(roh.zelle.unique())
+    falte_zelle = dict(zip(zl, rng.permutation(np.arange(len(zl)) % FALTEN)))
+    cv = {"seeds": roh.seed.map(falte_seed).to_numpy(), "zellen": roh.zelle.map(falte_zelle).to_numpy()}
     vw_alle, rw_alle, kanten_falten = [], [], []
-    for f in range(FALTEN):
-        L, T = roh[falte != f], roh[falte == f]
-        g = grenzen_bestimmen(L)
-        lern, test = diskretisieren(L, g), diskretisieren(T, g)
-        lern["lauf"], test["lauf"] = L.lauf.to_numpy(), T.lauf.to_numpy()
-        stabil, _ = kanten_bootstrap(lern.drop(columns="lauf"), KANTEN_BOOTSTRAP_FALTE,
-                                     np.random.default_rng(100 + f))
-        kanten_falten.append(stabil)
-        lern_ohne = lern.drop(columns="lauf")
-        netze = {"netz": lerne_netz(lern_ohne, KANTEN_PFLICHT + stabil),
-                 "hand": lerne_netz(lern_ohne)}
-        for e in ESS_PRUEFEN:
-            if e != ESS:
-                netze[f"ess{e}"] = lerne_netz(lern_ohne, KANTEN_PFLICHT + stabil, ess=e)
-        vw, rw = vorhersagen(lern_ohne, test, netze)
-        vw["falte"], rw["falte"] = f, f
-        vw_alle.append(vw)
-        rw_alle.append(rw)
-        print(f"   Falte {f + 1}: {sum(k not in KANTEN for k in stabil)} neue Kanten, "
-              f"{sum(k not in stabil for k in KANTEN_VORSCHLAG)} Vorschläge von Hand entfernt")
+    for art, falte in cv.items():
+        print(f"B) {FALTEN}-fache Kreuzvalidierung nach {art} (Grenzen, Struktur-Bootstrap mit "
+              f"{KANTEN_BOOTSTRAP_FALTE} Wiederholungen und Tabellen je Falte neu) ...")
+        for f in range(FALTEN):
+            L, T = roh[falte != f], roh[falte == f]
+            g = grenzen_bestimmen(nd, L)
+            lern, test = diskretisieren(nd, L, g), diskretisieren(nd, T, g)
+            stabil, _ = kanten_bootstrap(nd, lern, L.zelle.to_numpy(), KANTEN_BOOTSTRAP_FALTE,
+                                         np.random.default_rng(100 + f))
+            kanten_falten.append(stabil)
+            netze = {"netz": lerne_netz(nd, lern, nd.pflicht + stabil), "hand": lerne_netz(nd, lern, nd.kanten)}
+            if art == "seeds":
+                for e in ESS_PRUEFEN:
+                    if e != ESS:
+                        netze[f"ess{e}"] = lerne_netz(nd, lern, nd.pflicht + stabil, ess=e)
+            vw, rw = falte_auswerten(lern, test, netze, mit_diagnose=(art == "seeds"))
+            vw["cv"], vw["falte"] = art, f
+            vw_alle.append(vw)
+            if rw is not None:
+                rw["falte"] = f
+                rw_alle.append(rw)
+            print(f"   Falte {f + 1}: {sum(k not in nd.kanten for k in stabil)} neue Kanten, "
+                  f"{sum(k not in stabil for k in nd.vorschlag)} Vorschläge entfernt "
+                  f"({time.time() - START:.0f} s)", flush=True)
     vw = pd.concat(vw_alle, ignore_index=True)
     rw = pd.concat(rw_alle, ignore_index=True)
-
-    # Gütemaße mit Bootstrap-Intervallen (über die Läufe, gepaart für alle Modelle)
-    modelle = ["netz", "hand", "tabelle", "grundrate"] + [f"ess{e}" for e in ESS_PRUEFEN if e != ESS]
-    namen_m = {"netz": f"Netz ergänzt (ESS {ESS})", "hand": "Netz von Hand", "tabelle": "Tabelle direkt",
-               "grundrate": "Grundrate", **{f"ess{e}": f"Netz ergänzt (ESS {e})" for e in ESS_PRUEFEN}}
-    y = vw.eingetreten.to_numpy()
-    P = {m: vw[f"p_{m}"].to_numpy() for m in modelle}
-    grb = np.random.default_rng(14)
-    idx = [grb.integers(0, len(y), len(y)) for _ in range(GUETE_BOOTSTRAP)]
-
-    def bss(p, yy, pg):
-        return 1 - brier(p, yy) / max(brier(pg, yy), 1e-12)
+    vw["zelle"] = zellen[vw.lauf_id]
+    rw["zelle"] = zellen[rw.lauf_id]
 
     kal = []
-    for m in modelle:
-        steig, citl = kalibrierungs_steigung(P[m], y)
-        b_bss = [bss(P[m][i], y[i], P["grundrate"][i]) for i in idx]
-        b_log = [log_score(P[m][i], y[i]) for i in idx]
-        b_auc = [auc(P[m][i], y[i]) for i in idx[:300]]
-        kal.append({"teil": "vorwaerts", "was": "Versorgungslücke", "modell": namen_m[m], "kurz": m,
-                    "n": len(y), "brier": brier(P[m], y),
-                    "brier_skill": bss(P[m], y, P["grundrate"]),
-                    "bss_lo90": intervall(b_bss)[0], "bss_hi90": intervall(b_bss)[1],
-                    "log_score": log_score(P[m], y),
-                    "log_lo90": intervall(b_log)[0], "log_hi90": intervall(b_log)[1],
-                    "auc": auc(P[m], y), "auc_lo90": intervall(b_auc)[0], "auc_hi90": intervall(b_auc)[1],
-                    "kal_steigung": steig, "kal_mittel_abweichung": citl})
-    diff = [bss(P["netz"][i], y[i], P["grundrate"][i]) - bss(P["tabelle"][i], y[i], P["grundrate"][i])
-            for i in idx]
-    diff_log = [log_score(P["netz"][i], y[i]) - log_score(P["tabelle"][i], y[i]) for i in idx]
-    kal.append({"teil": "vergleich", "was": "BSS Netz ergänzt − Tabelle direkt (gepaart)",
-                "brier_skill": bss(P["netz"], y, P["grundrate"]) - bss(P["tabelle"], y, P["grundrate"]),
-                "bss_lo90": intervall(diff)[0], "bss_hi90": intervall(diff)[1],
-                "log_score": log_score(P["netz"], y) - log_score(P["tabelle"], y),
-                "log_lo90": intervall(diff_log)[0], "log_hi90": intervall(diff_log)[1]})
-    # Diagnose: je Ursache und Variante, Bootstrap über die Läufe
+    grb = np.random.default_rng(14)
+    namen_m = {"netz": f"Netz ergänzt (ESS {ESS})", "hand": "Netz von Hand", "tabelle": "Tabelle direkt",
+               "logit": "logistische Regression", "grundrate": "Grundrate",
+               **{f"ess{e}": f"Netz ergänzt (ESS {e})" for e in ESS_PRUEFEN}}
+    for (art, wissen, ziel), gr in vw.groupby(["cv", "wissen", "ziel"], sort=False):
+        modelle = [c[2:] for c in gr.columns if c.startswith("p_") and gr[c].notna().all()]
+        P = {m: gr[f"p_{m}"].to_numpy() for m in modelle}
+        y = gr.eingetreten.to_numpy()
+        tab, idx = guete(P, y, gr.zelle.to_numpy(), grb, GUETE_BOOTSTRAP)
+        tab.insert(0, "teil", f"vorwaerts_{art}_{wissen}")
+        tab.insert(1, "was", ziel)
+        tab["modell_text"] = tab.modell.map(namen_m)
+        kal.append(tab)
+        d = [bss(P["netz"][i], y[i], P["grundrate"][i]) - bss(P["tabelle"][i], y[i], P["grundrate"][i]) for i in idx]
+        dl = [bss(P["netz"][i], y[i], P["grundrate"][i]) - bss(P["logit"][i], y[i], P["grundrate"][i]) for i in idx]
+        kal.append(pd.DataFrame([
+            {"teil": f"vergleich_{art}_{wissen}", "was": ziel, "modell": "netz−tabelle",
+             "bss": bss(P["netz"], y, P["grundrate"]) - bss(P["tabelle"], y, P["grundrate"]),
+             "bss_lo90": intervall(d)[0], "bss_hi90": intervall(d)[1]},
+            {"teil": f"vergleich_{art}_{wissen}", "was": ziel, "modell": "netz−logit",
+             "bss": bss(P["netz"], y, P["grundrate"]) - bss(P["logit"], y, P["grundrate"]),
+             "bss_lo90": intervall(dl)[0], "bss_hi90": intervall(dl)[1]}]))
     for (variante, k), gr in rw.groupby(["variante", "ursache"], sort=False):
-        yy, pn, pp = gr.eingetreten.to_numpy(), gr.p_netz.to_numpy(), gr.p_prior.to_numpy()
-        ib = [grb.integers(0, len(yy), len(yy)) for _ in range(GUETE_BOOTSTRAP // 2)]
-        b_bss = [bss(pn[i], yy[i], pp[i]) for i in ib]
-        b_auc = [auc(pn[i], yy[i]) for i in ib[:300]]
-        kal.append({"teil": f"diagnose_{variante}", "was": ZIEL_LESBAR[k], "modell": "Netz ergänzt",
-                    "kurz": k, "n": len(yy), "brier": brier(pn, yy), "brier_grundrate": brier(pp, yy),
-                    "brier_skill": bss(pn, yy, pp), "bss_lo90": intervall(b_bss)[0],
-                    "bss_hi90": intervall(b_bss)[1], "log_score": log_score(pn, yy),
-                    "auc": auc(pn, yy), "auc_lo90": intervall(b_auc)[0], "auc_hi90": intervall(b_auc)[1],
-                    "kal_steigung": kalibrierungs_steigung(pn, yy)[0]})
-    kal = pd.DataFrame(kal)
+        P = {"netz": gr.p_netz.to_numpy(), "prior": gr.p_prior.to_numpy()}
+        tab, _ = guete(P, gr.eingetreten.to_numpy(), gr.zelle.to_numpy(), grb, GUETE_BOOTSTRAP // 2,
+                       bezug="prior")
+        tab = tab[tab.modell == "netz"]
+        tab.insert(0, "teil", f"diagnose_{variante}")
+        tab.insert(1, "was", ZIEL_DIAG[k][1])
+        tab["kurz"] = k
+        kal.append(tab)
+    kal = pd.concat(kal, ignore_index=True)
     kal.to_csv(ERG / f"bayes_netz_kalibrierung{ENDUNG}.csv", index=False, float_format="%.4f")
-    print(kal[["teil", "was", "modell", "brier_skill", "bss_lo90", "bss_hi90", "log_score", "auc",
-               "kal_steigung"]].round(3).to_string(index=False))
+    zeige = kal[kal.modell.isin(["netz", "hand", "tabelle", "logit", "netz−tabelle", "netz−logit"])]
+    print(zeige[["teil", "was", "modell", "bss", "bss_lo90", "bss_hi90", "auc", "kal_steigung"]]
+          .round(3).to_string(index=False))
 
     # ---------------------------------------------------------------------------------
-    # C) Endnetz aus ALLEN Läufen (Leistung wurde oben per Kreuzvalidierung geschätzt)
+    # Endnetz aus allen Läufen
     # ---------------------------------------------------------------------------------
-    print(f"C) Endnetz: Struktur-Bootstrap mit {KANTEN_BOOTSTRAP} Wiederholungen auf allen Läufen ...")
-    g = grenzen_bestimmen(roh)
-    daten = diskretisieren(roh, g)
-    pd.concat([roh, daten.add_prefix("knoten_"), pd.Series(falte, name="falte")], axis=1).to_csv(
-        ERG / f"bayes_netz_faelle{ENDUNG}.csv", index=False, float_format="%.4f")
-    print(f"   Stufen: Warnung gut ab {g['warnung']:.1%} verstanden; Not zuhause keine ≤ {NOT_NULL:.1%}, "
-          f"hoch > {g['not'][1]:.3f}; Läden {g['laeden'][0]:.0f}/{g['laeden'][1]:.0f} h; "
-          f"Versorgungsverlust {g['verlust'][0]:.1f}/{g['verlust'][1]:.1f} h")
-    print("   Fälle je Stufe 'Not zuhause' (nach Vorsorge):")
-    print(pd.crosstab(daten[K_VORSORGE], daten[K_NOT]).to_string())
-    stabil, haeufigkeit = kanten_bootstrap(daten, KANTEN_BOOTSTRAP, np.random.default_rng(20))
-    alle_k = KANTEN_PFLICHT + KANTEN_VORSCHLAG + KANDIDATEN
-    in_falten = {k: sum(k in kf for kf in kanten_falten) for k in alle_k}
-    kanten_tab = pd.DataFrame({"von": [a for a, b in alle_k], "nach": [b for a, b in alle_k],
-                               "art": ["Pflicht (von Hand)"] * len(KANTEN_PFLICHT)
-                               + ["Vorschlag (von Hand)"] * len(KANTEN_VORSCHLAG)
-                               + ["neu (Kandidat)"] * len(KANDIDATEN),
-                               "bootstrap_haeufigkeit": [1.0 if k in KANTEN_PFLICHT else haeufigkeit[k]
-                                                         for k in alle_k],
-                               "in_falten_gewaehlt": [FALTEN if k in KANTEN_PFLICHT else in_falten[k]
-                                                      for k in alle_k],
-                               "im_endnetz": [k in KANTEN_PFLICHT or k in stabil for k in alle_k]})
-    kanten_tab = kanten_tab.sort_values("bootstrap_haeufigkeit", ascending=False)
+    print(f"C) Endnetz: Struktur-Bootstrap mit {KANTEN_BOOTSTRAP} Wiederholungen ...", flush=True)
+    g = grenzen_bestimmen(nd, roh)
+    daten = diskretisieren(nd, roh, g)
+    ergebnis["grenzen"] = {k: [round(float(v), 4) for v in w] for k, w in g.items()}
+    print("   Terzil-Grenzen: " + "; ".join(f"{k} {w[0]:.3g}/{w[1]:.3g}" for k, w in g.items()))
+    stabil, haeuf = kanten_bootstrap(nd, daten, zellen, KANTEN_BOOTSTRAP, np.random.default_rng(20))
+    alle_k = nd.pflicht + nd.vorschlag + nd.kandidaten
+    kanten_tab = pd.DataFrame({
+        "von": [a for a, b in alle_k], "nach": [b for a, b in alle_k],
+        "art": ["Pflicht (von Hand)"] * len(nd.pflicht) + ["Vorschlag (von Hand)"] * len(nd.vorschlag)
+        + ["neu (Kandidat)"] * len(nd.kandidaten),
+        "bootstrap_haeufigkeit": [1.0 if k in nd.pflicht else haeuf[k] for k in alle_k],
+        "in_falten_gewaehlt": [2 * FALTEN if k in nd.pflicht else sum(k in kf for kf in kanten_falten)
+                               for k in alle_k],
+        "im_endnetz": [k in nd.pflicht or k in stabil for k in alle_k]}).sort_values(
+        "bootstrap_haeufigkeit", ascending=False)
     kanten_tab.to_csv(ERG / f"bayes_netz_kanten{ENDUNG}.csv", index=False, float_format="%.3f")
-    neu = [k for k in stabil if k not in KANTEN]
-    entfernt = [k for k in KANTEN_VORSCHLAG if k not in stabil]
-    print(f"   neue Kanten (≥ {KANTEN_SCHWELLE:.0%}): "
-          + ("; ".join(f"{a} -> {b} ({haeufigkeit[(a, b)]:.0%})" for a, b in neu) or "keine"))
-    print("   entfernte Vorschläge von Hand: "
-          + ("; ".join(f"{a} -> {b} ({haeufigkeit[(a, b)]:.0%})" for a, b in entfernt) or "keine"))
-    netz = lerne_netz(daten, KANTEN_PFLICHT + stabil)
+    neu = [k for k in stabil if k not in nd.kanten]
+    entfernt = [k for k in nd.vorschlag if k not in stabil]
+    print("   neue Kanten: " + ("; ".join(f"{a} -> {b} ({haeuf[(a, b)]:.0%})" for a, b in neu) or "keine"))
+    print("   entfernte Vorschläge: " + ("; ".join(f"{a} -> {b} ({haeuf[(a, b)]:.0%})" for a, b in entfernt)
+                                         or "keine"))
+    netz = lerne_netz(nd, daten, nd.pflicht + stabil)
     assert netz.check_model()
+    ergebnis["kanten_neu"] = [f"{a} -> {b}" for a, b in neu]
+    ergebnis["kanten_entfernt"] = [f"{a} -> {b}" for a, b in entfernt]
 
-    # B2) Unabhängigkeitstests: jede Kante von Hand (hängt das Kind wirklich vom Elternteil
-    #     ab, gegeben die übrigen Eltern?) und jede fehlende Kandidatenkante (ist das Kind
-    #     unabhängig, gegeben seine Eltern im Endnetz?)
+    # G-Tests
     tests = []
-    eltern = {k: list(netz.get_parents(k)) for k in ZUSTAENDE}
+    eltern = {k: list(netz.get_parents(k)) for k in nd.zustaende}
     for a, b in netz.edges():
         G, df, p, cmi = g_test(daten, a, b, [e for e in eltern[b] if e != a])
-        tests.append({"art": "Kante im Netz" + (" (neu)" if (a, b) not in KANTEN else " (von Hand)"),
-                      "von": a, "nach": b, "G": G, "df": df, "p": p, "cmi_nats": cmi})
-    for a, b in KANTEN_VORSCHLAG + KANDIDATEN:
-        if (a, b) in stabil:
-            continue
-        G, df, p, cmi = g_test(daten, a, b, eltern[b])
-        tests.append({"art": "fehlende Kante", "von": a, "nach": b, "G": G, "df": df, "p": p,
-                      "cmi_nats": cmi})
+        tests.append({"art": "Kante im Netz", "von": a, "nach": b, "G": G, "df": df, "p": p, "cmi_nats": cmi})
+    for a, b in nd.vorschlag + nd.kandidaten:
+        if (a, b) not in stabil:
+            G, df, p, cmi = g_test(daten, a, b, eltern[b])
+            tests.append({"art": "fehlende Kante", "von": a, "nach": b, "G": G, "df": df, "p": p,
+                          "cmi_nats": cmi})
     tests = pd.DataFrame(tests)
-    # Holm-Korrektur innerhalb jeder Art (viele Tests gleichzeitig)
     for art, gr in tests.groupby("art"):
-        ordnung = gr.p.fillna(1).sort_values().index
-        m = len(ordnung)
-        holm = np.maximum.accumulate([(m - i) * tests.loc[j, "p"] for i, j in enumerate(ordnung)])
-        tests.loc[ordnung, "p_holm"] = np.minimum(holm, 1)
+        o = gr.p.fillna(1).sort_values().index
+        holm = np.maximum.accumulate([(len(o) - i) * tests.loc[j, "p"] for i, j in enumerate(o)])
+        tests.loc[o, "p_holm"] = np.minimum(holm, 1)
     tests.to_csv(ERG / f"bayes_netz_unabhaengigkeit{ENDUNG}.csv", index=False, float_format="%.4g")
-    schwach = tests[(tests.art.str.startswith("Kante")) & (tests.cmi_nats < 0.005)]
     fehlend = tests[(tests.art == "fehlende Kante") & (tests.p_holm < 0.01) & (tests.cmi_nats >= 0.005)]
-    print(f"   G-Tests: {len(schwach)} Kanten im Netz mit kaum Wirkung (CMI < 0,005 nats); "
-          f"{len(fehlend)} fehlende Kanten mit deutlicher Abhängigkeit (Holm p < 0,01, CMI ≥ 0,005)")
+    schwach = tests[(tests.art == "Kante im Netz") & (tests.cmi_nats < 0.005)]
+    print(f"   G-Tests: {len(schwach)} Kanten mit kaum Wirkung (CMI < 0,005); {len(fehlend)} fehlende "
+          f"Kanten mit deutlicher Abhängigkeit (Holm p < 0,01, CMI ≥ 0,005)")
     if len(fehlend):
         print(fehlend.sort_values("cmi_nats", ascending=False).head(8)[["von", "nach", "cmi_nats", "p_holm"]]
-              .to_string(index=False))
+              .round(4).to_string(index=False))
+    ergebnis["gtest_fehlende_kanten_deutlich"] = int(len(fehlend))
 
-    # Fallzahl je Tabellenzeile (CPT) – wie dünn sind die Tabellen?
-    zellen = []
-    for k in ZUSTAENDE:
+    zz = []
+    for k in nd.zustaende:
         el = eltern[k]
         if not el:
             continue
-        n_komb = int(np.prod([len(ZUSTAENDE[e]) for e in el]))
         n_je = daten.groupby(el).size()
-        alle = n_je.reindex(pd.MultiIndex.from_product([ZUSTAENDE[e] for e in el]) if len(el) > 1
-                            else ZUSTAENDE[el[0]], fill_value=0)
-        zellen.append({"knoten": k, "eltern": ", ".join(el), "zeilen": n_komb,
-                       "leer": int((alle == 0).sum()), "unter_5": int((alle < 5).sum()),
-                       "median_faelle": float(np.median(alle)), "min_faelle": int(alle.min())})
-    zellen = pd.DataFrame(zellen)
-    zellen.to_csv(ERG / f"bayes_netz_zellen{ENDUNG}.csv", index=False)
-    print(f"   Tabellenzeilen: {zellen.zeilen.sum()} insgesamt, {zellen.leer.sum()} leer "
-          f"(meist Kombinationen, die das ABM nicht erzeugt), {zellen.unter_5.sum()} mit < 5 Fällen")
+        voll = n_je.reindex(pd.MultiIndex.from_product([ZUST_A[e] for e in el]) if len(el) > 1
+                            else ZUST_A[el[0]], fill_value=0)
+        zz.append({"knoten": k, "eltern": ", ".join(el), "zeilen": len(voll), "leer": int((voll == 0).sum()),
+                   "unter_5": int((voll < 5).sum()), "median_faelle": float(voll.median())})
+    pd.DataFrame(zz).to_csv(ERG / f"bayes_netz_zellen{ENDUNG}.csv", index=False)
 
-    # ---------------------------------------------------------------------------------
-    # C1/C2) Abfragen vorwärts und rückwärts, mit Spannen aus einem Bootstrap der Tabellen
-    # ---------------------------------------------------------------------------------
-    print(f"D) Abfragen mit Parameter-Bootstrap ({PARAM_BOOTSTRAP} Wiederholungen) ...")
-    vw_p, dg_p = abfragen(netz)
+    # Abfragen mit geschichtetem Parameter-Bootstrap
+    print(f"D) Abfragen mit Parameter-Bootstrap ({PARAM_BOOTSTRAP} Wiederholungen) ...", flush=True)
+    vw_p, dg_p = abfragen_a(netz)
     prng = np.random.default_rng(21)
     vw_b, dg_b = [], []
     for _ in range(PARAM_BOOTSTRAP):
-        nb = lerne_netz(daten.iloc[prng.integers(0, len(daten), len(daten))].reset_index(drop=True),
-                        KANTEN_PFLICHT + stabil)
-        a, b = abfragen(nb)
+        nb = lerne_netz(nd, daten.iloc[geschichtet(daten, zellen, prng)].reset_index(drop=True),
+                        nd.pflicht + stabil)
+        a, b = abfragen_a(nb)
         vw_b.append(a)
         dg_b.append(b)
     vorwaerts = []
-    for name in VORWAERTS_SZENARIEN:
-        z = {"szenario": name}
-        for sp in VW_SPALTEN:
+    for name, st in SZENARIEN_A.items():
+        zname = "".join(f"{k}{v}" for k, v in st.items())
+        z = {"szenario": name, "zelle": zname}
+        teil = daten[roh.zelle.to_numpy() == zname]
+        for sp, (k, w) in VW_SPALTEN.items():
             lo, hi = intervall([b[(name, sp)] for b in vw_b])
             z[sp], z[f"{sp}_lo90"], z[f"{sp}_hi90"] = vw_p[(name, sp)], lo, hi
+            z[f"{sp}_abm"] = float(teil[k].isin(w).mean()) if len(teil) else np.nan
         vorwaerts.append(z)
     vorwaerts = pd.DataFrame(vorwaerts)
+    vorwaerts.to_csv(ERG / f"bayes_netz_vorwaerts{ENDUNG}.csv", index=False, float_format="%.3f")
+    print(vorwaerts[["szenario"] + list(VW_SPALTEN)].round(2).to_string(index=False))
     diagnose = []
     for name in FAELLE:
         z = {"beobachtung": name.replace("\n", " ")}
-        for k, w in ZIEL.items():
-            sp = f"P_{k}_{w}"
-            lo, hi = intervall([b[(name, sp)] for b in dg_b])
-            z[sp], z[f"{sp}_lo90"], z[f"{sp}_hi90"] = dg_p[(name, sp)], lo, hi
+        for k in ZIEL_DIAG:
+            lo, hi = intervall([b[(name, k)] for b in dg_b])
+            z[f"P_{k}"], z[f"P_{k}_lo90"], z[f"P_{k}_hi90"] = dg_p[(name, k)], lo, hi
         diagnose.append(z)
     diagnose = pd.DataFrame(diagnose)
     diagnose.to_csv(ERG / f"bayes_netz_diagnose{ENDUNG}.csv", index=False, float_format="%.3f")
 
-    # Direkte Prüfung der Vorwärts-Tabelle gegen neue ABM-Läufe
-    pruef_d = diskretisieren(roh_pruef, g)
-    abm_pruef = []
-    for j, name in enumerate(VORWAERTS_SZENARIEN):
-        teil = slice(j * PRUEF_LAEUFE, (j + 1) * PRUEF_LAEUFE)
-        for sp, (k, w) in VW_SPALTEN.items():
-            treffer = int((pruef_d[k].iloc[teil] == w).sum())
-            lo, hi = wilson(treffer, PRUEF_LAEUFE)
-            abm_pruef.append({"szenario": name, "groesse": sp, "netz": vw_p[(name, sp)],
-                              "netz_lo90": vorwaerts.loc[j, f"{sp}_lo90"],
-                              "netz_hi90": vorwaerts.loc[j, f"{sp}_hi90"],
-                              "abm_anteil": treffer / PRUEF_LAEUFE, "abm_lo90": lo, "abm_hi90": hi,
-                              "abm_laeufe": PRUEF_LAEUFE})
-    abm_pruef = pd.DataFrame(abm_pruef)
-    abm_pruef["netz_im_abm_intervall"] = (abm_pruef.netz >= abm_pruef.abm_lo90) & \
-                                         (abm_pruef.netz <= abm_pruef.abm_hi90)
-    abm_pruef.to_csv(ERG / f"bayes_netz_abm_pruefung{ENDUNG}.csv", index=False, float_format="%.3f")
-    for sp in VW_SPALTEN:
-        vorwaerts[f"{sp}_abm"] = abm_pruef.loc[abm_pruef.groesse == sp, "abm_anteil"].to_numpy()
-    vorwaerts.to_csv(ERG / f"bayes_netz_vorwaerts{ENDUNG}.csv", index=False, float_format="%.3f")
-    print(vorwaerts[["szenario", "P_versorgungsluecke", "P_versorgungsluecke_lo90",
-                     "P_versorgungsluecke_hi90", "P_versorgungsluecke_abm"]].round(2).to_string(index=False))
-    print(f"   Netz-Vorhersage im 90-%-Intervall der neuen ABM-Läufe: "
-          f"{abm_pruef.netz_im_abm_intervall.sum()} von {len(abm_pruef)} Werten; "
-          f"mittlere absolute Abweichung {np.mean(np.abs(abm_pruef.netz - abm_pruef.abm_anteil)):.3f}")
+    # ABM-Prüfung je Zelle: Vorhersage aus der Zellen-Kreuzvalidierung (Zelle nicht gelernt)
+    # gegen den Anteil in den Läufen dieser Zelle
+    pr = []
+    v = vw[(vw.cv == "zellen") & (vw.wissen == "szenario")]
+    for (ziel, zname), gr in v.groupby(["ziel", "zelle"]):
+        k = int(gr.eingetreten.sum())
+        lo, hi = wilson(k, len(gr))
+        pr.append({"ziel": ziel, "zelle": zname, "netz_ohne_zelle": gr.p_netz.mean(),
+                   "logit_ohne_zelle": gr.p_logit.mean(), "abm_anteil": k / len(gr),
+                   "abm_lo90": lo, "abm_hi90": hi, "laeufe": len(gr)})
+    pr = pd.DataFrame(pr)
+    pr["netz_im_intervall"] = (pr.netz_ohne_zelle >= pr.abm_lo90) & (pr.netz_ohne_zelle <= pr.abm_hi90)
+    pr.to_csv(ERG / f"bayes_netz_abm_pruefung{ENDUNG}.csv", index=False, float_format="%.3f")
+    abm_kz = pr.groupby("ziel").apply(lambda d: pd.Series({
+        "im_intervall": int(d.netz_im_intervall.sum()), "zellen": len(d),
+        "mae_netz": float(np.mean(np.abs(d.netz_ohne_zelle - d.abm_anteil))),
+        "mae_logit": float(np.mean(np.abs(d.logit_ohne_zelle - d.abm_anteil)))}))
+    print("   ABM-Prüfung je Zelle (Zelle beim Lernen ausgelassen):")
+    print(abm_kz.round(3).to_string())
 
-    # Direkte Effekte: ABM gegen Netz (Effekt des Schalters, übrige Ursachen gemittelt)
-    inf = VariableElimination(netz)
-    netz_eff = {}
-    for k in SCHALTER:
-        for gr, (knoten, zust) in {"luecke_lang": (K_LUECKE, "ja"), "not_zuhause": (K_NOT, "hoch")}.items():
-            netz_eff[(k, gr)] = (p_zustand(inf, knoten, zust, {k: ZUSTAENDE[k][1]})
-                                 - p_zustand(inf, knoten, zust, {k: ZUSTAENDE[k][0]}))
+    # Effekte im Netz (ΔP(hoch)) neben die direkten Effekte im ABM
+    inf, cache = VariableElimination(netz), {}
     effekte = pd.DataFrame(effekte)
-    effekte["effekt_netz"] = [netz_eff.get((k, gr)) for k, gr in
-                              zip(effekte.schalter, ["luecke_lang", "not_zuhause", "spitze_anlaufstelle",
-                                                     "versorgungsverlust_h"] * len(SCHALTER))]
-    effekte.loc[effekte.groesse.str.startswith("Not"), "hinweis_netz"] = "Netz: Änderung P(Not hoch), nicht Mittelwert"
-    effekte.loc[effekte.groesse.str.startswith("Anteil"), "hinweis_netz"] = "Netz: Änderung P(Versorgungslücke = ja)"
+    ziel_knoten = {"Y1": K_Y1, "Y2": K_Y2, "Y2_G1": K_Y2G1, "anteil_luecke_lang": K_LUECKE,
+                   "wartestunden_ueberlastet_je_ew": "Schlangen", "gewarnt_24h": "Warnung_erreicht"}
+    effekte["delta_p_hoch_netz"] = [
+        p_zustand(inf, ziel_knoten[r.groesse], ["hoch"], {r.knoten: r.stufe}, cache)
+        - p_zustand(inf, ziel_knoten[r.groesse], ["hoch"], {r.knoten: ZUST_A[r.knoten][0]}, cache)
+        for r in effekte.itertuples()]
     effekte.to_csv(ERG / f"bayes_netz_direkte_effekte{ENDUNG}.csv", index=False, float_format="%.4f")
-    print("   Direkte Effekte im ABM (Alternative − Standard, 90-%-Intervall):")
-    print(effekte[["schalter", "groesse", "effekt_abm", "effekt_lo90", "effekt_hi90", "effekt_netz"]]
-          .round(3).to_string(index=False))
 
-    # =================================================================================
-    # Grafiken
-    # =================================================================================
-    zeichne_struktur(netz, neu, entfernt, haeufigkeit)
+    # Kurzfassung
+    def hole(teil, was, modell):
+        z = kal[(kal.teil == teil) & (kal.was == was) & (kal.modell == modell)].iloc[0]
+        return [round(float(z.bss), 3), round(float(z.bss_lo90), 3), round(float(z.bss_hi90), 3)]
+    ergebnis["vorwaerts"] = {f"{art}/{wissen}/{ziel}": {m: hole(f"vorwaerts_{art}_{wissen}", ziel, m)
+                                                         for m in ["netz", "hand", "tabelle", "logit"]}
+                             for art in cv for wissen in ("szenario", "lage") for ziel in ZIELE_VW}
+    ergebnis["kalibrierungssteigung_netz_zellen_szenario"] = {
+        ziel: round(float(kal[(kal.teil == "vorwaerts_zellen_szenario") & (kal.was == ziel)
+                              & (kal.modell == "netz")].kal_steigung.iloc[0]), 2) for ziel in ZIELE_VW}
+    ergebnis["diagnose_bss"] = {v_: {ZIEL_DIAG[k][1]: hole(f"diagnose_{v_}", ZIEL_DIAG[k][1], "netz")
+                                     for k in ZIEL_DIAG} for v_ in BEOB}
+    ergebnis["abm_pruefung"] = {z: {k: (int(v) if k in ("im_intervall", "zellen") else round(float(v), 3))
+                                    for k, v in r.items()} for z, r in abm_kz.iterrows()}
+
+    zeichne_struktur(netz, neu, entfernt, haeuf)
     zeichne_inferenz(vorwaerts, diagnose)
-    zeichne_kalibrierung(vw, kal, abm_pruef)
-    print(f"Fertig in {time.time() - START:.0f} s (davon Simulation {t_sim:.0f} s). "
-          f"Grafiken: ergebnisse/bayes_netz_*{ENDUNG}.png")
+    zeichne_kalibrierung(vw, kal, pr)
+    return ergebnis
 
 
-# -------------------------------------------------------------------------------------
-# Grafik 1: Struktur des Netzes
-# -------------------------------------------------------------------------------------
+# =====================================================================================
+# Teil B: Modul B (Herdenschutz durch Vorsorge)
+# =====================================================================================
+def teil_b():
+    nd = NETZ_B
+    roh, siegel_ok = lade_modul_b()
+    print(f"E) Modul B, Block A: {len(roh)} Läufe, {roh.zelle.nunique()} Zellen; Siegel geprüft: "
+          f"{'ja' if siegel_ok else 'NEIN'}")
+    zellen = roh.zelle.to_numpy()
+    falte = roh.seed.map(dict(zip(np.sort(roh.seed.unique()),
+                                  np.random.default_rng(31).permutation(np.arange(roh.seed.nunique()) % FALTEN))))
+    vw, kanten_f = [], []
+    ev_sp = nd.ursachen
+    for f in range(FALTEN):
+        L, T = roh[falte != f], roh[falte == f]
+        g = grenzen_bestimmen(nd, L)
+        lern, test = diskretisieren(nd, L, g), diskretisieren(nd, T, g)
+        stabil, _ = kanten_bootstrap(nd, lern, L.zelle.to_numpy(), KANTEN_BOOTSTRAP_FALTE,
+                                     np.random.default_rng(300 + f))
+        kanten_f.append(stabil)
+        inf = {"netz": VariableElimination(lerne_netz(nd, lern, nd.pflicht + stabil)),
+               "hand": VariableElimination(lerne_netz(nd, lern, nd.kanten))}
+        cache = {}
+        y = test[K_Y2G1].eq("hoch").to_numpy()
+        grund = float(lern[K_Y2G1].eq("hoch").mean())
+        evs = [dict(zip(ev_sp, r)) for r in test[ev_sp].itertuples(index=False)]
+        P = {m: np.array([p_zustand(i, K_Y2G1, ["hoch"], e, cache) for e in evs]) for m, i in inf.items()}
+        P["tabelle"] = tabelle_vorhersage(lern, test, ev_sp, K_Y2G1, ["hoch"], grund)
+        P["grundrate"] = np.full(len(test), grund)
+        vw.append(pd.DataFrame({"zelle": zellen[T.index], "eingetreten": y, **{f"p_{m}": p for m, p in P.items()}}))
+    vw = pd.concat(vw, ignore_index=True)
+    P = {m[2:]: vw[m].to_numpy() for m in vw.columns if m.startswith("p_")}
+    kal_b, _ = guete(P, vw.eingetreten.to_numpy(), vw.zelle.to_numpy(), np.random.default_rng(32),
+                     GUETE_BOOTSTRAP)
+    print(kal_b[["modell", "bss", "bss_lo90", "bss_hi90", "auc", "kal_steigung"]].round(3).to_string(index=False))
+
+    g = grenzen_bestimmen(nd, roh)
+    daten = diskretisieren(nd, roh, g)
+    stabil, haeuf = kanten_bootstrap(nd, daten, zellen, KANTEN_BOOTSTRAP, np.random.default_rng(33))
+    neu = [k for k in stabil if k not in nd.kanten]
+    entfernt = [k for k in nd.vorschlag if k not in stabil]
+    print("   neue Kanten: " + ("; ".join(f"{a} -> {b} ({haeuf[(a, b)]:.0%})" for a, b in neu) or "keine"))
+    print("   entfernte Vorschläge: " + ("; ".join(f"{a} -> {b} ({haeuf[(a, b)]:.0%})" for a, b in entfernt)
+                                         or "keine"))
+    netz = lerne_netz(nd, daten, nd.pflicht + stabil)
+
+    # Vorwärts: P(Y2_G1 hoch | Vorsorge, Last), über Verteilung gemittelt; Diagnose:
+    # P(Vorsorge ≥ 50 % | Schlangen, Hilfe)
+    def abfrage(n_):
+        inf_, c_ = VariableElimination(n_), {}
+        a = {(v, l): p_zustand(inf_, K_Y2G1, ["hoch"], {"Vorsorge": v, "Last": l}, c_)
+             for v in ZUST_B["Vorsorge"] for l in ZUST_B["Last"]}
+        d = {(s, l): p_zustand(inf_, "Vorsorge", ["50-75", "80-100"], {"Schlangen": s, "Last": l}, c_)
+             for s in STUFEN3 for l in ZUST_B["Last"]}
+        return a, d
+    a0, d0 = abfrage(netz)
+    rng = np.random.default_rng(34)
+    bo = [abfrage(lerne_netz(nd, daten.iloc[geschichtet(daten, zellen, rng)].reset_index(drop=True),
+                             nd.pflicht + stabil)) for _ in range(PARAM_BOOTSTRAP)]
+    zeilen = []
+    for (v, l), p in a0.items():
+        lo, hi = intervall([b[0][(v, l)] for b in bo])
+        m = (daten.Vorsorge == v) & (daten.Last == l)
+        zeilen.append({"abfrage": "P(Y2_G1 hoch | Vorsorge, Last)", "vorsorge": v, "last": l, "p": p,
+                       "lo90": lo, "hi90": hi, "abm_anteil": float(daten.loc[m, K_Y2G1].eq("hoch").mean())})
+    for (s, l), p in d0.items():
+        lo, hi = intervall([b[1][(s, l)] for b in bo])
+        m = (daten.Schlangen == s) & (daten.Last == l)
+        zeilen.append({"abfrage": "P(Vorsorge ≥ 50 % | Schlangen, Last)", "schlangen": s, "last": l, "p": p,
+                       "lo90": lo, "hi90": hi,
+                       "abm_anteil": float(daten.loc[m, "Vorsorge"].isin(["50-75", "80-100"]).mean())})
+    tab = pd.DataFrame(zeilen)
+    tab.to_csv(ERG / f"bayes_netz_modulb{ENDUNG}.csv", index=False, float_format="%.3f")
+    kal_b.insert(0, "teil", "modulb_vorwaerts_seeds")
+    kal_b.to_csv(ERG / f"bayes_netz_modulb_guete{ENDUNG}.csv", index=False, float_format="%.4f")
+    print(tab.round(3).to_string(index=False))
+    zeichne_modulb(netz, tab, kal_b, g, neu, haeuf)
+    k = kal_b.set_index("modell")
+    return {"laeufe": int(len(roh)), "siegel_ok": bool(siegel_ok),
+            "grenze_y2_g1_hoch_h": round(float(g[K_Y2G1][1]), 2),
+            "bss_y2_g1_hoch": {m: [round(float(k.loc[m, c]), 3) for c in ("bss", "bss_lo90", "bss_hi90")]
+                               for m in ["netz", "hand", "tabelle"]},
+            "kanten_neu": [f"{a} -> {b}" for a, b in neu], "kanten_entfernt": [f"{a} -> {b}" for a, b in entfernt],
+            "p_y2_g1_hoch": {f"{v}/{l}": round(p, 3) for (v, l), p in a0.items()}}
+
+
+# =====================================================================================
+# Grafiken
+# =====================================================================================
 SCHICHT_FARBE = ["#cfe2f3", "#d9ead3", "#fff2cc", "#f4cccc", "#d9d2e9"]
-SCHICHT_NAME = ["1 Szenario / Ursache", "2 Lage zuhause (Warnung, Vorräte)", "3 Nachfrage",
-                "4 Engpässe", "5 Leistung"]
-LESBAR = {K_NETZ: "Mobilfunk\ngestuft / robust", K_NOTSTROM: "Notstrom Läden\nwenig / voll",
-          K_WASSER: "Leitungswasser\nfällt aus / bleibt", K_VORSORGE: "Vorsorge\nwie befragt / BBK",
-          K_KAELTE: "Kältewelle\nnein / ja", K_SOZIAL: "soziale Ansteckung\nniedrig / mittel / hoch",
-          K_WARNUNG: "Warnung verstanden\ngut / schlecht",
-          K_NOT: "Not zuhause\nkeine / mittel / hoch",
-          K_LUECKE: f"Versorgungslücke\n≥ {LUECKE_SCHWELLE:.0%} ≥ 12 h ohne\nEssen/Wasser: ja / nein",
-          K_LAEDEN: "Läden überlastet\ngering / mittel / hoch",
-          K_VERSORGUNG: "Versorgungsverlust\ngering / mittel / hoch"}
-for s in SERVICES:
-    LESBAR[K_NACHFRAGE[s]] = f"Nachfrage\n{s}"
+SCHICHT_NAME = ["1 Stressoren (Design A)", "2 Lagemeldungen", "3 Versorgung", "4 Folgen Stadt",
+                "5 Folgen Randgruppe G1"]
+LESBAR = {"Kaelte": "Kälte\nkeine / B1 / streng", "Warnung_spaet": "Warnung spät\n(12 h)",
+          "Herde": "Herdenverhalten\nverstärkt", "Hilfe_schwach": "Nachbarschafts-\nhilfe schwach",
+          "Mobilfunk_weit": "Mobilfunk\ngroßflächig aus", "Wasserausfall": "Wasserausfall",
+          "Winterkopplung": "Winter-\nKopplungen", "Warnung_erreicht": "Lagemeldung:\nAnteil gewarnt (24 h)",
+          "Schlangen": "Lagemeldung:\nSchlangen (Wartestd.)", "Abreise": "Lagemeldung:\nAbreise",
+          "Rettungsdienst": "Lagemeldung:\nRettungsdienst-Einsätze",
+          K_LUECKE: "Versorgungslücke\n(≥ 12 h ohne Essen/Wasser)", K_Y1: "Y1 Stadt\n(Mehrfachmangel ≥ 12 h)",
+          K_Y2: "Y2 Stadt\n(Deprivationsstunden)", K_Y2G1: "Y2 Randgruppe G1\n(allein ab 75)"}
 
 
 def positionen():
-    """Feste Anordnung in Schichten von oben (Ursache) nach unten (Wirkung)."""
-    pos = {k: (1.2 + i * 2.05, 6.2) for i, k in enumerate(URSACHEN)}
-    pos[K_WARNUNG] = (2.2, 4.8)
-    pos[K_NOT] = (7.4, 4.8)
-    for i, s in enumerate(SERVICES):
-        pos[K_NACHFRAGE[s]] = (1.8 + i * 2.6, 3.4)
-    pos[K_LAEDEN] = (6.4, 2.0)
-    pos[K_LUECKE] = (9.0, 0.6)
-    pos[K_VERSORGUNG] = (3.8, 0.6)
+    pos = {k: (1.1 + i * 2.05, 6.2) for i, k in enumerate(URS_A)}
+    for i, k in enumerate(LAGE_A):
+        pos[k] = (1.8 + i * 3.4, 4.6)
+    pos[K_LUECKE] = (11.0, 3.1)
+    pos[K_Y1], pos[K_Y2] = (3.4, 1.7), (7.6, 1.7)
+    pos[K_Y2G1] = (7.6, 0.35)
     return pos
 
 
 def schicht(k):
-    for i, sch in enumerate(SCHICHTEN):
-        if k in sch:
-            return i
-    return 4
+    return next(i for i, s in enumerate(SCHICHTEN_A) if k in s)
 
 
-def zeichne_struktur(netz, neue_kanten, entfernt, haeufigkeit):
+def zeichne_struktur(netz, neu, entfernt, haeuf):
     pos = positionen()
     fig, ax = plt.subplots(figsize=(15, 9))
-    for a, b in entfernt:                                   # entfernte Vorschläge: blass gepunktet
+    for a, b in entfernt:
         (x1, y1), (x2, y2) = pos[a], pos[b]
-        ax.add_patch(FancyArrowPatch((x1, y1 - 0.3), (x2, y2 + 0.3), arrowstyle="-|>",
-                                     mutation_scale=8, color="lightgrey", lw=0.8, ls=":",
-                                     connectionstyle="arc3,rad=0.04"))
+        ax.add_patch(FancyArrowPatch((x1, y1 - 0.3), (x2, y2 + 0.3), arrowstyle="-|>", mutation_scale=8,
+                                     color="lightgrey", lw=0.8, ls=":", connectionstyle="arc3,rad=0.04"))
     for a, b in netz.edges():
         (x1, y1), (x2, y2) = pos[a], pos[b]
-        neu = (a, b) in neue_kanten
-        ax.add_patch(FancyArrowPatch((x1, y1 - 0.3), (x2, y2 + 0.3), arrowstyle="-|>",
-                                     mutation_scale=11, color="tab:red" if neu else "grey",
-                                     lw=1.4 if neu else 0.8, alpha=0.9 if neu else 0.6,
-                                     ls="--" if neu else "-", connectionstyle="arc3,rad=0.04"))
-        if neu:
-            ax.text((x1 + x2) / 2, (y1 + y2) / 2, f"{haeufigkeit[(a, b)]:.0%}", color="tab:red",
-                    fontsize=8, ha="center", bbox=dict(fc="white", ec="none", pad=0.5))
+        n = (a, b) in neu
+        ax.add_patch(FancyArrowPatch((x1, y1 - 0.3), (x2, y2 + 0.3), arrowstyle="-|>", mutation_scale=11,
+                                     color="tab:red" if n else "grey", lw=1.4 if n else 0.9,
+                                     alpha=0.9 if n else 0.65, ls="--" if n else "-",
+                                     connectionstyle="arc3,rad=0.04"))
+        if n:
+            ax.text((x1 + x2) / 2, (y1 + y2) / 2, f"{haeuf[(a, b)]:.0%}", color="tab:red", fontsize=8,
+                    ha="center", bbox=dict(fc="white", ec="none", pad=0.5))
     ax.plot([], [], c="grey", label="von Hand (Mechanismus in abm.py), von den Daten gestützt")
     ax.plot([], [], c="lightgrey", ls=":", label="von Hand vorgeschlagen, von der Strukturprüfung entfernt")
-    ax.plot([], [], c="tab:red", ls="--",
-            label=f"ergänzt: BIC-Suche, in ≥ {KANTEN_SCHWELLE:.0%} von {KANTEN_BOOTSTRAP} Bootstrap-Wiederholungen")
+    ax.plot([], [], c="tab:red", ls="--", label=f"ergänzt: in ≥ {KANTEN_SCHWELLE:.0%} von {KANTEN_BOOTSTRAP} "
+                                                "Bootstrap-Suchen (BIC)")
     ax.legend(loc="lower right", fontsize=9)
     for k, (x, y) in pos.items():
-        ax.add_patch(FancyBboxPatch((x - 0.92, y - 0.3), 1.84, 0.6, boxstyle="round,pad=0.03",
+        ax.add_patch(FancyBboxPatch((x - 0.95, y - 0.32), 1.9, 0.64, boxstyle="round,pad=0.03",
                                     fc=SCHICHT_FARBE[schicht(k)], ec="k", lw=0.8, zorder=3))
-        ax.text(x, y, LESBAR[k], ha="center", va="center", fontsize=8.3, zorder=4)
-    for i, (name, f) in enumerate(zip(SCHICHT_NAME, SCHICHT_FARBE)):
-        ax.add_patch(FancyBboxPatch((12.6, 4.6 - i * 0.5), 0.3, 0.3, boxstyle="round,pad=0.02",
-                                    fc=f, ec="k", lw=0.6))
-        ax.text(13.0, 4.75 - i * 0.5, name, va="center", fontsize=9)
-    ax.set_xlim(0, 15.6)
-    ax.set_ylim(0, 6.8)
+        ax.text(x, y, LESBAR[k], ha="center", va="center", fontsize=8.2, zorder=4)
+    for i, (n_, f) in enumerate(zip(SCHICHT_NAME, SCHICHT_FARBE)):
+        ax.add_patch(FancyBboxPatch((12.4, 2.4 - i * 0.45), 0.3, 0.28, boxstyle="round,pad=0.02", fc=f, ec="k"))
+        ax.text(12.8, 2.54 - i * 0.45, n_, va="center", fontsize=9)
+    ax.set_xlim(0, 15.4)
+    ax.set_ylim(-0.2, 6.8)
     ax.axis("off")
-    ax.set_title("Kleines Bayes'sches Netz: Szenario → Lage zuhause → Nachfrage → Engpässe → "
-                 f"Versorgung\n(höchstens {MAX_ELTERN} Eltern je Knoten; Tabellen aus ABM-Läufen, "
-                 f"Dirichlet-Prior ESS = {ESS}; Zielgröße: Versorgungslücke)",
-                 fontsize=11.5)
-    fig.text(0.5, 0.01, HINWEIS, ha="center", fontsize=9, color="grey")
+    ax.set_title("Bayes'sches Netz V2: Stressoren → Lagemeldungen → Versorgung → Folgen (Stadt, Randgruppe G1)\n"
+                 f"gelernt aus Design A (5.760 Läufe, 56.060 Agenten); höchstens {MAX_ELTERN} Eltern, "
+                 f"Dirichlet-Prior ESS = {ESS}", fontsize=11.5)
+    fig.text(0.5, 0.01, HINWEIS, ha="center", fontsize=8.5, color="grey")
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(ERG / f"bayes_netz_struktur{ENDUNG}.png", dpi=130)
     plt.close(fig)
 
 
-# -------------------------------------------------------------------------------------
-# Grafik 2: Inferenz vorwärts und rückwärts
-# -------------------------------------------------------------------------------------
 def zeichne_inferenz(vorwaerts, diagnose):
-    fig, axs = plt.subplots(1, 2, figsize=(20, 8), gridspec_kw={"width_ratios": [1.05, 1.6]})
+    fig, axs = plt.subplots(1, 2, figsize=(21, 8.5), gridspec_kw={"width_ratios": [1.0, 1.7]})
     ax = axs[0]
-    spalten = list(VW_SPALTEN)
-    mat = vorwaerts[spalten].to_numpy() * 100
+    sp = list(VW_SPALTEN)
+    mat = vorwaerts[sp].to_numpy() * 100
     bild = ax.imshow(mat, cmap="Reds", vmin=0, vmax=100, aspect="auto")
     for i in range(mat.shape[0]):
-        for j, sp in enumerate(spalten):
-            lo, hi = vorwaerts.loc[i, f"{sp}_lo90"] * 100, vorwaerts.loc[i, f"{sp}_hi90"] * 100
-            abm_w = vorwaerts.loc[i, f"{sp}_abm"] * 100
-            ax.text(j, i, f"{mat[i, j]:.0f}\n({lo:.0f}–{hi:.0f})\nABM {abm_w:.0f}", ha="center",
-                    va="center", fontsize=7.2, color="white" if mat[i, j] > 60 else "k")
+        for j, s in enumerate(sp):
+            ax.text(j, i, f"{mat[i, j]:.0f} ({vorwaerts.loc[i, f'{s}_lo90'] * 100:.0f}–"
+                          f"{vorwaerts.loc[i, f'{s}_hi90'] * 100:.0f})\nABM {vorwaerts.loc[i, f'{s}_abm'] * 100:.0f}",
+                    ha="center", va="center", fontsize=7.3, color="white" if mat[i, j] > 60 else "k")
     ax.set_yticks(range(len(vorwaerts)), vorwaerts.szenario, fontsize=9)
-    ax.set_xticks(range(len(spalten)), ["Versorgungs-\nlücke", "Läden stark\nüberlastet",
-                                        "Not zuhause\nhoch", "Versorgungs-\nverlust hoch"], fontsize=8.5)
-    ax.set_title("Vorwärts (Prognose): Netz in % (90-%-Spanne aus Tabellen-Bootstrap)\n"
-                 f"und Anteil in {PRUEF_LAEUFE} neuen ABM-Läufen; nicht genannte Schalter wie R0",
-                 fontsize=10)
+    ax.set_xticks(range(len(sp)), ["Y1 Stadt\nhoch", "Y2 Stadt\nhoch", "Y2 G1\nhoch", "Versorgungs-\nlücke hoch"],
+                  fontsize=8.5)
+    ax.set_title("Vorwärts: P(Folge hoch | Szenario) in %\n(90-%-Spanne aus Tabellen-Bootstrap; ABM = Anteil "
+                 "in den 30 Läufen der Zelle)", fontsize=10)
     fig.colorbar(bild, ax=ax, fraction=0.04, label="%")
-
     ax = axs[1]
     namen = list(FAELLE)
-    n_u = len(ZIEL)
-    breite = 0.8 / n_u
-    farben = ["tab:blue", "tab:orange", "tab:cyan", "tab:green", "tab:purple", "tab:red"]
-    for j, (k, w) in enumerate(ZIEL.items()):
-        sp = f"P_{k}_{w}"
-        werte = diagnose[sp].to_numpy() * 100
-        lo = diagnose[f"{sp}_lo90"].to_numpy() * 100
-        hi = diagnose[f"{sp}_hi90"].to_numpy() * 100
-        x = np.arange(len(namen)) + (j - (n_u - 1) / 2) * breite
-        ax.bar(x, np.nan_to_num(werte), breite, color=farben[j], label=ZIEL_LESBAR[k])
-        ok = ~np.isnan(werte)
-        ax.errorbar(x[ok], werte[ok], yerr=[werte[ok] - lo[ok], hi[ok] - werte[ok]], fmt="none",
-                    ecolor="k", lw=0.7, capsize=1.5)
-        for xi, wi, hii in zip(x, werte, hi):
+    farben = ["tab:blue", "tab:orange", "tab:red", "tab:green", "tab:purple", "tab:cyan", "tab:brown"]
+    br = 0.8 / len(ZIEL_DIAG)
+    for j, (k, (_, text)) in enumerate(ZIEL_DIAG.items()):
+        w = diagnose[f"P_{k}"].to_numpy() * 100
+        lo, hi = diagnose[f"P_{k}_lo90"].to_numpy() * 100, diagnose[f"P_{k}_hi90"].to_numpy() * 100
+        x = np.arange(len(namen)) + (j - (len(ZIEL_DIAG) - 1) / 2) * br
+        ax.bar(x, np.nan_to_num(w), br, color=farben[j], label=text)
+        ok = ~np.isnan(w)
+        ax.errorbar(x[ok], w[ok], yerr=[w[ok] - lo[ok], hi[ok] - w[ok]], fmt="none", ecolor="k", lw=0.6, capsize=1.2)
+        for xi, wi, hii in zip(x, w, hi):
             ax.text(xi, (0 if np.isnan(wi) else hii) + 1.2, "bek." if np.isnan(wi) else f"{wi:.0f}",
-                    ha="center", fontsize=6.3)
-    ax.set_xticks(range(len(namen)), namen, fontsize=8, rotation=20, ha="right")
-    ax.set_ylim(0, 115)
-    ax.set_ylabel("P(Ursache | Beobachtung) in %")
-    ax.set_title("Rückwärts (Diagnose): Was ist wahrscheinlich die Ursache?\n"
-                 "Striche = 90-%-Spanne · „bek.“ = als bekannt gesetzt · Prior = Versuchsplan (50 %)",
-                 fontsize=10)
-    ax.legend(fontsize=8, loc="upper center", ncol=n_u)
-    fig.suptitle("Bayes'sches Netz: Schlüsse in beide Richtungen", fontsize=13)
-    fig.text(0.5, 0.01, HINWEIS, ha="center", fontsize=9, color="grey")
+                    ha="center", fontsize=5.8)
+    ax.set_xticks(range(len(namen)), namen, fontsize=8)
+    ax.set_ylim(0, 118)
+    ax.set_ylabel("P(Stressor liegt vor | Beobachtung) in %")
+    ax.set_title("Rückwärts (Diagnose): Welche Stressoren liegen wahrscheinlich vor?\n"
+                 "Prior = Versuchsplan (50 %, Kälte 67 %); Striche = 90-%-Spanne", fontsize=10)
+    ax.legend(fontsize=8, loc="upper center", ncol=4)
+    fig.suptitle("Bayes'sches Netz V2: Schlüsse in beide Richtungen", fontsize=13)
+    fig.text(0.5, 0.01, HINWEIS, ha="center", fontsize=8.5, color="grey")
     fig.tight_layout(rect=(0, 0.03, 1, 0.96))
     fig.savefig(ERG / f"bayes_netz_inferenz{ENDUNG}.png", dpi=130)
     plt.close(fig)
 
 
-# -------------------------------------------------------------------------------------
-# Grafik 3: Prüfung
-# -------------------------------------------------------------------------------------
 def zuverlaessigkeit(ax, p, y, label, farbe, bins=8):
-    """Reliability-Diagramm: vorhergesagte Wahrscheinlichkeit (in Gruppen) gegen die
-    beobachtete Häufigkeit, mit 90-%-Wilson-Intervall. Auf der Diagonale = gut kalibriert."""
     p, y = np.asarray(p), np.asarray(y, float)
-    kanten = np.linspace(0, 1, bins + 1)
-    gruppe = np.clip(np.digitize(p, kanten) - 1, 0, bins - 1)
+    gr = np.clip(np.digitize(p, np.linspace(0, 1, bins + 1)) - 1, 0, bins - 1)
+    xs, ys = [], []
     for g in range(bins):
-        m = gruppe == g
+        m = gr == g
         if m.sum() >= 5:
             lo, hi = wilson(y[m].sum(), m.sum())
             ax.plot([p[m].mean()] * 2, [lo, hi], c=farbe, lw=1, alpha=0.6)
-    xs = [p[gruppe == g].mean() for g in range(bins) if (gruppe == g).sum() >= 5]
-    ys = [y[gruppe == g].mean() for g in range(bins) if (gruppe == g).sum() >= 5]
+            xs.append(p[m].mean())
+            ys.append(y[m].mean())
     ax.plot(xs, ys, marker="o", c=farbe, label=label)
 
 
-def zeichne_kalibrierung(vw, kal, abm_pruef):
-    fig, axs = plt.subplots(1, 4, figsize=(24, 5.8), gridspec_kw={"width_ratios": [1, 1, 1.4, 1]})
-    ax = axs[0]
-    ax.plot([0, 1], [0, 1], "k--", lw=0.8)
-    zuverlaessigkeit(ax, vw.p_netz, vw.eingetreten, "Netz ergänzt", "tab:red")
-    zuverlaessigkeit(ax, vw.p_hand, vw.eingetreten, "Netz von Hand", "tab:orange")
-    zuverlaessigkeit(ax, vw.p_tabelle, vw.eingetreten, "Tabelle direkt", "grey")
-    st = kal.set_index("kurz").loc[["netz", "hand", "tabelle"], "kal_steigung"]
-    ax.set(xlabel="vorhergesagt P(Versorgungslücke)", ylabel="beobachtete Häufigkeit",
-           title=f"Vorwärts: Kalibrierung ({FALTEN}-fache Kreuzvalidierung)\n"
-                 f"Steigung Netz {st['netz']:.2f} · von Hand {st['hand']:.2f} · Tabelle {st['tabelle']:.2f}"
-                 " (1 = ideal)")
-    ax.legend(fontsize=8, loc="upper left")
-
-    ax = axs[1]
-    v = kal[kal.teil == "vorwaerts"].reset_index(drop=True)
-    farben = {"netz": "tab:red", "hand": "tab:orange", "tabelle": "grey", "grundrate": "lightgrey"}
-    v["farbe"] = [farben.get(k, "mistyrose") for k in v.kurz]
-    x = np.arange(len(v))
-    ax.bar(x, v.brier_skill, color=v.farbe)
-    ax.errorbar(x, v.brier_skill, yerr=[v.brier_skill - v.bss_lo90, v.bss_hi90 - v.brier_skill],
-                fmt="none", ecolor="k", capsize=3, lw=0.8)
-    for i, r in v.iterrows():
-        ax.text(i, max(r.brier_skill, 0) + 0.12, f"{r.brier_skill:.2f}\nLog {r.log_score:.3f}"
-                + ("" if np.isnan(r.auc) else f"\nAUC {r.auc:.2f}"), ha="center", fontsize=7)
-    ax.set_xticks(x, [m.replace(" (", "\n(").replace("Tabelle direkt", "Tabelle\ndirekt") for m in v.modell],
-                  fontsize=7.5, rotation=35, ha="right")
-    ax.axhline(0, c="k", lw=0.6)
-    ax.set_ylim(min(-0.1, v.bss_lo90.min() - 0.05), 1.3)
-    d = kal[kal.teil == "vergleich"].iloc[0]
-    ax.set_title("Vorwärts: Brier Skill Score mit 90-%-Intervall\n"
-                 f"Netz − Tabelle: {d.brier_skill:+.3f} [{d.bss_lo90:+.3f}; {d.bss_hi90:+.3f}]",
-                 fontsize=10)
-
+def zeichne_kalibrierung(vw, kal, pr):
+    fig, axs = plt.subplots(1, 4, figsize=(25, 6.4), gridspec_kw={"width_ratios": [1.5, 1.5, 1.3, 1]})
+    farben = {"netz": "tab:red", "hand": "tab:orange", "tabelle": "grey", "logit": "tab:blue"}
+    for ax, art in zip(axs[:2], ["seeds", "zellen"]):
+        sub = kal[kal.teil.str.startswith(f"vorwaerts_{art}") & kal.modell.isin(farben)]
+        gruppen = [(w, z) for w in ("szenario", "lage") for z in ZIELE_VW]
+        br = 0.2
+        for j, m in enumerate(farben):
+            werte = [sub[(sub.teil == f"vorwaerts_{art}_{w}") & (sub.was == z) & (sub.modell == m)]
+                     for w, z in gruppen]
+            b_ = np.array([d.bss.iloc[0] for d in werte])
+            lo = np.array([d.bss_lo90.iloc[0] for d in werte])
+            hi = np.array([d.bss_hi90.iloc[0] for d in werte])
+            x = np.arange(len(gruppen)) + (j - 1.5) * br
+            ax.bar(x, b_, br, color=farben[m], label=werte[0].modell_text.iloc[0])
+            ax.errorbar(x, b_, yerr=[b_ - lo, hi - b_], fmt="none", ecolor="k", lw=0.7, capsize=2)
+            for xi, bi, hii in zip(x, b_, hi):
+                ax.text(xi, max(bi, hii, 0) + 0.02, f"{bi:.2f}", ha="center", va="bottom", fontsize=6,
+                        rotation=90)
+        ax.set_xticks(range(len(gruppen)), [f"{z}\n({'Szenario bekannt' if w == 'szenario' else 'nur Lagemeldungen'})"
+                                            for w, z in gruppen], fontsize=7.5, rotation=20, ha="right")
+        ax.axhline(0, c="k", lw=0.6)
+        ax.set_ylim(min(-0.3, np.nanmin(sub.bss_lo90) - 0.05), 1.25)
+        ax.set_ylabel("Brier Skill Score (gegen Grundrate)")
+        ax.set_title({"seeds": "Kreuzvalidierung nach Seeds\n(neue Läufe, bekannte Szenarien)",
+                      "zellen": "Kreuzvalidierung nach Zellen\n(Szenario-Kombinationen nie gelernt)"}[art], fontsize=10)
+        ax.legend(fontsize=7.5, loc="upper right")
     ax = axs[2]
-    for j, (variante, farbe, text) in enumerate((("mit_not", "tab:blue", "aus Lücke, Läden, Not zuhause, Versorgungsverlust, Warnung"),
-                                                 ("ohne_not", "tab:cyan", "ohne „Not zuhause“"))):
-        d = kal[kal.teil == f"diagnose_{variante}"].reset_index(drop=True)
+    for j, (v_, farbe, text) in enumerate((("lage", "tab:cyan", "aus den 4 Lagemeldungen"),
+                                          ("lage_folgen", "tab:blue", "+ Versorgungslücke, Y1, Y2"))):
+        d = kal[kal.teil == f"diagnose_{v_}"].reset_index(drop=True)
         x = np.arange(len(d)) + (j - 0.5) * 0.38
-        ax.bar(x, d.brier_skill, 0.38, color=farbe, label=text)
-        ax.errorbar(x, d.brier_skill, yerr=[d.brier_skill - d.bss_lo90, d.bss_hi90 - d.brier_skill],
-                    fmt="none", ecolor="k", capsize=2, lw=0.7)
+        ax.bar(x, d.bss, 0.38, color=farbe, label=text)
+        ax.errorbar(x, d.bss, yerr=[d.bss - d.bss_lo90, d.bss_hi90 - d.bss], fmt="none", ecolor="k", lw=0.7, capsize=2)
         for xi, r in zip(x, d.itertuples()):
-            ax.text(xi, max(r.bss_hi90, 0) + 0.03, f"{r.brier_skill:.2f}\nAUC\n{r.auc:.2f}",
-                    ha="center", fontsize=6.3)
+            ax.text(xi, max(r.bss_hi90, 0) + 0.03, f"{r.bss:.2f}", ha="center", fontsize=6.5)
         namen = d.was
-    ax.set_xticks(np.arange(len(namen)), [w.replace(" ", "\n", 1) for w in namen], fontsize=8)
-    ax.axhline(0, c="k", lw=0.8)
-    ax.set_ylim(-0.35, 1.45)
-    ax.set_ylabel("Brier Skill Score (0 = Prior, < 0 = schlechter als Prior)")
-    ax.set_title("Rückwärts: Ursachen aus beobachteten Folgen erschließen\n"
-                 "(Intervall schneidet 0 → aus den Folgen nicht erkennbar)", fontsize=10)
-    ax.legend(fontsize=8, loc="upper right")
-
+    ax.set_xticks(range(len(namen)), [w.replace(" (", "\n(").replace(" ", "\n") for w in namen], fontsize=7)
+    ax.axhline(0, c="k", lw=0.7)
+    ax.set_ylim(-0.3, 1.25)
+    ax.set_ylabel("BSS gegen den Prior")
+    ax.set_title("Diagnose: Stressor aus Beobachtungen erkennen\n(Kreuzvalidierung nach Seeds; 0 = nicht erkennbar)",
+                 fontsize=10)
+    ax.legend(fontsize=7.5, loc="upper right")
     ax = axs[3]
-    a = abm_pruef[abm_pruef.groesse == "P_versorgungsluecke"].reset_index(drop=True)
-    yy = np.arange(len(a))[::-1]
-    ax.errorbar(a.abm_anteil, yy, xerr=[a.abm_anteil - a.abm_lo90, a.abm_hi90 - a.abm_anteil], fmt="o",
-                c="k", capsize=3, label=f"neue ABM-Läufe (je {PRUEF_LAEUFE}, Wilson 90 %)")
-    ax.errorbar(a.netz, yy + 0.2, xerr=[a.netz - a.netz_lo90, a.netz_hi90 - a.netz], fmt="s",
-                c="tab:red", capsize=3, label="Bayes-Netz (Tabellen-Bootstrap 90 %)")
-    ax.set_yticks(yy, a.szenario, fontsize=8)
-    ax.set_xlim(-0.03, 1.03)
-    ax.set(xlabel="P(Versorgungslücke)")
-    ax.set_title("Direkte Prüfung der Vorwärts-Tabelle\ngegen neue ABM-Läufe", fontsize=10)
-    ax.legend(fontsize=7.5, loc="lower right")
-    fig.suptitle("Ehrliche Prüfung des Bayes'schen Netzes: Kreuzvalidierung, Intervalle, direkte ABM-Prüfung",
-                 fontsize=13)
-    fig.text(0.5, 0.01, HINWEIS, ha="center", fontsize=9, color="grey")
+    a = pr[pr.ziel == "Y2 Stadt hoch"]
+    ax.plot([0, 1], [0, 1], "k--", lw=0.8)
+    ax.errorbar(a.netz_ohne_zelle, a.abm_anteil, yerr=[a.abm_anteil - a.abm_lo90, a.abm_hi90 - a.abm_anteil],
+                fmt="o", ms=3, c="tab:red", alpha=0.6, elinewidth=0.6,
+                label=f"Netz: {a.netz_im_intervall.sum()} von {len(a)} im Wilson-Intervall")
+    ax.plot(a.logit_ohne_zelle, a.abm_anteil, "x", ms=3, c="tab:blue", alpha=0.5, label="logistische Regression")
+    ax.set(xlabel="Vorhersage, Zelle beim Lernen ausgelassen", ylabel="Anteil in den 30 ABM-Läufen der Zelle")
+    ax.set_title("ABM-Prüfung je Zelle (192 Zellen): P(Y2 Stadt hoch)", fontsize=10)
+    ax.legend(fontsize=7.5, loc="upper left")
+    fig.suptitle("Prüfung des Bayes'schen Netzes V2: Kreuzvalidierung (Intervalle aus Zellen-Bootstrap), Diagnose, "
+                 "ABM-Prüfung", fontsize=13)
+    fig.text(0.5, 0.01, HINWEIS, ha="center", fontsize=8.5, color="grey")
     fig.tight_layout(rect=(0, 0.04, 1, 0.94))
     fig.savefig(ERG / f"bayes_netz_kalibrierung{ENDUNG}.png", dpi=130)
     plt.close(fig)
 
 
+def zeichne_modulb(netz, tab, kal_b, g, neu, haeuf):
+    fig, axs = plt.subplots(1, 2, figsize=(15, 5.6))
+    ax = axs[0]
+    a = tab[tab.abfrage.str.startswith("P(Y2_G1")]
+    for l, farbe in (("R0", "tab:blue"), ("alle_an", "tab:red")):
+        d = a[a["last"] == l]
+        x = np.arange(len(d))
+        ax.plot(x, d.p * 100, "o-", c=farbe, label=f"Netz, Lage {l}")
+        ax.fill_between(x, d.lo90 * 100, d.hi90 * 100, color=farbe, alpha=0.15)
+        ax.plot(x, d.abm_anteil * 100, "s", mfc="none", c=farbe, label=f"ABM-Anteil, Lage {l}")
+    ax.set_xticks(range(4), [f"{v} %" for v in ZUST_B["Vorsorge"]])
+    ax.set(xlabel="Anteil vorsorgender Personen (ohne G1; G1 behält ihren Stand)",
+           ylabel=f"P(Y2 in G1 hoch, > {g[K_Y2G1][1]:.1f} h) in %", ylim=(-3, 103))
+    k = kal_b.set_index("modell")
+    ax.set_title("Herdenschutz: Vorsorge der anderen senkt das Risiko für G1\n"
+                 f"BSS Netz {k.loc['netz', 'bss']:.2f} [{k.loc['netz', 'bss_lo90']:.2f}; {k.loc['netz', 'bss_hi90']:.2f}]"
+                 f" · Tabelle {k.loc['tabelle', 'bss']:.2f} (Kreuzvalidierung nach Seeds)", fontsize=10)
+    ax.legend(fontsize=8)
+    ax = axs[1]
+    d = tab[tab.abfrage.str.startswith("P(Vorsorge")]
+    for j, (l, farbe) in enumerate((("R0", "tab:blue"), ("alle_an", "tab:red"))):
+        dd = d[d["last"] == l]
+        x = np.arange(3) + (j - 0.5) * 0.38
+        ax.bar(x, dd.p * 100, 0.38, color=farbe, alpha=0.8, label=f"Lage {l}")
+        ax.errorbar(x, dd.p * 100, yerr=[(dd.p - dd.lo90) * 100, (dd.hi90 - dd.p) * 100], fmt="none", ecolor="k",
+                    capsize=2, lw=0.7)
+    ax.axhline(100 * 11 / 21, c="grey", ls=":", lw=1, label="Prior (11 von 21 Stufen ≥ 50 %)")
+    ax.set_xticks(range(3), ["Schlangen gering", "mittel", "hoch"])
+    ax.set(ylabel="P(Vorsorge-Anteil ≥ 50 % | Schlangen) in %", ylim=(0, 105))
+    ax.set_title("Diagnose: Was verraten kurze Schlangen über die Vorsorge?", fontsize=10)
+    ax.legend(fontsize=8)
+    txt = ("neue Kanten: " + ", ".join(f"{a}→{b} ({haeuf[(a, b)]:.0%})" for a, b in neu)) if neu else "keine neuen Kanten"
+    fig.suptitle("Bayes'sches Netz für Modul B (Block A: α 0–100 % × Lage × Verteilung, Arm 1)", fontsize=12)
+    fig.text(0.5, 0.01, txt + " · " + HINWEIS, ha="center", fontsize=8, color="grey")
+    fig.tight_layout(rect=(0, 0.04, 1, 0.94))
+    fig.savefig(ERG / f"bayes_netz_modulb{ENDUNG}.png", dpi=130)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
-    main()
+    erg = {"hinweis": "SIMULIERT. Erkundende Bayes-Netz-Auswertung von Design A und Modul B (Modell V2); "
+                      "nicht präregistriert. BSS-Werte: [Schätzer, 5 %, 95 %], Intervalle aus Zellen-Bootstrap.",
+           "teil_a": teil_a(), "teil_b": teil_b(), "laufzeit_s": None}
+    erg["laufzeit_s"] = round(time.time() - START)
+    (ERG / f"bayes_netz_kennzahlen{ENDUNG}.json").write_text(json.dumps(erg, ensure_ascii=False, indent=1),
+                                                             encoding="utf-8")
+    print(f"Fertig in {time.time() - START:.0f} s. Grafiken: ergebnisse/bayes_netz_*{ENDUNG}.png")

@@ -1,83 +1,78 @@
 von,nach,art,bootstrap_haeufigkeit,in_falten_gewaehlt,im_endnetz
-Mobilfunk,Warnung,Pflicht (von Hand),1.000,5,True
-Ansteckung,Nachfrage_einkaufen,Vorschlag (von Hand),1.000,5,True
-Notstrom,Nachfrage_anlaufstelle,neu (Kandidat),1.000,5,True
-Notstrom,Nachfrage_apotheke_arzt,neu (Kandidat),1.000,5,True
-Notstrom,Nachfrage_tanken,neu (Kandidat),1.000,5,True
-Notstrom,Nachfrage_einkaufen,neu (Kandidat),1.000,5,True
-Vorsorge,Warnung,Pflicht (von Hand),1.000,5,True
-Nachfrage_apotheke_arzt,Laeden_ueberlastet,Vorschlag (von Hand),1.000,5,True
-Nachfrage_tanken,Laeden_ueberlastet,Vorschlag (von Hand),1.000,5,True
-Kaelte,Nachfrage_anlaufstelle,Vorschlag (von Hand),1.000,5,True
-Ansteckung,Nachfrage_apotheke_arzt,Vorschlag (von Hand),1.000,5,True
-Not_zuhause,Nachfrage_apotheke_arzt,Vorschlag (von Hand),1.000,5,True
-Ansteckung,Nachfrage_tanken,Vorschlag (von Hand),1.000,5,True
-Not_zuhause,Nachfrage_tanken,Vorschlag (von Hand),1.000,5,True
-Mobilfunk,Nachfrage_anlaufstelle,neu (Kandidat),1.000,5,True
-Not_zuhause,Nachfrage_einkaufen,Vorschlag (von Hand),1.000,5,True
-Vorsorge,Not_zuhause,Pflicht (von Hand),1.000,5,True
-Laeden_ueberlastet,Versorgung,Pflicht (von Hand),1.000,5,True
-Not_zuhause,Versorgung,Pflicht (von Hand),1.000,5,True
-Notstrom,Laeden_ueberlastet,Pflicht (von Hand),1.000,5,True
-Laeden_ueberlastet,Versorgungsluecke,Pflicht (von Hand),1.000,5,True
-Notstrom,Not_zuhause,Vorschlag (von Hand),1.000,5,True
-Not_zuhause,Versorgungsluecke,Pflicht (von Hand),1.000,5,True
-Ansteckung,Versorgung,neu (Kandidat),0.990,5,True
-Not_zuhause,Nachfrage_anlaufstelle,Vorschlag (von Hand),0.870,0,True
-Ansteckung,Versorgungsluecke,Vorschlag (von Hand),0.860,1,True
-Mobilfunk,Versorgungsluecke,neu (Kandidat),0.140,1,False
-Vorsorge,Nachfrage_anlaufstelle,neu (Kandidat),0.130,3,False
-Nachfrage_apotheke_arzt,Versorgung,neu (Kandidat),0.010,0,False
-Mobilfunk,Versorgung,neu (Kandidat),0.000,0,False
-Wasser,Versorgungsluecke,neu (Kandidat),0.000,0,False
-Ansteckung,Laeden_ueberlastet,neu (Kandidat),0.000,0,False
-Kaelte,Laeden_ueberlastet,neu (Kandidat),0.000,0,False
-Vorsorge,Laeden_ueberlastet,neu (Kandidat),0.000,0,False
-Wasser,Laeden_ueberlastet,neu (Kandidat),0.000,0,False
-Notstrom,Versorgungsluecke,neu (Kandidat),0.000,0,False
-Notstrom,Versorgung,neu (Kandidat),0.000,0,False
+Mobilfunk_weit,Warnung_erreicht,Pflicht (von Hand),1.000,10,True
+Winterkopplung,Y1_Stadt,Vorschlag (von Hand),1.000,10,True
+Wasserausfall,Y2_Stadt,neu (Kandidat),1.000,10,True
+Warnung_spaet,Y2_Stadt,neu (Kandidat),1.000,10,True
+Warnung_spaet,Y2_G1,neu (Kandidat),1.000,8,True
+Warnung_spaet,Versorgungsluecke,neu (Kandidat),1.000,10,True
+Warnung_spaet,Warnung_erreicht,Pflicht (von Hand),1.000,10,True
+Wasserausfall,Abreise,neu (Kandidat),1.000,10,True
+Wasserausfall,Schlangen,neu (Kandidat),1.000,10,True
+Mobilfunk_weit,Abreise,neu (Kandidat),1.000,10,True
+Schlangen,Y2_G1,neu (Kandidat),1.000,8,True
+Y2_Stadt,Y2_G1,Vorschlag (von Hand),1.000,10,True
+Schlangen,Y2_Stadt,Vorschlag (von Hand),1.000,9,True
+Versorgungsluecke,Y1_Stadt,Vorschlag (von Hand),1.000,10,True
+Herde,Warnung_erreicht,neu (Kandidat),1.000,10,True
+Kaelte,Abreise,Vorschlag (von Hand),1.000,10,True
+Hilfe_schwach,Versorgungsluecke,Vorschlag (von Hand),1.000,10,True
+Herde,Schlangen,Pflicht (von Hand),1.000,10,True
+Wasserausfall,Versorgungsluecke,Pflicht (von Hand),1.000,10,True
+Kaelte,Y1_Stadt,Pflicht (von Hand),1.000,10,True
+Mobilfunk_weit,Rettungsdienst,Vorschlag (von Hand),1.000,10,True
+Kaelte,Y2_Stadt,Pflicht (von Hand),1.000,10,True
+Warnung_spaet,Schlangen,Vorschlag (von Hand),1.000,10,True
+Herde,Abreise,Vorschlag (von Hand),1.000,10,True
+Herde,Versorgungsluecke,neu (Kandidat),0.980,10,True
+Kaelte,Schlangen,Vorschlag (von Hand),0.980,8,True
+Herde,Rettungsdienst,neu (Kandidat),0.640,3,False
+Winterkopplung,Rettungsdienst,Vorschlag (von Hand),0.260,0,False
+Kaelte,Rettungsdienst,Vorschlag (von Hand),0.200,0,False
+Schlangen,Versorgungsluecke,Vorschlag (von Hand),0.020,0,False
+Hilfe_schwach,Schlangen,neu (Kandidat),0.020,0,False
+Abreise,Y1_Stadt,neu (Kandidat),0.000,0,False
+Rettungsdienst,Y2_Stadt,neu (Kandidat),0.000,0,False
+Wasserausfall,Y1_Stadt,neu (Kandidat),0.000,0,False
+Versorgungsluecke,Y2_G1,neu (Kandidat),0.000,0,False
+Winterkopplung,Y2_Stadt,neu (Kandidat),0.000,0,False
+Rettungsdienst,Y2_G1,neu (Kandidat),0.000,0,False
+Abreise,Y2_G1,neu (Kandidat),0.000,0,False
+Herde,Y2_G1,neu (Kandidat),0.000,1,False
+Hilfe_schwach,Y2_G1,neu (Kandidat),0.000,0,False
+Warnung_erreicht,Y2_G1,neu (Kandidat),0.000,0,False
+Mobilfunk_weit,Y2_G1,neu (Kandidat),0.000,0,False
+Schlangen,Y1_Stadt,neu (Kandidat),0.000,0,False
+Wasserausfall,Y2_G1,neu (Kandidat),0.000,1,False
+Winterkopplung,Y2_G1,neu (Kandidat),0.000,0,False
+Rettungsdienst,Y1_Stadt,neu (Kandidat),0.000,0,False
+Warnung_erreicht,Versorgungsluecke,neu (Kandidat),0.000,0,False
+Mobilfunk_weit,Y1_Stadt,neu (Kandidat),0.000,0,False
+Abreise,Y2_Stadt,neu (Kandidat),0.000,0,False
+Abreise,Versorgungsluecke,neu (Kandidat),0.000,0,False
+Rettungsdienst,Versorgungsluecke,neu (Kandidat),0.000,0,False
+Mobilfunk_weit,Y2_Stadt,neu (Kandidat),0.000,0,False
+Winterkopplung,Warnung_erreicht,neu (Kandidat),0.000,0,False
+Hilfe_schwach,Y2_Stadt,neu (Kandidat),0.000,0,False
+Hilfe_schwach,Y1_Stadt,neu (Kandidat),0.000,0,False
+Warnung_erreicht,Y1_Stadt,Vorschlag (von Hand),0.000,0,False
+Warnung_erreicht,Y2_Stadt,Vorschlag (von Hand),0.000,0,False
+Versorgungsluecke,Y2_Stadt,Vorschlag (von Hand),0.000,0,False
+Kaelte,Y2_G1,Vorschlag (von Hand),0.000,1,False
+Kaelte,Warnung_erreicht,neu (Kandidat),0.000,0,False
+Warnung_spaet,Abreise,neu (Kandidat),0.000,0,False
+Warnung_spaet,Rettungsdienst,neu (Kandidat),0.000,0,False
+Hilfe_schwach,Warnung_erreicht,neu (Kandidat),0.000,0,False
+Hilfe_schwach,Abreise,neu (Kandidat),0.000,0,False
+Hilfe_schwach,Rettungsdienst,neu (Kandidat),0.000,0,False
+Mobilfunk_weit,Schlangen,neu (Kandidat),0.000,0,False
+Wasserausfall,Warnung_erreicht,neu (Kandidat),0.000,0,False
+Wasserausfall,Rettungsdienst,neu (Kandidat),0.000,0,False
+Winterkopplung,Schlangen,neu (Kandidat),0.000,0,False
+Winterkopplung,Abreise,neu (Kandidat),0.000,0,False
 Kaelte,Versorgungsluecke,neu (Kandidat),0.000,0,False
-Wasser,Versorgung,neu (Kandidat),0.000,0,False
-Vorsorge,Versorgungsluecke,neu (Kandidat),0.000,0,False
-Vorsorge,Versorgung,neu (Kandidat),0.000,0,False
-Kaelte,Versorgung,neu (Kandidat),0.000,0,False
-Warnung,Laeden_ueberlastet,neu (Kandidat),0.000,0,False
-Not_zuhause,Laeden_ueberlastet,neu (Kandidat),0.000,0,False
-Warnung,Versorgungsluecke,neu (Kandidat),0.000,0,False
-Warnung,Versorgung,neu (Kandidat),0.000,0,False
-Nachfrage_anlaufstelle,Laeden_ueberlastet,neu (Kandidat),0.000,0,False
-Nachfrage_einkaufen,Versorgungsluecke,neu (Kandidat),0.000,0,False
-Nachfrage_einkaufen,Versorgung,neu (Kandidat),0.000,0,False
-Nachfrage_tanken,Versorgungsluecke,neu (Kandidat),0.000,0,False
-Nachfrage_tanken,Versorgung,neu (Kandidat),0.000,0,False
-Nachfrage_apotheke_arzt,Versorgungsluecke,neu (Kandidat),0.000,0,False
-Mobilfunk,Laeden_ueberlastet,neu (Kandidat),0.000,0,False
-Wasser,Nachfrage_apotheke_arzt,neu (Kandidat),0.000,0,False
-Vorsorge,Nachfrage_apotheke_arzt,neu (Kandidat),0.000,0,False
-Vorsorge,Nachfrage_tanken,neu (Kandidat),0.000,0,False
-Warnung,Nachfrage_tanken,Vorschlag (von Hand),0.000,0,False
-Warnung,Nachfrage_einkaufen,Vorschlag (von Hand),0.000,0,False
-Kaelte,Nachfrage_tanken,Vorschlag (von Hand),0.000,0,False
-Warnung,Nachfrage_apotheke_arzt,Vorschlag (von Hand),0.000,0,False
-Nachfrage_anlaufstelle,Versorgungsluecke,Vorschlag (von Hand),0.000,0,False
-Kaelte,Not_zuhause,Vorschlag (von Hand),0.000,0,False
-Kaelte,Nachfrage_apotheke_arzt,Vorschlag (von Hand),0.000,0,False
-Warnung,Nachfrage_anlaufstelle,Vorschlag (von Hand),0.000,0,False
-Ansteckung,Nachfrage_anlaufstelle,Vorschlag (von Hand),0.000,0,False
-Nachfrage_einkaufen,Laeden_ueberlastet,Vorschlag (von Hand),0.000,0,False
-Wasser,Not_zuhause,Vorschlag (von Hand),0.000,0,False
-Mobilfunk,Not_zuhause,neu (Kandidat),0.000,0,False
-Notstrom,Warnung,neu (Kandidat),0.000,0,False
-Wasser,Warnung,neu (Kandidat),0.000,0,False
-Kaelte,Warnung,neu (Kandidat),0.000,0,False
-Ansteckung,Warnung,neu (Kandidat),0.000,0,False
-Ansteckung,Not_zuhause,neu (Kandidat),0.000,0,False
-Mobilfunk,Nachfrage_einkaufen,neu (Kandidat),0.000,0,False
-Mobilfunk,Nachfrage_tanken,neu (Kandidat),0.000,0,False
-Mobilfunk,Nachfrage_apotheke_arzt,neu (Kandidat),0.000,0,False
-Wasser,Nachfrage_einkaufen,neu (Kandidat),0.000,0,False
-Wasser,Nachfrage_tanken,neu (Kandidat),0.000,0,False
-Kaelte,Nachfrage_einkaufen,Vorschlag (von Hand),0.000,0,False
-Wasser,Nachfrage_anlaufstelle,neu (Kandidat),0.000,0,False
-Vorsorge,Nachfrage_einkaufen,neu (Kandidat),0.000,0,False
-Nachfrage_anlaufstelle,Versorgung,neu (Kandidat),0.000,0,False
+Mobilfunk_weit,Versorgungsluecke,neu (Kandidat),0.000,0,False
+Winterkopplung,Versorgungsluecke,neu (Kandidat),0.000,0,False
+Warnung_spaet,Y1_Stadt,neu (Kandidat),0.000,0,False
+Herde,Y1_Stadt,neu (Kandidat),0.000,0,False
+Herde,Y2_Stadt,neu (Kandidat),0.000,0,False
+Y1_Stadt,Y2_G1,neu (Kandidat),0.000,0,False

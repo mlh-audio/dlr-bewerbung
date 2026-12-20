@@ -86,6 +86,21 @@ der übrigen Haushalte nach BBK-Ratgeber 0–100 % in 21 Stufen, 183 Zellen × 3
 3. Vorsorge ist ein Gemeingut: Vorräte entlasten Läden und Ausgabestellen und schützen so auch
    die, die selbst nicht vorsorgen können.
 
+**Wirkungsketten und Bayes-Netz** (erkundend, nicht präregistriert; `10_bayes_netz.py`): Der Ausfall
+wirkt im Modell über Ketten (Strom → Technik → Information → Verhalten → Läden, Leuchtturm, Rettungsdienst
+→ Folgen). Alle 19 Ketten wurden vor dem Hauptlauf Glied für Glied geprüft
+([report/ketten_pruefung_v2.md](projekt/report/ketten_pruefung_v2.md)). Ein Bayes-Netz, gelernt aus den
+5.760 versiegelten Läufen von Design A, fasst diese Ketten zusammen (26 Kanten):
+
+- Vorhersage der Mangel-Stunden aus dem Szenario: Brier Skill Score 0,95, für ungesehene Kombinationen 0,85;
+  ein nur von Hand gezeichnetes Netz erreicht 0,65.
+- Rückschluss aus Lagemeldungen auf die Ursache: Herdenverhalten 0,97, späte Warnung 0,77, Mobilfunk 0,60,
+  Kälte nur 0,19.
+- Eine einfache logistische Regression sagt gleich gut voraus (0,96 / 0,94), passend zu „fast additiv“.
+  Der Wert des Netzes liegt in den sichtbaren Wegen und im Rückschluss, nicht in besserer Vorhersage.
+- Die Kipppunkte (nächster Block) kommen direkt aus Modellläufen; das Netz ist ihre kompakte, prüfbare
+  Zusammenfassung.
+
 **Kipppunkte und Schwellen** (erkundend, nicht präregistriert; `13_v2_kipppunkte.py`, 20 Läufe je Stufe):
 - Kein Kipppunkt: Dreht man den sozialen Einfluss vom 0- bis zum 3-Fachen, steigen die
   Mangelstunden fast linear (Stadt 16,8 → 28,5 h), ohne Sprung.

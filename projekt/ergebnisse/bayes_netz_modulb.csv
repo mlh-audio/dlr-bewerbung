@@ -1,0 +1,15 @@
+abfrage,vorsorge,last,p,lo90,hi90,abm_anteil,schlangen
+"P(Y2_G1 hoch | Vorsorge, Last)",0-15,R0,0.001,0.001,0.001,0.000,
+"P(Y2_G1 hoch | Vorsorge, Last)",0-15,alle_an,0.994,0.990,0.998,1.000,
+"P(Y2_G1 hoch | Vorsorge, Last)",20-45,R0,0.001,0.001,0.001,0.000,
+"P(Y2_G1 hoch | Vorsorge, Last)",20-45,alle_an,0.936,0.927,0.946,0.983,
+"P(Y2_G1 hoch | Vorsorge, Last)",50-75,R0,0.001,0.001,0.001,0.000,
+"P(Y2_G1 hoch | Vorsorge, Last)",50-75,alle_an,0.676,0.642,0.706,0.636,
+"P(Y2_G1 hoch | Vorsorge, Last)",80-100,R0,0.001,0.001,0.001,0.000,
+"P(Y2_G1 hoch | Vorsorge, Last)",80-100,alle_an,0.068,0.047,0.085,0.057,
+"P(Vorsorge ≥ 50 % | Schlangen, Last)",,R0,0.846,0.846,0.846,0.846,gering
+"P(Vorsorge ≥ 50 % | Schlangen, Last)",,alle_an,0.993,0.993,0.993,1.000,gering
+"P(Vorsorge ≥ 50 % | Schlangen, Last)",,R0,0.001,0.001,0.001,0.000,mittel
+"P(Vorsorge ≥ 50 % | Schlangen, Last)",,alle_an,0.999,0.999,0.999,1.000,mittel
+"P(Vorsorge ≥ 50 % | Schlangen, Last)",,R0,0.004,0.004,0.004,0.000,hoch
+"P(Vorsorge ≥ 50 % | Schlangen, Last)",,alle_an,0.183,0.177,0.188,0.183,hoch

@@ -1,10 +1,9 @@
-knoten,eltern,zeilen,leer,unter_5,median_faelle,min_faelle
-Warnung,"Mobilfunk, Vorsorge",4,0,0,493.0,493
-Not_zuhause,"Vorsorge, Notstrom",4,0,0,502.5,470
-Nachfrage_einkaufen,"Notstrom, Ansteckung, Not_zuhause",18,3,4,133.0,0
-Nachfrage_tanken,"Notstrom, Ansteckung, Not_zuhause",18,3,4,133.0,0
-Nachfrage_apotheke_arzt,"Notstrom, Ansteckung, Not_zuhause",18,3,4,133.0,0
-Nachfrage_anlaufstelle,"Notstrom, Mobilfunk, Kaelte, Not_zuhause",24,4,6,118.0,0
-Versorgungsluecke,"Not_zuhause, Laeden_ueberlastet, Ansteckung",27,6,8,67.0,0
-Laeden_ueberlastet,"Notstrom, Nachfrage_tanken, Nachfrage_apotheke_arzt",18,5,8,37.5,0
-Versorgung,"Laeden_ueberlastet, Not_zuhause, Ansteckung",27,6,8,67.0,0
+knoten,eltern,zeilen,leer,unter_5,median_faelle
+Warnung_erreicht,"Mobilfunk_weit, Warnung_spaet, Herde",8,0,0,720.0
+Schlangen,"Herde, Warnung_spaet, Wasserausfall, Kaelte",24,0,0,240.0
+Abreise,"Wasserausfall, Mobilfunk_weit, Kaelte, Herde",24,0,0,240.0
+Rettungsdienst,Mobilfunk_weit,2,0,0,2880.0
+Versorgungsluecke,"Wasserausfall, Warnung_spaet, Hilfe_schwach, Herde",16,0,0,360.0
+Y1_Stadt,"Kaelte, Versorgungsluecke, Winterkopplung",18,0,0,321.0
+Y2_Stadt,"Kaelte, Wasserausfall, Warnung_spaet, Schlangen",36,5,6,231.0
+Y2_G1,"Y2_Stadt, Warnung_spaet, Schlangen",18,4,4,344.0
