@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>72 Stunden ohne Strom – Serious Game (Browser-Version)</title>
+<!--
+  SERIOUS GAME „72 STUNDEN OHNE STROM“ – BROWSER-VERSION
+  ======================================================
+  Läuft ohne Installation, ohne Server und ohne Internet: Ordner kopieren, index.html öffnen.
+  Einbetten (z. B. im One-Pager):
+      <iframe src="apps/spiel/index.html" title="Serious Game: 72 Stunden ohne Strom"
+              style="width:100%; max-width:1200px; aspect-ratio:1200/780; border:0" allow="fullscreen"></iframe>
+
+  Dateien:
+      daten.js         Szenario-Werte (erzeugt von game/web_daten.py aus daten/szenario.json)
+      logik.js         Regeln, Teilnahmecode, Logbuch, Bot (Port von game/szenario.py u. a.)
+      oberflaeche.js   Zeichnen und Bedienung (Port der Szenen aus game/spiel.py)
+
+  Das Python-Spiel (game/spiel.py) bleibt die Referenz. Alle Vergleichsdaten sind simuliert.
+  Datenschutz: Die Seite sendet nichts. Logs nur per Download am Ende (ZIP).
+-->
+<style>
+  html, body { margin: 0; background: #23262f; color: #c8cbd2;
+               font: 13px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  #huelle { position: relative; width: 100%; max-width: 1200px; margin: 0 auto; aspect-ratio: 1200 / 780; }
+  #spiel { display: block; width: 100%; height: 100%; touch-action: manipulation; }
+  #eingabe { position: absolute; display: none; box-sizing: border-box; border: 0; border-radius: 8px;
+             background: transparent; color: #14141a; font-weight: bold; text-align: center; outline: none;
+             font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  /* Leiste liegt im leeren unteren Rand des Spielfelds (y > 745), damit die Seite genau
+     das Seitenverhältnis 1200:780 hat und sich im iframe sauber einpassen lässt */
+  #leiste { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between;
+            gap: 12px; padding: 0 1.2% 0.6%; box-sizing: border-box; color: #8a8f99; font-size: 12px; }
+  /* Vollbild: die Bühne füllt den Bildschirm, das Spiel bleibt im Seitenverhältnis */
+  #buehne:fullscreen { display: flex; align-items: center; justify-content: center; background: #23262f; }
+  #buehne:fullscreen #huelle { width: min(100vw, calc(100vh * 1200 / 780)); max-width: none; }
+  #leiste button { background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; padding: 0; }
+  #hochkant { display: none; }
+  @media (max-width: 700px) and (orientation: portrait) { #hochkant { display: inline; } }
+</style>
+</head>
+<body>
+<div id="buehne"><div id="huelle">
+  <canvas id="spiel" width="1200" height="780" aria-label="Serious Game: 72 Stunden ohne Strom. Bedienung mit Maus, Finger oder Tasten 1 bis 6."></canvas>
+  <input id="eingabe" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Eingabe">
+  <div id="leiste">
+    <span>Prototyp · alle Vergleichsdaten simuliert · sendet nichts<span id="hochkant"> · am besten quer halten</span></span>
+    <span><a id="zurueck" href="../index.html#spiel" style="color:#f4f4ef;font-weight:700;font-size:14px;margin-right:18px">← Zurück zur Projektseite</a><button id="vollbild" type="button">Vollbild</button></span>
+  </div>
+</div></div>
+<noscript><p style="text-align:center">Das Spiel braucht JavaScript.</p></noscript>
+<script src="daten.js"></script>
+<script src="logik.js"></script>
+<script src="oberflaeche.js"></script>
+<script>
+  // Vollbild (im iframe nur mit allow="fullscreen"); sonst Knopf ausblenden
+  // Zurück-Link nur, wenn das Spiel nicht schon im Fenster der Projektseite läuft
+  try { if (window.parent !== window && window.parent.document.getElementById("spiel-fenster"))
+    document.getElementById("zurueck").style.display = "none"; } catch (e) {}
+  const vb = document.getElementById("vollbild");
+  if (!document.fullscreenEnabled) vb.style.display = "none";
+  vb.addEventListener("click", () => document.fullscreenElement ? document.exitFullscreen()
+    : document.getElementById("buehne").requestFullscreen());
+  document.addEventListener("fullscreenchange", () => window.dispatchEvent(new Event("resize")));
+</script>
+</body>
+</html>

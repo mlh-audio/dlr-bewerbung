@@ -137,4 +137,4 @@ Drei Quellen getrennt ausweisen:
 | UQ | Bootstrap + Parameterzüge für Kipppunkte | gesetzte Größen nicht propagiert; Strukturunsicherheit nur über Szenarien | mittel (C) |
 | Face validity | keine | 2–3 Gespräche | Marvin |
 
-**Was den größten Unterschied macht (für das Gespräch mit einem Ingenieur):** (1) POM mit realen Mustern, weil damit erstmals *Validierung* statt nur Verifikation dasteht, und der Anlaufstellen-Abgleich mit Berlin 2025 die Kipp-Aussage direkt prüft; (2) Morris-Screening, weil es zeigt, *welche* gesetzten Zahlen das Ergebnis tragen; (3) ODD + TRACE als Dokumente, weil sie die Arbeit der letzten Nachträge sichtbar ordnen.
+**Was den größten Unterschied macht:** (1) POM mit realen Mustern, weil damit erstmals *Validierung* statt nur Verifikation dasteht, und der Anlaufstellen-Abgleich mit Berlin 2025 die Kipp-Aussage direkt prüft; (2) Morris-Screening, weil es zeigt, *welche* gesetzten Zahlen das Ergebnis tragen; (3) ODD + TRACE als Dokumente, weil sie die Arbeit der letzten Nachträge sichtbar ordnen.

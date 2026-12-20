@@ -19,7 +19,9 @@ an sechs dokumentierten Ausfällen. Theoretische Grundlage
 ist die *Protection Motivation Theory* (PMT), eingebettet in das *Protective Action Decision Model*
 (PADM): Jeder Agent durchläuft jede Stunde die Kette von der Warnung bis zur Handlung.
 
-English version: [README_EN.md](README_EN.md) · Bericht mit allen Grafiken: [report/report.md](report/report.md)
+**Projektseite:** [https://mlh-audio.github.io/dlr-bewerbung/](https://mlh-audio.github.io/dlr-bewerbung/) (Überblick in fünf Minuten, Live-Karte, Spiel im Browser) · English version: [README_EN.md](README_EN.md) · Bericht mit allen Grafiken: [report/report.md](report/report.md)
+
+*Mit KI-Unterstützung (Claude Code) gebaut; Fragestellung, Design und Prüfung: Marvin Hannas.*
 
 ```
  ERHEBEN                      AUSWERTEN                   MODELLIEREN                      ANALYSIEREN
@@ -58,7 +60,8 @@ Gitter zurückzufallen.
 
 | Zum Anschauen | Wie |
 |---|---|
-| Web-Demo (Gitter-ABM, gegliedert nach den vier Resilienzfähigkeiten) | `web/index.html` per Doppelklick |
+| Projektseite mit Live-Karte aller 192 Szenarien und Spiel im Browser | [https://mlh-audio.github.io/dlr-bewerbung/](https://mlh-audio.github.io/dlr-bewerbung/) oder `docs/index.html` per Doppelklick |
+| Web-Demo Version 1 (Gitter-ABM, gegliedert nach den vier Resilienzfähigkeiten) | `web/index.html` per Doppelklick |
 | Karte Sankt Augustin (Agenten Stunde für Stunde) | `st_augustin/sankt_augustin_karte.html` per Doppelklick |
 | Serious Game | `.venv/bin/python game/spiel.py` |
 | Grafiken | `ergebnisse/01_…png` bis `23_…png`, `ergebnisse/lagebild_*.png`, `ergebnisse/bayes_netz_*.png`, `validierung/V*.png`, `st_augustin/ergebnisse/F*.png`, `report/bilder/pmt_padm_kette.png` |
@@ -145,9 +148,8 @@ Baustein.
 | `validierung/` | präregistrierte Muster aus sechs Ereignissen, Morris-Screening, Sobol-Indizes, Puls-Test auf Hysterese | Validierung, Tipping Points |
 | `web/` | JavaScript-Port von `abm.py` im Browser, gegen Python geprüft | Präsentation |
 | `st_augustin/` | dasselbe Modell mit der synthetischen Bevölkerung auf der Karte von Sankt Augustin, Nachfrage über das Straßennetz den echten Orten zugeordnet | räumlich verankertes ABM |
-| `site/zahlen_holen.py` | kopiert Ergebnisse und Kennzahlen für die Projekt-Website | Präsentation |
-| `report/` | Bericht, ODD+D mit TRACE (`odd.md`), STRESS-ABS (`stress.md`), CHERRIES (`cherries.md`), Validierung, Annahmen-Register (V2 erzeugt von `skripte/register_v2.py`), Ablauf der Vorführung, Grafik des theoretischen Rahmens (`theorie_grafik.py`) | Präsentation |
-| `_archiv/` | überholte Stände (nichts wird gelöscht) | |
+| `docs/` | Projektseite (GitHub Pages): statisches HTML, Karten als vorgerechnete Zählwerte je 100-m-Zelle, Spiel als Browser-Fassung, Fragebogen als PDF | Präsentation |
+| `report/` | Bericht, ODD+D mit TRACE (`odd.md`), STRESS-ABS (`stress.md`), CHERRIES (`cherries.md`), Validierung, Annahmen-Register (V2 erzeugt von `skripte/register_v2.py`), unabhängige Prüfberichte (`review_2.md`, `review_3_logik.md`, `ketten_pruefung*.md`, `statistik_pruefung.md`, `gegencheck_*.md`, `gesamtcheck_v2.md`, `abschlusspruefung_v2.md`), Grafik des theoretischen Rahmens (`theorie_grafik.py`) | Präsentation |
 
 ## Grundlage 1 – Erheben
 

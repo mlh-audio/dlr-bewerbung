@@ -70,7 +70,7 @@ Feuerwehr und Pflegedienst zeigen keine Wirkung, weil sie im Modell **an keiner 
 
 - **DISruptionMap** (Schneider, Halekotte, Mentges & Fiedrich 2025): je Klinik 6 Knoten und 6 Kanten, deterministische Wahrscheinlichkeitstabellen aus Fehlerbaum-Gattern (UND/ODER), GIS-Eingänge (Hochwasser-Routing, Trafo-Fragilität, Voronoi-Versorgungsgebiete), Fall Köln HQ500 mit 27 Kliniken. **Keine Zeit, keine Kapazität, keine Bevölkerung, keine Einsatzkräfte.** Siehe schon `report/disruptionmap_abgleich.md`.
 - **ERIMap** (Schneider, Halekotte, Comes, Lichte & Fiedrich 2024): Bayes-Netz, das Beobachtungen in eine Lageeinschätzung je Gebäude übersetzt (Chlorgas-Fall, Werkfeuerwehr). Kein Modell von Kräften, Fahrzeiten, Disposition oder Warteschlangen.
-- Ehrlich gesagt: **Das, was hier fehlt, hat das DLR in diesen Arbeiten nicht gebaut.** Der Anschluss für die Bewerbung ist genau diese Lücke: DISruptionMap sagt, *ob* ein Dienst läuft; unser ABM soll sagen, *wie viel* er schafft und *wen* es trifft, wenn er weniger schafft.
+- Ehrlich gesagt: **Das, was hier fehlt, hat das DLR in diesen Arbeiten nicht gebaut.** Genau hier setzt dieses Projekt an: DISruptionMap sagt, *ob* ein Dienst läuft; unser ABM soll sagen, *wie viel* er schafft und *wen* es trifft, wenn er weniger schafft.
 
 ### 3.5 Wie die Fachliteratur das baut
 
@@ -138,7 +138,7 @@ Kalibrierziel (als Muster, nicht als Parameter): Summe über 104 h ≈ 4 je Stun
 - Ausgefallener oder später Besuch: Akutfall wird später entdeckt, Medikamente laufen leer, Auskühlen wird nicht bemerkt.
 - Wartezeit beim RTW: neue Messgröße „Stunden mit unversorgtem schwerem Notfall“ je Person und Gruppe; optional Eskalation (aus RD2 wird nach x h RD1).
 
-### 4.7 DISruptionMap-Schicht übernehmen (klein, gut für die Bewerbung)
+### 4.7 DISruptionMap-Schicht übernehmen (klein)
 
 - Je Rettungswache, Feuerwache und Pflegedienst-Sitz ein Fehlerbaum wie bei DISruptionMap: Strom = Netz ODER Notstrom (mit Diesel); Kommunikation = Digitalfunk ODER Mobilfunk ODER Festnetz; Mobilität = Sprit UND Straße; Personal ≥ Mindeststärke. UND über alle → Status je Stunde (läuft, eingeschränkt, aus).
 - Status → Kapazitätsfaktor im Pool. Damit hängt jede Einsatzkraft an denselben Kaskaden wie die Bevölkerung, und Compound-Effekte können entstehen.

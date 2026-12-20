@@ -6,7 +6,7 @@ Stand: 17.12.2026, ca. 22 Uhr. Nur gelesen, nichts geändert.
 
 **Nein.** Im Projekt gibt es keine Modellbeschreibung nach ODD (Grimm et al. 2020) und keinen ODD+D-Teil für Entscheidungen (Müller et al. 2013). Eine Datei `ODD.md` existiert nicht; die Suche nach „ODD“ und „Grimm“ findet nur Verweise darauf, dass sie fehlt oder geschrieben werden soll:
 
-- `report/review.md` (S2): „ODD-Protokoll fehlt“.
+- die erste Projektprüfung (S2): „ODD-Protokoll fehlt“.
 - `report/abm_validierung_leitfaden.md` Z. 22: offene Aufgabe „ODD vollständig als `ODD.md`, mit ODD+D-Teil“, dazu TRACE.
 - `paper/APA7_leitfaden.md` Abschnitt 10.2: erklärt die sieben Elemente und empfiehlt das volle ODD als Anhang.
 - `report/website_plan.md`: ODD als aufklappbarer Kasten geplant.

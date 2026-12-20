@@ -35,7 +35,6 @@ Die Prüfung gegen die Methodenliteratur hat aber **sechs Punkte** gefunden, die
 
 Keiner dieser Punkte ist schwer zu beheben. Die Punkte 1 und 2 betreffen aber das Datenformat und damit `02_auswertung.py`, also muss man sie zusammen mit der Auswertung ändern.
 
-**Für die Bewerbung** ist dieser Bericht selbst ein gutes Stück Arbeit zum Vorzeigen: Er zeigt, dass du einen Fragebogen nicht nur bauen, sondern auch methodisch prüfen kannst. Das trifft die Anforderung „Konzeption und Entwicklung strukturierter Online-Surveys“ der Stellenanzeige direkt.
 
 ---
 
@@ -315,17 +314,7 @@ Der Plan in `fragebogen.md` ist gut. Ergänzen würde ich:
 
 ---
 
-## 6. Was das für die Bewerbung heißt
-
-Drei Punkte aus diesem Bericht lassen sich im Gespräch gut erzählen, weil sie zeigen, dass du über die Werkzeuge hinaus denkst:
-
-1. **Messung und Modell müssen zusammenpassen.** Eine Vignette über „die nächste Stunde“ liefert keine Stundenrate, auch wenn das Modell eine braucht. Die Lösung ist ein Hazard-Design mit definierten Intervallen.
-2. **Vignetten taugen für Effekte, weniger für Niveaus** (Hainmueller et al., 2015). Deshalb kombiniert das Projekt sie mit einem Serious Game, und `game_verschiebung` ist im Kern eine Schätzung der Intention-Behavior-Lücke.
-3. **Ausschlüsse nach einem Manipulationscheck können ein Experiment verzerren** (Aronow et al., 2019). Das ist ein Punkt, den viele übersehen.
-
----
-
-## 7. Nächster Schritt
+## 6. Nächster Schritt
 
 Wenn du die Empfehlungen freigibst, würde ich in dieser Reihenfolge vorgehen, jeweils synchron in `fragebogen.md`, `codebook.csv`, `sosci_fragen.py`, `sosci_projekt.xml` und im Live-Projekt:
 

@@ -29,9 +29,6 @@ Markierungen: **(prüfen)** = nicht selbst belegt; **(eigene Einschätzung)** = 
    drei Klassen auf der Karte zeigen, (c) Abfrage von Ankerpunkten + Lognormal-Anpassung für unsichere Einzelwerte
    (z. B. Mast-USV bei Frost) als Spannen für Sobol/RDM, (d) in 2f ein kleines **Experten-Fehlerbaum-BN** gegen
    unser **aus dem ABM gelerntes BN** (10) stellen.
-6. **Bewerbung:** Nicht als Konkurrenz und nicht als Nachbau auftreten, sondern als **Bevölkerungs- und
-   Verhaltensschicht**, die an ein dienstbasiertes Abhängigkeitsmodell wie DISruptionMap anschließen kann.
-   Formulierungsvorschläge in Abschnitt 7.
 
 ---
 
@@ -223,38 +220,7 @@ weicht aus). Eine echte Kapazität je Ort im ABM wäre ein größerer Umbau und 
 
 ---
 
-## 7. Positionierung in der Bewerbung
-
-**Grundhaltung:** Respekt vor der Methode und klar unterscheiden. DISruptionMap ist ein schlankes Werkzeug für die
-Einsatzplanung bei räumlich ungleichen Gefahren. Unser Projekt fragt etwas anderes: Was passiert mit den Menschen,
-wenn die Dienste ausfallen? Also **kein Nachbau, sondern die Bevölkerungsseite dazu.**
-
-**Formulierungsvorschlag Anschreiben (1–2 Sätze):**
-> „Die Abhängigkeiten der Versorgungsdienste von Strom, Notstrom und Mobilfunk habe ich dienstbasiert modelliert,
-> ähnlich wie DISruptionMap (Schneider et al., 2025), und um eine Zeitachse und eine synthetische Bevölkerung
-> ergänzt. So lässt sich zeigen, wann aus einem Dienstausfall eine Versorgungslücke für Menschen wird und welche
-> Hebel (Vorsorge, Warnung, Notstrom) das verhindern.“
-
-**Für das Gespräch (Stichpunkte):**
-- „DISruptionMap beantwortet, *ob* eine Klinik arbeiten kann. Mein ABM beantwortet, *wer* dann unversorgt bleibt.
-  Die Kopplung wäre eine Tabelle je Standort und Stunde.“
-- „Den Ausblick im Artikel (Zeit, Dieselvorrat, Rückkopplungen) löse ich in der Simulation statt im dynamischen BN.
-  Das BN nutze ich als Meta-Modell über die Läufe.“
-- „Ich würde gern prüfen, ob Experten-Gatter und simuliertes Verhalten übereinstimmen“ (Ü6). Das ist eine konkrete
-  Idee für eine Zusammenarbeit.
-- Gesundheit offen ansprechen: „Kliniken und Pflegeheime sind bei mir noch die dünnste Stelle. Genau da ist Ihre
-  Methode stark.“
-
-**Vermeiden:**
-- „DISruptionMap kann X nicht.“ Besser: „Die Autoren nennen als nächsten Schritt …“
-- Validierung überbetonen. Beide Modelle sind nicht gegen beobachtetes Verhalten vor Ort geprüft.
-- „Digitaler Zwilling“ (unser README sagt zu Recht: räumlich verankertes ABM).
-- Zenodo 18612738 oder eine Code-Quelle für DISruptionMap nennen. Es gibt keine öffentliche.
-- Institutszugehörigkeit der Autoren und die Artikelnummer ohne Prüfung nennen **(prüfen)**.
-
----
-
-## 8. Offene Punkte
+## 7. Offene Punkte
 
 - Artikelnummer der Sci-Rep-Fassung und die Klassengrenzen „verfügbar/unsicher/ausgefallen“ nachsehen.
 - Pita et al. (2021) und Held & Williamson im Original prüfen, falls wir sie zitieren.

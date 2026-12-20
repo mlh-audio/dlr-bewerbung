@@ -166,7 +166,7 @@ Von rund 120 Codebook-Einträgen sind etwa **10 Standard** (Datenqualität, Teil
 
 | Nr. | Empfehlung | Nutzen | Aufwand |
 |---|---|---|---|
-| D1 | **ODD+D und TRACE schreiben** (ist schon vorgemerkt). Dazu eine ausgefüllte **JARS-Quant- bzw. CHERRIES-Checkliste** für den Survey-Teil. Für eine DLR-Bewerbung ist ODD das erste Erkennungszeichen eines sauberen ABM. | sehr hoch | mittel (ODD 4–6 h, Checklisten 1–2 h) |
+| D1 | **ODD+D und TRACE schreiben** (ist schon vorgemerkt). Dazu eine ausgefüllte **JARS-Quant- bzw. CHERRIES-Checkliste** für den Survey-Teil. Für Gutachterinnen und Gutachter ist ODD das erste Erkennungszeichen eines sauberen ABM. | sehr hoch | mittel (ODD 4–6 h, Checklisten 1–2 h) |
 | D1b | **Präregistrierungen öffentlich zeitstempeln:** die bestehende ABM-Präregistrierung samt Hash bei OSF oder Zenodo ablegen. Zusätzlich vor einer echten Erhebung einen **Survey-Analyseplan** (Hypothesen je Vignettenfaktor, Ausschlüsse, Modelle, Power aus 06) präregistrieren. Der lokale SHA-256 beweist nicht, *wann* die Datei entstand. | hoch | klein (1–2 h) |
 | D2 | **Absicht und Verhalten offen behandeln:** Im Paper die Vignetten-Effekte als *Absichten* benennen. Die Spielkopplung (`game_verschiebung`) und die Aggregat-Anker (Berlin, Texas, Spanien) als zwei unabhängige Brücken zum Verhalten darstellen und sagen, dass auf Individualebene kein Abgleich mit echtem Verhalten möglich ist. | hoch | klein (Text) |
 | D3 | **Kalibrierung und Validierung trennen:** In `report/validierung.md` markieren, welche Muster auch zur Kalibrierung dienten (Berlin 2025, Anlaufstelle). Diese zählen dann nicht als unabhängige Bestätigung. Am besten ein Muster zurückhalten. | hoch (Gutachter achten genau darauf) | klein |

@@ -172,7 +172,7 @@ Legende Status: ✓ umgesetzt und schlüssig · ◐ umgesetzt, mit Bruch · ✗ 
 
 ---
 
-## 4 Was schon gut und schlüssig ist (für das Gespräch)
+## 4 Was schon gut und schlüssig ist
 
 - **Kein Kanal, keine Information** gilt für die offiziellen Warnungen: App, Cell Broadcast und soziale Medien brauchen Mast **und** Akku, die Sirene nur in der Warnstunde und im Hörbereich, der Lautsprecher nur tags und mit Vorlauf. Im Prüflauf S1 waren zur Warnstunde (h3) nur noch 19 % der Agenten mit Netz versorgt; App und CB sind deshalb zusammen nur bei 12 % der erste Kanal. Mit BBK-Vorsorge (S7, Batterieradio für alle) wird das Batterieradio mit 43 % zum wichtigsten Kanal und alle sind nach 12 h gewarnt. Das ist genau die Kette, nach der Marvin gefragt hat.
 - **Kaskaden** sind zeitlich richtig geordnet: Mast nach ~30 min, Akku nach 10–50 h, Diesel nach 20 h, Wasser im 6. Stock ab 24 h, Leuchtturm erst ab h2 besetzt, Verstärkung 6 h nach der Warnung.

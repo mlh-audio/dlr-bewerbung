@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Wenn Sie dieses Projekt verwenden, zitieren Sie es bitte so."
+type: software
+title: "Bevölkerungsverhalten bei einem mehrtägigen Stromausfall: von der Befragung zum agentenbasierten Modell (Sankt Augustin)"
+authors:
+  - family-names: Hannas
+    given-names: Marvin
+version: "2.0"
+date-released: "2026-12-20"
+license: MIT
+repository-code: "https://github.com/mlh-audio/dlr-bewerbung"
+url: "https://mlh-audio.github.io/dlr-bewerbung/"
+abstract: >-
+  Agentenbasiertes Modell eines 72-stündigen Stromausfalls im Winter in Sankt Augustin mit einer
+  synthetischen Bevölkerung aus Zensus 2022 und Mikrozensus-Campus-File (56.060 Personen),
+  theoretisch begründet mit PMT und PADM, dazu Online-Fragebogen, Serious Game und eine auf OSF
+  präregistrierte Simulationsstudie. Alle Verhaltensdaten sind simuliert.
+keywords:
+  - agent-based modelling
+  - power outage
+  - compound events
+  - protection motivation theory
+  - protective action decision model
+  - synthetic population
+  - preregistration

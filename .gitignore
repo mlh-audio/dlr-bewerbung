@@ -60,8 +60,17 @@ ergebnisse/cache/
 # OSF-Token (privat, nie committen)
 validierung/.osf_token
 
-# Versiegelte Rohläufe der Präregistrierung V2 (Hash in *_versiegelt.sha256)
-validierung/vorpruefung_v2_laeufe*.csv.gz
-validierung/hauptlauf_v2_*.csv.gz
-validierung/modulb_*laeufe*.csv.gz
-validierung/modulb_*kennzahlen*.csv.gz
+# Rohläufe der Präregistrierung V2: seit der Registrierung auf OSF veröffentlicht
+# (Prüfsummen in validierung/*_versiegelt.sha256). Nur die Rauchtests bleiben lokal.
+validierung/*_rauchtest*.csv.gz
+
+# --- Veröffentlichung 20.12.2026: nicht im öffentlichen Repository ---
+# Interne Arbeitsnotizen, alte Website (ersetzt durch docs/), Hilfsmaterial
+report/website_plan.md
+report/onepager_plan.md
+report/demo_ablauf.md
+report/review.md
+site/
+paper/
+validierung/osf_*
+survey/questionnaire_base_*.csv

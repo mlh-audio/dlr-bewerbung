@@ -7,7 +7,9 @@
 > Sankt Augustin (Census 2022) and the household sample of the Microcensus 2010 Campus File, from
 > which the synthetic population is built, are real. *Version 2, 20 December 2026 (version 1: tag `v1.0`).*
 
-Deutsche Version: [README.md](README.md) · Full report with all figures (German): [report/report.md](report/report.md)
+**Project page:** [https://mlh-audio.github.io/dlr-bewerbung/](https://mlh-audio.github.io/dlr-bewerbung/) (five-minute overview, live map, game in the browser) · Deutsche Version: [README.md](README.md) · Full report with all figures (German): [report/report.md](report/report.md)
+
+*Built with AI assistance (Claude Code); research question, design and checking: Marvin Hannas.*
 
 ## Motivation
 
@@ -134,7 +136,8 @@ the grid.
 
 | To look at | How |
 |---|---|
-| Browser demo (grid ABM, organised by the four capabilities) | open `web/index.html` |
+| Project page with live map of all 192 scenarios and the game in the browser | [https://mlh-audio.github.io/dlr-bewerbung/](https://mlh-audio.github.io/dlr-bewerbung/) or open `docs/index.html` |
+| Browser demo, version 1 (grid ABM, organised by the four capabilities) | open `web/index.html` |
 | Map of Sankt Augustin (animated agents) | open `st_augustin/sankt_augustin_karte.html` |
 | Serious game | `.venv/bin/python game/spiel.py` |
 | Figures | `ergebnisse/*.png`, `validierung/V*.png`, `st_augustin/ergebnisse/*.png`, `report/bilder/pmt_padm_kette.png` |

@@ -2,7 +2,7 @@
 # =============================================================================
 # Gesamtlauf (Version 1): Fragebogen -> Daten -> Auswertung -> synthetische
 #   Bevölkerung -> Simulation -> Kapazität und Compound -> Warnung (PADM)
-#   -> Lagebild, Bayes-Netz -> Power -> Validierung -> Karte -> Website-Zahlen
+#   -> Lagebild, Bayes-Netz -> Power -> Validierung -> Karte
 #
 #   ./alles_ausfuehren.sh            kompletter Lauf (Laufzeit siehe README, Abschnitt
 #                                    "Starten"; Validierung und Karte brauchen am längsten)
@@ -111,8 +111,7 @@ schritt "F2 Räumliche Simulation Sankt Augustin";       "$PY" st_augustin/02_si
 schritt "F3 Karte bauen";                               "$PY" st_augustin/03_karte_bauen.py
 schritt "F4 Abbildungen Sankt Augustin";                "$PY" st_augustin/04_abbildungen.py
 
-# Website (site/, Quarto): übernimmt nur fertige Zahlen und Grafiken, rechnet nichts
-schritt "W  Zahlen und Grafiken für die Website";       "$PY" site/zahlen_holen.py
+# Die Projektseite (docs/) ist statisch und wird hier nicht neu gebaut.
 
 # Lauf-Manifest: Commit, Paketversionen, Bevölkerungs- und Mastquelle, Laufzeit
 # Doku von Version 2: Annahmen-Register aus szenario.json erzeugen (Sekunden). Die Abbildung zu
@@ -133,5 +132,5 @@ echo "Fertig nach $(( ($(date +%s) - START) / 60 )) min. Grafiken: ergebnisse/, 
 if [ -z "$CAMPUS" ]; then
   echo "ACHTUNG: gerechnet mit dem ERSATZ-SEED (kein Campus-File); Zahlen weichen leicht vom Report ab."
 fi
-echo "Demos (Doppelklick): web/index.html und st_augustin/sankt_augustin_karte.html"
+echo "Demos (Doppelklick): docs/index.html (Projektseite), web/index.html (Version 1), st_augustin/sankt_augustin_karte.html"
 echo "Spiel: .venv/bin/python game/spiel.py   Regler: .venv/bin/python 04_interaktiv.py"

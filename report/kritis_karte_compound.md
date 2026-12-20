@@ -168,7 +168,7 @@ nicht. Best Practice: wenige **Randknoten** mit Fahrzeit statt einer harten Gren
 3. **S-Ebenen (G8, G9, G11–G13), zusammen ca. 1–2 h:** nur Karte, mit Kennzeichnung „Orientierung“.
 4. **G5 Dialyse, G6 Abwasser, G7 Masten:** wenn Zeit bleibt; G7 erst nach Klärung der Nutzungsbedingungen.
 
-Bis dahin reicht für die Bewerbung ein ehrlicher Satz: „Abgebildet sind die Dienste, die die Bevölkerung in
+Bis dahin genügt ein ehrlicher Satz: „Abgebildet sind die Dienste, die die Bevölkerung in
 72 h direkt erreicht; Pflege, Dialyse und Abwasser sind noch nicht modelliert.“
 
 ---
@@ -284,7 +284,7 @@ vor allem auf Gesundheit (Akutfälle, Pflege).
 > eher in positive Richtung verschieben. Wir berichten den Compound-Überschuss deshalb als Ergebnis unter
 > Modellannahmen und nicht als Eigenschaft von Winter-Blackouts.“
 
-Für das DLR-Gespräch in einem Satz: *„Die Stressoren addieren sich bei uns nicht über; das ist plausibel, aber
+In einem Satz: *„Die Stressoren addieren sich bei uns nicht über; das ist plausibel, aber
 wir wissen, welche Winter-Kopplungen fehlen, und genau die würden wir als Nächstes testen.“*
 
 ---
