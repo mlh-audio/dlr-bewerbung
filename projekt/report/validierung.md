@@ -2,7 +2,7 @@
 
 **Alle Modellwerte in diesem Bericht sind simuliert.** Die Verhaltensparameter stammen aus simulierten Befragten (`01_survey_simulieren.py`), die Bevölkerung ist synthetisch (`bevoelkerung/`). Die Vergleichswerte aus realen Ereignissen sind echte Messungen mit Quelle; Quellen ohne Prüfung am Original sind als „zu prüfen“ markiert.
 
-**Präregistrierung Version 2 (Design A, Modul B):** registriert auf OSF am 20.12.2026 (Teil 1, unter Embargo): <https://osf.io/kb58w/>. Text: `validierung/praeregistrierung_v2.md`, PDF und Prüfsummen: `validierung/praeregistrierung_v2_teil1.pdf`, `validierung/praeregistrierung_v2_sha256.txt`. Teil 2 (Faktorliste, δ, Laufzahl, Hashes) registriert am 20.12.2026: <https://osf.io/b6zva/> (`validierung/praeregistrierung_v2_teil2.md`, Tag `v2.0-rc`). Ergebnisse von Design A: Teil 4 unten.
+**Präregistrierung Version 2 (Design A, Modul B):** registriert auf OSF am 20.12.2026 (Teil 1): <https://osf.io/kb58w/>. Text: `validierung/praeregistrierung_v2.md`, PDF und Prüfsummen: `validierung/praeregistrierung_v2_teil1.pdf`, `validierung/praeregistrierung_v2_sha256.txt`. Teil 2 (Faktorliste, δ, Laufzahl, Hashes) registriert am 20.12.2026: <https://osf.io/b6zva/> (`validierung/praeregistrierung_v2_teil2.md`, Tag `v2.0-rc`). Ergebnisse von Design A: Teil 4 unten.
 
 Skripte: `validierung/`. Grundlagen: `report/abm_validierung_leitfaden.md` (Abschnitte 2, 3, 5), `report/kipppunkte_methodik.md` (Abschnitt 2), `kontext/empirie_stromausfaelle.md`.
 
