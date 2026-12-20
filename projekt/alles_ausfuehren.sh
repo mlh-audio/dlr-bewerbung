@@ -1,16 +1,27 @@
 #!/bin/bash
 # =============================================================================
-# Gesamtlauf (Version 1): Fragebogen -> Daten -> Auswertung -> synthetische
-#   Bevölkerung -> Simulation -> Kapazität und Compound -> Warnung (PADM)
-#   -> Lagebild, Bayes-Netz -> Power -> Validierung -> Karte
+# Gesamtlauf Version 2: Fragebogen -> Daten -> Auswertung -> synthetische Bevölkerung
+#   -> Design A und Modul B (aus den versiegelten Hauptläufen ausgewertet) -> Knockouts
+#   -> Kipppunkte, Puls-Test, Resilienzkurve -> Bayes-Netz -> Muster M1–M11 -> Sensitivität
+#   (Morris, Sobol) -> Power -> Karte -> Doku -> Zahlen der Projektseite
 #
-#   ./alles_ausfuehren.sh            kompletter Lauf (Laufzeit siehe README, Abschnitt
-#                                    "Starten"; Validierung und Karte brauchen am längsten)
-#   ./alles_ausfuehren.sh --schnell  Rauchtest: Kipppunkte, Warnung, Lagebild, Bayes-Netz,
-#                                    Power und Validierung mit weniger Läufen. Diese Schritte
-#                                    schreiben *_rauchtest-Dateien bzw. rechnen auf dem Gitter
-#                                    und lassen die "richtigen" Grafiken unverändert.
-#                                    Die Bevölkerung wird nur gebaut, wenn sie fehlt.
+#   ./alles_ausfuehren.sh                 Version 2 komplett (ohne die versiegelten Hauptläufe)
+#   ./alles_ausfuehren.sh --schnell       Rauchtest mit wenigen Läufen. Die rechnenden Schritte schreiben
+#                                         *_rauchtest-Dateien und lassen die berichteten
+#                                         Ergebnisse unverändert. Die Bevölkerung wird nur
+#                                         gebaut, wenn sie fehlt.
+#   ./alles_ausfuehren.sh --hauptlaeufe   rechnet zusätzlich die versiegelten Läufe neu
+#                                         (Vorprüfung, Hauptlauf Design A, Pilot und Hauptlauf
+#                                         Modul B; mehrere Stunden) und prüft, ob die neuen
+#                                         Dateien Bit für Bit dem Siegel entsprechen.
+#   ./alles_ausfuehren.sh --mit-v1        zusätzlich die Analysen von Version 1 (Szenario-
+#                                         Leiter 03, Kipppunkte 05, Resilienz/BBK-Dosis 07,
+#                                         Warnung 09, Lagebild 08, Web-Demo, Validierung V1).
+#                                         Sie sind durch Version 2 ersetzt und nur zum Vergleich da.
+#   Optionen lassen sich kombinieren, z. B. --schnell --mit-v1.
+#
+# Ohne --hauptlaeufe werden Design A und Modul B aus den eingecheckten, versiegelten Rohläufen
+# ausgewertet (validierung/*_laeufe.csv.gz). Die Auswertungsskripte prüfen vorher den SHA-256.
 #
 # Synthetische Bevölkerung (bevoelkerung/): Das Modell rechnet mit 56.060 Agenten für
 # Sankt Augustin. Deren Seed ist das Mikrozensus-Campus-File 2010. Es darf NICHT
@@ -29,11 +40,25 @@ cd "$(dirname "$0")"
 PY=".venv/bin/python"
 [ -x "$PY" ] || PY="python3"
 
-SCHNELL=""
-[ "$1" = "--schnell" ] && SCHNELL="--schnell"
+SCHNELL=""; HAUPTLAEUFE=""; MIT_V1=""
+for arg in "$@"; do
+  case "$arg" in
+    --schnell)     SCHNELL="--schnell" ;;
+    --hauptlaeufe) HAUPTLAEUFE="ja" ;;
+    --mit-v1)      MIT_V1="ja" ;;
+    *) echo "Unbekannte Option: $arg (erlaubt: --schnell, --hauptlaeufe, --mit-v1)"; exit 2 ;;
+  esac
+done
+# Die Auswertung von Design A und Modul B liest die versiegelten Rohläufe. Nur wenn --schnell
+# zusammen mit --hauptlaeufe neue Rauchtest-Läufe erzeugt, werden diese ausgewertet.
+RAUCH=""; [ -n "$SCHNELL" ] && [ -n "$HAUPTLAEUFE" ] && RAUCH="--rauchtest"
 
 START=$(date +%s)
 schritt() { echo; echo "=== $1 ===   ($(( ($(date +%s) - START) / 60 )) min seit Start)"; }
+# Skripte, an denen gerade noch gebaut wird: laufen, sobald die Datei da ist
+falls_da() { local name="$1"; local datei="$2"; shift 2
+  if [ -f "$datei" ]; then schritt "$name"; "$PY" "$datei" "$@"
+  else echo; echo "=== $name: $datei fehlt noch, übersprungen ==="; fi; }
 hinweis() { echo; echo "############################################################"; echo "# $1"; [ -n "$2" ] && echo "# $2"; echo "############################################################"; }
 
 # Fragebogen-Text (survey/fragebogen.md) aus derselben Quelle wie das SoSci-XML
@@ -88,18 +113,67 @@ if abm.bevoelkerung_laden(1) is None:
 print('Es rechnet:', abm.bevoelkerung_beschreibung())
 "
 
-# --- Modell und Auswertungen (03, 05, 07, 09 nutzen die Bevölkerung) ---------------------
-schritt "3  Monte Carlo, Engpässe, Szenarien";          "$PY" 03_simulation.py
-schritt "5  Kapazität, Kipppunkte, Compound (2^4) $SCHNELL"; "$PY" 05_kipppunkte.py $SCHNELL
-schritt "7  Abhängigkeiten, Verkehr, Resilienzkurve, BBK-Dosis"; "$PY" 07_abhaengigkeiten.py
-schritt "9  Warnung, Reaktion, Regler (PADM/PMT) $SCHNELL"; "$PY" 09_warnung_padm.py $SCHNELL
-schritt "8  Lagebild per Bayes-Update $SCHNELL";        "$PY" 08_lagebild_bayes.py $SCHNELL
-schritt "10 Bayes-Netz für das Lagebild $SCHNELL";      "$PY" 10_bayes_netz.py $SCHNELL
-schritt "8b Parameter + Lagebild in die Web-Demo einbetten"; "$PY" web/daten_einbetten.py
+# --- Version 2: präregistrierte Hauptläufe (OSF kb58w, b6zva, 9xpf7) --------------------------
+OSF_TEIL2="https://osf.io/b6zva/"
+OSF_NACHTRAG_2B="https://osf.io/9xpf7/"
+if [ -n "$HAUPTLAEUFE" ]; then
+  hinweis "Versiegelte Läufe werden NEU gerechnet (mehrere Stunden)." \
+          "Das alte Siegel wird vorher kopiert und danach mit dem neuen verglichen."
+  KOPIE="validierung/_siegel_vorher_$(date +%Y%m%d_%H%M)"
+  mkdir -p "$KOPIE"
+  cp validierung/*_versiegelt$( [ -n "$SCHNELL" ] && echo _rauchtest ).sha256 "$KOPIE"/ 2>/dev/null || true
+  schritt "H1 Vorprüfung Design A (versiegelt) $SCHNELL";  "$PY" validierung/05_vorpruefung_v2.py $SCHNELL
+  schritt "H2 Hauptlauf Design A, 192 Zellen × 30 (versiegelt) $SCHNELL"; "$PY" validierung/06_hauptlauf_v2.py $SCHNELL
+  schritt "H3 Pilot Modul B $SCHNELL";                      "$PY" validierung/08_modulb_pilot_v2.py $SCHNELL
+  schritt "H4 Hauptlauf Modul B (versiegelt) $SCHNELL";     "$PY" validierung/09_modulb_hauptlauf_v2.py $SCHNELL
+  schritt "H5 Neue Läufe gegen das alte Siegel prüfen"
+  "$PY" - "$KOPIE" <<'PRUEFUNG'
+import hashlib, sys
+from pathlib import Path
+fehler = 0
+for siegel in sorted(Path(sys.argv[1]).glob("*.sha256")):
+    for zeile in siegel.read_text(encoding="utf-8").splitlines():
+        if not zeile.strip() or zeile.startswith("#"):
+            continue
+        soll, pfad = zeile.split()[:2]
+        ist = hashlib.sha256(Path(pfad).read_bytes()).hexdigest() if Path(pfad).exists() else "fehlt"
+        gleich = ist == soll
+        fehler += not gleich
+        print(("  gleich      " if gleich else "  ABWEICHUNG  ") + pfad)
+print("Alle versiegelten Läufe reproduziert." if not fehler else f"{fehler} Datei(en) weichen ab.")
+PRUEFUNG
+fi
+schritt "A  Auswertung Design A (Compound, H-A1/H-A2) $RAUCH"; "$PY" validierung/07_auswertung_v2.py --teil2 "$OSF_TEIL2" $RAUCH
+schritt "B  Auswertung Modul B (Herdenschutz, H-B1–B5) $RAUCH"; "$PY" validierung/10_modulb_auswertung_v2.py --nachtrag "$OSF_NACHTRAG_2B" $RAUCH
+
+# --- Version 2: Mechanismen, Kipppunkte, Lagebild ----------------------------------------------
+schritt "11 Vergleichsbasis: Kennzahlen von Version 1 je Gruppe"; "$PY" 11_v1_je_gruppe.py
+schritt "12 Knockouts der V2-Mechanismen, V2 gegen V1";      "$PY" 12_v2_knockout.py
+falls_da "13 Kipppunkte, Überlastschwellen, Resilienzkurve (V2) $SCHNELL" 13_v2_kipppunkte.py $SCHNELL
+schritt "10 Bayes-Netz für das Lagebild $SCHNELL";           "$PY" 10_bayes_netz.py $SCHNELL
+
+# --- Version 2: Validierung (Muster M1–M11, Puls-Test, Sensitivität) ---------------------------
+schritt "Va Muster M1–M11 auf Version 2 $SCHNELL";           "$PY" validierung/11_muster_v2.py $SCHNELL
+falls_da "Vb Puls-Test (Hysterese) auf Version 2 $SCHNELL" validierung/12_hysterese_v2.py $SCHNELL
+for LAGE in R0 alle_an; do
+  schritt "Vc Morris-Screening, 24 Faktoren, Lage $LAGE $SCHNELL"; "$PY" validierung/02_morris.py --v2 --lage "$LAGE" $SCHNELL
+  schritt "Vd Sobol, 5 wichtigste Faktoren, Lage $LAGE $SCHNELL";  "$PY" validierung/03_sobol.py --v2 --lage "$LAGE" $SCHNELL
+done
+
+# --- Unabhängig vom Modell: Power für die echte Befragung --------------------------------------
 schritt "6  Power-Analyse $SCHNELL";                    "$PY" 06_power_analyse.py $SCHNELL
 
-# --- Validierung: präregistrierte Muster, Morris, Sobol, Puls-Test -----------------------
-schritt "V  Validierung und Sensitivität $SCHNELL";      bash validierung/alle_validierung.sh $SCHNELL
+# --- Version 1 (nur mit --mit-v1): ersetzte Analysen, zum Vergleich ---------------------------
+if [ -n "$MIT_V1" ]; then
+  hinweis "Version 1: ersetzte Analysen (nur zum Vergleich, nicht die berichteten Ergebnisse)"
+  schritt "3  V1: Monte Carlo, Szenario-Leiter";          "$PY" 03_simulation.py
+  schritt "5  V1: Kapazität, Kipppunkte, Compound (2^4) $SCHNELL"; "$PY" 05_kipppunkte.py $SCHNELL
+  schritt "7  V1: Abhängigkeiten, Verkehr, Resilienzkurve, BBK-Dosis"; "$PY" 07_abhaengigkeiten.py
+  schritt "9  V1: Warnung, Reaktion, Regler (PADM/PMT) $SCHNELL"; "$PY" 09_warnung_padm.py $SCHNELL
+  schritt "8  V1: Lagebild per Bayes-Update $SCHNELL";    "$PY" 08_lagebild_bayes.py $SCHNELL
+  schritt "8b V1: Parameter + Lagebild in die Web-Demo einbetten"; "$PY" web/daten_einbetten.py
+  schritt "V  V1: Validierung und Sensitivität $SCHNELL"; bash validierung/alle_validierung.sh $SCHNELL
+fi
 
 # Karte Sankt Augustin: 01_daten_holen.py braucht beim ersten Mal Internet und
 # wird deshalb nur aufgerufen, wenn die Geodaten noch fehlen. Das Wegenetz
@@ -110,8 +184,6 @@ fi
 schritt "F2 Räumliche Simulation Sankt Augustin";       "$PY" st_augustin/02_simulation_raeumlich.py
 schritt "F3 Karte bauen";                               "$PY" st_augustin/03_karte_bauen.py
 schritt "F4 Abbildungen Sankt Augustin";                "$PY" st_augustin/04_abbildungen.py
-
-# Die Projektseite (../docs/) ist statisch und wird hier nicht neu gebaut.
 
 # Lauf-Manifest: Commit, Paketversionen, Bevölkerungs- und Mastquelle, Laufzeit
 # Doku von Version 2: Annahmen-Register aus szenario.json erzeugen (Sekunden). Die Abbildung zu
@@ -125,6 +197,10 @@ else
 fi
 # Herdenschutz-Kurve aus Modul B: liest nur die eingecheckte Auswertung validierung/modulB/
 "$PY" report/skripte/abbildung_v2_modulb.py > /dev/null
+# Projektseite (docs/ im Repository): Kennzahlen aus den V2-Ergebnissen sammeln und prüfen, ob
+# die Seite dieselben Zahlen zeigt. Rechnet nichts und baut die Seite nicht neu.
+SEITE=""; [ -f ../docs/index.html ] && SEITE="--seite ../docs/index.html"
+schritt "W  Kennzahlen der Projektseite (Version 2)";     "$PY" report/skripte/website_zahlen.py $SEITE
 schritt "M  Lauf-Manifest schreiben";                    "$PY" lauf_manifest.py --start "$START" $SCHNELL
 
 echo
@@ -132,5 +208,6 @@ echo "Fertig nach $(( ($(date +%s) - START) / 60 )) min. Grafiken: ergebnisse/, 
 if [ -z "$CAMPUS" ]; then
   echo "ACHTUNG: gerechnet mit dem ERSATZ-SEED (kein Campus-File); Zahlen weichen leicht vom Report ab."
 fi
-echo "Demos (Doppelklick): ../docs/index.html (Projektseite), web/index.html (Version 1), st_augustin/sankt_augustin_karte.html"
+echo "Projektseite: https://mlh-audio.github.io/dlr-bewerbung/ (im Repository ../docs/index.html)"
+echo "Ältere Demos von Version 1: web/index.html und st_augustin/sankt_augustin_karte.html"
 echo "Spiel: .venv/bin/python game/spiel.py   Regler: .venv/bin/python 04_interaktiv.py"

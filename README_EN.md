@@ -108,15 +108,18 @@ git clone https://github.com/mlh-audio/dlr-bewerbung.git
 cd dlr-bewerbung/projekt                             # all project files are in projekt/
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt  # pinned versions (Python 3.10)
-./alles_ausfuehren.sh                                # everything, about 105 minutes
-./alles_ausfuehren.sh --schnell                      # fewer runs, about 35 minutes
+./alles_ausfuehren.sh                                # version 2, complete
+./alles_ausfuehren.sh --schnell                      # smoke test with few runs
+./alles_ausfuehren.sh --hauptlaeufe                  # also recompute the sealed runs
 ```
 
-Run times are for a Mac with 10 cores (Apple Silicon). At the end the run writes
-`ergebnisse/lauf_manifest.json` (commit, package versions, population and mast source, run time).
-The preregistered designs run separately (`validierung/05` to `11`); their analysis scripts
-(`07_auswertung_v2.py`, `10_modulb_auswertung_v2.py`) check the checksums of the raw runs before
-opening them.
+The full run computes version 2: survey and analysis, population, analysis of Design A and
+Module B, knockouts, tipping points and resilience curve, Bayesian network, patterns M1–M11, pulse
+test, Morris and Sobol, power, map. Design A and Module B are analysed from the committed, sealed
+raw runs; the analysis scripts check their checksums first. With `--hauptlaeufe` the run also
+recomputes these runs (several hours) and compares them bit for bit with the seal. At the end it
+writes `ergebnisse/lauf_manifest.json` (commit, package versions, population and mast source, run
+time) and checks with `report/skripte/website_zahlen.py` that the project page shows the same numbers.
 
 **Campus File or substitute seed.** The Microcensus 2010 Campus File may not be redistributed and
 is therefore not in the repository. If you download it yourself (research data centres of the
@@ -273,7 +276,7 @@ All paths are relative to [`projekt/`](projekt/); the project page is in [`docs/
 | `daten/` | `szenario.json` (all assumptions with source), `parameter.json` (estimated weights), simulated survey and game data |
 | `ergebnisse/` | tables and figures of the supporting analyses, run manifest |
 | `report/` | report, ODD+D with TRACE, STRESS-ABS, CHERRIES, validation report, assumption register, background papers, independent review reports |
-| `web/` | browser port of the core model on a simplified grid, checked against Python |
+| `web/` | older browser demo of model version 1 (simplified grid); the results above come from version 2 |
 | `kontext/` | evidence on real power outages, mobile sites per 1-km cell |
 | `tests/` | equality test of the model |
 

@@ -1,6 +1,12 @@
-# Web-Demo: das agentenbasierte Modell im Browser
+# Web-Demo: das agentenbasierte Modell im Browser (Version 1)
 
 **Alle Daten sind simuliert. Lern- und Demonstrationsmodell.**
+
+> **Stand Version 1.** Diese Demo ist ein vereinfachter Browser-Port von Modell Version 1 (2.500 Agenten auf einem Gitter).
+> Die berichteten Ergebnisse stammen aus Version 2 (synthetische Bevölkerung mit 56.060 Personen, soziales Netz,
+> Einsatzkräfte, Winter-Kopplungen), die sich im Browser nicht nachrechnen lässt. Ergebnisse und Karte von Version 2
+> zeigt die Projektseite (`docs/index.html`, https://mlh-audio.github.io/dlr-bewerbung/). Die Demo wird nicht weiter
+> gepflegt und läuft im Gesamtlauf nur mit `./alles_ausfuehren.sh --mit-v1`.
 
 `index.html` ist eine einzelne Datei: Doppelklick, und sie läuft in jedem aktuellen Browser.
 Es gibt keine Installation, keinen Server, kein Internet und keine externen Bibliotheken.

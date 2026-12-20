@@ -104,14 +104,19 @@ git clone https://github.com/mlh-audio/dlr-bewerbung.git
 cd dlr-bewerbung/projekt                             # alle Projektdateien liegen in projekt/
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt  # feste Versionen (Python 3.10)
-./alles_ausfuehren.sh                                # alles, ca. 105 Minuten
-./alles_ausfuehren.sh --schnell                      # weniger Läufe, ca. 35 Minuten
+./alles_ausfuehren.sh                                # Version 2 komplett
+./alles_ausfuehren.sh --schnell                      # Rauchtest mit wenigen Läufen
+./alles_ausfuehren.sh --hauptlaeufe                  # zusätzlich die versiegelten Läufe neu rechnen
 ```
 
-Die Laufzeiten gelten für einen Mac mit 10 Kernen (Apple Silicon). Am Ende schreibt der Lauf
-`ergebnisse/lauf_manifest.json` (Commit, Paketversionen, Bevölkerungs- und Mastquelle, Laufzeit).
-Die präregistrierten Designs laufen getrennt (`validierung/05` bis `11`); ihre Auswertung
-(`07_auswertung_v2.py`, `10_modulb_auswertung_v2.py`) prüft vor dem Öffnen die Prüfsummen der Rohläufe.
+Der Gesamtlauf rechnet Version 2: Befragung und Auswertung, Bevölkerung, Auswertung von Design A
+und Modul B, Knockouts, Kipppunkte und Resilienzkurve, Bayes-Netz, Muster M1–M11, Puls-Test,
+Morris und Sobol, Power, Karte. Design A und Modul B wertet er aus den eingecheckten, versiegelten
+Rohläufen aus; die Auswertungsskripte prüfen vorher deren Prüfsummen. Mit `--hauptlaeufe` rechnet
+er diese Läufe zusätzlich neu (mehrere Stunden) und vergleicht sie Bit für Bit mit dem Siegel.
+Am Ende schreibt er `ergebnisse/lauf_manifest.json` (Commit, Paketversionen, Bevölkerungs- und
+Mastquelle, Laufzeit) und prüft mit `report/skripte/website_zahlen.py`, ob die Projektseite
+dieselben Zahlen zeigt.
 
 **Campus-File oder Ersatz-Seed.** Das Mikrozensus-Campus-File 2010 darf nicht weitergegeben werden
 und liegt deshalb nicht im Repository. Wer es selbst herunterlädt (Forschungsdatenzentren der
@@ -303,7 +308,7 @@ Alle Pfade beziehen sich auf den Ordner [`projekt/`](projekt/); die Projektseite
 | `daten/` | `szenario.json` (alle Annahmen mit Quelle), `parameter.json` (geschätzte Gewichte), simulierte Befragungs- und Spieldaten |
 | `ergebnisse/` | Tabellen und Abbildungen der Begleitanalysen, Lauf-Manifest |
 | `report/` | Bericht, ODD+D mit TRACE, STRESS-ABS, CHERRIES, Validierungsbericht, Annahmen-Register, Hintergrundpapiere, unabhängige Prüfberichte |
-| `web/` | Browser-Port des Kernmodells auf einem vereinfachten Gitter, gegen Python geprüft |
+| `web/` | ältere Browser-Demo von Modell Version 1 (vereinfachtes Gitter); die Ergebnisse oben stammen aus Version 2 |
 | `kontext/` | Empirie zu realen Stromausfällen, Mobilfunkstandorte je 1-km-Zelle |
 | `tests/` | Gleichheitstest des Modells |
 
