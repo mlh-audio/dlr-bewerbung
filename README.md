@@ -55,8 +55,10 @@ Stufen × späte Warnung × Herdenverhalten × schwache Nachbarschaftshilfe × M
 - **G1 ist trotzdem stärker belastet:** Wenn alle Stressoren zusammenkommen, sind 15,4 % von G1
   schwer mehrfach depriviert, in der Mitte 11,1 %. Das kommt aus den Einzeleffekten, vor allem der
   Kälte, nicht aus einem Aufschaukeln.
-- Erkundend: Im Stadtmittel ist der Compound-Effekt in Y1 rund 20 % überadditiv (Kälte × Wasser),
-  in Y2 unteradditiv, weil späte Warnung und Herdenverhalten über denselben Kanal wirken.
+- **Für die Stadt insgesamt ist die Verkettung rund 20 % überadditiv** (beschreibend, nicht als
+  Hypothese getestet): Alle Stressoren zusammen erhöhen Y1 um +9,3 Pp, die Summe der Einzeleffekte
+  beträgt nur +7,7 Pp. Am stärksten verstärken sich Kälte und Wasserausfall (+0,8 Pp). In Y2 ist die
+  Verkettung dagegen unteradditiv, weil späte Warnung und Herdenverhalten über denselben Kanal wirken.
 - Das soziale Netz schützt vor allem G1 (ohne Netz +7,2 Mangelstunden), vor allem über das
   Nachsehen bei Älteren. Die Raten von Hilfe und Nachsehen sind Annahmen.
 

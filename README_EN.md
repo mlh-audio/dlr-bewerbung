@@ -56,9 +56,10 @@ outage × water outage × winter couplings = 192 cells × 30 paired runs = 5,760
 - **G1 is still more burdened:** when all stressors coincide, 15.4 % of G1 are severely
   multiply deprived, 11.1 % in the middle. This comes from the single effects, mainly the cold,
   not from an amplification.
-- Exploratory: across the town the compound effect on Y1 is about 20 % superadditive
-  (cold × water), on Y2 subadditive, because late warning and herd behaviour act through the same
-  channel.
+- **Across the town the cascade is about 20 % superadditive** (descriptive, not tested as a
+  hypothesis): all stressors together raise Y1 by +9.3 pp, while the single effects add up to only
+  +7.7 pp. Cold and water outage amplify each other most (+0.8 pp). On Y2 the cascade is
+  subadditive, because late warning and herd behaviour act through the same channel.
 - The social network protects G1 above all (without network +7.2 deprivation hours), mainly
   through check-ins on older people. The rates of help and check-ins are assumptions.
 
