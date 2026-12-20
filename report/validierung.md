@@ -72,6 +72,8 @@ Skripte: `validierung/`. Grundlagen: `report/abm_validierung_leitfaden.md` (Absc
 
 > **Stand: Endlauf 17.12.2026, 22:40–23:20 Uhr (UTC)**, mit dem fertigen Modell nach Nachtrag 11 von Thread C (`abm.py`, `daten/szenario.json`, Grundszenario R0: Warnung nach 3 h, Mobilfunk Berlin mit Aggregaten, Batterieradio 25 %, BBK-Vorsorge 10 %). 56.060 Agenten (synthetische Bevölkerung, 20 Replikate). Gerechnet in einer Cloud-Umgebung mit Kopien dieser Dateien (Python 3.13, numpy/pandas wie `requirements.txt`), damit der Mac frei blieb; auf dem Mac reproduzierbar mit `./validierung/alle_validierung.sh`. Die Vorschau vom frühen Abend (altes Modell) liegt in `_archiv/validierung_vorschau/`; die Aussagen sind gleich geblieben. Alle Modellwerte sind simuliert.
 
+> **Bekannte Einschränkung dieses Laufs (Modellstand V1):** Die Nachbarschaften der Agenten (soziale Hinweisreize) waren in V1 effektiv Nachbarn innerhalb derselben 1-km-Zelle statt der nächsten Nachbarn im 100-m-Raster, weil die Koordinaten gerundet waren. Die Korrektur kommt in V2 als Schalter `koordinaten="zelle"`. Betroffen sind vor allem Größen, die vom sozialen Faktor abhängen (Versorgungsgrad, Leuchtturm-Nutzung, Morris/Sobol für den sozialen Faktor). Nach V2 sollte die Validierung mit `./validierung/alle_validierung.sh` neu laufen.
+
 ### 2.1 Muster aus fremden Ereignissen (Punkt 4)
 
 ![Ampel](../validierung/V1_muster_ampel.png)
