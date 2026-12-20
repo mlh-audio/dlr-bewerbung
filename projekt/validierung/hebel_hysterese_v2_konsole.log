@@ -1,0 +1,77 @@
+Puls-Test V2: 200 Läufe
+  50/200 Läufe (47 s)
+  100/200 Läufe (102 s)
+  150/200 Läufe (166 s)
+  200/200 Läufe (228 s)
+plan_rechnen: 200 Läufe, davon 0 aus dem Cache, 228 s
+                                     rueckkehr_median  rueckkehr_max  anteil_zurueck  spitze_puls  spitze_ohne  diff_luecke  rueckkehr_mittelwerte_h  k_diff_max_nach_fenster
+lage      stufe                                                                                                                                                              
+R0        sozial 0,5                              1.0              1             1.0        226.9          0.0        0.000                        1                    0.017
+          sozial 1                                1.0              1             1.0        207.3          0.0        0.001                        1                    0.005
+          sozial 2                                1.0              1             1.0        161.9          0.0        0.000                        1                    0.009
+          sozial 2, halbe Kapazität               1.0              1             1.0        165.0        249.6       -0.001                        1                    0.010
+          sozial 3                                1.0              1             1.0        130.6          0.0       -0.001                        1                    0.007
+R0_kaelte sozial 0,5                              1.0              1             1.0        226.9          0.0       -0.001                        1                    0.010
+          sozial 1                                1.0              1             1.0        207.3          0.0       -0.000                        1                    0.008
+          sozial 2                                1.0              1             1.0        161.9          0.0        0.001                        1                    0.016
+          sozial 2, halbe Kapazität               1.0              1             1.0        165.0        249.6       -0.000                        1                    0.011
+          sozial 3                                1.0              1             1.0        130.6          0.0       -0.000                        1                    0.019
+Laufzeit 228 s. SIMULIERT.
+Hebel/Knockouts V2: 240 Läufe
+  50/224 Läufe (76 s)
+  100/224 Läufe (144 s)
+  150/224 Läufe (213 s)
+  200/224 Läufe (3002 s)
+  224/224 Läufe (3020 s)
+plan_rechnen: 240 Läufe, davon 16 aus dem Cache, 3020 s
+   lage                 variante gruppe mass  niveau  effekt_gegen_basis  ki_unten  ki_oben  laeufe
+     R0     D1 Vorsorge nach BBK  stadt   Y1   0.000              -1.959    -1.982   -1.935      30
+     R0     D1 Vorsorge nach BBK     G1   Y1   0.000              -3.667    -3.809   -3.533      30
+     R0     D1 Vorsorge nach BBK  stadt   Y2   5.125             -15.762   -15.816  -15.713      30
+     R0     D1 Vorsorge nach BBK     G1   Y2   4.763             -21.617   -21.762  -21.478      30
+     R0     D1 Vorsorge nach BBK  stadt  Y5c   4.653             -13.159   -14.316  -11.995      30
+     R0     D1 Vorsorge nach BBK     G1  Y5c   5.020             -18.955   -23.451  -14.609      30
+     R0 D4 besonnene Bevölkerung  stadt   Y1   1.894              -0.065    -0.090   -0.042      30
+     R0 D4 besonnene Bevölkerung     G1   Y1   3.501              -0.166    -0.320   -0.018      30
+     R0 D4 besonnene Bevölkerung  stadt   Y2  18.706              -2.181    -2.205   -2.160      30
+     R0 D4 besonnene Bevölkerung     G1   Y2  24.537              -1.843    -1.992   -1.694      30
+     R0 D4 besonnene Bevölkerung  stadt  Y5c  17.554              -0.258    -1.037    0.540      30
+     R0 D4 besonnene Bevölkerung     G1  Y5c  27.792               3.817    -1.162    8.799      30
+     R0              KO Netz aus  stadt   Y1   2.322               0.363     0.337    0.389      30
+     R0              KO Netz aus     G1   Y1   5.413               1.747     1.580    1.906      30
+     R0              KO Netz aus  stadt   Y2  22.004               1.117     1.038    1.200      30
+     R0              KO Netz aus     G1   Y2  33.756               7.376     7.122    7.613      30
+     R0              KO Netz aus  stadt  Y5c  17.523              -0.288    -1.063    0.452      30
+     R0              KO Netz aus     G1  Y5c  35.444              11.469     6.729   16.600      30
+alle_an     D1 Vorsorge nach BBK  stadt   Y1   0.048             -11.226   -11.284  -11.170      30
+alle_an     D1 Vorsorge nach BBK     G1   Y1   0.057             -15.318   -15.559  -15.089      30
+alle_an     D1 Vorsorge nach BBK  stadt   Y2  22.096             -16.331   -16.386  -16.277      30
+alle_an     D1 Vorsorge nach BBK     G1   Y2  22.930             -23.329   -23.499  -23.155      30
+alle_an     D1 Vorsorge nach BBK  stadt  Y5c  13.425             -24.842   -26.456  -23.268      30
+alle_an     D1 Vorsorge nach BBK     G1  Y5c  18.022             -33.411   -42.556  -24.532      30
+alle_an D4 besonnene Bevölkerung  stadt   Y1  11.095              -0.178    -0.233   -0.125      30
+alle_an D4 besonnene Bevölkerung     G1   Y1  14.868              -0.507    -0.728   -0.269      30
+alle_an D4 besonnene Bevölkerung  stadt   Y2  33.908              -4.520    -4.549   -4.490      30
+alle_an D4 besonnene Bevölkerung     G1   Y2  42.125              -4.133    -4.283   -3.982      30
+alle_an D4 besonnene Bevölkerung  stadt  Y5c  35.824              -2.444    -3.889   -1.114      30
+alle_an D4 besonnene Bevölkerung     G1  Y5c  47.129              -4.304   -12.594    4.269      30
+alle_an              KO Netz aus  stadt   Y1  12.169               0.895     0.832    0.956      30
+alle_an              KO Netz aus     G1   Y1  21.785               6.410     6.106    6.686      30
+alle_an              KO Netz aus  stadt   Y2  39.149               0.722     0.609    0.838      30
+alle_an              KO Netz aus     G1   Y2  52.498               6.240     6.027    6.447      30
+alle_an              KO Netz aus  stadt  Y5c  37.612              -0.656    -1.755    0.498      30
+alle_an              KO Netz aus     G1  Y5c  62.007              10.575     1.722   19.411      30
+                variante mass        groesse  wert  ki_unten  ki_oben
+                   Basis   Y1 ΔTE G1 − Mitte 2.493     2.266    2.718
+                   Basis   Y2 ΔTE G1 − Mitte 2.488     2.329    2.646
+                   Basis  Y5c ΔTE G1 − Mitte 8.172     0.171   16.467
+    D1 Vorsorge nach BBK   Y1 ΔTE G1 − Mitte 0.018     0.002    0.033
+    D1 Vorsorge nach BBK   Y2 ΔTE G1 − Mitte 1.224     1.160    1.292
+    D1 Vorsorge nach BBK  Y5c ΔTE G1 − Mitte 5.613     2.720    8.410
+D4 besonnene Bevölkerung   Y1 ΔTE G1 − Mitte 2.190     1.939    2.446
+D4 besonnene Bevölkerung   Y2 ΔTE G1 − Mitte 2.526     2.362    2.696
+D4 besonnene Bevölkerung  Y5c ΔTE G1 − Mitte 2.691    -5.475   10.357
+             KO Netz aus   Y1 ΔTE G1 − Mitte 7.040     6.698    7.363
+             KO Netz aus   Y2 ΔTE G1 − Mitte 1.913     1.713    2.104
+             KO Netz aus  Y5c ΔTE G1 − Mitte 9.211     0.751   18.092
+Laufzeit 3020 s. SIMULIERT.

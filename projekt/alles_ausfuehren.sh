@@ -155,10 +155,11 @@ schritt "10 Bayes-Netz für das Lagebild $SCHNELL";           "$PY" 10_bayes_net
 
 # --- Version 2: Validierung (Muster M1–M11, Puls-Test, Sensitivität) ---------------------------
 schritt "Va Muster M1–M11 auf Version 2 $SCHNELL";           "$PY" validierung/11_muster_v2.py $SCHNELL
-falls_da "Vb Puls-Test (Hysterese) auf Version 2 $SCHNELL" validierung/12_hysterese_v2.py $SCHNELL
+schritt "Vb Puls-Test (Hysterese) auf Version 2 $SCHNELL";  "$PY" validierung/12_hysterese_v2.py $SCHNELL
+schritt "Vc Hebel und Netz-Knockout je Gruppe (Präreg 7.3) $SCHNELL"; "$PY" validierung/13_hebel_knockouts_v2.py $SCHNELL
 for LAGE in R0 alle_an; do
-  schritt "Vc Morris-Screening, 24 Faktoren, Lage $LAGE $SCHNELL"; "$PY" validierung/02_morris.py --v2 --lage "$LAGE" $SCHNELL
-  schritt "Vd Sobol, 5 wichtigste Faktoren, Lage $LAGE $SCHNELL";  "$PY" validierung/03_sobol.py --v2 --lage "$LAGE" $SCHNELL
+  schritt "Vd Morris-Screening, 24 Faktoren, Lage $LAGE $SCHNELL"; "$PY" validierung/02_morris.py --v2 --lage "$LAGE" $SCHNELL
+  schritt "Ve Sobol, 5 wichtigste Faktoren, Lage $LAGE $SCHNELL";  "$PY" validierung/03_sobol.py --v2 --lage "$LAGE" $SCHNELL
 done
 
 # --- Unabhängig vom Modell: Power für die echte Befragung --------------------------------------

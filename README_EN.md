@@ -110,6 +110,15 @@ The cause of M10 is the social network (`14_v2_warnung.py`): without passing the
 other households in the same building it would be 80 %, without all network paths 62 % (green).
 Nothing was tuned.
 
+**Sensitivity, pulse test, levers** (validation report parts 4b, 7, 8):
+- Morris over 24 assumptions, Sobol for the five strongest: deprivation hours depend almost only on
+  the share of households prepared according to the BBK guide and the rate of neighbourly help, for
+  people aged 75+ also on check-in visits. The model is almost additive. **Limitation:** exactly these
+  two assumptions have the weakest empirical support; survey data should sharpen them first.
+- Pulse test (emergency contact point down for 6 h, 200 runs): no hysteresis, the queue is gone 1 h later.
+- Levers: BBK preparedness for everyone saves people aged 75+ living alone 21.6 deprivation hours
+  (middle group 15.6). Without the social network they have 7.4 h more, the middle group only 0.6 h.
+
 All numbers (German): [validation report](projekt/report/validierung.md), [report, section 10](projekt/report/report.md).
 Documentation following standards: [ODD+D with TRACE](projekt/report/odd.md),
 [STRESS-ABS](projekt/report/stress.md), [CHERRIES](projekt/report/cherries.md) (planned survey),

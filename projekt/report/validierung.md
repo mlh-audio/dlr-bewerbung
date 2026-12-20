@@ -245,4 +245,44 @@ Nach dem Abbruch nicht entschieden: H-B2 (Schwelle) und H-B3 (Last). Beschreiben
 | M10 gewarnt nach 5 h (Münsterland 2005) | 50 % | 75 % | 93 % | gelb → **rot** |
 | M11 Geräte-Notfälle (Berlin 2026), neu | 15 | – | 39 | – → gelb |
 
-**Lesart:** Validierungsmuster M2–M11: 4 grün (2 davon schwach), 4 gelb, **2 rot**. Beide roten Muster waren als Grenzen vorab benannt (Teil 1, Abschnitt 10: Informationskette zu schnell; Abreise zu niedrig), sind in Version 2 aber schlechter geworden. Vermutliche Ursache für M10 und M5: Im sozialen Mehrschichtennetz von V2 verbreiten sich Nachrichten schneller, Radio wird seltener zum ersten Kanal. Für M3: Abreise je Haushalt mit Tank-Modul (V2) senkt die Abreise weiter. Nicht nachgestellt, weil an Validierungsmustern nicht kalibriert wird. Konsequenz für die Aussagen: Ergebnisse, die von Warn- und Abreiseverhalten abhängen (Faktor W späte Warnung, H Herdenverhalten), sind eher als Untergrenze der Belastung zu lesen.
+**Lesart:** Validierungsmuster M2–M11: 4 grün (2 davon schwach), 4 gelb, **2 rot**. Beide roten Muster waren als Grenzen vorab benannt (Teil 1, Abschnitt 10: Informationskette zu schnell; Abreise zu niedrig), sind in Version 2 aber schlechter geworden. Vermutliche Ursache für M10 und M5: Im sozialen Mehrschichtennetz von V2 verbreiten sich Nachrichten schneller, Radio wird seltener zum ersten Kanal. Für M3: Abreise je Haushalt mit Tank-Modul (V2) senkt die Abreise weiter. Nicht nachgestellt, weil an Validierungsmustern nicht kalibriert wird. Konsequenz für die Aussagen: Die zu schnelle Warnung lässt das Modell den Informationsmangel eher unterschätzen; die zu geringe Abreise lässt mehr Menschen in der Stadt und überschätzt eher die Last vor Ort. Die Gesamtrichtung ist offen; Ergebnisse zu W (späte Warnung) und H (Herdenverhalten) sind mit dieser Einschränkung zu lesen.
+
+## Teil 4b – Hebel und Mechanismus-Knockouts auf Version 2 (Ergänzung zu Teil 4, Präreg 7.3, beschreibend)
+
+**Simuliert.** `validierung/13_hebel_knockouts_v2.py`, 20.12.2026: R0 und „alle an“ (wie Design A nach der Vorprüfung), je Basis, D1 Vorsorge nach BBK, D4 besonnene Bevölkerung (sozialer Einfluss halb), KO „Netz aus“ (Warnweitergabe nur über die 8 räumlichen Nachbarn, keine Netz-Hilfe, kein Nachsehen). 30 gepaarte Läufe (Seeds 0–29), 95-%-Bootstrap-KI. Ausgaben `validierung/hebel_v2/`.
+
+| Lage | Variante | Y2 Stadt | Y2 G1 | Y1 Stadt | Y1 G1 |
+|---|---|---|---|---|---|
+| R0 | D1 BBK | −15,8 h | −21,6 h | −2,0 pp | −3,7 pp |
+| R0 | D4 besonnen | −2,2 h | −1,8 h | −0,07 pp | −0,17 pp |
+| R0 | KO Netz aus | +1,1 h | **+7,4 h** | +0,4 pp | **+1,7 pp** |
+| alle an | D1 BBK | −16,3 h | −23,3 h | −11,2 pp | −15,3 pp |
+| alle an | D4 besonnen | −4,5 h | −4,1 h | −0,18 pp | −0,51 pp |
+| alle an | KO Netz aus | +0,7 h | **+6,2 h** | +0,9 pp | **+6,4 pp** |
+
+Abstand der Gesamtwirkung der Verkettung (TE = alle an − R0) zwischen G1 und Mitte, ΔTE: Basis Y1 +2,5 pp [2,3; 2,7], Y2 +2,5 h; **mit D1 fast 0** (Y1 +0,02 pp, Y2 +1,2 h); D4 kaum anders (Y1 +2,2 pp); **ohne Netz fast dreimal so groß** (Y1 +7,0 pp [6,7; 7,4]). Y5c streut stark (breite Intervalle).
+
+**Lesart:** Das soziale Netz (Nachbarschaftshilfe und Nachsehen) ist der Mechanismus, der Alleinlebende ab 75 im Modell auffängt: Ohne Netz trifft sie der Stromausfall deutlich stärker als die Mitte. Das erklärt mit, warum Design A keinen überproportionalen Compound-Effekt findet. Vorsorge nach BBK ist der mit Abstand stärkste Hebel und gleicht den Abstand fast aus. Achtung: Die Stärke des Netzes beruht auf Annahmen (Hilfe-Rate, Nachsehen-Rate), die laut Design S (Teil 7) auch die größte Unsicherheit tragen.
+
+**Abweichung 24:** Die Knockouts „Mobilität gleich für alle“ und „Auskühlung gleich für alle“ (Präreg 7.3) entfallen. Für beide gibt es in `abm.py` keinen Schalter, und `abm.py` bleibt wegen der registrierten Hashes unverändert. Die Auskühlung ist im Modell ohnehin nicht gruppenabhängig (Zeitkonstante für alle gleich verteilt, nur Heime mit Faktor). Mobilität würde zugleich die Gruppendefinition G3 (ohne Auto) aufheben.
+
+## Teil 7 – Sensitivitätsanalyse auf Version 2 (Design S, Präreg Teil 1, Abschnitt 8; Abweichung 11)
+
+**Simuliert.** `02_morris.py --v2` (24 Annahmen mit Spannen aus `szenario.json`, r = 20 Trajektorien, 520 Läufe je Lage) und `03_sobol.py --v2` (die 5 stärksten aus Morris, N = 256, 3 Seeds je Punkt, 5.436 Läufe je Lage), jeweils in R0 und „alle an“, 20.12.2026 auf dem Mac (~2 h). Ausgaben `morris_ergebnisse_v2_*.csv`, `sobol_ergebnisse_v2_*.csv`, Abbildungen `V2_morris_v2_*.png`, `V3_sobol_v2_*.png`.
+
+**Was das Modell treibt (Sobol, Gesamtindex ST):**
+- **Mangel (Y1, Y2):** fast nur zwei Annahmen: die **Nachbarschaftshilfe** (Hilfe-Rate; in R0 Y1 Stadt ST 0,65, Y2 0,47) und der **Anteil vorsorgender Haushalte nach BBK** (Y1 0,36, Y2 0,52). Unter voller Verkettung wird die Vorsorge noch wichtiger (Y2 Stadt 0,67, G1 0,52), dazu das Hilfe-Budget je Haushalt. Für G1 kommt in R0 das **Nachsehen** bei Älteren hinzu (ST 0,26).
+- **Schwere Notfälle (Y5c):** der Anteil **lebenserhaltender Geräte** (ST 0,53 R0) und der **Notfall-Faktor im Ausfall** (0,43); unter Verkettung kehrt sich die Reihenfolge in der Stadt um (0,56 vs. 0,35).
+- **Fast ohne Wirkung** (Morris, in keinem Maß unter den ersten 15): Feuerwehrkräfte, Diesel-Nachschub und -Kräfte für Heime, Leitungsfrost-Parameter, Pflegebesuche je Kraft. Im Mittelfeld: Sprit, Akutrate, Batterieradio, Warnweitergabe im Haus und per Telefon, Rettungswagen tags (nur Y5c).
+
+**Wechselwirkungen:** Für Y1 und Y2 ist das Modell fast additiv (Summe der S1 0,92–1,02; ST ≈ S1). Nennenswerte Wechselwirkungen nur bei Y5c in G1 (Summe S1 0,69–0,81; Geräte × Notfall-Faktor × Vorsorge).
+
+**Vergleich mit V1:** In V1 trieben sozialer Einfluss, Ladenkapazität, Diesel und BBK-Vorsorge die Versorgung. In V2 ersetzt das soziale Netz (Hilfe, Nachsehen) den alten „sozialen Faktor“ als wichtigste Unsicherheit; die Vorsorge bleibt.
+
+**Konsequenz:** Die Kernaussagen hängen vor allem an zwei empirisch schwach belegten Größen (Hilfe-Rate, Vorsorge-Anteil). Beide sollten zuerst mit Befragungsdaten geschärft werden (Survey-Modul soziale Unterstützung).
+
+## Teil 8 – Puls-/Stoßtest auf Version 2 (Präreg Teil 1, Abschnitt 9)
+
+**Simuliert.** `validierung/12_hysterese_v2.py`: Leuchtturm 6 h aus (Stunde 24–30), gepaart mit dem Lauf ohne Ausfall; R0 und R0 mit Kältewelle; sozialer Einfluss 0,5 / 1 / 2 / 3 und halbe Leuchtturm-Kapazität; 10 Seeds, 200 Läufe. Abbildung `V4_hysterese_v2.png`.
+
+**Ergebnis:** **Keine Hysterese.** In allen 10 Stufen kehren alle Läufe binnen 1 Stunde nach dem Ausfall auf den Verlauf ohne Ausfall zurück; die Versorgungslücke nach 72 h ändert sich um höchstens 0,1 pp. Während des Ausfalls staut sich eine Schlange von 130–230 Personen (je stärker der soziale Einfluss, desto kleiner, weil mehr Menschen zu Hause versorgt werden). Ohne Ausfall gibt es in V2 am Leuchtturm keine Schlange, außer bei halber Kapazität. Die Lage mit Kältewelle liefert dieselben Kennzahlen, weil die Kältewelle erst ab Stunde 36 beginnt, nach Ausfall und Rückkehr. Der Leuchtturm ist damit auch in V2 eine Überlastschwelle, kein Kipppunkt.

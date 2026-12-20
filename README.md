@@ -104,6 +104,15 @@ Abreiseverhalten abhängen, sind deshalb eher als Untergrenze der Belastung zu l
 Die Ursache für M10 ist das soziale Netz (`14_v2_warnung.py`): Ohne Weitergabe an andere
 Haushalte im selben Haus wären es 80 %, ohne alle Netz-Wege 62 % (grün). Nachgestellt wurde nichts.
 
+**Sensitivität, Stoßtest, Hebel** (Validierungsbericht Teile 4b, 7, 8):
+- Morris über 24 Annahmen, Sobol für die fünf stärksten: Die Mangelstunden hängen fast nur am
+  Anteil vorsorgender Haushalte nach BBK und an der Rate der Nachbarschaftshilfe, für Ältere ab 75
+  zusätzlich am Nachsehen. Das Modell ist fast additiv. **Grenze:** Gerade diese zwei Annahmen sind
+  empirisch am schwächsten belegt; sie sollten zuerst mit Befragungsdaten geschärft werden.
+- Stoßtest (Leuchtturm 6 h aus, 200 Läufe): keine Hysterese, die Schlange ist 1 h danach weg.
+- Hebel: Vorsorge nach BBK für alle spart Alleinlebenden ab 75 21,6 Mangelstunden (Mitte 15,6).
+  Ohne soziales Netz haben sie 7,4 h mehr, die Mitte nur 0,6 h.
+
 Alle Zahlen: [Validierungsbericht](projekt/report/validierung.md), [Bericht, Abschnitt 10](projekt/report/report.md).
 Dokumentation nach Standards: [ODD+D mit TRACE](projekt/report/odd.md),
 [STRESS-ABS](projekt/report/stress.md), [CHERRIES](projekt/report/cherries.md) (geplante Befragung),

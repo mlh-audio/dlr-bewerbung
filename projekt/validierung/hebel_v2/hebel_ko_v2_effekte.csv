@@ -1,0 +1,145 @@
+lage,variante,gruppe,mass,niveau,effekt_gegen_basis,ki_unten,ki_oben,laeufe
+R0,Basis,stadt,Y1,1.9590,,,,30
+R0,Basis,G1,Y1,3.6668,,,,30
+R0,Basis,mitte,Y1,1.8539,,,,30
+R0,Basis,G2,Y1,3.8667,,,,30
+R0,Basis,G3,Y1,2.3733,,,,30
+R0,Basis,G4,Y1,1.1838,,,,30
+R0,Basis,stadt,Y2,20.8870,,,,30
+R0,Basis,G1,Y2,26.3801,,,,30
+R0,Basis,mitte,Y2,20.7428,,,,30
+R0,Basis,G2,Y2,23.1567,,,,30
+R0,Basis,G3,Y2,22.0617,,,,30
+R0,Basis,G4,Y2,18.8425,,,,30
+R0,Basis,stadt,Y5c,17.8119,,,,30
+R0,Basis,G1,Y5c,23.9751,,,,30
+R0,Basis,mitte,Y5c,14.5175,,,,30
+R0,Basis,G2,Y5c,29.2704,,,,30
+R0,Basis,G3,Y5c,29.1323,,,,30
+R0,Basis,G4,Y5c,19.1585,,,,30
+R0,D1 Vorsorge nach BBK,stadt,Y1,0.0001,-1.9589,-1.9819,-1.9349,30
+R0,D1 Vorsorge nach BBK,G1,Y1,0.0000,-3.6668,-3.8086,-3.5331,30
+R0,D1 Vorsorge nach BBK,mitte,Y1,0.0000,-1.8539,-1.8830,-1.8242,30
+R0,D1 Vorsorge nach BBK,G2,Y1,0.0000,-3.8667,-3.9606,-3.7695,30
+R0,D1 Vorsorge nach BBK,G3,Y1,0.0007,-2.3726,-2.4424,-2.3077,30
+R0,D1 Vorsorge nach BBK,G4,Y1,0.0000,-1.1838,-1.2322,-1.1365,30
+R0,D1 Vorsorge nach BBK,stadt,Y2,5.1249,-15.7621,-15.8155,-15.7132,30
+R0,D1 Vorsorge nach BBK,G1,Y2,4.7635,-21.6166,-21.7623,-21.4776,30
+R0,D1 Vorsorge nach BBK,mitte,Y2,5.1369,-15.6059,-15.6629,-15.5508,30
+R0,D1 Vorsorge nach BBK,G2,Y2,4.4795,-18.6773,-18.7789,-18.5807,30
+R0,D1 Vorsorge nach BBK,G3,Y2,5.0073,-17.0545,-17.1321,-16.9818,30
+R0,D1 Vorsorge nach BBK,G4,Y2,5.4249,-13.4176,-13.5176,-13.3197,30
+R0,D1 Vorsorge nach BBK,stadt,Y5c,4.6533,-13.1585,-14.3156,-11.9955,30
+R0,D1 Vorsorge nach BBK,G1,Y5c,5.0202,-18.9549,-23.4506,-14.6088,30
+R0,D1 Vorsorge nach BBK,mitte,Y5c,4.1873,-10.3301,-11.8581,-8.7858,30
+R0,D1 Vorsorge nach BBK,G2,Y5c,5.8342,-23.4361,-28.1767,-19.1719,30
+R0,D1 Vorsorge nach BBK,G3,Y5c,5.6151,-23.5172,-25.9493,-20.9677,30
+R0,D1 Vorsorge nach BBK,G4,Y5c,5.5701,-13.5884,-16.7634,-10.8383,30
+R0,D4 besonnene Bevölkerung,stadt,Y1,1.8936,-0.0654,-0.0896,-0.0422,30
+R0,D4 besonnene Bevölkerung,G1,Y1,3.5006,-0.1661,-0.3196,-0.0182,30
+R0,D4 besonnene Bevölkerung,mitte,Y1,1.7861,-0.0678,-0.0966,-0.0400,30
+R0,D4 besonnene Bevölkerung,G2,Y1,3.7707,-0.0960,-0.1912,-0.0009,30
+R0,D4 besonnene Bevölkerung,G3,Y1,2.2837,-0.0896,-0.1668,-0.0130,30
+R0,D4 besonnene Bevölkerung,G4,Y1,1.1530,-0.0308,-0.0760,0.0154,30
+R0,D4 besonnene Bevölkerung,stadt,Y2,18.7060,-2.1810,-2.2047,-2.1600,30
+R0,D4 besonnene Bevölkerung,G1,Y2,24.5366,-1.8435,-1.9916,-1.6942,30
+R0,D4 besonnene Bevölkerung,mitte,Y2,18.5199,-2.2229,-2.2536,-2.1936,30
+R0,D4 besonnene Bevölkerung,G2,Y2,21.4772,-1.6795,-1.7670,-1.5895,30
+R0,D4 besonnene Bevölkerung,G3,Y2,20.0075,-2.0542,-2.1225,-1.9859,30
+R0,D4 besonnene Bevölkerung,G4,Y2,16.6045,-2.2380,-2.3138,-2.1649,30
+R0,D4 besonnene Bevölkerung,stadt,Y5c,17.5538,-0.2581,-1.0370,0.5399,30
+R0,D4 besonnene Bevölkerung,G1,Y5c,27.7917,3.8166,-1.1618,8.7988,30
+R0,D4 besonnene Bevölkerung,mitte,Y5c,14.6763,0.1588,-1.2885,1.5473,30
+R0,D4 besonnene Bevölkerung,G2,Y5c,28.3465,-0.9238,-6.6781,4.8954,30
+R0,D4 besonnene Bevölkerung,G3,Y5c,28.4674,-0.6649,-3.1765,1.8126,30
+R0,D4 besonnene Bevölkerung,G4,Y5c,16.1967,-2.9618,-6.0792,0.0078,30
+R0,KO Netz aus,stadt,Y1,2.3221,0.3631,0.3374,0.3890,30
+R0,KO Netz aus,G1,Y1,5.4133,1.7466,1.5804,1.9062,30
+R0,KO Netz aus,mitte,Y1,2.0495,0.1956,0.1631,0.2280,30
+R0,KO Netz aus,G2,Y1,5.0004,1.1337,1.0086,1.2593,30
+R0,KO Netz aus,G3,Y1,3.4117,1.0384,0.9585,1.1136,30
+R0,KO Netz aus,G4,Y1,1.3634,0.1796,0.1300,0.2314,30
+R0,KO Netz aus,stadt,Y2,22.0041,1.1171,1.0376,1.1998,30
+R0,KO Netz aus,G1,Y2,33.7557,7.3757,7.1219,7.6131,30
+R0,KO Netz aus,mitte,Y2,21.3321,0.5893,0.5136,0.6689,30
+R0,KO Netz aus,G2,Y2,27.4096,4.2529,4.0946,4.4161,30
+R0,KO Netz aus,G3,Y2,25.6767,3.6149,3.4658,3.7595,30
+R0,KO Netz aus,G4,Y2,18.8677,0.0252,-0.1069,0.1490,30
+R0,KO Netz aus,stadt,Y5c,17.5235,-0.2884,-1.0626,0.4519,30
+R0,KO Netz aus,G1,Y5c,35.4442,11.4691,6.7286,16.5996,30
+R0,KO Netz aus,mitte,Y5c,13.6372,-0.8803,-2.0801,0.2266,30
+R0,KO Netz aus,G2,Y5c,33.9883,4.7179,-0.3567,9.7706,30
+R0,KO Netz aus,G3,Y5c,32.1252,2.9928,-0.1083,6.2335,30
+R0,KO Netz aus,G4,Y5c,17.2509,-1.9075,-4.5670,0.7502,30
+alle_an,Basis,stadt,Y1,11.2736,,,,30
+alle_an,Basis,G1,Y1,15.3748,,,,30
+alle_an,Basis,mitte,Y1,11.0693,,,,30
+alle_an,Basis,G2,Y1,14.8261,,,,30
+alle_an,Basis,G3,Y1,12.5694,,,,30
+alle_an,Basis,G4,Y1,8.8978,,,,30
+alle_an,Basis,stadt,Y2,38.4275,,,,30
+alle_an,Basis,G1,Y2,46.2586,,,,30
+alle_an,Basis,mitte,Y2,38.1332,,,,30
+alle_an,Basis,G2,Y2,40.9999,,,,30
+alle_an,Basis,G3,Y2,40.8627,,,,30
+alle_an,Basis,G4,Y2,35.4772,,,,30
+alle_an,Basis,stadt,Y5c,38.2679,,,,30
+alle_an,Basis,G1,Y5c,51.4323,,,,30
+alle_an,Basis,mitte,Y5c,33.8022,,,,30
+alle_an,Basis,G2,Y5c,70.7752,,,,30
+alle_an,Basis,G3,Y5c,51.3584,,,,30
+alle_an,Basis,G4,Y5c,34.3036,,,,30
+alle_an,D1 Vorsorge nach BBK,stadt,Y1,0.0477,-11.2259,-11.2836,-11.1698,30
+alle_an,D1 Vorsorge nach BBK,G1,Y1,0.0571,-15.3177,-15.5592,-15.0890,30
+alle_an,D1 Vorsorge nach BBK,mitte,Y1,0.0394,-11.0299,-11.1080,-10.9569,30
+alle_an,D1 Vorsorge nach BBK,G2,Y1,0.0797,-14.7464,-14.9077,-14.5792,30
+alle_an,D1 Vorsorge nach BBK,G3,Y1,0.0569,-12.5125,-12.6463,-12.3787,30
+alle_an,D1 Vorsorge nach BBK,G4,Y1,0.0666,-8.8312,-8.9512,-8.7079,30
+alle_an,D1 Vorsorge nach BBK,stadt,Y2,22.0962,-16.3313,-16.3858,-16.2771,30
+alle_an,D1 Vorsorge nach BBK,G1,Y2,22.9300,-23.3286,-23.4991,-23.1546,30
+alle_an,D1 Vorsorge nach BBK,mitte,Y2,22.0794,-16.0539,-16.1026,-16.0044,30
+alle_an,D1 Vorsorge nach BBK,G2,Y2,20.8072,-20.1927,-20.3271,-20.0702,30
+alle_an,D1 Vorsorge nach BBK,G3,Y2,22.6924,-18.1703,-18.2967,-18.0472,30
+alle_an,D1 Vorsorge nach BBK,G4,Y2,21.9036,-13.5736,-13.6703,-13.4748,30
+alle_an,D1 Vorsorge nach BBK,stadt,Y5c,13.4255,-24.8424,-26.4556,-23.2684,30
+alle_an,D1 Vorsorge nach BBK,G1,Y5c,18.0216,-33.4107,-42.5564,-24.5322,30
+alle_an,D1 Vorsorge nach BBK,mitte,Y5c,11.5761,-22.2260,-24.3076,-20.2405,30
+alle_an,D1 Vorsorge nach BBK,G2,Y5c,22.5020,-48.2731,-56.0777,-40.6715,30
+alle_an,D1 Vorsorge nach BBK,G3,Y5c,19.0379,-32.3205,-36.4865,-28.3589,30
+alle_an,D1 Vorsorge nach BBK,G4,Y5c,13.5070,-20.7966,-25.3352,-16.3415,30
+alle_an,D4 besonnene Bevölkerung,stadt,Y1,11.0955,-0.1781,-0.2332,-0.1246,30
+alle_an,D4 besonnene Bevölkerung,G1,Y1,14.8680,-0.5068,-0.7277,-0.2689,30
+alle_an,D4 besonnene Bevölkerung,mitte,Y1,10.9636,-0.1057,-0.1830,-0.0307,30
+alle_an,D4 besonnene Bevölkerung,G2,Y1,14.4632,-0.3630,-0.4987,-0.2289,30
+alle_an,D4 besonnene Bevölkerung,G3,Y1,12.0278,-0.5416,-0.6355,-0.4487,30
+alle_an,D4 besonnene Bevölkerung,G4,Y1,8.8437,-0.0541,-0.1596,0.0549,30
+alle_an,D4 besonnene Bevölkerung,stadt,Y2,33.9077,-4.5198,-4.5487,-4.4895,30
+alle_an,D4 besonnene Bevölkerung,G1,Y2,42.1253,-4.1332,-4.2830,-3.9817,30
+alle_an,D4 besonnene Bevölkerung,mitte,Y2,33.5828,-4.5504,-4.5949,-4.5059,30
+alle_an,D4 besonnene Bevölkerung,G2,Y2,37.1128,-3.8872,-3.9734,-3.8015,30
+alle_an,D4 besonnene Bevölkerung,G3,Y2,36.3026,-4.5601,-4.6121,-4.5085,30
+alle_an,D4 besonnene Bevölkerung,G4,Y2,31.1525,-4.3247,-4.4112,-4.2454,30
+alle_an,D4 besonnene Bevölkerung,stadt,Y5c,35.8241,-2.4438,-3.8887,-1.1136,30
+alle_an,D4 besonnene Bevölkerung,G1,Y5c,47.1286,-4.3037,-12.5936,4.2695,30
+alle_an,D4 besonnene Bevölkerung,mitte,Y5c,31.3219,-2.4803,-4.1630,-0.8001,30
+alle_an,D4 besonnene Bevölkerung,G2,Y5c,61.0145,-9.7607,-18.5525,-1.0273,30
+alle_an,D4 besonnene Bevölkerung,G3,Y5c,48.4951,-2.8633,-6.9305,1.2180,30
+alle_an,D4 besonnene Bevölkerung,G4,Y5c,34.5158,0.2122,-3.5568,4.1213,30
+alle_an,KO Netz aus,stadt,Y1,12.1688,0.8952,0.8320,0.9556,30
+alle_an,KO Netz aus,G1,Y1,21.7845,6.4097,6.1061,6.6856,30
+alle_an,KO Netz aus,mitte,Y1,11.3807,0.3114,0.2359,0.3843,30
+alle_an,KO Netz aus,G2,Y1,18.0618,3.2357,2.9877,3.4683,30
+alle_an,KO Netz aus,G3,Y1,16.0305,3.4611,3.3148,3.6117,30
+alle_an,KO Netz aus,G4,Y1,8.9757,0.0779,-0.0376,0.1873,30
+alle_an,KO Netz aus,stadt,Y2,39.1493,0.7218,0.6092,0.8379,30
+alle_an,KO Netz aus,G1,Y2,52.4981,6.2396,6.0272,6.4474,30
+alle_an,KO Netz aus,mitte,Y2,38.1619,0.0287,-0.0909,0.1440,30
+alle_an,KO Netz aus,G2,Y2,44.8376,3.8377,3.6819,3.9878,30
+alle_an,KO Netz aus,G3,Y2,44.9797,4.1170,3.9484,4.2895,30
+alle_an,KO Netz aus,G4,Y2,35.0241,-0.4531,-0.6116,-0.2979,30
+alle_an,KO Netz aus,stadt,Y5c,37.6121,-0.6558,-1.7553,0.4983,30
+alle_an,KO Netz aus,G1,Y5c,62.0074,10.5751,1.7219,19.4113,30
+alle_an,KO Netz aus,mitte,Y5c,30.9895,-2.8126,-4.3207,-1.2686,30
+alle_an,KO Netz aus,G2,Y5c,77.0593,6.2842,-2.2664,14.7637,30
+alle_an,KO Netz aus,G3,Y5c,55.9581,4.5997,-0.0543,9.2793,30
+alle_an,KO Netz aus,G4,Y5c,35.7564,1.4528,-2.7373,5.7503,30

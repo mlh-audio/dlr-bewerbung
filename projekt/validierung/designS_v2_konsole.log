@@ -1,0 +1,218 @@
+520 Läufe (synthetische Bevölkerung Sankt Augustin (56.060 Agenten, 20 Replikate, Seed Mikrozensus-Campus-File), Modell V2, Lage R0) …
+fertig nach 193 s
+
+Y1 Stadt: schwere Mehrfach-Deprivation (Anteil)  (Rauschen SD 0.0006, Spearman halb/alle 0.95)
+               faktor  mu_stern  mu_stern_lo  mu_stern_hi  sigma
+    Hilfe-Rate je Tag    0.0057       0.0049       0.0067 0.0022
+BBK-Vorsorge (Anteil)    0.0039       0.0035       0.0043 0.0010
+      Akutrate je Tag    0.0033       0.0028       0.0038 0.0011
+     Hilfe-Budget (h)    0.0011       0.0007       0.0014 0.0009
+Nachsehen-Rate je Tag    0.0009       0.0006       0.0011 0.0008
+ genug Sprit (Anteil)    0.0009       0.0006       0.0012 0.0008
+
+Y2 Stadt: Deprivations-Personenstunden (h)  (Rauschen SD 0.2213, Spearman halb/alle 0.99)
+               faktor  mu_stern  mu_stern_lo  mu_stern_hi  sigma
+BBK-Vorsorge (Anteil)    2.7795       2.6878       2.8794 0.2245
+    Hilfe-Rate je Tag    2.7192       2.4499       2.9631 0.5840
+ genug Sprit (Anteil)    1.0246       0.9638       1.0935 0.1487
+     Hilfe-Budget (h)    0.5995       0.4125       0.7894 0.4674
+      Akutrate je Tag    0.5845       0.5394       0.6236 0.0947
+Nachsehen-Rate je Tag    0.2080       0.1616       0.2549 0.1071
+
+Y5c Stadt: Stunden mit offenem schwerem Notfall je 1.000  (Rauschen SD 5.1220, Spearman halb/alle 0.96)
+                          faktor  mu_stern  mu_stern_lo  mu_stern_hi   sigma
+lebenserhaltende Geräte (Anteil)   33.3660      23.2034      43.5394 24.5770
+    Notfälle im Ausfall (Faktor)   25.5302      19.9005      31.2057 13.6061
+                        RTW tags    6.4939       2.0803      11.9696 12.4852
+          Batterieradio (Anteil)    3.7513       2.4213       5.0812  4.8010
+                 Akutrate je Tag    3.5159       2.2633       4.8912  4.7157
+           BBK-Vorsorge (Anteil)    3.0664       2.0469       4.0657  3.4592
+
+Y1 G1: schwere Mehrfach-Deprivation (Anteil)  (Rauschen SD 0.0032, Spearman halb/alle 0.94)
+                    faktor  mu_stern  mu_stern_lo  mu_stern_hi  sigma
+         Hilfe-Rate je Tag    0.0110       0.0082       0.0140 0.0080
+     BBK-Vorsorge (Anteil)    0.0076       0.0058       0.0096 0.0059
+           Akutrate je Tag    0.0063       0.0045       0.0082 0.0055
+Warnung per Telefon (Rate)    0.0054       0.0039       0.0069 0.0065
+     Nachsehen-Rate je Tag    0.0052       0.0038       0.0065 0.0037
+          Hilfe-Budget (h)    0.0047       0.0032       0.0063 0.0051
+
+Y2 G1: Deprivations-Personenstunden (h)  (Rauschen SD 0.5019, Spearman halb/alle 0.97)
+                faktor  mu_stern  mu_stern_lo  mu_stern_hi  sigma
+     Hilfe-Rate je Tag    4.1273       3.4249       4.8592 1.6988
+ BBK-Vorsorge (Anteil)    3.8003       3.5275       4.1046 0.6653
+ Nachsehen-Rate je Tag    2.9938       2.4076       3.5473 1.4511
+      Hilfe-Budget (h)    0.6758       0.4245       0.9754 0.7065
+       Akutrate je Tag    0.6395       0.4300       0.8516 0.4969
+Batterieradio (Anteil)    0.5018       0.3525       0.6392 0.5871
+
+Y5c G1: Stunden mit offenem schwerem Notfall je 1.000  (Rauschen SD 16.4004, Spearman halb/alle 0.84)
+                          faktor  mu_stern  mu_stern_lo  mu_stern_hi   sigma
+lebenserhaltende Geräte (Anteil)   50.8284      33.9322      68.7322 45.4234
+    Notfälle im Ausfall (Faktor)   23.5195      15.5969      31.4473 22.3354
+            genug Sprit (Anteil)   22.3651      11.1935      41.1812 43.8250
+                Hilfe-Budget (h)   19.7355      12.4152      29.2067 29.1586
+              Kälte: Akut-Faktor   19.0459       7.8281      35.3215 37.2421
+                 Akutrate je Tag   18.4084      12.2820      25.6119 23.1962
+Abbildung: /Users/marvin/Desktop/agentic-model/validierung/V2_morris_v2_R0.png
+Faktoren: ['Hilfe-Rate je Tag', 'Nachsehen-Rate je Tag', 'Notfälle im Ausfall (Faktor)', 'lebenserhaltende Geräte (Anteil)', 'BBK-Vorsorge (Anteil)']
+5436 Läufe (synthetische Bevölkerung Sankt Augustin (56.060 Agenten, 20 Replikate, Seed Mikrozensus-Campus-File), Modell V2, Lage R0) …
+fertig nach 3476 s
+
+Y1 Stadt: schwere Mehrfach-Deprivation (Anteil) (Rauschen 1.7% der Varianz)
+                          faktor     S1  S1_lo  S1_hi    ST  ST_lo  ST_hi  ST_halbe
+               Hilfe-Rate je Tag  0.639  0.511  0.759 0.646  0.547  0.760     0.640
+           Nachsehen-Rate je Tag -0.004 -0.027  0.017 0.016  0.013  0.019     0.016
+    Notfälle im Ausfall (Faktor)  0.000 -0.019  0.020 0.013  0.010  0.016     0.013
+lebenserhaltende Geräte (Anteil) -0.002 -0.022  0.017 0.013  0.010  0.016     0.014
+           BBK-Vorsorge (Anteil)  0.327  0.248  0.413 0.357  0.295  0.423     0.364
+
+Y2 Stadt: Deprivations-Personenstunden (h) (Rauschen 0.4% der Varianz)
+                          faktor     S1  S1_lo  S1_hi    ST  ST_lo  ST_hi  ST_halbe
+               Hilfe-Rate je Tag  0.461  0.356  0.579 0.467  0.393  0.553     0.467
+           Nachsehen-Rate je Tag -0.001 -0.011  0.008 0.003  0.002  0.004     0.003
+    Notfälle im Ausfall (Faktor) -0.002 -0.006  0.003 0.001  0.001  0.001     0.001
+lebenserhaltende Geräte (Anteil) -0.002 -0.006  0.002 0.001  0.001  0.001     0.001
+           BBK-Vorsorge (Anteil)  0.527  0.416  0.641 0.524  0.438  0.625     0.523
+
+Y5c Stadt: Stunden mit offenem schwerem Notfall je 1.000 (Rauschen 3.2% der Varianz)
+                          faktor     S1  S1_lo  S1_hi    ST  ST_lo  ST_hi  ST_halbe
+               Hilfe-Rate je Tag  0.006 -0.014  0.025 0.011  0.009  0.014     0.011
+           Nachsehen-Rate je Tag -0.007 -0.024  0.011 0.011  0.008  0.013     0.012
+    Notfälle im Ausfall (Faktor)  0.346  0.246  0.439 0.427  0.338  0.541     0.386
+lebenserhaltende Geräte (Anteil)  0.511  0.382  0.650 0.533  0.437  0.627     0.563
+           BBK-Vorsorge (Anteil)  0.008 -0.017  0.032 0.015  0.012  0.019     0.014
+
+Y1 G1: schwere Mehrfach-Deprivation (Anteil) (Rauschen 11.6% der Varianz)
+                          faktor    S1  S1_lo  S1_hi    ST  ST_lo  ST_hi  ST_halbe
+               Hilfe-Rate je Tag 0.494  0.374  0.620 0.573  0.487  0.685     0.558
+           Nachsehen-Rate je Tag 0.222  0.134  0.314 0.256  0.212  0.310     0.254
+    Notfälle im Ausfall (Faktor) 0.055  0.003  0.105 0.083  0.066  0.102     0.078
+lebenserhaltende Geräte (Anteil) 0.003 -0.045  0.054 0.078  0.063  0.094     0.069
+           BBK-Vorsorge (Anteil) 0.249  0.161  0.329 0.314  0.261  0.374     0.276
+
+Y2 G1: Deprivations-Personenstunden (h) (Rauschen 0.5% der Varianz)
+                          faktor    S1  S1_lo  S1_hi    ST  ST_lo  ST_hi  ST_halbe
+               Hilfe-Rate je Tag 0.384  0.272  0.489 0.417  0.334  0.494     0.416
+           Nachsehen-Rate je Tag 0.236  0.150  0.332 0.261  0.216  0.311     0.263
+    Notfälle im Ausfall (Faktor) 0.008 -0.003  0.019 0.005  0.004  0.006     0.005
+lebenserhaltende Geräte (Anteil) 0.008 -0.003  0.020 0.005  0.004  0.006     0.005
+           BBK-Vorsorge (Anteil) 0.354  0.268  0.449 0.347  0.288  0.408     0.344
+
+Y5c G1: Stunden mit offenem schwerem Notfall je 1.000 (Rauschen 7.3% der Varianz)
+                          faktor     S1  S1_lo  S1_hi    ST  ST_lo  ST_hi  ST_halbe
+               Hilfe-Rate je Tag  0.029 -0.034  0.103 0.132  0.103  0.172     0.132
+           Nachsehen-Rate je Tag -0.018 -0.098  0.054 0.159  0.130  0.198     0.158
+    Notfälle im Ausfall (Faktor)  0.105  0.009  0.210 0.254  0.197  0.314     0.233
+lebenserhaltende Geräte (Anteil)  0.586  0.409  0.744 0.657  0.541  0.782     0.788
+           BBK-Vorsorge (Anteil)  0.093  0.024  0.168 0.151  0.122  0.187     0.154
+Abbildung: /Users/marvin/Desktop/agentic-model/validierung/V3_sobol_v2_R0.png
+520 Läufe (synthetische Bevölkerung Sankt Augustin (56.060 Agenten, 20 Replikate, Seed Mikrozensus-Campus-File), Modell V2, Lage alle_an) …
+fertig nach 247 s
+
+Y1 Stadt: schwere Mehrfach-Deprivation (Anteil)  (Rauschen SD 0.0021, Spearman halb/alle 0.93)
+               faktor  mu_stern  mu_stern_lo  mu_stern_hi  sigma
+    Hilfe-Rate je Tag    0.0242       0.0210       0.0270 0.0076
+BBK-Vorsorge (Anteil)    0.0217       0.0203       0.0230 0.0032
+ genug Sprit (Anteil)    0.0126       0.0117       0.0135 0.0021
+     Hilfe-Budget (h)    0.0098       0.0069       0.0127 0.0071
+      Akutrate je Tag    0.0049       0.0041       0.0056 0.0018
+   Kälte: Akut-Faktor    0.0025       0.0017       0.0032 0.0022
+
+Y2 Stadt: Deprivations-Personenstunden (h)  (Rauschen SD 0.2162, Spearman halb/alle 0.99)
+                faktor  mu_stern  mu_stern_lo  mu_stern_hi  sigma
+ BBK-Vorsorge (Anteil)    2.6059       2.5170       2.6766 0.1828
+  genug Sprit (Anteil)    2.1256       2.0549       2.2029 0.1796
+     Hilfe-Rate je Tag    1.5509       1.2774       1.7753 0.5786
+      Hilfe-Budget (h)    0.7977       0.6209       0.9807 0.4471
+       Akutrate je Tag    0.4969       0.4388       0.5523 0.1353
+Batterieradio (Anteil)    0.2805       0.2152       0.3489 0.1526
+
+Y5c Stadt: Stunden mit offenem schwerem Notfall je 1.000  (Rauschen SD 5.8575, Spearman halb/alle 0.95)
+                          faktor  mu_stern  mu_stern_lo  mu_stern_hi   sigma
+    Notfälle im Ausfall (Faktor)   40.8714      34.6645      46.4623 13.6370
+lebenserhaltende Geräte (Anteil)   34.5714      27.9601      41.0418 15.8461
+              Kälte: Akut-Faktor    7.6886       5.8298       9.6023  4.4288
+           BBK-Vorsorge (Anteil)    5.6283       3.7338       7.9004  6.9039
+          Warnung im Haus (Rate)    5.3220       3.7979       7.2246  6.8399
+               Hilfe-Rate je Tag    5.3153       3.6401       7.1428  6.1803
+
+Y1 G1: schwere Mehrfach-Deprivation (Anteil)  (Rauschen SD 0.0092, Spearman halb/alle 0.96)
+                          faktor  mu_stern  mu_stern_lo  mu_stern_hi  sigma
+           BBK-Vorsorge (Anteil)    0.0305       0.0259       0.0350 0.0108
+                Hilfe-Budget (h)    0.0303       0.0253       0.0352 0.0135
+               Hilfe-Rate je Tag    0.0230       0.0178       0.0282 0.0154
+           Nachsehen-Rate je Tag    0.0225       0.0159       0.0301 0.0167
+lebenserhaltende Geräte (Anteil)    0.0098       0.0070       0.0127 0.0105
+            genug Sprit (Anteil)    0.0086       0.0060       0.0113 0.0107
+
+Y2 G1: Deprivations-Personenstunden (h)  (Rauschen SD 0.5108, Spearman halb/alle 0.99)
+                faktor  mu_stern  mu_stern_lo  mu_stern_hi  sigma
+ BBK-Vorsorge (Anteil)    3.5760       3.2601       3.8485 0.6896
+      Hilfe-Budget (h)    2.7584       2.2650       3.2003 1.1216
+     Hilfe-Rate je Tag    2.3877       1.8794       2.9110 1.2912
+ Nachsehen-Rate je Tag    1.8754       1.3701       2.3798 1.2462
+       Akutrate je Tag    0.7258       0.5094       0.9848 0.5523
+Batterieradio (Anteil)    0.6557       0.4697       0.8643 0.5971
+
+Y5c G1: Stunden mit offenem schwerem Notfall je 1.000  (Rauschen SD 20.3230, Spearman halb/alle 0.92)
+                          faktor  mu_stern  mu_stern_lo  mu_stern_hi   sigma
+lebenserhaltende Geräte (Anteil)   82.9423      56.1972     107.4212 64.7389
+    Notfälle im Ausfall (Faktor)   51.9032      33.6091      74.3781 51.0746
+              Kälte: Akut-Faktor   35.2031      21.7053      52.9541 49.3109
+           Nachsehen-Rate je Tag   34.0646      18.7713      52.3332 43.8577
+                 Akutrate je Tag   31.0891      21.2563      42.3326 40.6550
+          Batterieradio (Anteil)   30.3846      21.4311      40.1471 38.2591
+Abbildung: /Users/marvin/Desktop/agentic-model/validierung/V2_morris_v2_alle_an.png
+Faktoren: ['Hilfe-Rate je Tag', 'Hilfe-Budget (h)', 'Notfälle im Ausfall (Faktor)', 'lebenserhaltende Geräte (Anteil)', 'BBK-Vorsorge (Anteil)']
+5436 Läufe (synthetische Bevölkerung Sankt Augustin (56.060 Agenten, 20 Replikate, Seed Mikrozensus-Campus-File), Modell V2, Lage alle_an) …
+fertig nach 2444 s
+
+Y1 Stadt: schwere Mehrfach-Deprivation (Anteil) (Rauschen 0.5% der Varianz)
+                          faktor     S1  S1_lo  S1_hi    ST  ST_lo  ST_hi  ST_halbe
+               Hilfe-Rate je Tag  0.503  0.382  0.610 0.536  0.452  0.630     0.545
+                Hilfe-Budget (h)  0.061  0.011  0.107 0.105  0.083  0.133     0.111
+    Notfälle im Ausfall (Faktor)  0.003 -0.007  0.011 0.003  0.002  0.003     0.003
+lebenserhaltende Geräte (Anteil) -0.004 -0.012  0.006 0.002  0.002  0.003     0.002
+           BBK-Vorsorge (Anteil)  0.368  0.276  0.466 0.378  0.320  0.444     0.382
+
+Y2 Stadt: Deprivations-Personenstunden (h) (Rauschen 1.4% der Varianz)
+                          faktor     S1  S1_lo  S1_hi    ST  ST_lo  ST_hi  ST_halbe
+               Hilfe-Rate je Tag  0.242  0.162  0.326 0.257  0.212  0.312     0.257
+                Hilfe-Budget (h)  0.041 -0.003  0.081 0.069  0.054  0.088     0.071
+    Notfälle im Ausfall (Faktor)  0.003 -0.003  0.010 0.002  0.001  0.002     0.001
+lebenserhaltende Geräte (Anteil) -0.002 -0.008  0.004 0.001  0.001  0.002     0.002
+           BBK-Vorsorge (Anteil)  0.662  0.531  0.792 0.672  0.560  0.792     0.679
+
+Y5c Stadt: Stunden mit offenem schwerem Notfall je 1.000 (Rauschen 6.4% der Varianz)
+                          faktor     S1  S1_lo  S1_hi    ST  ST_lo  ST_hi  ST_halbe
+               Hilfe-Rate je Tag -0.002 -0.022  0.019 0.016  0.013  0.020     0.019
+                Hilfe-Budget (h)  0.012 -0.004  0.031 0.011  0.009  0.014     0.013
+    Notfälle im Ausfall (Faktor)  0.536  0.423  0.659 0.563  0.472  0.675     0.592
+lebenserhaltende Geräte (Anteil)  0.332  0.244  0.433 0.346  0.291  0.406     0.344
+           BBK-Vorsorge (Anteil)  0.011 -0.009  0.032 0.016  0.013  0.021     0.018
+
+Y1 G1: schwere Mehrfach-Deprivation (Anteil) (Rauschen 4.9% der Varianz)
+                          faktor    S1  S1_lo  S1_hi    ST  ST_lo  ST_hi  ST_halbe
+               Hilfe-Rate je Tag 0.201  0.121  0.289 0.266  0.223  0.331     0.261
+                Hilfe-Budget (h) 0.273  0.187  0.359 0.333  0.280  0.405     0.327
+    Notfälle im Ausfall (Faktor) 0.009 -0.021  0.038 0.027  0.023  0.033     0.028
+lebenserhaltende Geräte (Anteil) 0.012 -0.017  0.043 0.032  0.026  0.039     0.033
+           BBK-Vorsorge (Anteil) 0.427  0.320  0.525 0.424  0.361  0.504     0.454
+
+Y2 G1: Deprivations-Personenstunden (h) (Rauschen 1.5% der Varianz)
+                          faktor     S1  S1_lo  S1_hi    ST  ST_lo  ST_hi  ST_halbe
+               Hilfe-Rate je Tag  0.202  0.126  0.275 0.224  0.184  0.269     0.218
+                Hilfe-Budget (h)  0.234  0.152  0.326 0.245  0.204  0.292     0.244
+    Notfälle im Ausfall (Faktor) -0.002 -0.017  0.011 0.008  0.007  0.010     0.009
+lebenserhaltende Geräte (Anteil)  0.012 -0.002  0.026 0.007  0.006  0.009     0.008
+           BBK-Vorsorge (Anteil)  0.526  0.413  0.642 0.525  0.438  0.620     0.529
+
+Y5c G1: Stunden mit offenem schwerem Notfall je 1.000 (Rauschen 13.9% der Varianz)
+                          faktor     S1  S1_lo  S1_hi    ST  ST_lo  ST_hi  ST_halbe
+               Hilfe-Rate je Tag -0.000 -0.062  0.059 0.184  0.149  0.239     0.179
+                Hilfe-Budget (h)  0.020 -0.051  0.095 0.179  0.143  0.225     0.157
+    Notfälle im Ausfall (Faktor)  0.252  0.157  0.357 0.393  0.321  0.493     0.425
+lebenserhaltende Geräte (Anteil)  0.410  0.282  0.549 0.576  0.481  0.686     0.557
+           BBK-Vorsorge (Anteil)  0.010 -0.062  0.078 0.198  0.161  0.248     0.207
+Abbildung: /Users/marvin/Desktop/agentic-model/validierung/V3_sobol_v2_alle_an.png
