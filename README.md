@@ -1,3 +1,6 @@
+<p align="center"><a href="https://mlh-audio.github.io/dlr-bewerbung/"><img src="docs/bilder/vorschau.jpg" alt="Projektseite öffnen" width="900"></a></p>
+<h3 align="center"><a href="https://mlh-audio.github.io/dlr-bewerbung/">▶ Zur Projektseite: Überblick in fünf Minuten, Live-Karte, Spiel im Browser</a></h3>
+
 # Bevölkerungsverhalten bei einem Stromausfall: von der Befragung zum agentenbasierten Modell
 
 > **Alle Verhaltensdaten in diesem Projekt sind simuliert.** Es ist ein Lern- und

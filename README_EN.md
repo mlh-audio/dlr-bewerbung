@@ -1,3 +1,6 @@
+<p align="center"><a href="https://mlh-audio.github.io/dlr-bewerbung/"><img src="docs/bilder/vorschau.jpg" alt="Open the project page" width="900"></a></p>
+<h3 align="center"><a href="https://mlh-audio.github.io/dlr-bewerbung/">▶ Open the project page: five-minute overview, live map, game in the browser (German)</a></h3>
+
 # Population behaviour in a blackout: from survey to agent-based model
 
 > **All behavioural data in this project are simulated.** This is a learning and demonstration
