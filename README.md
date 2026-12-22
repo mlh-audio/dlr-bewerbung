@@ -16,8 +16,9 @@ von Sankt Augustin** durch, als synthetische Bevölkerung mit sozialem Netz. The
 ist die *Protection Motivation Theory* (PMT), eingebettet in das *Protective Action Decision Model*
 (PADM).
 
-Die Simulationsstudie fragt, **wen** eine Krisenverkettung trifft. Fragen, Gruppen, Maße,
-Mindestrelevanz und Auswertung wurden **vor** den Hauptläufen auf OSF registriert
+Die Simulationsstudie fragt, **wen** mehrere Störungen zugleich treffen. Fragen, Gruppen, Maße und
+Hypothesen wurden **vor** den Hauptläufen auf OSF registriert, Mindestrelevanz und Auswertungsskript
+**vor dem Öffnen** der versiegelten Rohläufe
 ([Teil 1](https://osf.io/kb58w/), [Teil 2](https://osf.io/b6zva/), [Nachtrag 2b](https://osf.io/9xpf7/));
 die Rohläufe waren bis dahin versiegelt und liegen mit Prüfsummen im Repository.
 
@@ -47,13 +48,14 @@ aus denselben versiegelten Läufen von Design A)
 
 - **Ja, rund 20 % mehr als die Summe:** Alle sechs Stressoren zusammen erhöhen Y1 um +9,3 Pp, die
   Einzeleffekte aufaddiert nur um +7,7 Pp. Gut die Hälfte des Überschusses kommt aus Kälte ×
-  Wasserausfall (+0,8 Pp).
-- In Y2 ist die Verkettung dagegen unteradditiv, weil späte Warnung und Herdenverhalten über
-  denselben Kanal, die Information, wirken.
+  Wasserausfall (+0,8 Pp); der Wasserausfall allein bringt nur +0,36 Pp. Ein Teil des Überschusses
+  kann am Maß liegen, das zwei Mängel zugleich verlangt.
+- In Y2 ist die Verkettung dagegen leicht unteradditiv (−1,5 h), vor allem bei später Warnung ×
+  Herdenverhalten (−1,3 h, über die Versorgung). Warum, wurde nicht untersucht.
 - Weil die Frage erst beim Auswerten entstand, gibt es hier kein „bestätigt“; sie sollte vorab
   registriert nachgeprüft werden.
 
-**Frage 2 – Trifft eine Krisenverkettung die Verletzlichen stärker?** (präregistriert; Design A: Kältewelle in 3
+**Frage 2 – Treffen mehrere Störungen zugleich die Verletzlichen stärker?** (präregistriert; Design A: Kältewelle in 3
 Stufen × späte Warnung × Herdenverhalten × schwache Nachbarschaftshilfe × Mobilfunk großflächig
 × Wasserausfall × Winter-Kopplungen = 192 Zellen × 30 gepaarte Läufe = 5.760 Läufe)
 
@@ -64,8 +66,9 @@ Stufen × späte Warnung × Herdenverhalten × schwache Nachbarschaftshilfe × M
 
 - **Kein überproportionaler Compound-Effekt** für Ältere, auch nicht für G2, G3 und G4 (Holm).
 - **G1 ist trotzdem stärker belastet:** Wenn alle Stressoren zusammenkommen, sind 15,4 % von G1
-  schwer mehrfach depriviert, in der Mitte 11,1 %. Das kommt aus den Einzeleffekten, vor allem der
-  Kälte, nicht aus einem Aufschaukeln.
+  in schwerer Mehrfach-Not, in der Mitte 11,1 %. Vom Abstand (4,3 Pp) bestehen 1,8 Pp schon im
+  Grundszenario, 1,9 Pp kommen von der Kälte, nicht aus einem Aufschaukeln. G4 (Kind unter 6) liegt
+  mit 8,9 % sogar unter der Mitte.
 - Das soziale Netz schützt vor allem G1 (ohne Netz +7,2 Mangelstunden), vor allem über das
   Nachsehen bei Älteren. Die Raten von Hilfe und Nachsehen sind Annahmen.
 
@@ -74,28 +77,34 @@ der übrigen Haushalte nach BBK-Ratgeber 0–100 % in 21 Stufen, 183 Zellen × 3
 
 - **Bestätigt (H-B1):** Wenn 80 statt 10 % der übrigen Haushalte vorsorgen, haben Alleinlebende ab
   75, die selbst **nicht** vorsorgen, **5,4 Mangelstunden weniger** [−5,6; −5,2]
-  (Mindestrelevanz 2,85 h), knapp ein Fünftel ihres Grundniveaus.
+  (Mindestrelevanz 2,85 h), knapp ein Fünftel ihres Grundniveaus. Das gilt im Grundszenario; mit
+  allen Stressoren sind es −2,7 h, knapp unter der Mindestrelevanz. Ebenfalls bestätigt für G3
+  (ohne Auto, −3,2 h); G2 liegt darunter (−2,6 h), G4 ist unklar (−2,9 h).
 - Der Schutz läuft fast nur über Vorräte: Wer vorsorgt, entlastet Läden, Ausgabestellen und
-  Leuchttürme. Information allein bringt fast nichts.
-- Keine Schwelle: Jeder Prozentpunkt Vorsorge hilft. Unter allen Stressoren ist der Schutz etwa
-  halb so groß. Wo die Vorsorgenden wohnen, ist fast egal, und niemand wird verdrängt.
+  Anlaufstellen. Information allein bringt fast nichts.
+- Keine Schwelle sichtbar, der Schutz wächst fast gleichmäßig; die Mindestrelevanz wird ab etwa
+  55 % Vorsorge der anderen erreicht. Unter allen Stressoren ist der Schutz etwa halb so groß. Wo die Vorsorgenden wohnen, ist fast egal, und niemand wird verdrängt.
 
 **Was folgt daraus** (unter den Modellannahmen):
-1. Störungen nicht einzeln planen: Kälte und Wasserausfall gehören in einen gemeinsamen Plan.
-2. Ältere früh unterstützen: Jede einzelne Störung trifft sie härter, das soziale Netz trägt viel.
+1. Störungen nicht einzeln planen: Einzeln betrachtet unterschätzt man, wie viele Menschen in schwere
+   Mehrfach-Not geraten; Wärme und Trinkwasser gehören in einen gemeinsamen Plan.
+2. Ältere früh unterstützen: Sie sind schon ohne weitere Störung stärker belastet, die Kälte vergrößert
+   den Abstand; das soziale Netz trägt viel.
 3. Vorsorge ist ein Gemeingut: Vorräte entlasten Läden und Ausgabestellen und schützen so auch
    die, die selbst nicht vorsorgen können.
 
 **Wirkungsketten und Bayes-Netz** (erkundend, nicht präregistriert; `10_bayes_netz.py`): Der Ausfall
-wirkt im Modell über Ketten (Strom → Technik → Information → Verhalten → Läden, Leuchtturm, Rettungsdienst
+wirkt im Modell über Ketten (Strom → Technik → Information → Verhalten → Läden, Anlaufstelle, Rettungsdienst
 → Folgen). Alle 19 Ketten wurden vor dem Hauptlauf Glied für Glied geprüft
 ([report/ketten_pruefung_v2.md](projekt/report/ketten_pruefung_v2.md)). Ein Bayes-Netz, gelernt aus den
 5.760 versiegelten Läufen von Design A, fasst diese Ketten zusammen (26 Kanten):
 
 - Was den Mangel treibt (Varianz der Mangel-Stunden über die 192 Zellen): Kältewelle 44 %, späte Warnung 38 %,
   Herdenverhalten 16 %; Wasser, Mobilfunk, wenig Hilfe (Budget halbiert) und Winter-Kopplungen zusammen gut 2 %,
-  Zusammenspiel unter 1 %. Die Wirkungen addieren sich. Mögliche Erklärung (nicht eigens getestet): Die Läden sind
-  schon im Grundszenario in jedem Lauf überlastet; der Anteil ≥ 12 h ohne Versorgung liegt in allen Zellen bei 27–33 %.
+  Zusammenspiel unter 1 %. Die Wirkungen addieren sich ungefähr. Jede wirkt auf ihrem Weg: Kälte über die Wärme,
+  späte Warnung über fehlende Information (Info-Mangel 3,1 → 9,9 h, Versorgung sogar −0,4 h), Herdenverhalten über
+  längere Schlangen (ohne Versorgung 16,6 → 21,7 h je Person). Die Läden sind schon im Grundszenario in jedem Lauf
+  überlastet; der Anteil ≥ 12 h ohne Versorgung liegt in allen Zellen bei 27–33 %. Mehr Ladenkapazität ist nicht getestet.
 - Vorhersage der Mangel-Stunden aus dem Szenario: Brier Skill Score 0,95, für ungesehene Kombinationen 0,85;
   ein nur von Hand gezeichnetes Netz erreicht 0,65.
 - Rückschluss aus Lagemeldungen auf die Ursache: Herdenverhalten 0,97, späte Warnung 0,77, Mobilfunk 0,60,
@@ -106,22 +115,25 @@ wirkt im Modell über Ketten (Strom → Technik → Information → Verhalten �
   sozialen Einfluss ein; Vorhersage „mehr als die Hälfte unversorgt in 12 h“ 0,85 [0,79; 0,91]. Abdeckung der
   90-%-Intervalle 88 % (knapp unter Soll); bei falscher Ladenkapazität nur 52 %, Vorhersage noch 0,70.
 - Blind bleibt das Netz für schwache Nachbarschaftshilfe und Winter-Kopplungen (keine Spur in den Lagemeldungen).
-  Modul B im Netz: Risiko hoher Not für G1 bei schwerer Lage 99 % → 7 %, wenn 80–100 % der anderen vorsorgen.
+  Modul B im Netz: Mit allen Stressoren liegt G1 in 99 % der Läufe im Mittel über 44 Mangelstunden, bei 80–100 %
+  Vorsorge der anderen in 7 % der Läufe (Anteil der Läufe, kein persönliches Risiko; der Mittelwert sinkt um 2,7 h).
 - Die Kipppunkte (nächster Block) kommen direkt aus Modellläufen; das Netz ist ihre kompakte, prüfbare
   Zusammenfassung.
 
 **Kipppunkte und Schwellen** (erkundend, nicht präregistriert; `13_v2_kipppunkte.py`, 20 Läufe je Stufe):
 - Kein Kipppunkt: Dreht man den sozialen Einfluss vom 0- bis zum 3-Fachen, steigen die
   Mangelstunden fast linear (Stadt 16,8 → 28,5 h), ohne Sprung.
-- Der Rettungsdienst hat eine harte Überlastschwelle: Ohne Verstärkung reicht die Wartezeit ab
+- Der Rettungsdienst hat eine Überlastschwelle (Grenze 1 h gesetzt, Wartezeit steigt fließend): Ohne Verstärkung reicht die Wartezeit ab
   4 Wagen unter 1 h (0,96 h), mit 3 Wagen sind es 4,0 h, mit 2 Wagen 7,8 h. Das Grundszenario
   (tags 4, nachts 3, ab Stunde 6 zwei zur Verstärkung) liegt über der Schwelle.
-- Der Leuchtturm hat Reserve: überlastet erst unter etwa 45 % seiner Kapazität (alle Stressoren: 35 %).
+- Die Anlaufstelle hat Reserve: überlastet erst unter etwa 45 % ihrer Kapazität (alle Stressoren außer Herdenverhalten: 35 %).
 - Keine volle Erholung in 72 h: Mit allen Stressoren sinkt der Anteil mit Schutz (Wärme,
-  Medikamente, Notfallhilfe) bis Stunde 72 auf 17 %.
+  Medikamente, Notfallhilfe; geschützt = mindestens 12 °C) bis Stunde 72 auf 17 %. Erwartbar, denn der Strom kommt
+  im Szenario nicht zurück.
 
-**Validierung an realen Ausfällen** (Muster aus Berlin 2025/2026, Köpenick 2019, Texas 2021,
-Spanien 2025, Münsterland 2005; vorab registriert, nicht kalibriert): 4 Muster grün (2 davon
+**Validierung an realen Ausfällen** (Muster aus Köpenick 2019, Texas 2021, Spanien 2025, Münsterland 2005,
+Warntag 2024; neun vorab eingefroren, M11 Berlin 2026 kam später dazu, als sein Modellwert schon bekannt war;
+M1 Berlin 2025 nur Kalibrierung; nicht kalibriert): 4 Muster grün (2 davon
 schwache Tests), 4 gelb, 2 rot. Rot: Abreise bei Frost zu niedrig (4,9 % statt 18 %) und Warnung
 verbreitet sich zu schnell (93 % statt 50 % nach 5 h). Ergebnisse, die von Warn- und
 Abreiseverhalten abhängen, sind deshalb eher als Untergrenze der Belastung zu lesen.
@@ -129,13 +141,14 @@ Die Ursache für M10 ist das soziale Netz (`14_v2_warnung.py`): Ohne Weitergabe 
 Haushalte im selben Haus wären es 80 %, ohne alle Netz-Wege 62 % (grün). Nachgestellt wurde nichts.
 
 **Sensitivität, Stoßtest, Hebel** (Validierungsbericht Teile 4b, 7, 8):
-- Morris über 24 Annahmen, Sobol für die fünf stärksten: Die Mangelstunden hängen fast nur am
+- Morris über 24 Annahmen, Sobol für die fünf stärksten: Unter diesen 24 hängen die Mangelstunden fast nur am
   Anteil vorsorgender Haushalte nach BBK und an der Rate der Nachbarschaftshilfe, für Ältere ab 75
-  zusätzlich am Nachsehen. Das Modell ist fast additiv. **Grenze:** Gerade diese zwei Annahmen sind
+  zusätzlich am Nachsehen. Nicht unter den 24: Ladenkapazität, Notstrom der Läden, sozialer Einfluss, Warnzeit.
+  Das Modell ist fast additiv. **Grenze:** Gerade diese zwei Annahmen sind
   empirisch am schwächsten belegt; sie sollten zuerst mit Befragungsdaten geschärft werden.
-- Stoßtest (Leuchtturm 6 h aus, 200 Läufe): keine Hysterese, die Schlange ist 1 h danach weg.
-- Hebel: Vorsorge nach BBK für alle spart Alleinlebenden ab 75 21,6 Mangelstunden (Mitte 15,6).
-  Ohne soziales Netz haben sie 7,4 h mehr, die Mitte nur 0,6 h.
+- Stoßtest (Anlaufstelle 6 h aus, 200 Läufe): keine Hysterese, die Schlange ist 1 h danach weg.
+- Hebel: Vorsorge nach BBK für alle (auch G1 selbst) spart Alleinlebenden ab 75 21,6 Mangelstunden (Mitte 15,6).
+  Ohne soziales Netz haben sie 7,4 h mehr, Pflegebedürftige 4,3 h, Menschen ohne Auto 3,6 h, die Mitte 0,6 h.
 
 Alle Zahlen: [Validierungsbericht](projekt/report/validierung.md), [Bericht, Abschnitt 10](projekt/report/report.md).
 Dokumentation nach Standards: [ODD+D mit TRACE](projekt/report/odd.md),
@@ -352,7 +365,7 @@ Alle Pfade beziehen sich auf den Ordner [`projekt/`](projekt/); die Projektseite
 | `st_augustin/` | Geodaten (OpenStreetMap, Straßennetz, KRITIS), räumliche Simulation, Karte, Web-Export der Live-Karte |
 | `daten/` | `szenario.json` (alle Annahmen mit Quelle), `parameter.json` (geschätzte Gewichte), simulierte Befragungs- und Spieldaten |
 | `ergebnisse/` | Tabellen und Abbildungen der Begleitanalysen, Lauf-Manifest |
-| `report/` | Bericht, ODD+D mit TRACE, STRESS-ABS, CHERRIES, Validierungsbericht, Annahmen-Register, Hintergrundpapiere, unabhängige Prüfberichte |
+| `report/` | Bericht, ODD+D mit TRACE, STRESS-ABS, CHERRIES, Validierungsbericht, Annahmen-Register, Hintergrundpapiere, interne Prüfberichte |
 | `web/` | ältere Browser-Demo von Modell Version 1 (vereinfachtes Gitter); die Ergebnisse oben stammen aus Version 2 |
 | `kontext/` | Empirie zu realen Stromausfällen, Mobilfunkstandorte je 1-km-Zelle |
 | `tests/` | Gleichheitstest des Modells |

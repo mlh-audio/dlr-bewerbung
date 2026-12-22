@@ -179,7 +179,7 @@ Lesart: Die Verkettung aller sechs Stressoren trifft Alleinlebende ab 75 **nicht
 **Sekundär (Holm):** S-A1 (G2 Pflegebedarf, G3 ohne Auto, G4 Kleinkind, je Y1 und Y2): alle sechs **widerlegt** (|Δ| ≤ 0,5). S-A2 Kälte × Wasser für G1 gegen Mitte: **widerlegt**, Richtung sogar negativ (Y1 −0,62 pp, Y2 −0,20 h).
 
 **Beschreibend:**
-- Der Gesamt-Compound selbst ist in Y1 überadditiv (Stadt +1,6 pp, G1 +1,7 pp), in Y2 unteradditiv (Stadt −1,5 h; die Stressoren überlappen bei denselben Personen). Ohne Winter-Kopplungen (S aus) ähnlich; bei Kältestufe 2 ähnlich.
+- Der Gesamt-Compound selbst ist in Y1 überadditiv (Stadt +1,6 pp, G1 +1,7 pp), in Y2 unteradditiv (Stadt −1,5 h, vor allem W × H über die Versorgung). Ohne Winter-Kopplungen (S aus) ähnlich; bei Kältestufe 2 ähnlich.
 - Varianzanteile: Y1 hängt fast nur an der Kälte (95–97 %); Y2 an Kälte (~45 %), später Warnung (~38 %) und Herdenverhalten (11–16 %). Mobilfunk, Nachbarschaftshilfe, Wasser und S je ≤ 2 %.
 - Kälte als Dosis: kein quadratischer Anteil (Intervalle um 0), die Wirkung folgt linear der Temperaturabsenkung.
 - A × K × S ist in G1 negativ (Y1 −0,74 pp): eher Überlappung als Verstärkung.
@@ -187,7 +187,7 @@ Lesart: Die Verkettung aller sechs Stressoren trifft Alleinlebende ab 75 **nicht
 
 **Grenzen:** Alle Aussagen gelten unter den Modellannahmen (Teil 1, Abschnitt 10). Gruppen unterscheiden sich im Modell nur über benannte Mechanismen (Auskühlung, Auto, Radio, Netz, Mobilität, Pflege); eine fehlende Wechselwirkung kann auch heißen, dass das Modell einen realen Verstärkungsweg nicht enthält.
 
-**Erkundend (nicht präregistriert, nach der Auswertung gerechnet):** Zweifach-Wechselwirkungen aus R0 (S an, Mittel über 30 Seeds, ±95-%-Spanne aus MCSE). Größte: W × H in Y2 −1,3 h (Stadt und G1; späte Warnung und Herdenverhalten wirken über denselben Kanal, die Information, und überlappen), K × A in Y1 Stadt +0,8 pp (±0,05). Im Ganzen ist Y1 überadditiv: „alle an“ − R0 = +9,3 pp gegen +7,7 pp Summe der Einzeleffekte (Stadt), in G1 +11,7 gegen +10,0.
+**Erkundend (nicht präregistriert, nach der Auswertung gerechnet):** Zweifach-Wechselwirkungen aus R0 (S an, Mittel über 30 Seeds, ±95-%-Spanne aus MCSE). Größte: W × H in Y2 −1,3 h (Stadt und G1; die Überlappung liegt bei der Versorgung, nicht bei der Information: Herdenverhalten wirkt über die Schlangen, späte Warnung vor allem über Stunden ohne Information; warum sie sich überlappen, wurde nicht untersucht), K × A in Y1 Stadt +0,8 pp (±0,05). Im Ganzen ist Y1 überadditiv: „alle an“ − R0 = +9,3 pp gegen +7,7 pp Summe der Einzeleffekte (Stadt), in G1 +11,7 gegen +10,0.
 
 ## Teil 5 – Modul B (Version 2): Schützt die Vorsorge der anderen auch Alleinlebende ab 75?
 
@@ -238,7 +238,7 @@ Nach dem Abbruch nicht entschieden: H-B2 (Schwelle) und H-B3 (Last). Beschreiben
 | M3 Abreise bei Frost (Texas 2021) | 18 % | 11,3 % | 4,9 % | grün → **rot** |
 | M4 Wärmestube jemals | 0,4 % | 0,14 % | 0,47 % | grün → grün |
 | M5 Radio-Erreichte nach > 2 h (Spanien 2025) | 36 % | 36 % | 19 % | grün → gelb |
-| M6 ohne Wasser (Köpenick) | 3 % | 0 | 0 | grün → grün (schwacher Test) |
+| M6 ohne Wasser (Spanien 2025) | 3 % | 0 | 0 | grün → grün (schwacher Test) |
 | M7 Medikamente leer | 0,5 % | 0 | 0 | grün → grün (schwacher Test) |
 | M8 gewarnt 12 h nach Warnung | 95 % | 99,1 % | 99,95 % | gelb → gelb (Quelle zu prüfen) |
 | M9 Cell Broadcast erster Kanal | Rang 1 | 1 | 1 | gelb → gelb (Quelle zu prüfen) |
