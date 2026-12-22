@@ -96,6 +96,10 @@ service → consequences). All 19 chains were checked link by link before the ma
 ([report/ketten_pruefung_v2.md](projekt/report/ketten_pruefung_v2.md), German). A Bayesian network learned
 from the 5,760 sealed Design A runs summarises these chains (26 edges):
 
+- What drives shortage (variance of shortage hours across the 192 cells): cold wave 44 %, late warning 38 %,
+  herd behaviour 16 %; water, mobile network, weak help (budget halved) and winter couplings together just over 2 %,
+  interplay below 1 %. Effects add up. Possible explanation (not tested directly): shops are already overloaded in
+  every run of the baseline; the share ≥ 12 h without supply is 27–33 % in all cells.
 - Predicting shortage hours from the scenario: Brier skill score 0.95, 0.85 for unseen combinations;
   a hand-drawn network reaches 0.65.
 - Inferring the cause from situation reports: herd behaviour 0.97, late warning 0.77, mobile network 0.60,

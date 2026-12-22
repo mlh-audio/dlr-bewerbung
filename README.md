@@ -92,6 +92,10 @@ wirkt im Modell über Ketten (Strom → Technik → Information → Verhalten �
 ([report/ketten_pruefung_v2.md](projekt/report/ketten_pruefung_v2.md)). Ein Bayes-Netz, gelernt aus den
 5.760 versiegelten Läufen von Design A, fasst diese Ketten zusammen (26 Kanten):
 
+- Was den Mangel treibt (Varianz der Mangel-Stunden über die 192 Zellen): Kältewelle 44 %, späte Warnung 38 %,
+  Herdenverhalten 16 %; Wasser, Mobilfunk, wenig Hilfe (Budget halbiert) und Winter-Kopplungen zusammen gut 2 %,
+  Zusammenspiel unter 1 %. Die Wirkungen addieren sich. Mögliche Erklärung (nicht eigens getestet): Die Läden sind
+  schon im Grundszenario in jedem Lauf überlastet; der Anteil ≥ 12 h ohne Versorgung liegt in allen Zellen bei 27–33 %.
 - Vorhersage der Mangel-Stunden aus dem Szenario: Brier Skill Score 0,95, für ungesehene Kombinationen 0,85;
   ein nur von Hand gezeichnetes Netz erreicht 0,65.
 - Rückschluss aus Lagemeldungen auf die Ursache: Herdenverhalten 0,97, späte Warnung 0,77, Mobilfunk 0,60,
