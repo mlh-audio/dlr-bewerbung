@@ -28,8 +28,8 @@
 # veröffentlicht werden (Lehrlizenz) und liegt nur lokal in bevoelkerung/rohdaten/campusfile/.
 #   - Mit Campus-File: Seed aus dem Campus-File (wie in Report und README berichtet).
 #   - Ohne Campus-File (z. B. frischer Klon): ein regelbasierter ERSATZ-SEED aus eigenen
-#     Annahmen. Die Kernzahlen weichen dann um etwa 1 Prozentpunkt ab (report/gesamtcheck_v2.md),
-#     die Aussagen bleiben gleich. Das Skript sagt deutlich, welcher Seed rechnet, und bricht
+#     Annahmen. Die Gruppen sind dann anders zusammengesetzt; die berichteten Zahlen lassen sich
+#     damit nicht nachrechnen, nur die Logik lässt sich prüfen. Das Skript sagt deutlich, welcher Seed rechnet, und bricht
 #     ab, statt still auf das alte 50×50-Gitter zurückzufallen.
 #
 # Nutzt immer das Python aus .venv, egal welches "python3" die Shell findet.
@@ -78,7 +78,7 @@ if [ -n "$CAMPUS" ]; then
   hinweis "Bevölkerung: Seed aus dem Mikrozensus-Campus-File 2010 (lokal, nicht veröffentlicht)"
 else
   hinweis "Bevölkerung: KEIN Campus-File gefunden -> ERSATZ-SEED (eigene Annahmen)." \
-          "Ergebnisse weichen um etwa 1 Prozentpunkt von den berichteten Zahlen ab."
+          "Ergebnisse weichen von den berichteten Zahlen ab; geprüft wird nur die Logik."
 fi
 if [ ! -f bevoelkerung/daten/zellen_zonen.csv ]; then
   schritt "B1 Zensus 2022 holen (Internet)";             "$PY" bevoelkerung/01_zensus_holen.py
@@ -96,7 +96,12 @@ if [ -n "$NEU_BAUEN" ]; then
     schritt "B2 Ersatz-Seed (ohne Campus-File)";                         "$PY" bevoelkerung/02_seed_campusfile.py --ersatz
   fi
   schritt "B3e IPU-Synthese, 20 Replikate (Ersatz-Seed)";               "$PY" bevoelkerung/03_ipu_synthese.py --seed ersatz
-  schritt "B4 Validierung der Bevölkerung (zurückgehaltene Zensus-Tabellen)"; "$PY" bevoelkerung/04_validierung.py
+  if [ -n "$CAMPUS" ]; then
+    schritt "B4 Validierung der Bevölkerung (zurückgehaltene Zensus-Tabellen)"; "$PY" bevoelkerung/04_validierung.py
+  else
+    echo "(B4 Validierung übersprungen: 04_validierung.py vergleicht Campus-File- und Ersatz-Replikate und"
+    echo " braucht beide. Das eingecheckte Ergebnis für beide Seeds steht in bevoelkerung/.)"
+  fi
 fi
 if [ -n "$CAMPUS" ]; then
   schritt "B5 Selbsttest der Bevölkerung";              "$PY" bevoelkerung/pruefen.py
@@ -145,12 +150,14 @@ PRUEFUNG
 fi
 schritt "A  Auswertung Design A (Compound, H-A1/H-A2) $RAUCH"; "$PY" validierung/07_auswertung_v2.py --teil2 "$OSF_TEIL2" $RAUCH
 schritt "B  Auswertung Modul B (Herdenschutz, H-B1–B5) $RAUCH"; "$PY" validierung/10_modulb_auswertung_v2.py --nachtrag "$OSF_NACHTRAG_2B" $RAUCH
+schritt "B2 Modul B: Gerade gegen Knick (H-B2, Kreuzvalidierung)"; "$PY" validierung/14_modulb_linear_knick_v2.py
 
 # --- Version 2: Mechanismen, Kipppunkte, Lagebild ----------------------------------------------
 schritt "11 Vergleichsbasis: Kennzahlen von Version 1 je Gruppe"; "$PY" 11_v1_je_gruppe.py
 schritt "12 Knockouts der V2-Mechanismen, V2 gegen V1";      "$PY" 12_v2_knockout.py
 schritt "13 Kipppunkte, Überlastschwellen, Resilienzkurve (V2) $SCHNELL"; "$PY" 13_v2_kipppunkte.py $SCHNELL
 schritt "14 Warnkette: warum M10 rot ist (V2) $SCHNELL";  "$PY" 14_v2_warnung.py $SCHNELL
+schritt "15 Gegenrechnung: Einkauf für den Haushalt (V2) $SCHNELL"; "$PY" 15_v2_haushaltsvorrat.py $SCHNELL
 schritt "10 Bayes-Netz für das Lagebild $SCHNELL";           "$PY" 10_bayes_netz.py $SCHNELL
 schritt "8  Lagebild per Bayes-Update (V2) $SCHNELL";      "$PY" 08_lagebild_bayes.py $SCHNELL
 
@@ -189,8 +196,7 @@ schritt "F4 Abbildungen Sankt Augustin";                "$PY" st_augustin/04_abb
 
 # Lauf-Manifest: Commit, Paketversionen, Bevölkerungs- und Mastquelle, Laufzeit
 # Doku von Version 2: Annahmen-Register aus szenario.json erzeugen (Sekunden). Die Abbildung zu
-# Design A liest die versiegelten Rohläufe des Hauptlaufs; die liegen nicht im Repository
-# (gitignored) und werden hier nur gelesen, wenn es sie gibt.
+# Design A liest die versiegelten Rohläufe des Hauptlaufs, die im Repository liegen.
 schritt "E  Doku V2: Annahmen-Register, Abbildung Design A"; "$PY" report/skripte/register_v2.py
 if [[ -f validierung/hauptlauf_v2_laeufe.csv.gz ]]; then
   "$PY" report/skripte/abbildung_v2_compound.py > /dev/null
@@ -208,7 +214,7 @@ schritt "M  Lauf-Manifest schreiben";                    "$PY" lauf_manifest.py 
 echo
 echo "Fertig nach $(( ($(date +%s) - START) / 60 )) min. Grafiken: ergebnisse/, validierung/, st_augustin/ergebnisse/"
 if [ -z "$CAMPUS" ]; then
-  echo "ACHTUNG: gerechnet mit dem ERSATZ-SEED (kein Campus-File); Zahlen weichen leicht vom Report ab."
+  echo "ACHTUNG: gerechnet mit dem ERSATZ-SEED (kein Campus-File); Zahlen weichen vom Report ab, geprüft ist nur die Logik."
 fi
 echo "Projektseite: https://mlh-audio.github.io/dlr-bewerbung/ (im Repository ../docs/index.html)"
 echo "Ältere Demos von Version 1: web/index.html und st_augustin/sankt_augustin_karte.html"

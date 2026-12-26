@@ -80,8 +80,10 @@ der übrigen Haushalte nach BBK-Ratgeber 0–100 % in 21 Stufen, 183 Zellen × 3
   (Mindestrelevanz 2,85 h), knapp ein Fünftel ihres Grundniveaus. Das gilt im Grundszenario; mit
   allen Stressoren sind es −2,7 h, knapp unter der Mindestrelevanz. Ebenfalls bestätigt für G3
   (ohne Auto, −3,2 h); G2 liegt darunter (−2,6 h), G4 ist unklar (−2,9 h).
-- Der Schutz läuft fast nur über Vorräte: Wer vorsorgt, entlastet Läden, Ausgabestellen und
-  Anlaufstellen. Information allein bringt fast nichts.
+- Den Schutz bringen fast nur die Vorräte (allein −5,1 h), Information allein bringt fast nichts. Etwa die
+  Hälfte wirkt über die Entlastung von Läden, Ausgabestellen und Anlaufstellen (−2,7 h). Gut ein Drittel
+  (−1,9 h) bleibt auch ohne die drei benannten Wege (Entlastung, Hilfe, Information) und ist nicht weiter
+  aufgeschlüsselt.
 - Keine Schwelle sichtbar, der Schutz wächst fast gleichmäßig; die Mindestrelevanz wird ab etwa
   55 % Vorsorge der anderen erreicht. Unter allen Stressoren ist der Schutz etwa halb so groß. Wo die Vorsorgenden wohnen, ist fast egal, und niemand wird verdrängt.
 
@@ -127,7 +129,8 @@ wirkt im Modell über Ketten (Strom → Technik → Information → Verhalten �
   4 Wagen unter 1 h (0,96 h), mit 3 Wagen sind es 4,0 h, mit 2 Wagen 7,8 h. Das Grundszenario
   (tags 4, nachts 3, ab Stunde 6 zwei zur Verstärkung) liegt über der Schwelle.
 - Die Anlaufstelle hat Reserve: überlastet erst unter etwa 45 % ihrer Kapazität (alle Stressoren außer Herdenverhalten: 35 %).
-- Keine volle Erholung in 72 h: Mit allen Stressoren sinkt der Anteil mit Schutz (Wärme,
+- Keine volle Erholung in 72 h: Die Versorgung fällt im Tiefpunkt auf 45 % der Bevölkerung, mit allen
+  Stressoren auf 26 %. Mit allen Stressoren sinkt der Anteil mit Schutz (Wärme,
   Medikamente, Notfallhilfe; geschützt = mindestens 12 °C) bis Stunde 72 auf 17 %. Erwartbar, denn der Strom kommt
   im Szenario nicht zurück.
 
@@ -135,8 +138,9 @@ wirkt im Modell über Ketten (Strom → Technik → Information → Verhalten �
 Warntag 2024; neun vorab eingefroren, M11 Berlin 2026 kam später dazu, als sein Modellwert schon bekannt war;
 M1 Berlin 2025 nur Kalibrierung; nicht kalibriert): 4 Muster grün (2 davon
 schwache Tests), 4 gelb, 2 rot. Rot: Abreise bei Frost zu niedrig (4,9 % statt 18 %) und Warnung
-verbreitet sich zu schnell (93 % statt 50 % nach 5 h). Ergebnisse, die von Warn- und
-Abreiseverhalten abhängen, sind deshalb eher als Untergrenze der Belastung zu lesen.
+verbreitet sich zu schnell (93 % statt 50 % nach 5 h). Die Folgen gehen in
+verschiedene Richtungen: Zu schnelle Warnung unterschätzt eher den Mangel an Information, zu wenige
+Abreisen überschätzen eher den Mangel in der Stadt.
 Die Ursache für M10 ist das soziale Netz (`14_v2_warnung.py`): Ohne Weitergabe an andere
 Haushalte im selben Haus wären es 80 %, ohne alle Netz-Wege 62 % (grün). Nachgestellt wurde nichts.
 
@@ -171,9 +175,12 @@ Der Gesamtlauf rechnet Version 2: Befragung und Auswertung, Bevölkerung, Auswer
 und Modul B, Knockouts, Kipppunkte und Resilienzkurve, Bayes-Netz, Muster M1–M11, Puls-Test,
 Morris und Sobol, Power, Karte. Design A und Modul B wertet er aus den eingecheckten, versiegelten
 Rohläufen aus; die Auswertungsskripte prüfen vorher deren Prüfsummen. Mit `--hauptlaeufe` rechnet
-er diese Läufe zusätzlich neu (mehrere Stunden) und vergleicht sie Bit für Bit mit dem Siegel.
+er diese Läufe zusätzlich neu (mehrere Stunden) und vergleicht sie Bit für Bit mit dem Siegel. Bitgleich sind die Läufe nur auf
+derselben Rechnerart (gerechnet auf macOS arm64); auf Linux weichen sie geringfügig ab, die
+Mangelstunden um etwa 0,1 h.
 Am Ende schreibt er `ergebnisse/lauf_manifest.json` (Commit, Paketversionen, Bevölkerungs- und
-Mastquelle, Laufzeit) und prüft mit `report/skripte/website_zahlen.py`, ob die Projektseite
+Mastquelle, Laufzeit; das eingecheckte Manifest stammt noch von einem Schnelllauf vom 18.12.2026 mit
+Version 1) und prüft mit `report/skripte/website_zahlen.py`, ob die Projektseite
 dieselben Zahlen zeigt.
 
 **Campus-File oder Ersatz-Seed.** Das Mikrozensus-Campus-File 2010 darf nicht weitergegeben werden
@@ -258,8 +265,9 @@ eigens formuliert und eng an die Konstrukte der Theorien angelehnt. Übernommen 
 etablierte Bausteine: die Kurzskalen OSSS-3 (soziale Unterstützung) und LSNS-6 (soziales Netz) in
 Arbeitsübersetzung, die Vorsorgeliste nach der BBK-Checkliste, die Demografie nach den
 Demographischen Standards sowie Ernsthaftigkeits- und Aufmerksamkeitsprüfung. Testtheoretisch
-geprüft ist das Messmodell: ordinale CFA, Reliabilität (ω), Messinvarianz über Altersgruppen und
-Parameter Recovery ([Methodik](projekt/survey/methodik_grundlagen.md),
+geprüft ist das Messmodell: CFA (ML-Schätzung), Reliabilität (ω), metrische Messinvarianz über zwei
+Altersgruppen (angenähert) und Parameter Recovery. Die ordinale CFA (WLSMV) ist als R-Skript
+vorbereitet und noch nicht gerechnet ([Methodik](projekt/survey/methodik_grundlagen.md),
 [Messmodell](projekt/survey/messmodell_plan.md)). Diese Prüfungen laufen auf simulierten Antworten
 und zeigen, dass Aufbau und Auswertung funktionieren. Ob die Fragen bei echten Befragten messen,
 was sie messen sollen, klärt der Pretest (kognitive Interviews, Item-Pretest mit 100–150 Personen).
@@ -292,7 +300,7 @@ angeben: die **Lücke zwischen Absicht und Verhalten**.
 
 1. **Messmodell:** konfirmatorische Faktorenanalyse aller 13 Skalen mit mehreren Items (`semopy`):
    CFI 1,000, RMSEA 0,003, SRMR 0,023; Omega 0,68–0,83; HTMT höchstens 0,65; metrische Invarianz
-   nach Alter hält. Die gute Passung ist erwartbar, weil die Daten aus einem Faktormodell stammen.
+   nach Alter (unter 60 / ab 60) in einer Näherung ohne Auffälligkeit. Die gute Passung ist erwartbar, weil die Daten aus einem Faktormodell stammen.
    Aus den Faktorwerten die PMT-Indizes `bedrohung = Schwere + Verwundbarkeit − Belohnung` und
    `bewaeltigung = Wirksamkeit + Selbstwirksamkeit − Kosten`, eine gängige Vereinfachung.
 2. **Wann geht jemand los?** Ein diskretes Hazardmodell mit cloglog-Link und Random Intercept
@@ -360,7 +368,7 @@ Alle Pfade beziehen sich auf den Ordner [`projekt/`](projekt/); die Projektseite
 | `01_survey_simulieren.py`, `02_auswertung.py`, `skalen.py`, `hazard_modell.py` | simulierte Befragte und Spiel-Logs; CFA, Omega, Messinvarianz, Hazardmodell, Ziel- und Reaktions-Logit, PADM-Kette, Parameter Recovery |
 | `bevoelkerung/` | synthetische Bevölkerung: Zensus holen, Seed, IPU, Validierung gegen den Zensus, Pflegebedarf, soziales Netz, Masten |
 | `abm.py` | das Modell |
-| `03_` bis `14_…py` | Begleitanalysen: Power-Analyse für die echte Studie, Bayes-Netz, Gruppenvergleich, Knockouts (`12_`), Kipppunkte und Resilienzkurve (`13_`), Warnkette (`14_`); `03_`, `05_`, `07_`–`09_` sind Analysen von Version 1 (`--mit-v1`) |
+| `03_` bis `15_…py` | Begleitanalysen: Power-Analyse für die echte Studie, Bayes-Netz, Gruppenvergleich, Knockouts (`12_`), Kipppunkte und Resilienzkurve (`13_`), Warnkette (`14_`), Gegenrechnung Haushaltseinkauf (`15_`); `03_`, `05_`, `07_`–`09_` sind Analysen von Version 1 (`--mit-v1`) |
 | `validierung/` | Präregistrierungen (Markdown, PDF, Prüfsummen), Vorprüfung, Hauptlauf Design A, Modul B, Auswertung, Muster-Validierung, Sensitivität; versiegelte Rohläufe (`*.csv.gz`) |
 | `st_augustin/` | Geodaten (OpenStreetMap, Straßennetz, KRITIS), räumliche Simulation, Karte, Web-Export der Live-Karte |
 | `daten/` | `szenario.json` (alle Annahmen mit Quelle), `parameter.json` (geschätzte Gewichte), simulierte Befragungs- und Spieldaten |
@@ -380,6 +388,10 @@ Alle Pfade beziehen sich auf den Ordner [`projekt/`](projekt/); die Projektseite
   Verhalten. Fragebogen und Spiel sind testtheoretisch bisher nur an simulierten Daten geprüft;
   die empirische Prüfung (Pretest, echte Erhebung) steht noch aus.
 - Die Informationskette ist zu schnell, die Abreise bei Frost zu niedrig (Muster M10, M3 rot).
+- Ein Einkauf versorgt nur die Person, die einkauft, nicht den Haushalt. Eine Gegenrechnung mit
+  geteilten Einkäufen (`15_v2_haushaltsvorrat.py`, 30 Läufe, erkundend) senkt die schwere
+  Mehrfach-Not mit allen Störungen in der Stadt von 11,3 auf 8,6 %, bei Alleinlebenden ab 75 nur
+  von 15,5 auf 14,9 %. Das Modell überschätzt den Mangel in Mehrpersonenhaushalten also eher.
 - Raten von Nachbarschaftshilfe, Nachsehen und Isolation sind Annahmen; Leitungsfrost ist eine
   Obergrenze; der Herdenschutz hängt an der Annahme, dass Vorsorgende Läden und Ausgabestellen
   entlasten.
@@ -387,7 +399,8 @@ Alle Pfade beziehen sich auf den Ordner [`projekt/`](projekt/); die Projektseite
   Tod und bleibende Schäden sind nicht modelliert.
 - Bevölkerung: Seed von 2010, Einstellungen per Hot-Deck, nur Wohnbevölkerung, keine Pendler. Die
   Hauptergebnisse gelten nur mit dem Campus-File-Seed.
-- Geplant, noch nicht gerechnet: Design S (Spannen der Annahmen), Design C (Scenario Discovery).
+- Geplant, noch nicht gerechnet: Design C (Scenario Discovery) und die Sensitivität für den Anteil
+  isolierter Haushalte.
 
 ## Quellen
 

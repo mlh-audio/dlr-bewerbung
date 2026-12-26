@@ -1,0 +1,3 @@
+last,seeds,mse_gerade,mse_knick,differenz,ki_unten,ki_oben,seeds_knick_besser,groesste_abweichung_gerade_h,groesste_abweichung_knick_h,r2_gerade_mittlere_kurve
+R0,30,0.1856,0.1668,0.0188,0.0120,0.0255,24,0.4492,0.3017,0.9942
+alle_an,30,0.2309,0.1586,0.0723,0.0594,0.0850,29,0.8917,0.1316,0.9613

@@ -6858,41 +6858,41 @@
    {
     "lage": "alle an",
     "mass": "versorgungsgrad",
-    "tiefe": 0.598185809866473,
-    "dauer_h": 54.0,
-    "flaeche_h": 18.281859833903546,
-    "tiefe_ki_unten": 0.5949703207891441,
-    "dauer_h_ki_unten": 54.0,
-    "flaeche_h_ki_unten": 18.097973896003957,
-    "tiefe_ki_oben": 0.6022670136388807,
-    "dauer_h_ki_oben": 54.0,
-    "flaeche_h_ki_oben": 18.44107959067035
+    "tiefe": 0.7396175414498274,
+    "dauer_h": 57.0,
+    "flaeche_h": 21.891659562545332,
+    "tiefe_ki_unten": 0.7370061917149318,
+    "dauer_h_ki_unten": 57.0,
+    "flaeche_h_ki_unten": 21.747256622314794,
+    "tiefe_ki_oben": 0.7432701788065716,
+    "dauer_h_ki_oben": 57.0,
+    "flaeche_h_ki_oben": 22.094650857934884
    },
    {
     "lage": "alle an",
     "mass": "schutzgrad",
-    "tiefe": 0.8334506573893732,
+    "tiefe": 0.8317484459640714,
     "dauer_h": 37.0,
-    "flaeche_h": 22.07932469453552,
-    "tiefe_ki_unten": 0.8295386822181755,
+    "flaeche_h": 22.063695161516055,
+    "tiefe_ki_unten": 0.8293778276290725,
     "dauer_h_ki_unten": 37.0,
-    "flaeche_h_ki_unten": 21.98592221526897,
-    "tiefe_ki_oben": 0.838841897627965,
+    "flaeche_h_ki_unten": 22.002720245440674,
+    "tiefe_ki_oben": 0.8376021172054661,
     "dauer_h_ki_oben": 37.0,
-    "flaeche_h_ki_oben": 22.16943275159671
+    "flaeche_h_ki_oben": 22.181924412730115
    },
    {
     "lage": "alle an",
     "mass": "servicegrad",
-    "tiefe": 0.9955957068723655,
+    "tiefe": 0.9964941611977203,
     "dauer_h": 70.3,
-    "flaeche_h": 59.86278219048311,
-    "tiefe_ki_unten": 0.9952326805333542,
+    "flaeche_h": 61.438150347483635,
+    "tiefe_ki_unten": 0.9961683376857484,
     "dauer_h_ki_unten": 70.0,
-    "flaeche_h_ki_unten": 59.46427602351241,
-    "tiefe_ki_oben": 0.9960247236731632,
+    "flaeche_h_ki_unten": 61.050998389203265,
+    "tiefe_ki_oben": 0.9967751297977978,
     "dauer_h_ki_oben": 71.0,
-    "flaeche_h_ki_oben": 60.19183473508021
+    "flaeche_h_ki_oben": 61.73060365231337
    }
   ]
  }
