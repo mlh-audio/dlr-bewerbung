@@ -325,7 +325,9 @@ Reaktion, keine Erwartungsbildung.
 
 - **Haushalt:** Über die Abreise entscheidet die Bezugsperson. Fährt sie, fährt der ganze Haushalt
   mit einem Auto. Kinder übernehmen die Einstellungen der Bezugsperson. Sonst entscheidet jede
-  Person für sich, auch innerhalb eines Haushalts.
+  Person für sich, auch innerhalb eines Haushalts. Auch Vorräte gelten je Person: Ein Einkauf
+  versorgt nur die Person, die einkauft. Das überschätzt den Mangel in Mehrpersonenhaushalten eher
+  (Gegenrechnung: `15_v2_haushaltsvorrat.py`, `validierung.md` Teil 9).
 - **V1:** Es gibt keine Kollektive über den Haushalt hinaus.
 - **[V2] Weitere Kollektive, fest und nicht im Lauf gebildet:** Hausgemeinschaften, Familien,
   Bekanntenkreise, Pflegedienste mit ihren Klienten, digitale Nachbarschaftsgruppen und Heime.
@@ -343,8 +345,9 @@ Heterogen sind alle statischen Variablen in 2.2:
 
 Die **Entscheidungsregeln** sind für alle gleich; Unterschiede entstehen über die Merkmale in diesen
 Regeln. **[V2] Gegen den Zirkelschluss:** `abm.py` enthält keine Wechselwirkung, die nur für eine
-Gruppe gilt. Gruppen unterscheiden sich nur über benannte Mechanismen: Auskühlzeit, Auto, Radio,
-Netzgröße, Mobilität und Pflegebedarf.
+Gruppe gilt. Gruppen unterscheiden sich nur über benannte Mechanismen: Auto, Radio, Netzgröße,
+Mobilität und Pflegebedarf. Die Auskühlzeit ist für alle Wohnungen gleich verteilt; nur Heime kühlen
+langsamer aus.
 
 ### 4.9 Stochastizität (ODD+D II.viii)
 
@@ -595,14 +598,15 @@ geprüft wurde. Die Tabelle verweist auf die Dokumente, in denen es steht.
 | 4 Konzeptuelle Modellbewertung | Theoriegrafik, Kettenprüfung (Fehlerbaum je Bedarf), drei Reviews der Mechanik (`report/review.md`, `review_2.md`, `review_3_logik.md`, `ketten_pruefung.md`) | Kettenprüfung V2 (19 Ketten, alle durchlaufend; `report/ketten_pruefung_v2.md`); Gegencheck 2b mit Korrektur der Massenerhaltung (`report/gegencheck_2b.md`); Modellierung von Feuerwehr und Pflege (`report/feuerwehr_pflege_modellierung.md`) |
 | 5 Implementierungsprüfung | Python gegen JavaScript (`web/vergleich_ergebnis.md`); Prüfskripte für Codebook und Bevölkerung; Gegencheck nach dem Umbau (`report/gegencheck_nachtrag10.md`) | **V1-Gleichheitstest** (`tests/test_v1_gleichheit.py`, bitgleich mit `v1.0`, nach jeder Änderung); Ergebnis-Cache mit SHA-256 über Quelltext, Szenario und Agentendatei; der Platzhalter-Test lässt echte Ausgaben bitgleich |
 | 6 Modellausgabe-Verifikation | Statistikprüfung (Power, Kipppunkt-Intervalle, Zahl der Läufe; `report/statistik_pruefung.md`) | Mechanismus-Knockouts (`ergebnisse/v2_knockout.csv`, Abb. `25_v2_knockout.png`); V2 gegen V1 je Gruppe (`ergebnisse/v2_gegen_v1.csv`); Abschlussprüfung V2 (`report/abschlusspruefung_v2.md`) |
-| 7 Modellanalyse | Morris (18 Annahmen), Sobol (5), Puls-Test auf Hysterese, 2⁴-Design (`validierung/`, Bericht 7.2–7.3, 9.4) | Vorprüfung mit Streichregel (F gestrichen); **Design A**, 3 × 2⁶ = 192 Zellen × 30 Läufe, präregistriert (Bericht 10.3); Design S (Sensitivität über die Spannen) vorbereitet, **noch nicht gerechnet** |
-| 8 Modellausgabe-Validierung | zehn präregistrierte Muster aus sechs Ereignissen; kein Muster rot, M1 nur Kontrolle (`report/validierung.md`) | Muster M1–M10 auf V2 und neues Muster M11 (Geräte-Notfälle Berlin 2026, kein blinder Test): geplant (Präregistrierung, Abschnitt 9), **noch offen** |
+| 7 Modellanalyse | Morris (18 Annahmen), Sobol (5), Puls-Test auf Hysterese, 2⁴-Design (`validierung/`, Bericht 7.2–7.3, 9.4) | Vorprüfung mit Streichregel (F gestrichen); **Design A**, 3 × 2⁶ = 192 Zellen × 30 Läufe, präregistriert (Bericht 10.3); Design S (Morris mit 24, Sobol mit 5 Annahmen), Puls-Test und Kipppunkte auf V2 gerechnet (`report/validierung.md`, Teile 7–8) |
+| 8 Modellausgabe-Validierung | zehn präregistrierte Muster aus sechs Ereignissen; kein Muster rot, M1 nur Kontrolle (`report/validierung.md`) | Muster M1–M10 auf V2 und neues Muster M11 (Geräte-Notfälle Berlin 2026, kein blinder Test) gerechnet: 4 grün (2 davon schwache Tests), 4 gelb, 2 rot (`report/validierung.md`, Teil 6) |
 | Querschnitt | Annahmen-Register, Gesamtlauf und Ersatz-Seed (`report/annahmen_register.md`, `report/gesamtcheck_v2.md`) | Annahmen-Register V2 (erzeugt, 48 Annahmen mit Spanne); Präregistrierung Teil 1 und 2 mit SHA-256 von Text, Code, Bevölkerung und versiegelten Rohläufen; Lauf-Manifest je Gesamtlauf |
 
 **Was TRACE hier nicht abdeckt:** Es gibt keine Validierung an echten Verhaltensdaten aus Sankt
 Augustin, und die Prüfungen 3, 6 und 7 nutzen Daten, die das Modell selbst erzeugt hat. Für die
 Bausteine von Version 2 (Hilfe, Nachsehen, Kräfte-Pools) gibt es noch kein Kalibriermuster. Ihre
-Raten sind Annahmen, die Design S über ihre Spannen variieren soll.
+Raten sind Annahmen; Design S hat sie über ihre Spannen variiert (Ausnahme: der Anteil isolierter
+Haushalte).
 
 ## Quellen
 

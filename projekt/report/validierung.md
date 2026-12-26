@@ -163,6 +163,13 @@ Der Leuchtturm fällt in Stunde 24–30 aus; die Schlange wächst auf 180–235 
 7. **Leuchtturm-Last**: Seit Nachtrag 11 setzt `abm.py` K = 0, solange der Leuchtturm nicht besetzt ist (Befund aus Abweichung 1, an C gemeldet). Die eigene Umgehung in `faktoren.py` bleibt, ändert aber nichts mehr.
 8. **Ergänzung im OSF-Formular zu Version 2** (20.12.2026, nur im Feld „Number of Simulation Repetitions“, nicht im PDF): Fallen in einer Zelle mehr als 10 % der Seeds technisch aus, wird die Zelle als unzuverlässig gekennzeichnet und die Ursache vor jeder Auswertung behoben und berichtet. Wird in Teil 2 übernommen.
 
+**Zu Version 2:** Die Abweichungen 9–23 stehen in `validierung/praeregistrierung_v2.md`, `praeregistrierung_v2_teil2.md` und `praeregistrierung_v2_teil2b.md`, Abweichung 24 in Teil 4b. Bei einer Gesamtprüfung am 26.12.2026 kamen dazu:
+
+25. **H-B2, Vergleich Gerade gegen Knick** (registriert in Teil 1, Abschnitt 7.4, und Abweichung 21; bis dahin nicht berichtet): nachgeholt mit `validierung/14_modulb_linear_knick_v2.py` (je Durchgang ein Seed ausgelassen, 30 Seeds, Ausgabe `modulB/modulb_linear_gegen_knick.csv`). In R0 ist der Vorhersagefehler (MSE) der Geraden 0,186, der des Knicks 0,167; Differenz 0,019 [0,012; 0,026], Knick besser in 24 von 30 Durchgängen. Unter „alle an“ 0,231 gegen 0,159; Differenz 0,072 [0,059; 0,085], 29 von 30. Der Knick beschreibt die Kurve also etwas besser. Die Gerade erklärt trotzdem 99 % (R0) bzw. 96 % (alle an) und weicht höchstens um 0,5 h bzw. 0,9 h ab. Die Aussage „fast linear, keine Schwelle“ bleibt.
+26. **H-A mit Älteren in Heimen** (`g1_inkl_gu`): Die registrierte Zusatzauswertung für G1 einschließlich Heimbewohnender ist nicht ausgewertet.
+27. **Sensitivität für isolierte Haushalte** (`n_isoliert` von 0 bis 0,5, mit eigenen Netzen): registriert, nicht gerechnet. Der Anteil 0,25 bleibt eine ungeprüfte Annahme.
+28. **Auskühlzeit als Gruppenmechanismus**: Teil 1 und frühere Fassungen von `odd.md` nennen sie als Grund, warum sich Gruppen unterscheiden. Im Code ist sie für alle Wohnungen gleich verteilt, nur Heime kühlen langsamer aus. Die Kälte trifft G1 stärker, weil dort schon im Grundszenario länger die Versorgung fehlt (20,2 gegen 16,8 h in der Mitte) und deshalb öfter zwei Mängel zusammenkommen. Rechnung und Entscheidungen sind nicht betroffen, nur die Begründung.
+
 ## Teil 4 – Design A (Version 2): Trifft eine Krisenverkettung allein lebende Menschen ab 75 stärker?
 
 **Simuliert.** 192 Zellen × 30 Läufe = 5.760 Läufe (Faktor F nach der Vorprüfung gestrichen), Seeds 0–29 gepaart, Rohläufe versiegelt und erst nach Registrierung von Teil 2 geöffnet (Hash geprüft). Auswertung: `validierung/07_auswertung_v2.py`, Ausgaben in `validierung/designA/`.
@@ -185,7 +192,7 @@ Lesart: Die Verkettung aller sechs Stressoren trifft Alleinlebende ab 75 **nicht
 - A × K × S ist in G1 negativ (Y1 −0,74 pp): eher Überlappung als Verstärkung.
 - Platzhalter-Test: Δ_pseudo Y1 −0,51 bis +0,40, Y2 −0,29 bis +0,54 (Pseudogruppen liegen nahe der Mitte, weil die Mitte ~85 % des Pools stellt; Abweichung 14).
 
-**Grenzen:** Alle Aussagen gelten unter den Modellannahmen (Teil 1, Abschnitt 10). Gruppen unterscheiden sich im Modell nur über benannte Mechanismen (Auskühlung, Auto, Radio, Netz, Mobilität, Pflege); eine fehlende Wechselwirkung kann auch heißen, dass das Modell einen realen Verstärkungsweg nicht enthält.
+**Grenzen:** Alle Aussagen gelten unter den Modellannahmen (Teil 1, Abschnitt 10). Gruppen unterscheiden sich im Modell nur über benannte Mechanismen (Auto, Radio, Netz, Mobilität, Pflege; die Auskühlung ist für alle Wohnungen gleich verteilt, Abweichung 28); eine fehlende Wechselwirkung kann auch heißen, dass das Modell einen realen Verstärkungsweg nicht enthält.
 
 **Erkundend (nicht präregistriert, nach der Auswertung gerechnet):** Zweifach-Wechselwirkungen aus R0 (S an, Mittel über 30 Seeds, ±95-%-Spanne aus MCSE). Größte: W × H in Y2 −1,3 h (Stadt und G1; die Überlappung liegt bei der Versorgung, nicht bei der Information: Herdenverhalten wirkt über die Schlangen, späte Warnung vor allem über Stunden ohne Information; warum sie sich überlappen, wurde nicht untersucht), K × A in Y1 Stadt +0,8 pp (±0,05). Im Ganzen ist Y1 überadditiv: „alle an“ − R0 = +9,3 pp gegen +7,7 pp Summe der Einzeleffekte (Stadt), in G1 +11,7 gegen +10,0.
 
@@ -214,7 +221,7 @@ Lesart: Wenn 80 statt 10 % der übrigen Haushalte nach BBK vorsorgen, verbringen
 | H-B1 Arm 2, G4 Kleinkind | −2,91 h | [−3,04; −2,79] | unklar (Intervall schneidet −δ_B) → Holm stoppt |
 
 Nach dem Abbruch nicht entschieden: H-B2 (Schwelle) und H-B3 (Last). Beschreibend dazu:
-- **H-B2:** Die Kurve ist fast linear und wird oberhalb von etwa 30 % etwas steiler (Knick ψ 0,29 [0,24; 0,43], Steigungsänderung −2,4 h je 100 % bei einer Anfangssteigung von −5,8; das Kriterium „≥ 50 % der Anfangssteigung“ wird nicht sicher erreicht). Es gibt **keine Schwelle**, ab der der Schutz erst einsetzt: Jede zusätzliche Vorsorgequote hilft.
+- **H-B2:** Die Kurve ist fast linear und wird oberhalb von etwa 30 % etwas steiler (Knick ψ 0,29 [0,24; 0,43], Steigungsänderung −2,4 h je 100 % bei einer Anfangssteigung von −5,8; das Kriterium „≥ 50 % der Anfangssteigung“ wird nicht sicher erreicht; Vergleich mit einer Geraden: Abweichung 25). Es gibt **keine Schwelle**, ab der der Schutz erst einsetzt: Jede zusätzliche Vorsorgequote hilft.
 - **H-B3:** Unter Compound-Last („alle an“) ist der Schutz bei 80 % **etwa halb so groß** (−2,69 h statt −5,38 h; Differenz +2,7 h, knapp unter δ_B). Der Knick liegt später (ψ +0,53 [0,38; 0,59]).
 
 **Beschreibend:**
@@ -222,7 +229,7 @@ Nach dem Abbruch nicht entschieden: H-B2 (Schwelle) und H-B3 (Last). Beschreiben
 - **Verteilung:** gleichmäßig, geklumpt und „nah am Rand“ unterscheiden sich kaum (G1 bei 80 %: −5,26 / −5,38 / −5,16 h). Moran's I der Vorsorge: geklumpt 0,20 (0,07–0,33), nah am Rand 0,08, gleichmäßig 0,00. Ein Grund: Der Schutz läuft vor allem über gemeinsame Kapazität im ganzen Stadtgebiet, nicht über die direkte Nachbarschaft.
 - **Arm 2** (G1–G4 halten ihren Stand): Schutz für alle vier Gruppen 2,6–3,2 h bei 80 %, kleiner als in Arm 1, weil dort weniger Haushalte auf α gesetzt werden.
 - **Kein Verdrängungsbefund**: In keiner Gruppe und keiner Last wird es für Nicht-Vorsorgende schlechter, wenn andere vorsorgen (IE in allen Gruppenkurven ≤ 0 ab α > 10 %; zum Stadtmittel bei 100 % siehe unten). Bei α = 0 (niemand außer G1 sorgt vor) liegt Y2 um 0,3–0,6 h höher als bei 10 %.
-- Hinweis zum Stadtmittel bei α = 100 %: Dort sind die einzigen Nicht-Vorsorgenden die Mitglieder von G1; der Sprung der Stadtkurve ist ein Zusammensetzungseffekt, kein Befund.
+- Hinweis zum Stadtmittel bei α = 100 %: Dort sind die einzigen Nicht-Vorsorgenden die Mitglieder von G1; der Sprung der Stadtkurve ist ein Zusammensetzungseffekt, kein Befund. Allgemein ändert sich mit α, wer in Stadt und Mitte noch zu den Nicht-Vorsorgenden gehört; diese Kurven vergleichen deshalb nicht dieselben Personen. In Arm 1 bleibt G1 fest, die Aussage zu H-B1 ist davon nicht betroffen.
 
 **Grenzen:** Die Wirkung beruht vor allem auf der Annahme, dass Vorsorgende Läden, Ausgabestellen und Leuchttürme entlasten (Kapazitätsweg). Wie stark das real ist, ist eine Modellannahme. Die Rauchtest-Entblindung (Abweichung 18) betraf 4 Läufe; δ_B folgte der festen Regel. Wohneigentum fehlt in der Klumpungsneigung (Abweichung 22).
 
@@ -286,3 +293,22 @@ Abstand der Gesamtwirkung der Verkettung (TE = alle an − R0) zwischen G1 und M
 **Simuliert.** `validierung/12_hysterese_v2.py`: Leuchtturm 6 h aus (Stunde 24–30), gepaart mit dem Lauf ohne Ausfall; R0 und R0 mit Kältewelle; sozialer Einfluss 0,5 / 1 / 2 / 3 und halbe Leuchtturm-Kapazität; 10 Seeds, 200 Läufe. Abbildung `V4_hysterese_v2.png`.
 
 **Ergebnis:** **Keine Hysterese.** In allen 10 Stufen kehren alle Läufe binnen 1 Stunde nach dem Ausfall auf den Verlauf ohne Ausfall zurück; die Versorgungslücke nach 72 h ändert sich um höchstens 0,1 pp. Während des Ausfalls staut sich eine Schlange von 130–230 Personen (je stärker der soziale Einfluss, desto kleiner, weil mehr Menschen zu Hause versorgt werden). Ohne Ausfall gibt es in V2 am Leuchtturm keine Schlange, außer bei halber Kapazität. Die Lage mit Kältewelle liefert dieselben Kennzahlen, weil die Kältewelle erst ab Stunde 36 beginnt, nach Ausfall und Rückkehr. Der Leuchtturm ist damit auch in V2 eine Überlastschwelle, kein Kipppunkt.
+
+## Teil 9 – Gegenrechnung: Einkauf für den ganzen Haushalt (26.12.2026, erkundend)
+
+**Simuliert, nicht präregistriert.** Im Modell hat jede Person einen eigenen Vorrat, und ein Einkauf versorgt nur die Person, die einkauft. `15_v2_haushaltsvorrat.py` rechnet das Gegenstück: Kauft ein Mitglied ein, bekommen alle anwesenden Mitglieder dieselbe Menge. Die Zusatzmenge wird nicht vom Ladenbestand abgezogen, der Effekt ist also eine Obergrenze. `abm.py` bleibt unverändert. 30 gepaarte Läufe je Lage, Winter-Kopplungen an, Ausgabe `ergebnisse/v2_haushaltsvorrat.csv`.
+
+| Lage | Gruppe | Y1 je Person → je Haushalt | Y2 je Person → je Haushalt |
+|---|---|---|---|
+| R0 | Stadt | 2,0 → 1,4 % | 20,9 → 18,6 h |
+| R0 | G1 | 3,6 → 3,4 % | 26,3 → 26,1 h |
+| R0 | Mitte | 1,9 → 1,3 % | 20,8 → 18,5 h |
+| R0 | G4 | 1,2 → 0,5 % | 18,9 → 15,2 h |
+| alle an | Stadt | 11,3 → 8,6 % | 38,4 → 36,2 h |
+| alle an | G1 | 15,5 → 14,9 % | 46,3 → 46,0 h |
+| alle an | Mitte | 11,1 → 8,5 % | 38,1 → 36,0 h |
+| alle an | G4 | 9,0 → 4,5 % | 35,5 → 31,7 h |
+
+**Lesart:** Das Modell überschätzt den Mangel in Mehrpersonenhaushalten eher, am stärksten in Haushalten mit Kleinkind (G4). Der Abstand zwischen G1 und der Mitte wächst bei „alle an“ in Y1 von 4,4 auf 6,5 pp; den Nachteil des Alleinlebens unterschätzt das Modell also eher. Die Entscheidungen zu H-A blieben in einer kleineren Rechnung mit allen Einzelstörungen (6 Läufe je Zelle) gleich: Δ Y1 −0,4 pp, Δ Y2 +0,9 h, beide weit unter δ. Mit 6 Läufen ist das ein Hinweis, kein eigener Test.
+
+**Bekannte kleine Codegrenze:** Wer während eines offenen Notfalls die Stadt verlässt, wird vom Rettungsdienst im Modell weiter bedient. Eine Gegenrechnung ändert die mittlere Wartezeit um höchstens 0,2 h. `abm.py` bleibt wegen der registrierten Hashes unverändert.

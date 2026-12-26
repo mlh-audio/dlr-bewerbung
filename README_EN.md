@@ -82,8 +82,10 @@ outage × water outage × winter couplings = 192 cells × 30 paired runs = 5,760
   [−5.6; −5.2] (smallest effect of interest 2.85 h), just under a fifth of their baseline. This holds in the
   baseline; with all stressors it is −2.7 h, just below the smallest effect of interest. Also confirmed
   for G3 (no car, −3.2 h); G2 falls short (−2.6 h), G4 is inconclusive (−2.9 h).
-- The protection runs almost entirely through supplies: prepared households relieve shops,
-  distribution points and emergency contact points. Information alone does almost nothing.
+- The protection comes almost entirely from supplies (alone −5.1 h); information alone does almost nothing.
+  About half works by relieving shops, distribution points and emergency contact points (−2.7 h). A good
+  third (−1.9 h) remains even without the three named pathways (relief, help, information) and is not
+  broken down further.
 - No visible threshold, the protection grows almost evenly; it reaches the smallest effect of interest
   from about 55 % preparedness of the others. Under all stressors combined the
   protection is about half as large. Where the prepared households live hardly matters, and nobody
@@ -132,7 +134,8 @@ from the 5,760 sealed Design A runs summarises these chains (26 edges):
   (4 by day, 3 at night, 2 more from hour 6) lies above the threshold.
 - The emergency contact point has reserve: overloaded only below about 45 % of its capacity
   (all stressors except herd behaviour: 35 %).
-- No full recovery within 72 h: with all stressors the share protected (warmth, medication,
+- No full recovery within 72 h: supply falls to 45 % of the population at its lowest point, to 26 % with all
+  stressors. With all stressors the share protected (warmth, medication,
   emergency help; protected = at least 12 °C) falls to 17 % by hour 72. Expected, since power does
   not return in the scenario.
 
@@ -140,8 +143,9 @@ from the 5,760 sealed Design A runs summarises these chains (26 edges):
 warning day 2024; nine frozen in advance, M11 Berlin 2026 was added later when its model value was already known;
 M1 Berlin 2025 for calibration only; not calibrated): 4 patterns green (2 of them
 weak tests), 4 yellow, 2 red. Red: departures during frost too low (4.9 % instead of 18 %) and
-the warning spreads too fast (93 % instead of 50 % after 5 h). Results that depend on warning and
-departure behaviour should therefore be read as a lower bound of the burden.
+the warning spreads too fast (93 % instead of 50 % after 5 h). The two errors point in different
+directions: a warning that is too fast tends to understate the lack of information, too few
+departures tend to overstate the shortage in the city.
 The cause of M10 is the social network (`14_v2_warnung.py`): without passing the warning on to
 other households in the same building it would be 80 %, without all network paths 62 % (green).
 Nothing was tuned.
@@ -178,9 +182,11 @@ The full run computes version 2: survey and analysis, population, analysis of De
 Module B, knockouts, tipping points and resilience curve, Bayesian network, patterns M1–M11, pulse
 test, Morris and Sobol, power, map. Design A and Module B are analysed from the committed, sealed
 raw runs; the analysis scripts check their checksums first. With `--hauptlaeufe` the run also
-recomputes these runs (several hours) and compares them bit for bit with the seal. At the end it
+recomputes these runs (several hours) and compares them bit for bit with the seal. Bit-for-bit
+equality can only be expected on the same type of machine (the seal was made on an Apple M chip);
+on Linux/x86 the results differ slightly (shortage hours by about 0.1 h). At the end it
 writes `ergebnisse/lauf_manifest.json` (commit, package versions, population and mast source, run
-time) and checks with `report/skripte/website_zahlen.py` that the project page shows the same numbers.
+time; the committed manifest is still from a quick run of version 1 on 18 Dec 2026) and checks with `report/skripte/website_zahlen.py` that the project page shows the same numbers.
 
 **Campus File or substitute seed.** The Microcensus 2010 Campus File may not be redistributed and
 is therefore not in the repository. If you download it yourself (research data centres of the
@@ -243,8 +249,8 @@ study and closely follow the constructs of the theories. Established building bl
 adapted: the short scales OSSS-3 (social support) and LSNS-6 (social network) in working
 translation, the preparedness list after the BBK checklist, demographics following the German
 Demographic Standards, and seriousness and attention checks. The measurement model is tested
-psychometrically: ordinal CFA, reliability (ω), measurement invariance across age groups and
-parameter recovery ([methods](projekt/survey/methodik_grundlagen.md),
+psychometrically: CFA (maximum likelihood), reliability (ω), approximate metric invariance across
+two age groups and parameter recovery; ordinal estimation (WLSMV) is prepared but not yet run ([methods](projekt/survey/methodik_grundlagen.md),
 [measurement model](projekt/survey/messmodell_plan.md), German). These tests run on simulated
 answers and show that the design and the analysis work. Whether the items measure what they should
 in real respondents is what the pretest (cognitive interviews, item pretest with 100–150 people)
@@ -272,7 +278,7 @@ survey: the **intention–behaviour gap**.
 
 1. **Measurement model:** confirmatory factor analysis of all 13 multi-item scales (`semopy`):
    CFI 1.000, RMSEA 0.003, SRMR 0.023; omega 0.68–0.83; HTMT at most 0.65; metric invariance by
-   age holds. The good fit is expected because the data come from a factor model.
+   age (under 60 / 60+), tested by an approximation, shows no problem. The good fit is expected because the data come from a factor model.
 2. **When does someone leave?** A discrete-time hazard model with cloglog link and random
    intercept. `exp(xβ + u)` is a **rate per hour** that the ABM uses directly; the random-intercept
    SD captures how differently people behave; the **game** coefficient measures the format effect
@@ -331,7 +337,7 @@ All paths are relative to [`projekt/`](projekt/); the project page is in [`docs/
 | `01_survey_simulieren.py`, `02_auswertung.py`, `skalen.py`, `hazard_modell.py` | simulated respondents and game logs; CFA, omega, measurement invariance, hazard model, destination and response logit, PADM chain, parameter recovery |
 | `bevoelkerung/` | synthetic population: fetching the census, seed, IPU, validation against the census, need for care, social network, masts |
 | `abm.py` | the model |
-| `03_` to `14_…py` | supporting analyses: power analysis for the real study, Bayesian network, group comparison, knockouts (`12_`), tipping points and resilience curve (`13_`), warning chain (`14_`); `03_`, `05_`, `07_`–`09_` are version 1 analyses (`--mit-v1`) |
+| `03_` to `15_…py` | supporting analyses: power analysis for the real study, Bayesian network, group comparison, knockouts (`12_`), tipping points and resilience curve (`13_`), warning chain (`14_`), counter-calculation of household purchases (`15_`); `03_`, `05_`, `07_`–`09_` are version 1 analyses (`--mit-v1`) |
 | `validierung/` | preregistrations (Markdown, PDF, checksums), pre-check, Design A main run, Module B, analysis, pattern validation, sensitivity; sealed raw runs (`*.csv.gz`) |
 | `st_augustin/` | geodata (OpenStreetMap, road network, critical infrastructure), spatial simulation, map, web export of the live map |
 | `daten/` | `szenario.json` (all assumptions with source), `parameter.json` (estimated weights), simulated survey and game data |
@@ -351,6 +357,10 @@ All paths are relative to [`projekt/`](projekt/); the project page is in [`docs/
   Survey and game have so far been tested psychometrically only on simulated data; the
   empirical test (pretest, real data collection) is still to come.
 - The information chain is too fast, departures during frost too low (patterns M10, M3 red).
+- A purchase supplies only the person who shops, not the household. A counter-calculation with shared
+  purchases (`15_v2_haushaltsvorrat.py`, 30 runs, exploratory) lowers severe multiple deprivation with
+  all stressors from 11.3 to 8.6 % in the city, but only from 15.5 to 14.9 % for people aged 75+ living
+  alone. The model thus tends to overstate the shortage in larger households.
 - Rates of neighbourly help, check-ins and isolation are assumptions; pipe freezing is an upper
   bound; the protective effect of preparedness depends on the assumption that prepared households
   relieve shops and distribution points.
@@ -358,7 +368,8 @@ All paths are relative to [`projekt/`](projekt/); the project page is in [`docs/
   Death and lasting harm are not modelled.
 - Population: seed from 2010, attitudes by hot-deck, resident population only, no commuters. The
   main results hold only with the Campus File seed.
-- Planned, not yet run: Design S (ranges of the assumptions), Design C (scenario discovery).
+- Planned, not yet run: Design C (scenario discovery) and the sensitivity to the share of isolated
+  households.
 
 ## Sources
 

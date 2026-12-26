@@ -395,12 +395,13 @@ puls_tab.to_csv(ERG / f"v2_puls{ENDUNG}.csv", index=False)
 print(f"   fertig nach {time.time() - T0:.0f} s")
 
 # ==========================================================================================
-# D) Resilienzkurven (aus Teil A, sozialer Faktor 1 = Standard)
+# D) Resilienzkurven (aus Teil A). Je Lage zählt ihr eigener sozialer Faktor: R0 = 1, „alle an“ = 2,
+#    weil dort das Herdenverhalten dazugehört (bis 26.12.2026 stand hier fälschlich überall 1).
 # ==========================================================================================
 SCHWELLE_R = 0.95
 res, verl = [], []
 for lage in LAGEN:
-    idx = [i for i, (k, _, _) in enumerate(aufg) if k["lage"] == lage and k["sozial"] == 1.0]
+    idx = [i for i, (k, _, _) in enumerate(aufg) if k["lage"] == lage and k["sozial"] == float(LAGEN[lage].get("sozial_faktor", 1.0))]
     for mass in ("versorgungsgrad", "schutzgrad", "servicegrad"):
         kurven = np.array([vlA[i][mass].to_numpy() for i in idx])
         kz_l = [{"tiefe": 1 - q.min(), "dauer_h": int((q < SCHWELLE_R).sum()), "flaeche_h": float((1 - q).sum())}

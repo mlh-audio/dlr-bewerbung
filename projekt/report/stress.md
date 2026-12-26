@@ -45,7 +45,7 @@ Genaue Definition der Mängel: [odd.md](odd.md), Abschnitt 4.10.
 | **Design A** | Tragen Alleinlebende ab 75 einen Compound-Effekt über die Summe der Einzeleffekte hinaus (H-A1 auf Y1, H-A2 auf Y2)? | bestätigend, präregistriert | **gerechnet und ausgewertet** (5.760 Läufe) |
 | Knockouts | Welcher Baustein trägt wie viel (ohne Netz, ohne Hilfe, ohne Nachsehen …)? | Verifikation | gerechnet (20 Läufe je Variante) |
 | **Modul B** | Schützt die Vorsorge der anderen die Alleinlebenden ab 75, die nicht vorsorgen (H-B1)? Ab welcher Quote? | bestätigend, präregistriert | **gerechnet und ausgewertet** (Pilot 60 Läufe, Nachtrag 2b, Hauptlauf 5.490 Läufe); H-B1 bestätigt |
-| Design S | Wie stark hängen die Ergebnisse an den Spannen der Annahmen? | erkundend | Code vorbereitet, **nicht gerechnet** |
+| Design S | Wie stark hängen die Ergebnisse an den Spannen der Annahmen? | erkundend | gerechnet: Morris (24 Annahmen) und Sobol (5), je in R0 und „alle an“ (`validierung.md`, Teil 7) |
 | Design C | Wo kippt der Rand, während die Mitte ruhig bleibt (PRIM, RDM)? | erkundend | **nicht gerechnet** |
 
 ## 2 Logik
@@ -187,7 +187,7 @@ die Schalter für Modul B dazukamen). **Nicht freigegeben** sind die Agentendate
 des Campus-Files) und die Punktliste der Mobilfunkstandorte (Lizenz CC BY-ND). Wer das Campus-File
 beim FDZ bezieht, kann die Bevölkerung mit `bevoelkerung/` neu bauen. Ohne Campus-File läuft alles
 mit einem Ersatz-Seed. Die Hauptergebnisse gelten aber nur mit dem Campus-File; der Ersatz prüft
-nur die Logik. Der Code ist lokal versioniert und noch nicht öffentlich.
+nur die Logik. Der Code ist öffentlich: https://github.com/mlh-audio/dlr-bewerbung.
 
 ---
 

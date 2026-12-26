@@ -38,7 +38,7 @@ für Punkt.
 | **7 Mehrfachteilnahme** | Cookies, IP-Prüfung, Logdateien, Registrierung | Keine IP-Speicherung. Schutz über das Panel (eine Einladung je Person) und den Teilnahmecode; Dubletten-Prüfung im Export ist noch nicht gebaut. | geplant |
 | **8 Auswertung** | unvollständige Fragebögen | Ausschluss in fester Reihenfolge: keine Einwilligung, nicht beendet, „nur umschauen“ (ZS01), nicht ernsthaft (ZE01), Aufmerksamkeitscheck AC01 falsch, zu schnell (Relative Speed Index über 2,0; Grenzwert vor der Erhebung festlegen). Eine Analyse ohne die Ausschlüsse 2 bis 6 läuft als Robustheitsprüfung. | `fragebogen.md`, Datenqualität; `export_sosci.py` |
 | | auffällige Zeitstempel | Gesamtzeit unter 40 % des Medians und Straightlining werden nur markiert (Sensitivität), nicht ausgeschlossen. | `survey/export/qualitaet_echt.csv` (im Feld) |
-| | statistische Korrektur | Gewichtung nach Alter, Geschlecht und Bildung geplant (GESIS-Leitfaden). Sie korrigiert nur, was mit diesen Merkmalen zusammenhängt. Messmodell: ordinale CFA, Omega, HTMT, Messinvarianz. | `methodik_grundlagen.md`, 14; `messmodell_plan.md` |
+| | statistische Korrektur | Gewichtung nach Alter, Geschlecht und Bildung geplant (GESIS-Leitfaden). Sie korrigiert nur, was mit diesen Merkmalen zusammenhängt. Messmodell: CFA (ML), Omega, HTMT, Messinvarianz (metrisch, angenähert, zwei Altersgruppen); ordinale Schätzung (WLSMV) vorbereitet, noch nicht gerechnet. | `methodik_grundlagen.md`, 14; `messmodell_plan.md` |
 
 **Was die Simulation ersetzt und was nicht.** Die simulierte Befragung (800 Personen) prüft die
 Auswertungskette: ob die Modelle die bekannten „wahren“ Parameter wiederfinden (94 von 101 im
