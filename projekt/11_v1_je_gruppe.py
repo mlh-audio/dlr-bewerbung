@@ -31,6 +31,7 @@ Ausgaben (ergebnisse/):
   24_v1_je_gruppe.png        Abbildung
 
 Aufruf: .venv/bin/python 11_v1_je_gruppe.py   (ca. 8 min auf 8 Kernen beim ersten Mal)
+        mit --schnell: 3 Läufe je Szenario, Ausgaben als *_rauchtest-Dateien
 """
 import json
 import resource
@@ -47,7 +48,8 @@ import pandas as pd
 import abm
 
 ERG = Path(__file__).parent / "ergebnisse"
-LAEUFE = 30
+SCHNELL = "--schnell" in sys.argv                 # Rauchtest mit wenigen Läufen
+LAEUFE = 3 if SCHNELL else 30
 SEEDS = list(range(LAEUFE))                      # Seed s → Replikat s mod 20 + 1 (alle 20 Replikate)
 SZENARIEN = ["R0", "B1", "B2", "B3", "B4", "C1", "C2", "C3", "D1", "D2", "D3", "D4", "X1"]
 MAST_SZENARIEN = ["R0", "B1", "C3"]
@@ -57,6 +59,12 @@ NAMEN_MASSE = {"Y1": "Y1 schwere Mehrfach-Deprivation (Anteil)", "Y2": "Y2 Mange
                "Y3": "Y3 Versorgungsverlust (h)", "Y4": "Y4 Schutzverlust (h)",
                "Y5b": "Y5b Stunden mit offenem Akutfall je 1.000"}
 RNG = np.random.default_rng(2026)
+
+
+def aus(name):
+    """Ausgabepfad; mit --schnell als *_rauchtest-Datei, damit berichtete Ergebnisse unverändert bleiben."""
+    p = ERG / name
+    return p.with_name(f"{p.stem}_rauchtest{p.suffix}") if SCHNELL else p
 
 
 def ki(x, b=2000):
@@ -99,7 +107,7 @@ def main():
                 for k in SZENARIEN for i, s in enumerate(SEEDS)]
     kz, gr, _ = abm.plan_rechnen(param, personen, aufgaben)
     gr = gr.assign(mast="schematisch")
-    gr.to_csv(ERG / "v1_gruppen_laeufe.csv", index=False)
+    gr.to_csv(aus("v1_gruppen_laeufe.csv"), index=False)
 
     zeilen = []
     for (k, g, teil), x in gr.groupby(["szenario_id", "gruppe", "teil"], sort=False):
@@ -109,7 +117,7 @@ def main():
                 z[m], z[m + "_lo"], z[m + "_hi"] = ki(x[m])
         zeilen.append(z)
     tab = pd.DataFrame(zeilen)
-    tab.round(5).to_csv(ERG / "v1_gruppen_kennzahlen.csv", index=False)
+    tab.round(5).to_csv(aus("v1_gruppen_kennzahlen.csv"), index=False)
 
     kontraste = []
     for k in SZENARIEN:
@@ -122,7 +130,7 @@ def main():
             for m in MASSE:
                 kontraste.append({"szenario": k, "kontrast": f"{g} − Mitte", "mass": m, **gepaart(a[m], b[m])})
     kon = pd.DataFrame(kontraste)
-    kon.round(5).to_csv(ERG / "v1_gruppen_kontraste.csv", index=False)
+    kon.round(5).to_csv(aus("v1_gruppen_kontraste.csv"), index=False)
 
     # --- 2 Mast-Vergleich -----------------------------------------------------------------
     varianten = {}
@@ -146,13 +154,13 @@ def main():
                     mast.append({"variante": f"{name} − schematisch", "szenario": k, "gruppe": g, "mass": m,
                                  "schematisch": b[m].mean(), "variante_wert": a[m].mean(), **gepaart(a[m], b[m])})
     mast = pd.DataFrame(mast)
-    mast.round(5).to_csv(ERG / "mast_vergleich.csv", index=False)
+    mast.round(5).to_csv(aus("mast_vergleich.csv"), index=False)
 
     zeit = {"s_je_lauf_1_prozess": round(s_ein_kern, 2), "s_je_lauf_8_prozesse_effektiv": round(s_acht, 2),
             "max_speicher_hauptprozess_mb": round(mb, 0), "laeufe_gesamt": len(aufgaben) + 2 * 3 * LAEUFE,
             "laufzeit_skript_s": round(time.time() - t_start), "cache": dict(treffer=abm.CACHE["treffer"],
                                                                            gerechnet=abm.CACHE["gerechnet"])}
-    (ERG / "zeitmessung_2a.json").write_text(json.dumps(zeit, indent=2), encoding="utf-8")
+    (aus("zeitmessung_2a.json")).write_text(json.dumps(zeit, indent=2), encoding="utf-8")
 
     # --- Abbildung ------------------------------------------------------------------------
     farben = {"G1": "#c0392b", "G2": "#8e44ad", "G3": "#d68910", "G4": "#2e86c1", "mitte": "#7f8c8d"}
@@ -177,7 +185,7 @@ def main():
                          f"synthetische Bevölkerung Sankt Augustin, 20 Replikate · {LAEUFE} Läufe je Szenario · "
                          f"Intervalle: Bootstrap über Läufe (95 %)", fontsize=7, color="gray")
     fig.tight_layout(rect=(0, 0.03, 1, 0.95))
-    fig.savefig(ERG / "24_v1_je_gruppe.png", dpi=150)
+    fig.savefig(aus("24_v1_je_gruppe.png"), dpi=150)
 
     # --- Konsole ---------------------------------------------------------------------------
     pd.set_option("display.width", 200)

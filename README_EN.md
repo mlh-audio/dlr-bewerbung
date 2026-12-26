@@ -250,7 +250,8 @@ adapted: the short scales OSSS-3 (social support) and LSNS-6 (social network) in
 translation, the preparedness list after the BBK checklist, demographics following the German
 Demographic Standards, and seriousness and attention checks. The measurement model is tested
 psychometrically: CFA (maximum likelihood), reliability (ω), approximate metric invariance across
-two age groups and parameter recovery; ordinal estimation (WLSMV) is prepared but not yet run ([methods](projekt/survey/methodik_grundlagen.md),
+two age groups and parameter recovery; an ordinal CFA in R (`lavaan`, WLSMV) adds CFI 0.999,
+RMSEA 0.005 and scalar invariance across three age groups ([methods](projekt/survey/methodik_grundlagen.md),
 [measurement model](projekt/survey/messmodell_plan.md), German). These tests run on simulated
 answers and show that the design and the analysis work. Whether the items measure what they should
 in real respondents is what the pretest (cognitive interviews, item pretest with 100–150 people)
@@ -368,8 +369,7 @@ All paths are relative to [`projekt/`](projekt/); the project page is in [`docs/
   Death and lasting harm are not modelled.
 - Population: seed from 2010, attitudes by hot-deck, resident population only, no commuters. The
   main results hold only with the Campus File seed.
-- Planned, not yet run: Design C (scenario discovery) and the sensitivity to the share of isolated
-  households.
+- Planned, not yet run: Design C (scenario discovery).
 
 ## Sources
 

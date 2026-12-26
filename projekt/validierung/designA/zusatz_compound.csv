@@ -1,0 +1,9 @@
+variante,mass,laeufe,ic_g1,ic_mitte,delta_ic,ki_unten,ki_oben,mindestrelevanz,lage_im_band
+wie Design A,Y1,30,1.623,1.633,-0.01,-0.763,0.722,2.0,ganz in ±δ
+wie Design A,Y2,30,-0.678,-1.499,0.822,0.217,1.389,4.61,ganz in ±δ
+G1 mit Heimen,Y1,30,1.383,1.633,-0.25,-0.908,0.353,2.0,ganz in ±δ
+G1 mit Heimen,Y2,30,-0.595,-1.499,0.904,0.374,1.394,4.61,ganz in ±δ
+n_isoliert 0,Y1,30,1.2,1.63,-0.43,-0.867,0.04,2.0,ganz in ±δ
+n_isoliert 0,Y2,30,-0.458,-1.366,0.908,0.37,1.422,4.61,ganz in ±δ
+"n_isoliert 0,5",Y1,30,1.521,1.61,-0.089,-0.646,0.43,2.0,ganz in ±δ
+"n_isoliert 0,5",Y2,30,-0.424,-1.608,1.184,0.613,1.744,4.61,ganz in ±δ

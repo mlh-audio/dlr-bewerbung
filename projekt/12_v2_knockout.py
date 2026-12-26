@@ -40,7 +40,8 @@ import matplotlib.pyplot as plt
 import abm
 
 ERG = abm.ORDNER / "ergebnisse"
-SEEDS = list(range(20))
+SCHNELL = "--schnell" in sys.argv        # Rauchtest mit wenigen Läufen
+SEEDS = list(range(2 if SCHNELL else 20))
 GRUPPEN = ["stadt", "G1", "G2", "G3", "G4", "mitte"]
 MASSE = ["Y1", "Y1_ohne_info", "Y2", "Y3", "Y4", "Y5b", "Y5c", "kaeltestunden"]
 
@@ -72,6 +73,11 @@ VARIANTEN = {
 ZELLEN = {"R0": {}, "K1+S": {"K": 1, "S": 1}, "F1": {"F": 1}}
 V1_PARTNER = {"R0": "R0", "K1+S": "B1", "F1": "B4"}
 
+
+def aus(name):
+    """Ausgabepfad; mit --schnell als *_rauchtest-Datei, damit berichtete Ergebnisse unverändert bleiben."""
+    p = ERG / name
+    return p.with_name(f"{p.stem}_rauchtest{p.suffix}") if SCHNELL else p
 
 def ki(x, b=2000):
     """Mittel und 95-%-Bootstrap-Intervall (Perzentil)."""
@@ -123,7 +129,7 @@ def main():
                 aufgaben.append({"seed": s, "szenario": {**grund, **ko}, "zelle": zelle, "variante": name})
     kz, gr, _ = abm.plan_rechnen(param, personen, aufgaben)
     laeufe = gr
-    laeufe.to_csv(ERG / "v2_knockout_laeufe.csv", index=False)
+    laeufe.to_csv(aus("v2_knockout_laeufe.csv"), index=False)
     mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6   # macOS: Bytes
 
     zeilen = []
@@ -140,7 +146,7 @@ def main():
                                "v2": b[y].mean(), "variante_mittel": a[y].mean(),
                                **gepaart(a[y].to_numpy(), b[y].to_numpy())})
     ko = pd.DataFrame(zeilen)
-    ko.to_csv(ERG / "v2_knockout.csv", index=False, float_format="%.5f")
+    ko.to_csv(aus("v2_knockout.csv"), index=False, float_format="%.5f")
 
     # --- 2 V2 gegen V1 --------------------------------------------------------------------
     # V1 mit DERSELBEN Messung neu rechnen (seit 2c: Kälte-Mangel unter 8 °C, Info-Mangel enger).
@@ -164,12 +170,12 @@ def main():
                 zeilen.append({"zelle": zelle, "v1_szenario": V1_PARTNER[zelle], "gruppe": g, "mass": y,
                                "v2": m, "v2_lo": lo, "v2_hi": hi, "v1": m1, "v1_lo": lo1, "v1_hi": hi1})
     vv = pd.DataFrame(zeilen)
-    vv.to_csv(ERG / "v2_gegen_v1.csv", index=False, float_format="%.5f")
+    vv.to_csv(aus("v2_gegen_v1.csv"), index=False, float_format="%.5f")
 
     zeit = {"s_je_lauf_1_prozess": round(s_ein, 2), "s_je_lauf_8_prozesse": round(s_acht, 2),
             "mb_hauptprozess_max": round(mb), "laeufe": len(aufgaben),
             "gesamt_min": round((time.time() - t_start) / 60, 1)}
-    (ERG / "zeitmessung_2b.json").write_text(json.dumps(zeit, indent=2), encoding="utf-8")
+    (aus("zeitmessung_2b.json")).write_text(json.dumps(zeit, indent=2), encoding="utf-8")
 
     # --- Abbildung: Differenz je Variante, Stadt und G1; oben Y1, unten Y4 ----------------
     # Y1 = Anteil ≥ 12 h am Stück mit ≥ 2 gleichzeitigen Mängeln (Prozentpunkte; seit 2c Kälte ab
@@ -196,7 +202,7 @@ def main():
     fig.suptitle("Was jeder neue Baustein beiträgt (positiv = ohne den Baustein schlechter)\n"
                  "Y1: Anteil ≥ 12 h mit ≥ 2 Mängeln · Y2: Mangel-Stunden je Person · Simulierte Daten, 20 Läufe, gepaart")
     fig.tight_layout()
-    fig.savefig(ERG / "25_v2_knockout.png", dpi=150)
+    fig.savefig(aus("25_v2_knockout.png"), dpi=150)
 
     print(json.dumps(zeit))
     with pd.option_context("display.width", 200):

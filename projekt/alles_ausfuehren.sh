@@ -163,10 +163,11 @@ fi
 schritt "A  Auswertung Design A (Compound, H-A1/H-A2) $RAUCH"; "$PY" validierung/07_auswertung_v2.py --teil2 "$OSF_TEIL2" $RAUCH
 schritt "B  Auswertung Modul B (Herdenschutz, H-B1–B5) $RAUCH"; "$PY" validierung/10_modulb_auswertung_v2.py --nachtrag "$OSF_NACHTRAG_2B" $RAUCH
 schritt "Bk Modul B: Gerade gegen Knick (H-B2, Kreuzvalidierung)"; "$PY" validierung/14_modulb_linear_knick_v2.py
+schritt "Az Zusatzauswertungen: Heime, isolierte Haushalte (Abweichungen 26, 27) $SCHNELL"; "$PY" validierung/15_zusatzlaeufe_v2.py $SCHNELL
 
 # --- Version 2: Mechanismen, Kipppunkte, Lagebild ----------------------------------------------
-schritt "11 Vergleichsbasis: Kennzahlen von Version 1 je Gruppe"; "$PY" 11_v1_je_gruppe.py
-schritt "12 Knockouts der V2-Mechanismen, V2 gegen V1";      "$PY" 12_v2_knockout.py
+schritt "11 Vergleichsbasis: Kennzahlen von Version 1 je Gruppe $SCHNELL"; "$PY" 11_v1_je_gruppe.py $SCHNELL
+schritt "12 Knockouts der V2-Mechanismen, V2 gegen V1 $SCHNELL"; "$PY" 12_v2_knockout.py $SCHNELL
 schritt "13 Kipppunkte, Überlastschwellen, Resilienzkurve (V2) $SCHNELL"; "$PY" 13_v2_kipppunkte.py $SCHNELL
 schritt "14 Warnkette: warum M10 rot ist (V2) $SCHNELL";  "$PY" 14_v2_warnung.py $SCHNELL
 schritt "15 Gegenrechnung: Einkauf für den Haushalt (V2) $SCHNELL"; "$PY" 15_v2_haushaltsvorrat.py $SCHNELL

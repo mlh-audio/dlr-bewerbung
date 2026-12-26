@@ -60,6 +60,9 @@
   };
 
   const clip = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+  // Wie round() in Python: genau halbe Werte zur geraden Zahl (Referenz ist das Python-Spiel)
+  const rundGerade = (x) => { const u = Math.floor(x), d = x - u;
+    return d === 0.5 ? (u % 2 === 0 ? u : u + 1) : Math.round(x); };
   const rund = (x, n) => { const f = 10 ** n; return Math.round(x * f) / f; };
 
   // --------------------------------------------------------------------------
@@ -267,7 +270,7 @@
 
     nachbarnWeg(h = this.stunde) {
       const tempo = NACHBARN_TEMPO_OPTIONEN[this.bedingung.nachbarn_tempo];
-      return Math.round(Math.min(0.75, tempo * h / 96) * N_NACHBARN);
+      return rundGerade(Math.min(0.75, tempo * h / 96) * N_NACHBARN);
     }
     nachbarnAnteil(h = this.stunde) { return rund(this.nachbarnWeg(h) / N_NACHBARN, 3); }
 

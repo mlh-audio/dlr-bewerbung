@@ -605,8 +605,8 @@ geprüft wurde. Die Tabelle verweist auf die Dokumente, in denen es steht.
 **Was TRACE hier nicht abdeckt:** Es gibt keine Validierung an echten Verhaltensdaten aus Sankt
 Augustin, und die Prüfungen 3, 6 und 7 nutzen Daten, die das Modell selbst erzeugt hat. Für die
 Bausteine von Version 2 (Hilfe, Nachsehen, Kräfte-Pools) gibt es noch kein Kalibriermuster. Ihre
-Raten sind Annahmen; Design S hat sie über ihre Spannen variiert (Ausnahme: der Anteil isolierter
-Haushalte).
+Raten sind Annahmen; Design S hat sie über ihre Spannen variiert. Das Gewicht der Nachbarschaftskontakte
+isolierter Haushalte (`n_isoliert`) ist getrennt gerechnet (`report/validierung.md`, Teil 3, Nr. 27).
 
 ## Quellen
 

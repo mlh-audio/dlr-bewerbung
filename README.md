@@ -266,8 +266,8 @@ etablierte Bausteine: die Kurzskalen OSSS-3 (soziale Unterstützung) und LSNS-6 
 Arbeitsübersetzung, die Vorsorgeliste nach der BBK-Checkliste, die Demografie nach den
 Demographischen Standards sowie Ernsthaftigkeits- und Aufmerksamkeitsprüfung. Testtheoretisch
 geprüft ist das Messmodell: CFA (ML-Schätzung), Reliabilität (ω), metrische Messinvarianz über zwei
-Altersgruppen (angenähert) und Parameter Recovery. Die ordinale CFA (WLSMV) ist als R-Skript
-vorbereitet und noch nicht gerechnet ([Methodik](projekt/survey/methodik_grundlagen.md),
+Altersgruppen (angenähert) und Parameter Recovery. Dazu eine ordinale CFA in R (`lavaan`, WLSMV):
+CFI 0,999, RMSEA 0,005, skalare Messinvarianz über drei Altersgruppen ([Methodik](projekt/survey/methodik_grundlagen.md),
 [Messmodell](projekt/survey/messmodell_plan.md)). Diese Prüfungen laufen auf simulierten Antworten
 und zeigen, dass Aufbau und Auswertung funktionieren. Ob die Fragen bei echten Befragten messen,
 was sie messen sollen, klärt der Pretest (kognitive Interviews, Item-Pretest mit 100–150 Personen).
@@ -399,8 +399,7 @@ Alle Pfade beziehen sich auf den Ordner [`projekt/`](projekt/); die Projektseite
   Tod und bleibende Schäden sind nicht modelliert.
 - Bevölkerung: Seed von 2010, Einstellungen per Hot-Deck, nur Wohnbevölkerung, keine Pendler. Die
   Hauptergebnisse gelten nur mit dem Campus-File-Seed.
-- Geplant, noch nicht gerechnet: Design C (Scenario Discovery) und die Sensitivität für den Anteil
-  isolierter Haushalte.
+- Geplant, noch nicht gerechnet: Design C (Scenario Discovery).
 
 ## Quellen
 

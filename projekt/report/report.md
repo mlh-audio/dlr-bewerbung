@@ -272,8 +272,13 @@ Stunde (dafür das Hazardmodell in Abschnitt 4).
 `cfa_ladungen.csv`). Der HTMT-Wert für diskriminante Validität liegt höchstens bei 0,65. Metrische
 Messinvarianz nach Alter (unter 60 / ab 60) hält (ΔCFI +0,003, `messinvarianz_alter.csv`). Die gute
 Passung ist erwartbar, weil die Daten aus einem Faktormodell stammen. Bei echten Daten wären eine
-ordinale CFA (WLSMV) und skalare Invarianz der nächste Schritt; das lavaan-Skript dafür liegt in
-`survey/messmodell_cfa.R` (geschrieben, mangels R noch nicht gelaufen).
+ordinale CFA (WLSMV) und skalare Invarianz die passende Auswertung. Das Skript dafür
+(`survey/messmodell_cfa.R`, Paket `lavaan`) ist am 26.12.2026 auf den simulierten Daten gelaufen:
+CFI und TLI 0,999, RMSEA 0,005, SRMR 0,026, Ladungen 0,67 bis 0,88. Über drei Altersgruppen (18–39,
+40–59, ab 60) hält die Messinvarianz bis zur skalaren Stufe (ΔCFI höchstens 0,0002, alle
+Differenztests p > 0,35; `ergebnisse/cfa_wlsmv_*.csv`). Fünf Items hatten in einer Altersgruppe eine leere
+Antwortstufe, die mit der Nachbarstufe zusammengelegt wurde. Der Vergleich nach Kindern im Haushalt ließ
+sich nicht stabil schätzen; nur 199 der 800 simulierten Personen haben Kinder im Haushalt.
 
 ![Skalen-Korrelationen](../ergebnisse/15_skalen_korrelation.png)
 
@@ -1024,8 +1029,9 @@ Knockouts schalten einen Baustein ab und vergleichen gepaart mit der V2-Basis (R
   (0,25) gibt es noch kein Kalibriermuster. Die Befunde in 10.3 gelten darum **mit** diesen Raten.
   Ohne Nachbarschaftshilfe liegt Y2 in R0 bei 21,8 statt 20,7 h (Stadt) und 27,5 statt 26,1 h (G1).
   Die Sensitivitätsanalyse über ihre Spannen (Validierungsbericht Teil 7) zeigt, dass Hilfe-Rate
-  und Vorsorge-Anteil die Ergebnisse am stärksten treiben. Der Anteil isolierter Haushalte ist noch
-  nicht variiert.
+  und Vorsorge-Anteil die Ergebnisse am stärksten treiben. Haben isolierte Haushalte gar keine
+  Nachbarschaftskontakte (Gewicht 0 statt 0,25), steigt Y1 in G1 unter „alle an“ von 15,5 auf
+  17,1 %; der Befund zu H-A bleibt (Validierungsbericht Teil 3, Nr. 27).
 - Der Fragebogen hat dafür seit 19.12.2026 ein Modul zu Netz und Hilfe (Block H), damit echte
   Daten die Raten später ersetzen können.
 
@@ -1212,8 +1218,7 @@ Erledigt in Version 2: Kälte an Akkus, Masten und Einsätze gekoppelt; gegensei
 Modell; Ergebnisse nach Gruppen (Abschnitt 10); Herdenschutz durch Vorsorge geprüft (10.5).
 
 1. **Sensitivität ergänzen:** Morris, Sobol und die Muster M1–M11 sind auf Version 2 gerechnet. Es
-   fehlen der Anteil isolierter Haushalte, die Ladenkapazität und die Entlastung durch Vorsorgende,
-   an der der Herdenschutz hängt; dazu Einkäufe für den ganzen Haushalt im Modell selbst.
+   fehlen die Ladenkapazität und die Entlastung durch Vorsorgende, an der der Herdenschutz hängt; dazu Einkäufe für den ganzen Haushalt im Modell selbst.
 2. Pretest und Erhebung mit dem SoSci-Projekt (N ≈ 1.000, 3 Vignetten), mit dem Netzmodul
    (Block H), parallel Spiel-Logs über den Teilnahmecode; damit gesetzte Verhaltensannahmen
    durch Schätzungen ersetzen.
