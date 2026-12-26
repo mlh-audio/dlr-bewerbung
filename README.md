@@ -43,7 +43,7 @@ Gruppen: **G1** Alleinlebende ab 75 in Privatwohnung (2.825 Personen, 5,0 %, Hau
 in keiner dieser Gruppen. Maße: **Y1** Anteil mit mindestens 12 h am Stück mit mindestens zwei
 Mängeln, **Y2** Mangel-Personenstunden.
 
-**Frage 1 – Schaukeln sich die Störungen in der Stadt auf?** (beschreibend, nicht präregistriert;
+**Frage 1 – Verstärken sich die Störungen in der Stadt gegenseitig?** (beschreibend, nicht präregistriert;
 aus denselben versiegelten Läufen von Design A)
 
 - **Ja, rund 20 % mehr als die Summe:** Alle sechs Stressoren zusammen erhöhen Y1 um +9,3 Pp, die
@@ -67,7 +67,7 @@ Stufen × späte Warnung × Herdenverhalten × schwache Nachbarschaftshilfe × M
 - **Kein überproportionaler Compound-Effekt** für Ältere, auch nicht für G2, G3 und G4 (Holm).
 - **G1 ist trotzdem stärker belastet:** Wenn alle Stressoren zusammenkommen, sind 15,4 % von G1
   in schwerer Mehrfach-Not, in der Mitte 11,1 %. Vom Abstand (4,3 Pp) bestehen 1,8 Pp schon im
-  Grundszenario, 1,9 Pp kommen von der Kälte, nicht aus einem Aufschaukeln. G4 (Kind unter 6) liegt
+  Grundszenario, 1,9 Pp kommen von der Kälte, nicht aus einer gegenseitigen Verstärkung. G4 (Kind unter 6) liegt
   mit 8,9 % sogar unter der Mitte.
 - Das soziale Netz schützt vor allem G1 (ohne Netz +7,2 Mangelstunden), vor allem über das
   Nachsehen bei Älteren. Die Raten von Hilfe und Nachsehen sind Annahmen.
@@ -89,8 +89,8 @@ der übrigen Haushalte nach BBK-Ratgeber 0–100 % in 21 Stufen, 183 Zellen × 3
 1. Störungen nicht einzeln planen: Einzeln betrachtet unterschätzt man, wie viele Menschen in schwere
    Mehrfach-Not geraten; Wärme und Trinkwasser gehören in einen gemeinsamen Plan.
 2. Ältere früh unterstützen: Sie sind schon ohne weitere Störung stärker belastet, die Kälte vergrößert
-   den Abstand; das soziale Netz trägt viel.
-3. Vorsorge ist ein Gemeingut: Vorräte entlasten Läden und Ausgabestellen und schützen so auch
+   den Abstand; das soziale Netz schützt deutlich.
+3. Vorsorge nützt auch anderen: Vorräte entlasten Läden und Ausgabestellen und schützen so auch
    die, die selbst nicht vorsorgen können.
 
 **Wirkungsketten und Bayes-Netz** (erkundend, nicht präregistriert; `10_bayes_netz.py`): Der Ausfall

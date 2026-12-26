@@ -93,8 +93,8 @@ outage × water outage × winter couplings = 192 cells × 30 paired runs = 5,760
 1. Do not plan for disruptions one at a time: looking at them singly underestimates how many people
    fall into severe multiple hardship; warmth and drinking water belong in one joint plan.
 2. Support older people early: they are more burdened even without further disruption and the cold
-   widens the gap; the social network carries a lot.
-3. Preparedness is a common good: supplies relieve shops and distribution points and so also
+   widens the gap; the social network protects them markedly.
+3. Preparedness also benefits others: supplies relieve shops and distribution points and so also
    protect those who cannot prepare themselves.
 
 **Impact chains and Bayesian network** (exploratory, not preregistered; `10_bayes_netz.py`): in the model
