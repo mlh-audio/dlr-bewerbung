@@ -96,6 +96,18 @@ if [ -n "$NEU_BAUEN" ]; then
     schritt "B2 Ersatz-Seed (ohne Campus-File)";                         "$PY" bevoelkerung/02_seed_campusfile.py --ersatz
   fi
   schritt "B3e IPU-Synthese, 20 Replikate (Ersatz-Seed)";               "$PY" bevoelkerung/03_ipu_synthese.py --seed ersatz
+fi
+# Merkmalsstand V2 (Pflegebedarf, Gruppen G1–G4) und soziales Netz: Version 2 rechnet nur damit.
+# Beide Schritte lesen die Replikate aus B3 bzw. B3e; je Seed einige Minuten.
+VOR="ersatz_"; [ -n "$CAMPUS" ] && VOR=""
+V2SEED="ersatz"; [ -n "$CAMPUS" ] && V2SEED="beide"
+if [ -n "$NEU_BAUEN" ] || [ ! -f "bevoelkerung/agenten/v2/${VOR}bevoelkerung_r20.csv.gz" ]; then
+  schritt "B3m Merkmale V2 (Pflegebedarf, Gruppen)";     "$PY" bevoelkerung/06_merkmale_v2.py --seed "$V2SEED"
+fi
+if [ -n "$NEU_BAUEN" ] || [ ! -f "bevoelkerung/agenten/netz/${VOR}netz_r20.npz" ]; then
+  schritt "B3n Soziales Netz";                           "$PY" bevoelkerung/netzwerk.py --seed "$V2SEED"
+fi
+if [ -n "$NEU_BAUEN" ]; then
   if [ -n "$CAMPUS" ]; then
     schritt "B4 Validierung der Bevölkerung (zurückgehaltene Zensus-Tabellen)"; "$PY" bevoelkerung/04_validierung.py
   else
@@ -112,7 +124,7 @@ fi
 schritt "B6 Welche Bevölkerung rechnet?"
 "$PY" -W error::UserWarning -c "
 import abm
-abm.bevoelkerung_aktivieren()
+abm.bevoelkerung_aktivieren(**abm.faktoren_laden()[1]['bevoelkerung'])   # Stand V2: Merkmale und Netz
 if abm.bevoelkerung_laden(1) is None:
     raise SystemExit('FEHLER: keine synthetische Bevölkerung – siehe bevoelkerung/README.md')
 print('Es rechnet:', abm.bevoelkerung_beschreibung())
@@ -150,7 +162,7 @@ PRUEFUNG
 fi
 schritt "A  Auswertung Design A (Compound, H-A1/H-A2) $RAUCH"; "$PY" validierung/07_auswertung_v2.py --teil2 "$OSF_TEIL2" $RAUCH
 schritt "B  Auswertung Modul B (Herdenschutz, H-B1–B5) $RAUCH"; "$PY" validierung/10_modulb_auswertung_v2.py --nachtrag "$OSF_NACHTRAG_2B" $RAUCH
-schritt "B2 Modul B: Gerade gegen Knick (H-B2, Kreuzvalidierung)"; "$PY" validierung/14_modulb_linear_knick_v2.py
+schritt "Bk Modul B: Gerade gegen Knick (H-B2, Kreuzvalidierung)"; "$PY" validierung/14_modulb_linear_knick_v2.py
 
 # --- Version 2: Mechanismen, Kipppunkte, Lagebild ----------------------------------------------
 schritt "11 Vergleichsbasis: Kennzahlen von Version 1 je Gruppe"; "$PY" 11_v1_je_gruppe.py
