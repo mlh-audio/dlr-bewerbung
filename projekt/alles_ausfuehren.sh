@@ -9,7 +9,8 @@
 #   ./alles_ausfuehren.sh --schnell       Rauchtest mit wenigen Läufen. Die rechnenden Schritte schreiben
 #                                         *_rauchtest-Dateien und lassen die berichteten
 #                                         Ergebnisse unverändert. Die Bevölkerung wird nur
-#                                         gebaut, wenn sie fehlt.
+#                                         gebaut, wenn sie fehlt. Ausnahme: Befragung (01, 02) und Karte
+#                                         (F2–F4) schreiben ihre normalen Dateien neu.
 #   ./alles_ausfuehren.sh --hauptlaeufe   rechnet zusätzlich die versiegelten Läufe neu
 #                                         (Vorprüfung, Hauptlauf Design A, Pilot und Hauptlauf
 #                                         Modul B; mehrere Stunden) und prüft, ob die neuen
