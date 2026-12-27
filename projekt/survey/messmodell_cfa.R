@@ -3,9 +3,9 @@
 # Messinvarianz (survey/messmodell_cfa.R)
 # =============================================================================
 #
-# STATUS: NICHT AUSGEFÜHRT – R ERFORDERLICH.
-#   Auf dem Projektrechner ist R nicht installiert (Stand 17.12.2026). Das Skript ist
-#   deshalb geschrieben, aber noch nie gelaufen. Es ist eine ERGÄNZUNG: Die CFA und die
+# STATUS: GERECHNET am 26.12.2026 (R 4.6.2, lavaan 0.7.2, semTools 0.5.9) mit den simulierten Daten; Ergebnisse in
+#   ergebnisse/cfa_wlsmv_*.csv. Die Invarianz nach Altersgruppe ist geschätzt; nach Kindern im
+#   Haushalt ließ sich das Modell nicht stabil schätzen (199 Personen mit Kindern). R gehört nicht zum Gesamtlauf. Es ist eine ERGÄNZUNG: Die CFA und die
 #   Messinvarianz, die im Gesamtlauf wirklich gerechnet werden, macht 02_auswertung.py in
 #   Python (Thread C). Dieses Skript ist die Referenz in lavaan, gegen die man das
 #   Python-Ergebnis prüfen kann, und die Fassung, mit der man echte Daten auswerten würde.
@@ -60,7 +60,8 @@ faktoren <- list(
 # Informationssuche: seit Review 2 drei Items (IS01_01-03). Ältere Daten haben nur eines;
 # ein Einzelitem kann keinen eigenen Faktor bilden und bleibt dann draußen.
 info <- intersect(c("info_suche", "info_suche_2", "info_suche_3"), names(d))
-if (length(info) >= 3) faktoren$info_suche <- info
+# Der Faktor heißt "infosuche": lavaan verlangt andere Namen als bei den Items.
+if (length(info) >= 3) faktoren$infosuche <- info
 
 # nur Faktoren, deren Items alle in den Daten stehen
 faktoren <- Filter(function(items) all(items %in% names(d)), faktoren)
@@ -95,7 +96,7 @@ cat("\nReliabilität (Omega aus der CFA; bei ordinalen Items die Fassung für di
     "Summenwerte, siehe Flora 2020):\n")
 rel <- tryCatch(compRelSEM(fit, obs.var = TRUE, tau.eq = FALSE),
                 error = function(e) { cat("compRelSEM nicht verfügbar:", conditionMessage(e), "\n"); NULL })
-if (!is.null(rel)) print(round(rel, 2))
+if (!is.null(rel)) print(rel, digits = 2)
 
 # -----------------------------------------------------------------------------
 # 4. Trennschärfen (korrigierte Item-Skala-Korrelationen)
@@ -133,13 +134,26 @@ if (!is.null(ht)) { cat("\nHTMT:\n"); print(round(ht, 2)) }
 # um mehr als .01 spricht gegen Invarianz). Berichten nach Putnick & Bornstein (2016).
 # Nur wenn mindestens skalare Invarianz gilt, dürfen Mittelwerte zwischen Gruppen
 # verglichen und Interaktionen „Konstrukt x Gruppe“ im Hazardmodell sinnvoll gedeutet werden.
+zusammenlegen <- function(x, g) {
+  repeat {
+    t <- table(x, g)
+    k <- which(apply(t == 0, 1, any))
+    if (length(k) == 0) return(as.integer(factor(x)))
+    stufen <- as.numeric(rownames(t)); k <- k[1]
+    nachbar <- if (k > length(stufen) / 2) k - 1 else k + 1
+    x[!is.na(x) & x == stufen[k]] <- stufen[nachbar]
+  }
+}
+
+invarianz_tabelle <- NULL
 invarianz <- function(gruppe, name) {
   dd <- d[!is.na(d[[gruppe]]), ]
   # Kategorien, die in einer Gruppe fehlen, machen Schwellen unidentifizierbar:
-  # dann für diese Gruppe Kategorien zusammenlegen (hier nur Warnung ausgeben).
+  # Solche Kategorien werden in ALLEN Gruppen mit der Nachbarkategorie zur Mitte hin zusammengelegt.
   leer <- sapply(items, function(i) any(table(dd[[i]], dd[[gruppe]]) == 0))
-  if (any(leer)) cat("  Hinweis: leere Zellen bei", paste(items[leer], collapse = ", "),
-                     "- Kategorien zusammenlegen oder Gruppe vergrößern\n")
+  if (any(leer)) cat("  Leere Zellen bei", paste(items[leer], collapse = ", "),
+                     "- leere Randkategorien werden mit der Nachbarkategorie zusammengelegt\n")
+  for (i in items[leer]) dd[[i]] <- zusammenlegen(dd[[i]], dd[[gruppe]])
   stufen <- list(konfigural = "configural",
                  schwellen  = "thresholds",
                  metrisch   = c("thresholds", "loadings"),
@@ -152,13 +166,31 @@ invarianz <- function(gruppe, name) {
         estimator = "WLSMV", parameterization = "theta")
   })
   cat("\nMessinvarianz nach", name, "\n")
-  print(do.call(lavTestLRT, unname(fits)))
-  cfi <- sapply(fits, fitMeasures, "cfi.scaled")
-  print(round(data.frame(CFI = cfi, delta_CFI = c(NA, diff(cfi))), 3))
+  test <- as.data.frame(lavTestLRT(fits[[1]], fits[[2]], fits[[3]], fits[[4]]))
+  test <- test[order(test$Df), ]
+  cfi <- unname(sapply(fits, fitMeasures, "cfi.scaled"))
+  rmsea <- unname(sapply(fits, fitMeasures, "rmsea.scaled"))
+  tab <- data.frame(gruppe = name, stufe = names(stufen), CFI = cfi, delta_CFI = c(NA, diff(cfi)),
+                    RMSEA = rmsea, chi2_diff = test[["Chisq diff"]], df_diff = test[["Df diff"]],
+                    p = test[["Pr(>Chisq)"]], zusammengelegt = paste(items[leer], collapse = " "))
+  num <- sapply(tab, is.numeric); tab[num] <- round(tab[num], 4)
+  print(tab[, -ncol(tab)], digits = 4)
+  invarianz_tabelle <<- rbind(invarianz_tabelle, tab)
 }
 
 d$altersgruppe <- cut(d$alter, c(17, 39, 59, 120), labels = c("18-39", "40-59", "60+"))
 tryCatch(invarianz("altersgruppe", "Altersgruppe"), error = function(e) cat("Fehler:", conditionMessage(e), "\n"))
 tryCatch(invarianz("kinder", "Kindern im Haushalt"), error = function(e) cat("Fehler:", conditionMessage(e), "\n"))
+
+
+# Ergebnisse nur für die simulierten Daten ablegen (echte Daten bleiben lokal)
+if (length(argumente) == 0) {
+  write.csv(data.frame(mass = names(guete), wert = round(as.numeric(guete), 4)),
+            "ergebnisse/cfa_wlsmv_guete.csv", row.names = FALSE)
+  write.csv(transform(lad, est.std = round(est.std, 3), se = round(se, 3)),
+            "ergebnisse/cfa_wlsmv_ladungen.csv", row.names = FALSE)
+  if (!is.null(invarianz_tabelle))
+    write.csv(invarianz_tabelle, "ergebnisse/cfa_wlsmv_invarianz.csv", row.names = FALSE)
+}
 
 cat("\nFertig. Deutung und Entscheidungsregeln: survey/messmodell_plan.md\n")

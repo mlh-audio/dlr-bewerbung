@@ -3,12 +3,12 @@
   ===================================================
   JavaScript-Port von game/szenario.py, game/teilnahmecode.py, game/fragebogen.py,
   game/logbuch.py und dem Bot aus game/spiel.py. OHNE Grafik: gezeichnet wird in
-  oberflaeche.js. Dieselbe Datei läuft auch in Node.js (game/web_pruefen.js), damit man
+  oberflaeche.js. Dieselbe Datei läuft auch in Node.js, damit man
   die Logs der Browser-Version mit game/pruefe_logs.py prüfen kann.
 
   Regel für Änderungen: Das Python-Spiel ist die Referenz. Wer dort eine Regel ändert,
   ändert sie hier mit (gleiche Namen, gleiche Reihenfolge der Abschnitte).
-  Die Szenario-Werte kommen aus daten.js (erzeugt von game/web_daten.py aus
+  Die Szenario-Werte kommen aus daten.js (erzeugt aus
   daten/szenario.json). Die Rückfallwerte unten sind dieselben wie in szenario.py.
 
   Ein Unterschied zum Python-Spiel: Die Zufallszahlen kommen aus einem eigenen kleinen
@@ -60,6 +60,9 @@
   };
 
   const clip = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+  // Wie round() in Python: genau halbe Werte zur geraden Zahl (Referenz ist das Python-Spiel)
+  const rundGerade = (x) => { const u = Math.floor(x), d = x - u;
+    return d === 0.5 ? (u % 2 === 0 ? u : u + 1) : Math.round(x); };
   const rund = (x, n) => { const f = 10 ** n; return Math.round(x * f) / f; };
 
   // --------------------------------------------------------------------------
@@ -267,7 +270,7 @@
 
     nachbarnWeg(h = this.stunde) {
       const tempo = NACHBARN_TEMPO_OPTIONEN[this.bedingung.nachbarn_tempo];
-      return Math.round(Math.min(0.75, tempo * h / 96) * N_NACHBARN);
+      return rundGerade(Math.min(0.75, tempo * h / 96) * N_NACHBARN);
     }
     nachbarnAnteil(h = this.stunde) { return rund(this.nachbarnWeg(h) / N_NACHBARN, 3); }
 
@@ -660,7 +663,7 @@
     }
   }
 
-  // Ein kompletter Bot-Durchlauf ohne Grafik (für game/web_pruefen.js)
+  // Ein kompletter Bot-Durchlauf ohne Grafik
   function botDurchlauf(seed, jetzt) {
     const rng = new Zufall(seed);
     const log = new Logbuch(true, jetzt);

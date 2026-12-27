@@ -459,7 +459,13 @@ def main():
             SZENARIEN = {k: SZENARIEN[k] for k in list(SZENARIEN)[:1] + list(SZENARIEN)[-1:]}
             LAEUFE = 2
             endung += "_rauchtest"
-    agenten, raum_abm = lade_fuer_abm(RAUM_ANNAHMEN["replikat"], k=RAUM_ANNAHMEN["nachbarn_k"], **bev)
+    # Ohne Campus-File gibt es nur die Bevölkerung aus dem Ersatz-Seed (wie abm.bevoelkerung_laden)
+    try:
+        agenten, raum_abm = lade_fuer_abm(RAUM_ANNAHMEN["replikat"], k=RAUM_ANNAHMEN["nachbarn_k"], **bev)
+    except FileNotFoundError:
+        print("Kein Campus-File-Replikat gefunden: Es rechnet der Ersatz-Seed.")
+        agenten, raum_abm = lade_fuer_abm(RAUM_ANNAHMEN["replikat"], k=RAUM_ANNAHMEN["nachbarn_k"],
+                                          seed="ersatz", **bev)
     raum = baue_raum(geo, wege, agenten, aktionen)
     n = len(agenten)
     # Mast je 100-m-Zelle: Die Zuordnung (Voronoi bzw. 1-km-Zelle) richtet sich nach dem

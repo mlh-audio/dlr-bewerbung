@@ -17,7 +17,7 @@ Optionen (vor allem zum Testen):
 Ablauf:
     1. Einwilligung      Was passiert mit den Daten? (Alles bleibt lokal.)
     2. Fragebogen        Merkmale + PMT-Items, gleiche Variablen wie daten/personen.csv
-    3. Einführung        Szenario: Stromausfall an einem Dienstag im Januar, 17 Uhr
+    3. Einführung        Szenario: Stromausfall an einem Dienstag im Januar, 7 Uhr
     4. Spiel             72 Runden à 1 Spielstunde. Jede Runde: Entscheidung (Tasten 1–6)
     5. Ende              Rückmeldung + Vergleich mit den simulierten Spielern
 
@@ -171,7 +171,7 @@ class Einwilligung:
             "entscheidest du, was du tust: abwarten, einkaufen, tanken, zur Apotheke oder zum Arzt "
             "gehen, einen Notfall-Infopunkt aufsuchen oder das Gebiet verlassen.",
             "Vorher gibst du den Teilnahmecode ein, den du am Ende des Online-Fragebogens bekommen "
-            "hast, und beantwortest fünf kurze Fragen zu deinem Haushalt. Über den Code werden deine "
+            "hast, und beantwortest zehn kurze Fragen zu deinem Haushalt. Über den Code werden deine "
             "Fragebogen-Antworten und deine Spielentscheidungen zusammengeführt. Gespeichert werden "
             "deine Entscheidungen und wie lange du für jede brauchst (Reaktionszeit). Kein Name, "
             "keine E-Mail.",

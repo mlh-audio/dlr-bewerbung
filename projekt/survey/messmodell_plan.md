@@ -4,7 +4,7 @@
 
 **Wer rechnet was?**
 - Im Gesamtlauf rechnet `02_auswertung.py` (Thread C) die CFA und die Messinvarianz in Python.
-- [`messmodell_cfa.R`](messmodell_cfa.R) ist eine **Ergänzung in lavaan**. Mit ihm würde man echte Daten auswerten, und man kann das Python-Ergebnis daran prüfen. **Das Skript ist nicht ausgeführt, weil R auf dem Projektrechner fehlt.**
+- [`messmodell_cfa.R`](messmodell_cfa.R) ist eine **Ergänzung in lavaan**. Mit ihm würde man echte Daten auswerten, und man kann das Python-Ergebnis daran prüfen. Am 26.12.2026 ist es auf den simulierten Daten gelaufen: CFI/TLI 0,999, RMSEA 0,005, SRMR 0,026; Messinvarianz über drei Altersgruppen bis zur skalaren Stufe (Ausgaben `ergebnisse/cfa_wlsmv_*.csv`). Der Vergleich nach Kindern im Haushalt ließ sich nicht stabil schätzen (199 Personen mit Kindern).
 - Dieser Plan legt *vor* der Erhebung fest, was gerechnet wird und was aus den Ergebnissen folgt. Er gehört in die Präregistrierung.
 
 ## 1. Messmodell

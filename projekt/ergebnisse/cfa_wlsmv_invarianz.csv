@@ -1,0 +1,5 @@
+"gruppe","stufe","CFI","delta_CFI","RMSEA","chi2_diff","df_diff","p","zusammengelegt"
+"Altersgruppe","konfigural",0.9964,NA,0.0096,NA,NA,NA,"belohn_3 wirks_3 selbstw_3 beachten_3 verstehen_3"
+"Altersgruppe","schwellen",0.9966,2e-04,0.009,129.7833,132,0.5383,"belohn_3 wirks_3 selbstw_3 beachten_3 verstehen_3"
+"Altersgruppe","metrisch",0.9965,0,0.0089,46.634,46,0.4462,"belohn_3 wirks_3 selbstw_3 beachten_3 verstehen_3"
+"Altersgruppe","skalar",0.9964,-1e-04,0.0089,48.9588,46,0.3552,"belohn_3 wirks_3 selbstw_3 beachten_3 verstehen_3"

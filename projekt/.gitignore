@@ -16,6 +16,8 @@ game/logs/
 
 # Ausgaben von ./alles_ausfuehren.sh --schnell (Rauchtest der Power-Analyse)
 ergebnisse/*_rauchtest*
+validierung/designA/*_rauchtest*
+validierung/hebel_v2/*_rauchtest*
 
 # SoSci-Survey-API-Key (nur lokal, niemals committen)
 survey/.sosci_key

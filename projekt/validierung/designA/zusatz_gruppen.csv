@@ -1,0 +1,25 @@
+variante,zelle,gruppe,n,Y1,Y2
+wie Design A,R0,stadt,56060.0,1.961,20.904
+wie Design A,R0,G1,2802.233,3.578,26.339
+wie Design A,R0,mitte,35608.767,1.86,20.754
+G1 mit Heimen,R0,stadt,56060.0,1.961,20.904
+G1 mit Heimen,R0,mitte,35608.767,1.86,20.754
+G1 mit Heimen,R0,G1,3328.167,3.021,22.8
+wie Design A,alle an,stadt,56060.0,11.317,38.436
+wie Design A,alle an,G1,2802.233,15.538,46.328
+wie Design A,alle an,mitte,35608.767,11.089,38.131
+G1 mit Heimen,alle an,stadt,56060.0,11.317,38.436
+G1 mit Heimen,alle an,mitte,35608.767,11.089,38.131
+G1 mit Heimen,alle an,G1,3328.167,13.145,41.149
+n_isoliert 0,R0,stadt,56060.0,2.064,20.999
+n_isoliert 0,R0,G1,2802.233,4.64,28.053
+n_isoliert 0,R0,mitte,35608.767,1.887,20.761
+n_isoliert 0,alle an,stadt,56060.0,11.59,38.506
+n_isoliert 0,alle an,G1,2802.233,17.137,47.615
+n_isoliert 0,alle an,mitte,35608.767,11.243,38.071
+"n_isoliert 0,5",R0,stadt,56060.0,1.94,20.863
+"n_isoliert 0,5",R0,G1,2802.233,3.544,26.267
+"n_isoliert 0,5",R0,mitte,35608.767,1.838,20.7
+"n_isoliert 0,5",alle an,stadt,56060.0,11.278,38.426
+"n_isoliert 0,5",alle an,G1,2802.233,15.282,46.142
+"n_isoliert 0,5",alle an,mitte,35608.767,11.066,38.132

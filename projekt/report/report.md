@@ -272,8 +272,13 @@ Stunde (dafür das Hazardmodell in Abschnitt 4).
 `cfa_ladungen.csv`). Der HTMT-Wert für diskriminante Validität liegt höchstens bei 0,65. Metrische
 Messinvarianz nach Alter (unter 60 / ab 60) hält (ΔCFI +0,003, `messinvarianz_alter.csv`). Die gute
 Passung ist erwartbar, weil die Daten aus einem Faktormodell stammen. Bei echten Daten wären eine
-ordinale CFA (WLSMV) und skalare Invarianz der nächste Schritt; das lavaan-Skript dafür liegt in
-`survey/messmodell_cfa.R` (geschrieben, mangels R noch nicht gelaufen).
+ordinale CFA (WLSMV) und skalare Invarianz die passende Auswertung. Das Skript dafür
+(`survey/messmodell_cfa.R`, Paket `lavaan`) ist am 26.12.2026 auf den simulierten Daten gelaufen:
+CFI und TLI 0,999, RMSEA 0,005, SRMR 0,026, Ladungen 0,67 bis 0,88. Über drei Altersgruppen (18–39,
+40–59, ab 60) hält die Messinvarianz bis zur skalaren Stufe (ΔCFI höchstens 0,0002, alle
+Differenztests p > 0,35; `ergebnisse/cfa_wlsmv_*.csv`). Fünf Items hatten in einer Altersgruppe eine leere
+Antwortstufe, die mit der Nachbarstufe zusammengelegt wurde. Der Vergleich nach Kindern im Haushalt ließ
+sich nicht stabil schätzen; nur 199 der 800 simulierten Personen haben Kinder im Haushalt.
 
 ![Skalen-Korrelationen](../ergebnisse/15_skalen_korrelation.png)
 
@@ -650,22 +655,23 @@ offenem schwerem Notfall (Y5c) über die Zahl der Wagen. D: Resilienzkurven. Sim
   Schwelle. Die Mangelstunden steigen mit dem sozialen Einfluss fast linear, im Stadtmittel von
   16,8 auf 28,5 h (R0) und für Alleinlebende ab 75 von 22,8 auf 33,6 h. Das vorab gewählte
   Kriterium für einen nichtlinearen Verlauf ist nirgends erfüllt.
-- **Der Rettungsdienst hat eine harte Überlastschwelle.** Ab 4 Wagen für die Stadt liegt die
+- **Der Rettungsdienst hat einen Überlastbereich.** Die Wartezeit steigt fließend, je weniger Wagen
+  es gibt; die Grenze von 1 h ist gesetzt. Ab 4 Wagen für die Stadt liegt die
   mittlere Wartezeit unter 1 h (R0 0,96 h). Mit 3 Wagen sind es 4,0 h, mit 2 Wagen 7,8 h, und die
   Stunden mit offenem schwerem Notfall steigen von 17 auf 29 je 1.000 Einwohner (mit 1 Wagen 56).
   Gerechnet wurde dabei ohne Verstärkung. Die V2-Basis hat tags 4 und nachts 3 Wagen, dazu ab
   Stunde 6 zwei zur Verstärkung. Sie liegt damit über der Schwelle, und darum wird der
   Rettungsdienst in Design A nie knapp (10.6).
 - **Der Leuchtturm hat Reserve.** Überlastet ist er erst unter etwa 45 % seiner geplanten Kapazität
-  (alle an: 35 %). Selbst dann ändern sich die Mangelstunden um weniger als 0,1 h.
+  (alle an ohne Herdenverhalten: 35 %). Selbst dann ändern sich die Mangelstunden um weniger als 0,1 h.
 - **Das System erholt sich innerhalb von 72 h nicht vollständig.** Der Anteil Versorgter fällt im
-  Tiefpunkt auf 45 % (alle an: 40 %). Der Anteil mit Schutz (Wärme, Medikamente, Notfallhilfe)
+  Tiefpunkt auf 45 % (alle an: 26 %). Der Anteil mit Schutz (Wärme, Medikamente, Notfallhilfe)
   sinkt bei allen Stressoren bis Stunde 72 auf 17 % und erholt sich im Szenario nicht.
 
 Das Ergebnis von Version 1 bleibt also: Es gibt **Überlastschwellen** (Läden, Rettungsdienst,
 Leuchtturm bei weniger als der Hälfte der Kapazität), aber keine Kaskade, in der das System in
 einen zweiten Zustand kippt. Der Puls-Test auf Version 2 rechnet die Validierung; sein Ergebnis
-kommt dazu, sobald es da ist.
+steht dort in Teil 8: keine Hysterese.
 
 ### 7.3 Compound Events: verstärken sich die Stressoren? (`05_kipppunkte.py`, Teil F)
 
@@ -993,8 +999,8 @@ Winter-Kopplungen an, Kältestufe 1. Simuliert. Skript: `report/skripte/abbildun
 - **Die Richtung des Compound-Effekts hängt am Maß.** In Y1 ist er im Stadtmittel überadditiv
   (+1,6 Pp; „alle an“ − R0 = +9,3 Pp gegen +7,7 Pp als Summe der Einzeleffekte, also rund 20 %
   mehr). Größter Treiber ist Kälte × Wasserausfall (+0,8 Pp). In Y2 ist er unteradditiv
-  (−1,5 h), vor allem weil späte Warnung und Herdenverhalten über denselben Kanal wirken, die
-  Information, und sich bei denselben Personen überlappen (W × H −1,3 h).
+  (−1,5 h), vor allem weil sich späte Warnung und Herdenverhalten überlappen (W × H −1,3 h). Die
+  Überlappung liegt bei der Versorgung, nicht bei der Information; warum, wurde nicht untersucht.
 - **Was die Streuung erklärt:** Y1 hängt fast nur an der Kälte (95–97 % der Varianz zwischen den
   Zellen). Y2 hängt an Kälte (rund 45 %), später Warnung (rund 38 %) und Herdenverhalten
   (11–16 %). Mobilfunk, Nachbarschaftshilfe, Wasser und Winter-Kopplungen erklären je höchstens 2 %.
@@ -1022,7 +1028,10 @@ Knockouts schalten einen Baustein ab und vergleichen gepaart mit der V2-Basis (R
 - **Diese Raten sind Annahmen.** Für Hilfe (0,3 je Tag), Nachsehen (0,5 je Tag) und Isolation
   (0,25) gibt es noch kein Kalibriermuster. Die Befunde in 10.3 gelten darum **mit** diesen Raten.
   Ohne Nachbarschaftshilfe liegt Y2 in R0 bei 21,8 statt 20,7 h (Stadt) und 27,5 statt 26,1 h (G1).
-  Design S soll die Raten über ihre Spannen variieren; gerechnet ist es noch nicht.
+  Die Sensitivitätsanalyse über ihre Spannen (Validierungsbericht Teil 7) zeigt, dass Hilfe-Rate
+  und Vorsorge-Anteil die Ergebnisse am stärksten treiben. Haben isolierte Haushalte gar keine
+  Nachbarschaftskontakte (Gewicht 0 statt 0,25), steigt Y1 in G1 unter „alle an“ von 15,5 auf
+  17,1 %; der Befund zu H-A bleibt (Validierungsbericht Teil 3, Nr. 27).
 - Der Fragebogen hat dafür seit 19.12.2026 ein Modul zu Netz und Hilfe (Block H), damit echte
   Daten die Raten später ersetzen können.
 
@@ -1059,11 +1068,14 @@ die Mindestrelevanz. Simuliert. Skript: `report/skripte/abbildung_v2_modulb.py`.
 - **Herdenschutz ist bestätigt.** Wenn 80 statt 10 % der übrigen Haushalte vorsorgen, verbringen
   Alleinlebende ab 75, die selbst nicht vorsorgen, rund **5,4 Stunden weniger in Mangel**. Das
   ist knapp ein Fünftel ihres Grundniveaus und fast doppelt so viel wie die Mindestrelevanz.
-- **Er wirkt fast nur über Vorräte.** Wer vorsorgt, braucht Läden, Ausgabestellen und
-  Leuchttürme weniger, und dort ist dann mehr für die anderen da. Zerlegung bei 80 %: Kapazität
+- **Ihn bringen fast nur die Vorräte.** Etwa die Hälfte wirkt über Entlastung: Wer vorsorgt,
+  braucht Läden, Ausgabestellen und Leuchttürme weniger, und dort ist mehr für die anderen da. Gut
+  ein Drittel ist ein Restweg, der nicht weiter aufgeschlüsselt ist. Zerlegung bei 80 %: Kapazität
   −2,68 h, Hilfe −0,50 h, Information −0,27 h und ein Restweg von −1,93 h (Abreise, Schlangen als
   Signal, Nachsehen). Ein Bündel „nur Vorräte“ bringt −5,06 h, „nur Information“ −0,09 h.
-- **Es gibt keine Schwelle.** Die Kurve ist fast gerade und wird ab etwa 30 % etwas steiler. Jeder
+- **Es gibt keine Schwelle.** Die Kurve ist fast gerade und wird ab etwa 30 % etwas steiler. Ein
+  Modell mit Knick sagt in der Kreuzvalidierung etwas besser vorher als eine Gerade, weicht von ihr
+  aber um höchstens 0,5 h ab (Validierungsbericht, Abweichung 25). Jeder
   zusätzliche Prozentpunkt Vorsorge hilft; es gibt keinen Wert, unter dem sie nichts bringt.
 - **Unter Compound-Last ist der Schutz etwa halb so groß** (−2,69 h statt −5,38 h bei 80 %).
   Das ist beschreibend, weil Holm vorher gestoppt hat.
@@ -1088,7 +1100,8 @@ Quelle aller Zahlen: Validierungsbericht Teil 5 ([validierung.md](validierung.md
 ### 10.6 Was Version 2 nicht zeigt
 
 - Alle Aussagen gelten **unter den Modellannahmen**. Gruppen unterscheiden sich im Modell nur über
-  benannte Mechanismen (Auskühlung, Auto, Radio, Netz, Mobilität, Pflege). Ein fehlender
+  benannte Mechanismen (Auto, Radio, Netz, Mobilität, Pflege; Wohnungen kühlen für alle Gruppen
+  gleich verteilt aus, nur Heime langsamer). Ein fehlender
   Compound-Effekt kann auch heißen, dass das Modell einen realen Verstärkungsweg nicht enthält.
 - Die Informationskette ist zu schnell. In der Muster-Validierung auf Version 2 ist M10
   (Münsterland 2005) **rot**: Nach 5 h sind im Modell 93 % gewarnt statt etwa der Hälfte
@@ -1115,8 +1128,13 @@ Quelle aller Zahlen: Validierungsbericht Teil 5 ([validierung.md](validierung.md
 - Der Herdenschutz aus Modul B hängt vor allem an der Annahme, dass Vorsorgende Läden,
   Ausgabestellen und Leuchttürme entlasten. Gemessen ist diese Entlastung nicht.
 - Tod und bleibende Schäden sind nicht modelliert. Y5c misst Stunden mit offenem Notfall.
-- Design S (Spannen der Annahmen) und Design C (Scenario Discovery) sind geplant, aber noch nicht
-  gerechnet. Die Muster-Validierung auf Version 2 ist gerechnet (Validierungsbericht Teil 6): 4 Muster
+- Ein Einkauf versorgt nur die Person, die einkauft, nicht den Haushalt. Eine Gegenrechnung mit
+  geteilten Einkäufen (`15_v2_haushaltsvorrat.py`, 30 gepaarte Läufe, erkundend, Obergrenze des
+  Effekts) senkt Y1 bei „alle an“ im Stadtmittel von 11,3 auf 8,6 %, in der Mitte von 11,1 auf
+  8,5 %, in G4 von 9,0 auf 4,5 % und in G1 nur von 15,5 auf 14,9 %. Der Abstand zwischen G1 und
+  der Mitte wächst damit von 4,4 auf 6,5 Pp (Validierungsbericht Teil 9).
+- Design C (Scenario Discovery) ist geplant, aber noch nicht gerechnet. Die Sensitivität (Design S)
+  ist mit Morris und Sobol gerechnet (Validierungsbericht Teil 7). Die Muster-Validierung auf Version 2 ist gerechnet (Validierungsbericht Teil 6): 4 Muster
   grün (2 davon schwache Tests), 4 gelb, 2 rot (M3 Abreise, M10 Warnung).
 
 ![Warnkette Version 2](../ergebnisse/27_v2_warnung.png)
@@ -1144,7 +1162,8 @@ behebt, steht jeweils dabei. Die eigenen Grenzen von Version 2 stehen in 10.6.
 - Modelliert ist die **Wohnbevölkerung** am Wohnort. Pendler, Tagesbevölkerung und Gäste fehlen;
   ein Ausfall um 6 Uhr an einem Werktag würde tagsüber anders aussehen.
 - Ohne Campus-File (öffentlicher Lauf) rechnet das Modell mit einem Ersatz-Seed. Die Ergebnisse
-  weichen um etwa einen Prozentpunkt ab (`report/gesamtcheck_v2.md`).
+  weichen dann ab (in Version 1 um etwa einen Prozentpunkt, `report/gesamtcheck_v2.md`). Die
+  Gruppen sind anders zusammengesetzt; die berichteten Zahlen lassen sich damit nicht nachrechnen.
 
 **Kalibrierung und Übertragbarkeit**
 
@@ -1198,9 +1217,8 @@ behebt, steht jeweils dabei. Die eigenen Grenzen von Version 2 stehen in 10.6.
 Erledigt in Version 2: Kälte an Akkus, Masten und Einsätze gekoppelt; gegenseitige Hilfe im
 Modell; Ergebnisse nach Gruppen (Abschnitt 10); Herdenschutz durch Vorsorge geprüft (10.5).
 
-1. **Design S:** die Annahmen von Version 2 über ihre Spannen variieren, vor allem Hilfe, Nachsehen,
-   Isolation, Winter-Kopplungen und RTW-Zahl, dazu die Entlastung durch Vorsorgende, an der der
-   Herdenschutz hängt; Muster M1–M11 auf Version 2 prüfen.
+1. **Sensitivität ergänzen:** Morris, Sobol und die Muster M1–M11 sind auf Version 2 gerechnet. Es
+   fehlen die Ladenkapazität und die Entlastung durch Vorsorgende, an der der Herdenschutz hängt; dazu Einkäufe für den ganzen Haushalt im Modell selbst.
 2. Pretest und Erhebung mit dem SoSci-Projekt (N ≈ 1.000, 3 Vignetten), mit dem Netzmodul
    (Block H), parallel Spiel-Logs über den Teilnahmecode; damit gesetzte Verhaltensannahmen
    durch Schätzungen ersetzen.
